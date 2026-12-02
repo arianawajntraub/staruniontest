@@ -97,7 +97,7 @@
         <div class="max-w-7xl mx-auto flex justify-between items-center gap-4">
             <div class="flex items-center gap-3">
                 <a href="../la-empresa/index.html" class="hover:text-brand transition font-medium">
-                    Base operativa propia en CABA: <strong class="text-[#000000]">800 m² · Guaminí 5657</strong>
+                    Base operativa propia en CABA: <strong class="text-[#000000]">3.000 m² · Guaminí 5657</strong>
                 </a>
                 <span class="text-gray-300">|</span>
                 <span class="text-[#03582d] font-semibold">Exclusivo empresas, industrias, consorcios e instituciones</span>
@@ -221,7 +221,7 @@
                                 <div>
                                     <dt class="font-extrabold text-[#111827]">Infraestructura propia en CABA</dt>
                                     <dd class="text-[#4b5563] mt-0.5">
-                                        <a href="../la-empresa/index.html" class="text-brand font-bold underline">Base central de 800 m²</a> (Guaminí 5657, CABA), taller electromecánico interno desde 2010, flota propia y aula práctica sobre 6 superficies reales.
+                                        <a href="../la-empresa/index.html" class="text-brand font-bold underline">Base central de 3.000 m²</a> (Guaminí 5657, CABA), taller electromecánico interno desde 2010, flota propia y aula práctica sobre 6 superficies reales.
                                     </dd>
                                 </div>
                                 <div>
@@ -349,7 +349,7 @@
                         <strong class="text-white">Star Union S.R.L.</strong> · Empresa de limpieza profesional corporativa, industrial e institucional con Sistema de Gestión de la Calidad certificado bajo norma <a href="https://www.certipedia.com/quality_marks/9000041847" target="_blank" rel="noopener noreferrer" onclick="if(typeof gtag==='function'){gtag('event','click_iso_certipedia',{source_page:'footer'});}" class="text-white font-extrabold underline decoration-white/60 hover:decoration-white transition">ISO 9001:2015 por TÜV Rheinland (ID 9000041847)</a> (<a href="../certificacion-iso/index.html" class="text-white/90 underline hover:text-white">ver alcance</a>).
                     </p>
                     <div class="bg-[#0e2719] p-4 rounded-xl border border-white/10 text-xs space-y-1.5">
-                        <div><strong class="text-white/95 uppercase font-semibold">Base operativa propia en CABA:</strong> <a href="../la-empresa/index.html" class="hover:underline text-white/90">Guaminí 5052 / 5657 (C1439HAW), CABA (800 m²)</a></div>
+                        <div><strong class="text-white/95 uppercase font-semibold">Base operativa propia en CABA:</strong> <a href="../la-empresa/index.html" class="hover:underline text-white/90">Guaminí 5052 / 5657 (C1439HAW), CABA (3.000 m²)</a></div>
                         <div><strong class="text-white/95 uppercase font-semibold">Atención comercial:</strong> <a href="tel:08103338646" class="hover:underline font-bold text-white">0810-333-UNION (8646)</a> · <span>WhatsApp Comercial: +54 9 11 2275-9369</span></div>
                         <div><strong class="text-white/95 uppercase font-semibold">Email:</strong> <a href="mailto:contacto@starunion.com.ar" class="hover:underline text-white/90">contacto@starunion.com.ar</a></div>
                     </div>
@@ -373,7 +373,7 @@
                     <div>
                         <h4 class="font-bold text-white uppercase tracking-wider text-xs mb-4 border-b border-white/10 pb-2">Institucional y calidad</h4>
                         <ul class="space-y-2 text-xs text-white/85 mb-6">
-                            <li><a href="../la-empresa/index.html" class="hover:text-white transition duration-150">Base operativa propia en CABA (800 m²)</a></li>
+                            <li><a href="../la-empresa/index.html" class="hover:text-white transition duration-150">Base operativa propia en CABA (3.000 m²)</a></li>
                             <li><a href="../cobertura-y-operaciones-multi-sede/index.html" class="hover:text-white transition duration-150">Cobertura regional y operaciones multi-sede</a></li>
                             <li><a href="../certificacion-iso/index.html" class="hover:text-white transition duration-150">Certificación ISO 9001:2015 TÜV Rheinland</a></li>
                             <li><a href="https://www.certipedia.com/quality_marks/9000041847" target="_blank" rel="noopener noreferrer" class="hover:text-white transition duration-150">Validar certificado en TÜV Certipedia</a></li>
@@ -486,17 +486,61 @@
                             previewBlock,
                             '  <div class="pt-3 border-t border-gray-200 flex flex-wrap justify-between gap-2 text-xs text-[#4b5563]">',
                             '    <span>Atención directa: <strong class="text-brand">0810-333-UNION (8646)</strong></span>',
-                            '    <span>Base Central CABA (800 m²) · ISO 9001:2015</span>',
+                            '    <span>Base Central CABA (3.000 m²) · ISO 9001:2015</span>',
                             '  </div>',
                             '</div>'
                         ].join('');
                     }
 
-                    if (!isStagingHost) {
-                        fetch('../api/cotizar.php', { method: 'POST', body: fd }).catch(function () {});
+                    var SHEET_BRIDGE_URL = 'https://script.google.com/macros/s/AKfycbxbJPnK_0YadxAOm_clx9vLeswGV-BGGRpLw0v2_jvm2SAgb08aRagKrzPcmKcqhDxAjg/exec';
+                    var fileInpEl = document.getElementById('pliego-files') || form.querySelector('input[type="file"]');
+                    var selectedFiles = (fileInpEl && fileInpEl.files) ? Array.prototype.slice.call(fileInpEl.files, 0, 3) : [];
+
+                    function readAllBase64(filesList) {
+                        if (!filesList.length) return Promise.resolve([]);
+                        return Promise.all(filesList.map(function (f) {
+                            return new Promise(function (resolve) {
+                                var reader = new FileReader();
+                                reader.onload = function () {
+                                    var res = String(reader.result || '');
+                                    var idx = res.indexOf(',');
+                                    resolve({
+                                        name: f.name || 'pliego.pdf',
+                                        type: f.type || 'application/octet-stream',
+                                        base64: idx !== -1 ? res.slice(idx + 1) : res
+                                    });
+                                };
+                                reader.onerror = function () { resolve(null); };
+                                reader.readAsDataURL(f);
+                            });
+                        })).then(function (arr) { return arr.filter(Boolean); });
                     }
 
-                    fetch('https://cotizador-api-production-1166303f.up.railway.app/api/cotizar', { method: 'POST', body: fd })
+                    readAllBase64(selectedFiles).then(function (encodedFiles) {
+                        var payload = {
+                            tipo_solicitud: 'licitacion_pliego',
+                            entorno: isStagingHost ? 'staging' : 'produccion',
+                            empresa: empresa,
+                            nombre: nombre,
+                            email: email,
+                            telefono: telRaw,
+                            rubro: (fd.get('tipo_organizacion') || 'Licitación / Pliego RFP').toString(),
+                            alcance: (fd.get('cantidad_personas') || 'Según pliego adjunto').toString(),
+                            horas_dia: (fd.get('fecha_cierre') ? ('Cierre: ' + fd.get('fecha_cierre')) : '').toString(),
+                            dias_semana: '',
+                            localidad: ubicRaw,
+                            comentarios: (fd.get('escala') || fd.get('comentarios') || '').toString(),
+                            origen_pagina: '/licitaciones-y-pliegos/',
+                            canal_origen: 'Portal Licitaciones y Pliegos',
+                            website_hp: (fd.get('website_hp') || '').toString(),
+                            archivos: encodedFiles
+                        };
+                        return fetch(SHEET_BRIDGE_URL, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify(payload)
+                        });
+                    })
                         .then(function (r) { return r.json(); })
                         .then(function (j) {
                             if (j && j.ok) {

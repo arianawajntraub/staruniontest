@@ -245,7 +245,7 @@
             <!-- RESPALDO OPERATIVO CONTEXTUAL -->
             <div class="pt-3 text-center text-[11.5px] text-[#676b67] leading-relaxed">
                 Respaldo propio:
-                <a href="../la-empresa/index.html" class="text-brand font-semibold underline decoration-brand/35 hover:decoration-brand">base de 800 m² en CABA</a> ·
+                <a href="../la-empresa/index.html" class="text-brand font-semibold underline decoration-brand/35 hover:decoration-brand">base de 3.000 m² en CABA</a> ·
                 <a href="../certificacion-iso/index.html" class="text-brand font-semibold underline decoration-brand/35 hover:decoration-brand">Sistema de Gestión ISO 9001:2015</a> ·
                 <a href="../cobertura-y-operaciones-multi-sede/index.html" class="text-brand font-semibold underline decoration-brand/35 hover:decoration-brand">cobertura multi-plaza</a> ·
                 <a href="../licitaciones-y-pliegos/index.html" class="text-brand font-semibold underline decoration-brand/35 hover:decoration-brand">recepción directa de pliegos</a>.
@@ -269,12 +269,9 @@
 
     <script>
     (function () {
-        var CLOUD_BASE = 'https://cotizador-api-production-1166303f.up.railway.app';
-        var CLOUD_API_URL = CLOUD_BASE + '/api/cotizar';
-        var PREUPLOAD_API_URL = CLOUD_BASE + '/api/preupload';
-        var LOCAL_PHP_URL = '../api/cotizar.php';
+        var SHEET_BRIDGE_URL = 'https://script.google.com/macros/s/AKfycbxbJPnK_0YadxAOm_clx9vLeswGV-BGGRpLw0v2_jvm2SAgb08aRagKrzPcmKcqhDxAjg/exec';
         var WA_PHONE = '5491122759369';
-        var RRHH_FORM = '../postulaciones/index.html';
+        var RRHH_FORM = 'https://docs.google.com/forms/d/1DNqTP8ulFgupMDxXNAVVS9XWzghCX99wbGdbEYLCEVk/viewform';
 
         var RUBROS = [
             { key: '1', slug: 'industrial', val: 'Plantas industriales, fábricas y centros logísticos', short: 'Plantas industriales, fábricas y logística' },
@@ -465,32 +462,58 @@
             return chunks.join(' · ');
         }
 
+        function filesToBase64(fileArr) {
+            if (!fileArr || !fileArr.length) return Promise.resolve([]);
+            return Promise.all(fileArr.slice(0, 3).map(function (f) {
+                return new Promise(function (resolve) {
+                    var reader = new FileReader();
+                    reader.onload = function () {
+                        var res = String(reader.result || '');
+                        var idx = res.indexOf(',');
+                        resolve({
+                            name: f.name || 'pliego.pdf',
+                            type: f.type || 'application/octet-stream',
+                            base64: idx !== -1 ? res.slice(idx + 1) : res
+                        });
+                    };
+                    reader.onerror = function () { resolve(null); };
+                    reader.readAsDataURL(f);
+                });
+            })).then(function (list) { return list.filter(Boolean); });
+        }
+
         function uploadSelectedFilesToCloud(fileArr) {
             if (!fileArr || !fileArr.length) {
                 state.bundleId = '';
                 state.bundleToken = '';
                 state.docBundleUrl = '';
+                state.savedDriveFiles = [];
                 state.uploadingFiles = false;
                 state.uploadPromise = null;
                 return Promise.resolve();
             }
             state.uploadingFiles = true;
-            var fd = new FormData();
-            fileArr.forEach(function (f, i) {
-                fd.append('pliego_' + (i + 1), f);
-            });
-            var p = fetch(PREUPLOAD_API_URL, { method: 'POST', body: fd })
+            var p = filesToBase64(fileArr).then(function (encoded) {
+                return fetch(SHEET_BRIDGE_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'preupload',
+                        empresa: state.empresa || 'Pliego_Web',
+                        archivos: encoded
+                    })
+                });
+            })
                 .then(function (r) { return r.json(); })
                 .then(function (j) {
                     state.uploadingFiles = false;
-                    if (j && j.ok) {
-                        state.bundleId = j.bundle_id || '';
-                        state.bundleToken = j.bundle_token || '';
-                        state.docBundleUrl = j.doc_url || '';
+                    if (j && j.ok && Array.isArray(j.files) && j.files.length) {
+                        state.savedDriveFiles = j.files;
+                        state.docBundleUrl = j.files.map(function (x) { return x.url; }).join(' | ');
                     }
                     var statusEls = document.querySelectorAll('.js-file-cloud-status');
                     statusEls.forEach(function (el) {
-                        el.textContent = state.docBundleUrl ? '✓ Listo para adjuntar' : 'Cargado';
+                        el.textContent = state.docBundleUrl ? '✓ Guardado en Drive para adjuntar' : 'Cargado';
                     });
                 })
                 .catch(function () {
@@ -580,14 +603,16 @@
                 localidad: buildLocalidadResumen(),
                 sedes_adicionales: state.sedesExtras.map(function (x) { return x.trim(); }).filter(Boolean).join(' | '),
                 comentarios: state.comentarios,
-                bundle_id: state.bundleId,
-                bundle_token: state.bundleToken,
+                archivos_guardados: state.savedDriveFiles || [],
+                utm_source: utmSource,
+                utm_medium: utmMedium,
+                utm_campaign: utmCampaign,
                 origen_pagina: origenParam || '/cotizar/',
                 canal_origen: 'Pasó a WhatsApp desde /cotizar/'
             };
-            fetch(CLOUD_API_URL, {
+            fetch(SHEET_BRIDGE_URL, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify(payload),
                 keepalive: true
             }).catch(function () {});
@@ -1266,7 +1291,6 @@
                     subBtn.disabled = true;
                     subBtn.textContent = 'Enviando cotización...';
 
-                    var fd = new FormData();
                     var rubroFinal = isOtro() && state.otroDetalle ? ('Otro: ' + state.otroDetalle) : state.rubro;
                     var alcanceFinal = state.files.length > 0
                         ? ('Documentación adjunta (' + state.files.length + ' archivo/s)')
@@ -1280,75 +1304,78 @@
                                         window.location.hostname === 'localhost' ||
                                         window.location.hostname === '127.0.0.1';
 
-                    fd.append('tipo_solicitud', state.files.length > 0 ? 'licitacion_pliego' : 'cotizacion');
-                    fd.append('entorno', isStagingHost ? 'staging' : 'produccion');
-                    fd.append('empresa', state.empresa);
-                    fd.append('nombre', state.nombre);
-                    fd.append('email', state.email);
-                    fd.append('telefono', state.telefono);
-                    fd.append('rubro', rubroFinal);
-                    fd.append('tipo_organizacion', state.rubro);
-                    fd.append('otro_rubro_detalle', state.otroDetalle);
-                    fd.append('alcance', alcanceFinal);
-                    fd.append('cantidad_personas', isEspecial() ? '' : state.dotacion);
-                    fd.append('especialidad_requerida', isEspecial() ? state.especialidad : '');
-                    fd.append('escala_especial', isEspecial() ? state.escalaEspecial : '');
-                    fd.append('horas_dia', horasFinal);
-                    fd.append('cantidad_horas', horasFinal);
-                    fd.append('dias_semana', diasFinal);
-                    fd.append('dias_servicio', diasFinal);
-                    fd.append('localidad', locFinal);
-                    fd.append('ubicacion', locFinal);
-                    fd.append('sedes_adicionales', sedesClean);
-                    fd.append('comentarios', state.comentarios);
-                    fd.append('escala', state.comentarios);
-                    fd.append('origen_pagina', origenParam || '/cotizar/');
-                    fd.append('canal_origen', 'Cotizador /cotizar/');
-                    if (utmSource) fd.append('utm_source', utmSource);
-                    if (utmMedium) fd.append('utm_medium', utmMedium);
-                    if (utmCampaign) fd.append('utm_campaign', utmCampaign);
-                    if (state.bundleId && state.bundleToken) {
-                        fd.append('bundle_id', state.bundleId);
-                        fd.append('bundle_token', state.bundleToken);
-                    }
-                    if (params.get('silent') === '1') fd.append('silent', '1');
+                    function finalizeQuoteSuccess(j) {
+                        state.previewUrl = '';
+                        state.entorno = (j && j.entorno) || (isStagingHost ? 'staging' : 'produccion');
 
-                    // Para PHP en producción adjunta los archivos binarios; en Cloud usa bundle_id si ya están resguardados
-                    if (!isStagingHost) {
-                        var phpFd = new FormData();
-                        fd.forEach(function (v, k) { phpFd.append(k, v); });
-                        state.files.forEach(function (f, i) { phpFd.append('pliego_' + (i + 1), f); });
-                        fetch(LOCAL_PHP_URL, { method: 'POST', body: phpFd }).catch(function () {});
-                    }
-                    if (!state.bundleId) {
-                        state.files.forEach(function (f, i) { fd.append('pliego_' + (i + 1), f); });
+                        window.dataLayer = window.dataLayer || [];
+                        window.dataLayer.push({
+                            event: 'lead_b2b_calificado_starunion',
+                            b2b_vertical: rubroFinal,
+                            b2b_location: locFinal,
+                            b2b_has_rfp: state.files.length > 0 ? 'si' : 'no'
+                        });
+                        if (typeof window.gtag === 'function') {
+                            window.gtag('event', 'lead_b2b_calificado_starunion', {
+                                event_category: 'Cotizador_Guiado',
+                                b2b_vertical: rubroFinal
+                            });
+                        }
+
+                        state.subview = 'done';
+                        render();
                     }
 
-                    fetch(CLOUD_API_URL, { method: 'POST', body: fd })
+                    var waitPre = state.uploadPromise ? state.uploadPromise : Promise.resolve();
+                    waitPre.then(function () {
+                        var needEncode = state.files.length > 0 && (!state.savedDriveFiles || !state.savedDriveFiles.length);
+                        return needEncode ? filesToBase64(state.files) : Promise.resolve([]);
+                    }).then(function (encodedFiles) {
+                        var payload = {
+                            tipo_solicitud: state.files.length > 0 ? 'licitacion_pliego' : 'cotizacion',
+                            entorno: isStagingHost ? 'staging' : 'produccion',
+                            empresa: state.empresa,
+                            nombre: state.nombre,
+                            email: state.email,
+                            telefono: state.telefono,
+                            rubro: rubroFinal,
+                            tipo_organizacion: state.rubro,
+                            otro_rubro_detalle: state.otroDetalle,
+                            alcance: alcanceFinal,
+                            cantidad_personas: isEspecial() ? '' : state.dotacion,
+                            especialidad_requerida: isEspecial() ? state.especialidad : '',
+                            escala_especial: isEspecial() ? state.escalaEspecial : '',
+                            horas_dia: horasFinal,
+                            cantidad_horas: horasFinal,
+                            dias_semana: diasFinal,
+                            dias_servicio: diasFinal,
+                            localidad: locFinal,
+                            ubicacion: locFinal,
+                            sedes_adicionales: sedesClean,
+                            comentarios: state.comentarios,
+                            escala: state.comentarios,
+                            origen_pagina: origenParam || '/cotizar/',
+                            canal_origen: 'Cotizador /cotizar/',
+                            utm_source: utmSource || '',
+                            utm_medium: utmMedium || '',
+                            utm_campaign: utmCampaign || '',
+                            archivos_guardados: state.savedDriveFiles || [],
+                            archivos: encodedFiles || [],
+                            silent: params.get('silent') === '1' ? '1' : ''
+                        };
+
+                        return fetch(SHEET_BRIDGE_URL, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify(payload)
+                        });
+                    })
                         .then(function (r) { return r.json(); })
                         .then(function (j) {
                             if (!j || !j.ok) {
                                 throw new Error((j && j.error) || 'Revisá los datos ingresados.');
                             }
-                            state.previewUrl = j.preview_url || '';
-                            state.entorno = j.entorno || (isStagingHost ? 'staging' : 'produccion');
-
-                            window.dataLayer = window.dataLayer || [];
-                            window.dataLayer.push({
-                                event: 'lead_b2b_calificado_starunion',
-                                b2b_vertical: rubroFinal,
-                                b2b_location: locFinal,
-                                b2b_has_rfp: state.files.length > 0 ? 'si' : 'no'
-                            });
-                            if (typeof window.gtag === 'function') {
-                                window.gtag('event', 'lead_b2b_calificado_starunion', {
-                                    event_category: 'Cotizador_Guiado',
-                                    b2b_vertical: rubroFinal
-                                });
-                            }
-
-                            state.subview = 'done';
-                            render();
+                            finalizeQuoteSuccess(j);
                         })
                         .catch(function (err) {
                             subBtn.disabled = false;

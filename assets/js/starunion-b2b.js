@@ -243,7 +243,7 @@
     document.head.appendChild(st);
   }
 
-  var CLOUD_COTIZADOR_API = 'https://cotizador-api-production-1166303f.up.railway.app/api/cotizar';
+  var CLOUD_COTIZADOR_API = 'https://script.google.com/macros/s/AKfycbxbJPnK_0YadxAOm_clx9vLeswGV-BGGRpLw0v2_jvm2SAgb08aRagKrzPcmKcqhDxAjg/exec';
 
   function resolveCotizarLandingUrl(opts) {
     opts = opts || {};
@@ -292,17 +292,9 @@
       website_url: payload.website_hp || ''
     };
 
-    if (!isStagingHost) {
-      fetch(resolveApiUrl(), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      }).catch(function () {});
-    }
-
     fetch(CLOUD_COTIZADOR_API, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(cloudBody)
     })
       .then(function (res) { return res.json(); })
@@ -511,7 +503,7 @@
           '  <p style="font-size:13.5px;color:#374151;margin:0 0 14px;line-height:1.55;">Dirección Comercial evaluará el esquema solicitado y responderá en forma directa a <strong>' + escHtml(state.email) + '</strong> o al <strong>' + escHtml(state.telefono) + '</strong>.</p>',
           '  <div style="padding-top:12px;border-top:1px solid #e5e7eb;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:#4b5563;">',
           '    <span>Línea directa: <strong style="color:#03582d;">0810-333-UNION (8646)</strong></span>',
-          '    <span>Base Central CABA (800 m²) · ISO 9001:2015</span>',
+          '    <span>Base Central CABA (3.000 m²) · ISO 9001:2015</span>',
           '  </div>',
           '  <button type="button" id="su-wiz-done-close" style="margin-top:16px;width:100%;background:#03582d;color:#fff;border:none;border-radius:10px;padding:12px;font-size:13.5px;font-weight:800;cursor:pointer;">Volver al sitio</button>',
           '</div>'
@@ -628,7 +620,7 @@
             '</div>',
             '<div style="margin-bottom:12px;">',
             '  <label style="display:block;font-size:12.5px;font-weight:700;color:#111827;margin-bottom:5px;">Superficie aproximada (m² / hectáreas) *</label>',
-            '  <input type="text" id="su-wiz-escala-esp" class="su-wiz-input" value="' + escHtml(state.escalaEspecial) + '" placeholder="Ej.: 1.800 m² de nave, 4 ha de predio o fachada vidriada">',
+            '  <input type="text" id="su-wiz-escala-esp" class="su-wiz-input" value="' + escHtml(state.escalaEspecial) + '" placeholder="Ej.: 1.3.000 m² de nave, 4 ha de predio o fachada vidriada">',
             '</div>'
           ].join('');
         } else {
@@ -1305,6 +1297,29 @@
             source_page: window.location.pathname
           });
         }
+        try {
+          var isStagingWa = window.location.hostname.indexOf('wajntraub.ar') !== -1 ||
+                            window.location.hostname === 'localhost' ||
+                            window.location.hostname === '127.0.0.1';
+          var dflt = detectPageDefaults();
+          fetch(CLOUD_COTIZADOR_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              tipo_solicitud: 'derivacion_whatsapp',
+              entorno: isStagingWa ? 'staging' : 'produccion',
+              empresa: 'Clic WhatsApp B2B',
+              nombre: 'Vía botón WhatsApp web',
+              rubro: dflt.rubro || 'Consulta corporativa',
+              localidad: dflt.localidad || 'A confirmar',
+              origen_pagina: window.location.pathname || '/',
+              utm_source: utmSource || '',
+              utm_medium: utmMedium || '',
+              utm_campaign: utmCampaign || ''
+            }),
+            keepalive: true
+          }).catch(function () {});
+        } catch (err) {}
         closeModal();
       });
 
