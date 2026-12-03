@@ -164,6 +164,12 @@
             border-color: #03582d;
             box-shadow: 0 0 0 3px rgba(3, 88, 45, 0.12);
         }
+        @keyframes suStripeMove { 0% { background-position: 0 0; } 100% { background-position: 40px 0; } }
+        .su-progress-bar {
+            background-image: linear-gradient(45deg, rgba(255,255,255,0.22) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0.22) 75%, transparent 75%, transparent);
+            background-size: 40px 40px;
+            animation: suStripeMove 0.9s linear infinite;
+        }
     </style>
 
     <script type="application/ld+json">
@@ -406,6 +412,8 @@
             otroDetalle: otroParam || '',
             modoPliego: params.get('pliego') === '1',
             files: [],
+            savedDriveMap: {},
+            savedDriveFiles: [],
             uploadingFiles: false,
             uploadPromise: null,
             bundleId: '',
@@ -462,6 +470,40 @@
             return chunks.join(' · ');
         }
 
+        function fileKey(f) {
+            return String((f && f.name) || '') + '::' + String((f && f.size) || 0);
+        }
+
+        function formatBytes(b) {
+            if (!b || b < 1024 * 1024) return Math.max(1, Math.round((b || 0) / 1024)) + ' KB';
+            return (b / (1024 * 1024)).toFixed(1).replace('.', ',') + ' MB';
+        }
+
+        function refreshSavedFilesFromState() {
+            var ordered = [];
+            (state.files || []).forEach(function (f) {
+                var saved = state.savedDriveMap[fileKey(f)];
+                if (saved) ordered.push(saved);
+            });
+            state.savedDriveFiles = ordered;
+            state.docBundleUrl = ordered.map(function (x) { return x.url; }).join(' | ');
+        }
+
+        function updateCotizarFileStatusUi() {
+            var listEl = document.getElementById('pliego-files-list');
+            if (!listEl) return;
+            listEl.querySelectorAll('.js-file-cloud-status').forEach(function (el) {
+                var k = el.getAttribute('data-fkey') || '';
+                if (state.savedDriveMap[k]) {
+                    el.innerHTML = '✓ Listo';
+                } else if (state.uploadingFiles) {
+                    el.innerHTML = '<span class="inline-flex items-center gap-1 text-brand font-extrabold"><svg class="w-3.5 h-3.5 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path></svg>Subiendo...</span>';
+                } else {
+                    el.textContent = 'Listo para enviar';
+                }
+            });
+        }
+
         function filesToBase64(fileArr) {
             if (!fileArr || !fileArr.length) return Promise.resolve([]);
             return Promise.all(fileArr.slice(0, 3).map(function (f) {
@@ -492,32 +534,41 @@
                 state.uploadPromise = null;
                 return Promise.resolve();
             }
-            state.uploadingFiles = true;
-            var p = filesToBase64(fileArr).then(function (encoded) {
-                return fetch(SHEET_BRIDGE_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        action: 'preupload',
-                        empresa: state.empresa || 'Pliego_Web',
-                        archivos: encoded
-                    })
-                });
-            })
-                .then(function (r) { return r.json(); })
-                .then(function (j) {
-                    state.uploadingFiles = false;
-                    if (j && j.ok && Array.isArray(j.files) && j.files.length) {
-                        state.savedDriveFiles = j.files;
-                        state.docBundleUrl = j.files.map(function (x) { return x.url; }).join(' | ');
-                    }
-                    var statusEls = document.querySelectorAll('.js-file-cloud-status');
-                    statusEls.forEach(function (el) {
-                        el.textContent = state.docBundleUrl ? '✓ Guardado en Drive para adjuntar' : 'Cargado';
+            var prevPromise = state.uploadPromise ? state.uploadPromise.catch(function () {}) : Promise.resolve();
+            var p = prevPromise.then(function () {
+                var missing = (state.files || []).filter(function (f) { return !state.savedDriveMap[fileKey(f)]; });
+                if (!missing.length) {
+                    refreshSavedFilesFromState();
+                    return;
+                }
+                state.uploadingFiles = true;
+                updateCotizarFileStatusUi();
+                return filesToBase64(missing).then(function (encoded) {
+                    return fetch(SHEET_BRIDGE_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'preupload',
+                            empresa: state.empresa || 'Pliego_Web',
+                            archivos: encoded
+                        })
                     });
                 })
-                .catch(function () {
+                    .then(function (r) { return r.json(); })
+                    .then(function (j) {
+                        if (j && j.ok && Array.isArray(j.files) && j.files.length) {
+                            j.files.forEach(function (uf, idx) {
+                                var orig = missing[idx];
+                                if (orig && uf) state.savedDriveMap[fileKey(orig)] = uf;
+                            });
+                        }
+                        refreshSavedFilesFromState();
+                    });
+            })
+                .catch(function () {})
+                .finally(function () {
                     state.uploadingFiles = false;
+                    updateCotizarFileStatusUi();
                 });
             state.uploadPromise = p;
             return p;
@@ -914,6 +965,7 @@
                     '      <input type="file" id="inp-pliego-files" multiple accept=".pdf,.doc,.docx,.xls,.xlsx" class="hidden">',
                     '    </label>',
                     '    <div id="pliego-files-list" class="space-y-1.5 text-xs"></div>',
+                    '    <div id="cotizar-file-counter" class="hidden text-[11.5px] font-semibold text-brand"></div>',
                     '    <p class="text-[11px] text-[#4b5563]">El archivo queda resguardado al subirlo: llega adjunto tanto si enviás por acá como si al final preferís seguir por WhatsApp.</p>',
                     '    <button type="button" id="btn-continue-pliego" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm py-3 rounded-xl transition cursor-pointer">Continuar con esta documentación →</button>',
                     '  </div>',
@@ -923,14 +975,47 @@
 
                 function renderSelectedFiles() {
                     var listEl = document.getElementById('pliego-files-list');
+                    var counterEl = document.getElementById('cotizar-file-counter');
                     if (!listEl) return;
-                    listEl.innerHTML = state.files.map(function (f) {
-                        var stTxt = state.uploadingFiles ? 'Subiendo...' : (state.docBundleUrl ? '✓ Listo para adjuntar' : 'Seleccionado');
+                    listEl.innerHTML = state.files.map(function (f, idx) {
+                        var k = fileKey(f);
+                        var isSaved = !!state.savedDriveMap[k];
+                        var stHtml = isSaved
+                            ? '✓ Listo'
+                            : (state.uploadingFiles
+                                ? '<span class="inline-flex items-center gap-1 text-brand font-extrabold"><svg class="w-3.5 h-3.5 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path></svg>Subiendo...</span>'
+                                : 'Listo para enviar');
                         return '<div class="flex items-center justify-between bg-white border border-brand/20 rounded-lg px-3 py-1.5 font-semibold gap-2">' +
-                            '<span class="truncate text-brand">' + esc(f.name) + ' (' + Math.max(1, Math.round(f.size / 1024)) + ' KB)</span>' +
-                            '<span class="js-file-cloud-status text-[11px] text-[#133522] shrink-0">' + stTxt + '</span>' +
+                            '<span class="truncate text-brand">' + esc(f.name) + ' (' + formatBytes(f.size) + ')</span>' +
+                            '<div class="flex items-center gap-2 shrink-0">' +
+                            '  <span class="js-file-cloud-status text-[11px] text-[#133522]" data-fkey="' + esc(k) + '">' + stHtml + '</span>' +
+                            '  <button type="button" data-idx="' + idx + '" class="js-remove-cotizar-file text-[11px] font-extrabold text-[#133522] hover:text-red-700 bg-gray-50 border border-gray-200 hover:border-red-300 px-2 py-0.5 rounded-md cursor-pointer transition">✕ Quitar</button>' +
+                            '</div>' +
                             '</div>';
                     }).join('');
+                    listEl.querySelectorAll('.js-remove-cotizar-file').forEach(function (rb) {
+                        rb.addEventListener('click', function () {
+                            var rIdx = parseInt(rb.getAttribute('data-idx'), 10);
+                            state.files.splice(rIdx, 1);
+                            refreshSavedFilesFromState();
+                            var warnEl = document.getElementById('step2-warn');
+                            if (warnEl) warnEl.classList.add('hidden');
+                            renderSelectedFiles();
+                        });
+                    });
+                    if (counterEl) {
+                        if (!state.files.length) {
+                            counterEl.className = 'hidden text-[11.5px] font-semibold text-brand';
+                            counterEl.textContent = '';
+                        } else {
+                            var totalB = state.files.reduce(function (acc, f) { return acc + (f.size || 0); }, 0);
+                            var rem = 3 - state.files.length;
+                            counterEl.className = 'text-[11.5px] font-semibold text-brand';
+                            counterEl.textContent = rem > 0
+                                ? (state.files.length + ' de 3 archivos adjuntos (' + formatBytes(totalB) + ' total) · Hacé clic o arrastrá otro para sumar hasta ' + rem + ' más.')
+                                : ('3 de 3 archivos adjuntos (' + formatBytes(totalB) + ' total · máximo alcanzado).');
+                        }
+                    }
                 }
                 renderSelectedFiles();
 
@@ -964,10 +1049,38 @@
                 var cotizarDropzone = document.getElementById('cotizar-pliego-dropzone');
                 var fileInp = document.getElementById('inp-pliego-files');
                 function handleCotizarFiles(rawFiles) {
-                    var arr = Array.prototype.slice.call(rawFiles || []).slice(0, 3);
-                    state.files = arr;
+                    var incoming = Array.prototype.slice.call(rawFiles || []);
+                    if (!incoming.length) return;
+                    var warnEl = document.getElementById('step2-warn');
+                    if (warnEl) warnEl.classList.add('hidden');
+                    var nextList = state.files.slice();
+                    var overflowCount = false;
+                    var overflowSize = false;
+                    incoming.forEach(function (f) {
+                        var exists = nextList.some(function (x) { return fileKey(x) === fileKey(f); });
+                        if (exists) return;
+                        if (nextList.length >= 3) {
+                            overflowCount = true;
+                            return;
+                        }
+                        var currB = nextList.reduce(function (acc, x) { return acc + (x.size || 0); }, 0);
+                        if (currB + (f.size || 0) > 15 * 1024 * 1024) {
+                            overflowSize = true;
+                            return;
+                        }
+                        nextList.push(f);
+                    });
+                    state.files = nextList;
+                    if (fileInp) fileInp.value = '';
                     renderSelectedFiles();
-                    uploadSelectedFilesToCloud(arr);
+                    if (overflowSize && warnEl) {
+                        warnEl.textContent = '⚠️ El total supera el límite de 15 MB. Quitá alguno o comprimilo antes de sumar otro.';
+                        warnEl.classList.remove('hidden');
+                    } else if (overflowCount && warnEl) {
+                        warnEl.textContent = '⚠️ Podés adjuntar hasta 3 archivos en total. Conservamos los primeros 3.';
+                        warnEl.classList.remove('hidden');
+                    }
+                    uploadSelectedFilesToCloud(state.files);
                 }
                 if (cotizarDropzone) {
                     cotizarDropzone.addEventListener('dragover', function (e) {
@@ -1012,7 +1125,7 @@
                         }
                         if (state.uploadingFiles && state.uploadPromise) {
                             contPliego.disabled = true;
-                            contPliego.textContent = 'Guardando documento...';
+                            contPliego.innerHTML = '<span class="inline-flex items-center justify-center gap-2"><svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path></svg><span>Guardando documentación...</span></span>';
                             state.uploadPromise.finally(function () {
                                 state.step = 4;
                                 render();
@@ -1251,6 +1364,18 @@
                         '    </div>'
                     ].join('') : ''),
                     '    <div id="step5-err" class="hidden bg-[#fff7d6] border-2 border-[#ffcc29] text-[#133522] rounded-xl px-4 py-3 text-sm font-extrabold shadow-md"></div>',
+                    '    <div id="step5-progress-box" class="hidden rounded-xl border border-brand/25 bg-[#eef6f1] px-4 py-3 space-y-2" role="status" aria-live="polite">',
+                    '      <div class="flex items-center justify-between gap-2">',
+                    '        <div class="flex items-center gap-2 min-w-0">',
+                    '          <svg class="w-4 h-4 text-brand animate-spin shrink-0" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path></svg>',
+                    '          <span id="step5-progress-label" class="text-xs sm:text-sm font-extrabold text-[#133522] truncate">Preparando envío...</span>',
+                    '        </div>',
+                    '        <span id="step5-progress-pct" class="text-xs font-extrabold text-brand shrink-0">20%</span>',
+                    '      </div>',
+                    '      <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-brand/20">',
+                    '        <div id="step5-progress-fill" class="h-full bg-brand su-progress-bar rounded-full transition-all duration-500" style="width:20%"></div>',
+                    '      </div>',
+                    '    </div>',
                     '    <button type="submit" id="btn-submit-final" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm sm:text-base py-3.5 rounded-xl shadow-sm transition cursor-pointer">',
                     '      Enviar pedido de cotización →',
                     '    </button>',
@@ -1315,8 +1440,37 @@
                     state.email = emailCheck.normalized;
 
                     var subBtn = document.getElementById('btn-submit-final');
+                    var pBox = document.getElementById('step5-progress-box');
+                    var pLabel = document.getElementById('step5-progress-label');
+                    var pPct = document.getElementById('step5-progress-pct');
+                    var pFill = document.getElementById('step5-progress-fill');
+                    var pTimer = null;
+                    var stages = state.files.length > 0 ? [
+                        { pct: 25, msg: 'Verificando ' + state.files.length + (state.files.length === 1 ? ' archivo...' : ' archivos...') },
+                        { pct: 55, msg: 'Registrando pedido en Star Union...' },
+                        { pct: 80, msg: 'Enviando solicitud a Dirección Comercial...' },
+                        { pct: 92, msg: 'Finalizando confirmación...' }
+                    ] : [
+                        { pct: 35, msg: 'Registrando tu pedido en Star Union...' },
+                        { pct: 70, msg: 'Enviando solicitud a Dirección Comercial...' },
+                        { pct: 92, msg: 'Confirmando recepción...' }
+                    ];
+                    var sIdx = 0;
+                    function setStage(s) {
+                        if (pLabel) pLabel.textContent = s.msg;
+                        if (pPct) pPct.textContent = s.pct + '%';
+                        if (pFill) pFill.style.width = s.pct + '%';
+                    }
+                    if (pBox) pBox.classList.remove('hidden');
+                    setStage(stages[0]);
+                    pTimer = setInterval(function () {
+                        if (sIdx < stages.length - 1) {
+                            sIdx += 1;
+                            setStage(stages[sIdx]);
+                        }
+                    }, 1100);
                     subBtn.disabled = true;
-                    subBtn.textContent = 'Enviando cotización...';
+                    subBtn.innerHTML = '<span class="inline-flex items-center justify-center gap-2"><svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path></svg><span>Enviando cotización...</span></span>';
 
                     var rubroFinal = isOtro() && state.otroDetalle ? ('Otro: ' + state.otroDetalle) : state.rubro;
                     var alcanceFinal = state.files.length > 0
@@ -1332,6 +1486,7 @@
                                         window.location.hostname === '127.0.0.1';
 
                     function finalizeQuoteSuccess(j) {
+                        if (pTimer) { clearInterval(pTimer); pTimer = null; }
                         state.previewUrl = '';
                         state.entorno = (j && j.entorno) || (isStagingHost ? 'staging' : 'produccion');
 
@@ -1355,8 +1510,9 @@
 
                     var waitPre = state.uploadPromise ? state.uploadPromise : Promise.resolve();
                     waitPre.then(function () {
-                        var needEncode = state.files.length > 0 && (!state.savedDriveFiles || !state.savedDriveFiles.length);
-                        return needEncode ? filesToBase64(state.files) : Promise.resolve([]);
+                        refreshSavedFilesFromState();
+                        var missingToEncode = state.files.filter(function (f) { return !state.savedDriveMap[fileKey(f)]; });
+                        return missingToEncode.length ? filesToBase64(missingToEncode) : Promise.resolve([]);
                     }).then(function (encodedFiles) {
                         var payload = {
                             tipo_solicitud: state.files.length > 0 ? 'licitacion_pliego' : 'cotizacion',
@@ -1405,6 +1561,8 @@
                             finalizeQuoteSuccess(j);
                         })
                         .catch(function (err) {
+                            if (pTimer) { clearInterval(pTimer); pTimer = null; }
+                            if (pBox) pBox.classList.add('hidden');
                             subBtn.disabled = false;
                             subBtn.textContent = 'Enviar pedido de cotización →';
                             errBox.textContent = (err && err.message) ? err.message : 'No pudimos completar el envío en este momento. Podés continuar por WhatsApp Comercial debajo.';

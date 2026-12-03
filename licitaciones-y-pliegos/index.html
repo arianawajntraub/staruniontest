@@ -48,6 +48,12 @@
             font-family: 'Open Sans', sans-serif;
             color: #000000;
         }
+        @keyframes suStripeMove { 0% { background-position: 0 0; } 100% { background-position: 40px 0; } }
+        .su-progress-bar {
+            background-image: linear-gradient(45deg, rgba(255,255,255,0.22) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0.22) 75%, transparent 75%, transparent);
+            background-size: 40px 40px;
+            animation: suStripeMove 0.9s linear infinite;
+        }
     </style>
 
     <script type="application/ld+json">
@@ -294,6 +300,7 @@
                                         <input type="file" id="rfp-files" name="pliego_archivos[]" accept=".pdf,.doc,.docx,.xls,.xlsx" multiple class="hidden">
                                     </label>
                                     <ul id="rfp-file-list" class="mt-2 space-y-1.5 text-xs text-[#111827]"></ul>
+                                    <div id="rfp-file-counter" class="hidden mt-1.5 text-[11.5px] font-semibold text-brand"></div>
                                 </div>
 
                                 <div>
@@ -302,6 +309,23 @@
                                 </div>
 
                                 <div id="rfp-alert" class="hidden rounded-xl px-4 py-3 text-xs font-semibold"></div>
+
+                                <div id="rfp-progress-box" class="hidden rounded-xl border border-brand/25 bg-[#eef6f1] px-4 py-3 space-y-2" role="status" aria-live="polite">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <svg class="w-4 h-4 text-brand animate-spin shrink-0" viewBox="0 0 24 24" fill="none">
+                                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                                                <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+                                            </svg>
+                                            <span id="rfp-progress-label" class="text-xs sm:text-sm font-extrabold text-[#133522] truncate">Preparando envío...</span>
+                                        </div>
+                                        <span id="rfp-progress-pct" class="text-xs font-extrabold text-brand shrink-0">15%</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-brand/20">
+                                        <div id="rfp-progress-fill" class="h-full bg-brand su-progress-bar rounded-full transition-all duration-500" style="width:15%"></div>
+                                    </div>
+                                    <p id="rfp-progress-sub" class="text-[11px] text-[#374151]">No cierres esta pantalla: los archivos pesados pueden demorar entre 10 y 25 segundos en guardarse.</p>
+                                </div>
 
                                 <button type="submit" id="rfp-submit-btn" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm sm:text-base py-3.5 px-6 rounded-xl shadow-sm transition cursor-pointer">
                                     Enviar invitación y pliegos a Dirección Comercial
@@ -400,9 +424,16 @@
         (function () {
             var fileInput = document.getElementById('rfp-files');
             var fileList = document.getElementById('rfp-file-list');
+            var fileCounter = document.getElementById('rfp-file-counter');
             var form = document.getElementById('rfp-upload-form');
             var alertBox = document.getElementById('rfp-alert');
             var submitBtn = document.getElementById('rfp-submit-btn');
+            var progressBox = document.getElementById('rfp-progress-box');
+            var progressLabel = document.getElementById('rfp-progress-label');
+            var progressPct = document.getElementById('rfp-progress-pct');
+            var progressFill = document.getElementById('rfp-progress-fill');
+            var progressTimer = null;
+            var attachedFiles = [];
 
             var ALERT_ERR_CLS = 'rounded-xl px-4 py-3.5 text-sm font-extrabold bg-[#fff7d6] text-[#133522] border-2 border-[#ffcc29] shadow-md';
 
@@ -410,6 +441,54 @@
                 alertBox.textContent = '⚠️ ' + msg;
                 alertBox.className = ALERT_ERR_CLS;
                 try { alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+            }
+
+            function formatBytes(b) {
+                if (!b || b < 1024 * 1024) return Math.max(1, Math.round((b || 0) / 1024)) + ' KB';
+                return (b / (1024 * 1024)).toFixed(1).replace('.', ',') + ' MB';
+            }
+
+            function stopProgress(hideBox) {
+                if (progressTimer) {
+                    clearInterval(progressTimer);
+                    progressTimer = null;
+                }
+                if (hideBox && progressBox) progressBox.classList.add('hidden');
+            }
+
+            function startProgress(filesArr) {
+                stopProgress(false);
+                var count = (filesArr && filesArr.length) ? filesArr.length : 0;
+                var stages = count > 0 ? [
+                    { pct: 18, msg: 'Preparando ' + count + (count === 1 ? ' archivo...' : ' archivos...') },
+                    { pct: 38, msg: 'Subiendo documentación a Star Union...' },
+                    { pct: 62, msg: 'Guardando ' + count + (count === 1 ? ' archivo' : ' archivos') + ' en carpeta comercial...' },
+                    { pct: 80, msg: 'Registrando solicitud y preparando confirmación...' },
+                    { pct: 92, msg: 'Últimos segundos, finalizando guardado...' }
+                ] : [
+                    { pct: 35, msg: 'Enviando invitación a Dirección Comercial...' },
+                    { pct: 70, msg: 'Registrando solicitud en Star Union...' },
+                    { pct: 90, msg: 'Confirmando recepción...' }
+                ];
+                var stepIdx = 0;
+                function applyStage(s) {
+                    if (progressLabel) progressLabel.textContent = s.msg;
+                    if (progressPct) progressPct.textContent = s.pct + '%';
+                    if (progressFill) progressFill.style.width = s.pct + '%';
+                }
+                if (progressBox) {
+                    progressBox.classList.remove('hidden');
+                    try { progressBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+                }
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="inline-flex items-center justify-center gap-2"><svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path></svg><span>' + (count > 0 ? ('Subiendo ' + count + (count === 1 ? ' archivo' : ' archivos') + ' y enviando...') : 'Enviando a Comercial...') + '</span></span>';
+                applyStage(stages[0]);
+                progressTimer = setInterval(function () {
+                    if (stepIdx < stages.length - 1) {
+                        stepIdx += 1;
+                        applyStage(stages[stepIdx]);
+                    }
+                }, 1200);
             }
 
             ['rfp-empresa', 'rfp-nombre', 'rfp-email', 'rfp-tel', 'rfp-ubicacion'].forEach(function (fid) {
@@ -420,6 +499,73 @@
                     });
                 }
             });
+
+            function renderAttachedFiles() {
+                if (!fileList) return;
+                fileList.innerHTML = '';
+                attachedFiles.forEach(function (f, idx) {
+                    var li = document.createElement('li');
+                    li.className = 'flex items-center justify-between gap-2 bg-[#f4f7f5] border border-brand/20 rounded-lg px-3 py-1.5 font-semibold';
+                    li.innerHTML = '<span class="truncate pr-2 text-brand">✓ ' + f.name.replace(/</g, '&lt;') + '</span>' +
+                        '<div class="flex items-center gap-2.5 shrink-0">' +
+                        '  <span class="text-[#676b67]">' + formatBytes(f.size) + '</span>' +
+                        '  <button type="button" data-remove-idx="' + idx + '" class="text-[11px] font-extrabold text-[#133522] hover:text-red-700 bg-white border border-gray-200 hover:border-red-300 px-2 py-0.5 rounded-md cursor-pointer transition">✕ Quitar</button>' +
+                        '</div>';
+                    fileList.appendChild(li);
+                });
+                fileList.querySelectorAll('[data-remove-idx]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var remIdx = parseInt(btn.getAttribute('data-remove-idx'), 10);
+                        attachedFiles.splice(remIdx, 1);
+                        alertBox.className = 'hidden';
+                        renderAttachedFiles();
+                    });
+                });
+                if (fileCounter) {
+                    if (!attachedFiles.length) {
+                        fileCounter.className = 'hidden mt-1.5 text-[11.5px] font-semibold text-brand';
+                        fileCounter.textContent = '';
+                    } else {
+                        var totalBytes = attachedFiles.reduce(function (acc, f) { return acc + (f.size || 0); }, 0);
+                        var rem = 3 - attachedFiles.length;
+                        fileCounter.className = 'mt-1.5 text-[11.5px] font-semibold text-brand';
+                        fileCounter.textContent = rem > 0
+                            ? (attachedFiles.length + ' de 3 archivos adjuntos (' + formatBytes(totalBytes) + ' total) · Hacé clic o arrastrá otro archivo para sumar hasta ' + rem + ' más.')
+                            : ('3 de 3 archivos adjuntos (' + formatBytes(totalBytes) + ' total · máximo alcanzado).');
+                    }
+                }
+            }
+
+            function addFilesToSelection(incomingFileList) {
+                var incoming = Array.prototype.slice.call(incomingFileList || []);
+                if (!incoming.length) return;
+                alertBox.className = 'hidden';
+                var nextList = attachedFiles.slice();
+                var overflowCount = false;
+                var overflowSize = false;
+                incoming.forEach(function (f) {
+                    var exists = nextList.some(function (x) { return x.name === f.name && x.size === f.size; });
+                    if (exists) return;
+                    if (nextList.length >= 3) {
+                        overflowCount = true;
+                        return;
+                    }
+                    var currentBytes = nextList.reduce(function (acc, x) { return acc + (x.size || 0); }, 0);
+                    if (currentBytes + (f.size || 0) > 15 * 1024 * 1024) {
+                        overflowSize = true;
+                        return;
+                    }
+                    nextList.push(f);
+                });
+                attachedFiles = nextList;
+                if (fileInput) fileInput.value = '';
+                renderAttachedFiles();
+                if (overflowSize) {
+                    showAlert('El total supera el límite de 15 MB. Quitá alguno o comprimilo antes de sumar otro.');
+                } else if (overflowCount) {
+                    showAlert('Podés adjuntar hasta 3 archivos en total. Conservamos los primeros 3.');
+                }
+            }
 
             if (fileInput && fileList) {
                 var dropzone = document.getElementById('rfp-dropzone');
@@ -435,37 +581,12 @@
                         e.preventDefault();
                         dropzone.classList.remove('border-brand', 'bg-[#eef6f1]');
                         if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
-                            try {
-                                var dt = new DataTransfer();
-                                Array.prototype.slice.call(e.dataTransfer.files).forEach(function (f) { dt.items.add(f); });
-                                fileInput.files = dt.files;
-                            } catch (err) {}
-                            fileInput.dispatchEvent(new Event('change'));
+                            addFilesToSelection(e.dataTransfer.files);
                         }
                     });
                 }
                 fileInput.addEventListener('change', function () {
-                    fileList.innerHTML = '';
-                    var files = Array.prototype.slice.call(fileInput.files || []);
-                    if (files.length > 3) {
-                        showAlert('Podés adjuntar hasta un máximo de 3 archivos.');
-                        fileInput.value = '';
-                        return;
-                    }
-                    var totalBytes = files.reduce(function (acc, f) { return acc + (f.size || 0); }, 0);
-                    if (totalBytes > 15 * 1024 * 1024) {
-                        showAlert('Los archivos superan el límite de 15 MB en total. Comprimilos o envialos por separado.');
-                        fileInput.value = '';
-                        return;
-                    }
-                    alertBox.className = 'hidden';
-                    files.forEach(function (f) {
-                        var kb = Math.max(1, Math.round(f.size / 1024));
-                        var li = document.createElement('li');
-                        li.className = 'flex items-center justify-between bg-[#f4f7f5] border border-brand/20 rounded-lg px-3 py-1.5 font-semibold';
-                        li.innerHTML = '<span class="truncate pr-2 text-brand">✓ ' + f.name.replace(/</g, '&lt;') + '</span><span class="text-[#676b67] shrink-0">' + kb + ' KB</span>';
-                        fileList.appendChild(li);
-                    });
+                    addFilesToSelection(fileInput.files);
                 });
             }
 
@@ -517,15 +638,16 @@
                         return;
                     }
 
-                    var selectedFilesCount = (fileInput && fileInput.files) ? fileInput.files.length : 0;
-                    submitBtn.disabled = true;
-                    submitBtn.textContent = selectedFilesCount > 0
-                        ? ('Subiendo ' + selectedFilesCount + ' archivo(s) y enviando a Comercial...')
-                        : 'Enviando documentación a Comercial...';
+                    var selectedFiles = attachedFiles.slice(0, 3);
+                    startProgress(selectedFiles);
                     var email = emailList.join(', ');
                     fd.set('email', email);
 
                     function renderSuccess(resData) {
+                        stopProgress(false);
+                        if (progressLabel) progressLabel.textContent = '¡Documentación recibida!';
+                        if (progressPct) progressPct.textContent = '100%';
+                        if (progressFill) progressFill.style.width = '100%';
                         window.dataLayer = window.dataLayer || [];
                         window.dataLayer.push({ event: 'lead_b2b_calificado_starunion', b2b_vertical: 'Licitacion_RFP' });
                         if (typeof window.gtag === 'function') {
@@ -536,14 +658,19 @@
                         var heading = (safeEmp && safeEmp.toLowerCase() !== safeNom.toLowerCase())
                             ? ('Gracias, ' + safeNom + '. Registramos la invitación de ' + safeEmp + '.')
                             : ('Gracias, ' + safeNom + '. Registramos tu documentación de licitación.');
-                        var previewBlock = '';
+                        var uploadedNames = (resData && Array.isArray(resData.files) && resData.files.length)
+                            ? resData.files.map(function (f) { return f.name; })
+                            : selectedFiles.map(function (f) { return f.name; });
+                        var filesSummary = uploadedNames.length
+                            ? '<div class="bg-[#f4f7f5] border border-brand/20 rounded-xl p-3 text-xs text-[#133522]"><strong class="block mb-1">Archivos recibidos (' + uploadedNames.length + '):</strong><ul class="space-y-0.5">' + uploadedNames.map(function (n) { return '<li>✓ ' + String(n).replace(/</g, '&lt;') + '</li>'; }).join('') + '</ul></div>'
+                            : '';
 
                         form.innerHTML = [
                             '<div class="bg-white border border-gray-200 border-t-4 border-t-brand rounded-2xl p-6 space-y-3 shadow-sm">',
                             '  <span class="inline-block bg-[#eef6f1] text-brand text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">✓ Documentación recibida</span>',
                             '  <h3 class="text-lg sm:text-xl font-extrabold text-[#111827]">' + heading + '</h3>',
                             '  <p class="text-sm text-[#374151] leading-relaxed">Dirección Comercial recibió la documentación adjunta y responderá en forma directa a <strong>' + email.replace(/</g, '&lt;') + '</strong> para confirmar recepción y coordinar el relevamiento técnico.</p>',
-                            previewBlock,
+                            filesSummary,
                             '  <div class="pt-3 border-t border-gray-200 flex flex-wrap justify-between gap-2 text-xs text-[#4b5563]">',
                             '    <span>Atención directa: <strong class="text-brand">0810-333-UNION (8646)</strong></span>',
                             '    <span>Base Central CABA (3.000 m²) · ISO 9001:2015</span>',
@@ -553,7 +680,6 @@
                     }
 
                     var SHEET_BRIDGE_URL = 'https://script.google.com/macros/s/AKfycbwnBTLtcf1mTQbfpLOmP2IcxTx4E3AJB7RGtimwDLHj7KCKYB8jF2g6hg6ajfHWVYqUPA/exec';
-                    var selectedFiles = (fileInput && fileInput.files) ? Array.prototype.slice.call(fileInput.files, 0, 3) : [];
 
                     function readAllBase64(filesList) {
                         if (!filesList.length) return Promise.resolve([]);
@@ -609,6 +735,7 @@
                             }
                         })
                         .catch(function (err) {
+                            stopProgress(true);
                             submitBtn.disabled = false;
                             submitBtn.textContent = 'Enviar invitación y pliegos a Dirección Comercial';
                             showAlert((err && err.message) ? err.message : 'No pudimos completar el envío. Podés remitir el pliego a contacto@starunion.com.ar.');
