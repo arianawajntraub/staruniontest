@@ -404,13 +404,35 @@
             var alertBox = document.getElementById('rfp-alert');
             var submitBtn = document.getElementById('rfp-submit-btn');
 
+            var ALERT_ERR_CLS = 'rounded-xl px-4 py-3.5 text-sm font-extrabold bg-[#fff7d6] text-[#133522] border-2 border-[#ffcc29] shadow-md';
+
+            function showAlert(msg) {
+                alertBox.textContent = '⚠️ ' + msg;
+                alertBox.className = ALERT_ERR_CLS;
+                try { alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+            }
+
+            ['rfp-empresa', 'rfp-nombre', 'rfp-email', 'rfp-tel', 'rfp-ubicacion'].forEach(function (fid) {
+                var el = document.getElementById(fid);
+                if (el) {
+                    el.addEventListener('input', function () {
+                        el.classList.remove('border-[#133522]', 'border-2', 'bg-[#fff7d6]');
+                    });
+                }
+            });
+
             if (fileInput && fileList) {
                 fileInput.addEventListener('change', function () {
                     fileList.innerHTML = '';
                     var files = Array.prototype.slice.call(fileInput.files || []);
                     if (files.length > 3) {
-                        alertBox.textContent = 'Seleccioná hasta un máximo de 3 archivos.';
-                        alertBox.className = 'rounded-xl px-4 py-3 text-xs font-semibold bg-gray-100 text-[#111827] border border-gray-300';
+                        showAlert('Podés adjuntar hasta un máximo de 3 archivos.');
+                        fileInput.value = '';
+                        return;
+                    }
+                    var totalBytes = files.reduce(function (acc, f) { return acc + (f.size || 0); }, 0);
+                    if (totalBytes > 15 * 1024 * 1024) {
+                        showAlert('Los archivos superan el límite de 15 MB en total. Comprimilos o envialos por separado.');
                         fileInput.value = '';
                         return;
                     }
@@ -429,8 +451,6 @@
                 form.addEventListener('submit', function (e) {
                     e.preventDefault();
                     alertBox.className = 'hidden';
-                    submitBtn.disabled = true;
-                    submitBtn.textContent = 'Enviando documentación a Comercial...';
 
                     var fd = new FormData(form);
                     var isStagingHost = window.location.hostname.indexOf('wajntraub.ar') !== -1 ||
@@ -451,15 +471,35 @@
                     var emailList = emailRaw.split(/[,;]+/).map(function (s) { return s.trim(); }).filter(Boolean);
                     var allEmailsOk = emailList.length > 0 && emailList.every(function (em) { return emailRe.test(em); });
 
-                    if (!empresa || !nombre || !telRaw || !ubicRaw || !allEmailsOk) {
+                    var missing = [];
+                    var firstBadEl = null;
+                    function markBad(id, label) {
+                        missing.push(label);
+                        var el = document.getElementById(id);
+                        if (el) {
+                            el.classList.add('border-[#133522]', 'border-2', 'bg-[#fff7d6]');
+                            if (!firstBadEl) firstBadEl = el;
+                        }
+                    }
+                    if (!empresa) markBad('rfp-empresa', 'Organización');
+                    if (!nombre) markBad('rfp-nombre', 'Contacto y área');
+                    if (!allEmailsOk) markBad('rfp-email', emailRaw ? 'Correo válido (uno o varios con coma)' : 'Correo corporativo');
+                    if (!telRaw) markBad('rfp-tel', 'Teléfono directo');
+                    if (!ubicRaw) markBad('rfp-ubicacion', 'Localidad o sedes');
+
+                    if (missing.length > 0) {
                         submitBtn.disabled = false;
                         submitBtn.textContent = 'Enviar invitación y pliegos a Dirección Comercial';
-                        alertBox.textContent = !allEmailsOk
-                            ? 'Revisá el correo ingresado (podés escribir uno o varios separados con coma).'
-                            : 'Completá organización, contacto, teléfono directo y localidad.';
-                        alertBox.className = 'rounded-xl px-4 py-3 text-xs font-semibold bg-gray-100 text-[#111827] border border-gray-300';
+                        showAlert('Revisá estos campos obligatorios: ' + missing.join(', ') + '.');
+                        if (firstBadEl) { try { firstBadEl.focus(); } catch (err) {} }
                         return;
                     }
+
+                    var selectedFilesCount = (fileInput && fileInput.files) ? fileInput.files.length : 0;
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = selectedFilesCount > 0
+                        ? ('Subiendo ' + selectedFilesCount + ' archivo(s) y enviando a Comercial...')
+                        : 'Enviando documentación a Comercial...';
                     var email = emailList.join(', ');
                     fd.set('email', email);
 
@@ -493,8 +533,7 @@
                     }
 
                     var SHEET_BRIDGE_URL = 'https://script.google.com/macros/s/AKfycbwnBTLtcf1mTQbfpLOmP2IcxTx4E3AJB7RGtimwDLHj7KCKYB8jF2g6hg6ajfHWVYqUPA/exec';
-                    var fileInpEl = document.getElementById('pliego-files') || form.querySelector('input[type="file"]');
-                    var selectedFiles = (fileInpEl && fileInpEl.files) ? Array.prototype.slice.call(fileInpEl.files, 0, 3) : [];
+                    var selectedFiles = (fileInput && fileInput.files) ? Array.prototype.slice.call(fileInput.files, 0, 3) : [];
 
                     function readAllBase64(filesList) {
                         if (!filesList.length) return Promise.resolve([]);
@@ -552,8 +591,7 @@
                         .catch(function (err) {
                             submitBtn.disabled = false;
                             submitBtn.textContent = 'Enviar invitación y pliegos a Dirección Comercial';
-                            alertBox.textContent = (err && err.message) ? err.message : 'No pudimos completar el envío. Podés remitir el pliego a contacto@starunion.com.ar.';
-                            alertBox.className = 'rounded-xl px-4 py-3 text-xs font-semibold bg-gray-100 text-[#111827] border border-gray-300';
+                            showAlert((err && err.message) ? err.message : 'No pudimos completar el envío. Podés remitir el pliego a contacto@starunion.com.ar.');
                         });
                 });
             }
