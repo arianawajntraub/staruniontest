@@ -243,7 +243,7 @@
     document.head.appendChild(st);
   }
 
-  var CLOUD_COTIZADOR_API = 'https://script.google.com/macros/s/AKfycbxbJPnK_0YadxAOm_clx9vLeswGV-BGGRpLw0v2_jvm2SAgb08aRagKrzPcmKcqhDxAjg/exec';
+  var CLOUD_COTIZADOR_API = 'https://script.google.com/macros/s/AKfycbwnBTLtcf1mTQbfpLOmP2IcxTx4E3AJB7RGtimwDLHj7KCKYB8jF2g6hg6ajfHWVYqUPA/exec';
 
   function resolveCotizarLandingUrl(opts) {
     opts = opts || {};
