@@ -181,7 +181,7 @@
     </header>
 
     <main>
-        <section class="py-10 sm:py-16 bg-white border-b border-gray-200">
+        <section class="py-8 sm:py-10 bg-white border-b border-gray-200">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
@@ -254,42 +254,42 @@
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label for="rfp-empresa" class="block text-xs font-bold text-[#111827] mb-1">Organización o razón social *</label>
-                                        <input type="text" id="rfp-empresa" name="empresa" required placeholder="Nombre de la empresa o institución" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-sm text-[#111827] outline-none transition">
+                                        <input type="text" id="rfp-empresa" name="empresa" required placeholder="Nombre de la empresa o institución" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-[#111827] outline-none transition">
                                     </div>
                                     <div>
                                         <label for="rfp-nombre" class="block text-xs font-bold text-[#111827] mb-1">Contacto y área *</label>
-                                        <input type="text" id="rfp-nombre" name="nombre" required placeholder="Ej.: Compras / Facility Management" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-sm text-[#111827] outline-none transition">
+                                        <input type="text" id="rfp-nombre" name="nombre" required placeholder="Ej.: Martín Gómez · Compras / Facility" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-[#111827] outline-none transition">
                                     </div>
                                 </div>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label for="rfp-email" class="block text-xs font-bold text-[#111827] mb-1">Correo corporativo * <span class="font-normal text-[#676b67]">(varios con coma)</span></label>
-                                        <input type="text" inputmode="email" autocomplete="email" id="rfp-email" name="email" required placeholder="compras@empresa.com.ar, otro@empresa.com.ar" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-sm text-[#111827] outline-none transition">
+                                        <input type="text" inputmode="email" autocomplete="email" id="rfp-email" name="email" required placeholder="compras@empresa.com.ar, otro@empresa.com.ar" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-[#111827] outline-none transition">
                                     </div>
                                     <div>
                                         <label for="rfp-tel" class="block text-xs font-bold text-[#111827] mb-1">Teléfono directo *</label>
-                                        <input type="tel" id="rfp-tel" name="telefono" required placeholder="Ej.: 011 4000-0000" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-sm text-[#111827] outline-none transition">
+                                        <input type="tel" id="rfp-tel" name="telefono" required placeholder="Ej.: 011 4000-0000" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-[#111827] outline-none transition">
                                     </div>
                                 </div>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label for="rfp-ubicacion" class="block text-xs font-bold text-[#111827] mb-1">Localidad o sedes a relevar *</label>
-                                        <input type="text" id="rfp-ubicacion" name="ubicacion" required placeholder="Ej.: Planta CABA, Bahía Blanca, multi-sede..." class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-sm text-[#111827] outline-none transition">
+                                        <input type="text" id="rfp-ubicacion" name="ubicacion" required placeholder="Ej.: Planta CABA, Bahía Blanca, multi-sede..." class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-[#111827] outline-none transition">
                                     </div>
                                     <div>
                                         <label for="rfp-cierre" class="block text-xs font-bold text-[#111827] mb-1">Fecha de visita o cierre (opcional)</label>
-                                        <input type="text" id="rfp-cierre" name="fecha_cierre" placeholder="Ej.: visita la próxima semana" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-sm text-[#111827] outline-none transition">
+                                        <input type="text" id="rfp-cierre" name="fecha_cierre" placeholder="Ej.: visita la próxima semana" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-[#111827] outline-none transition">
                                     </div>
                                 </div>
 
                                 <!-- ZONA DE ADJUNTOS REALES -->
                                 <div>
                                     <label class="block text-xs font-bold text-[#111827] mb-1.5">Adjuntar pliegos, anexos o planillas (opcional · hasta 3 archivos)</label>
-                                    <label for="rfp-files" class="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 hover:border-brand bg-gray-50/70 hover:bg-[#f4f7f5]/60 rounded-xl px-4 py-5 text-center cursor-pointer transition">
+                                    <label id="rfp-dropzone" for="rfp-files" class="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 hover:border-brand bg-gray-50/70 hover:bg-[#f4f7f5]/60 rounded-xl px-4 py-3.5 text-center cursor-pointer transition">
                                         <svg class="w-6 h-6 text-brand mb-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
-                                        <span class="text-xs sm:text-sm font-bold text-[#111827]">Seleccionar archivos PDF, Word o Excel</span>
+                                        <span class="text-xs sm:text-sm font-bold text-[#111827]">Seleccionar o arrastrar PDF, Word o Excel</span>
                                         <span class="text-[11px] text-[#676b67] mt-0.5">Hasta 15 MB en total · Llegan adjuntos en forma directa a Dirección Comercial</span>
                                         <input type="file" id="rfp-files" name="pliego_archivos[]" accept=".pdf,.doc,.docx,.xls,.xlsx" multiple class="hidden">
                                     </label>
@@ -298,7 +298,7 @@
 
                                 <div>
                                     <label for="rfp-obs" class="block text-xs font-bold text-[#111827] mb-1">Alcance resumido o propuesta de días para visita técnica (opcional)</label>
-                                    <textarea id="rfp-obs" name="escala" rows="3" placeholder="Ej.: limpieza integral de planta y oficinas + fumigación, disponibilidad martes o jueves para visita presencial..." class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-sm text-[#111827] outline-none transition"></textarea>
+                                    <textarea id="rfp-obs" name="escala" rows="2" placeholder="Ej.: limpieza integral de planta y oficinas + fumigación, disponibilidad martes o jueves para visita presencial..." class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-[#111827] outline-none transition"></textarea>
                                 </div>
 
                                 <div id="rfp-alert" class="hidden rounded-xl px-4 py-3 text-xs font-semibold"></div>
@@ -327,7 +327,7 @@
                         Formulario online de postulación (RRHH) →
                     </a>
                     <a href="https://pro.browix.com/login" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-gray-100 text-[#111827] font-bold border border-gray-200 px-3 py-1.5 rounded-lg transition">
-                        Acceso empleados (Browix) ↗
+                        Portal del equipo (Browix) ↗
                     </a>
                 </div>
                 <div>
@@ -349,7 +349,7 @@
                         <strong class="text-white">Star Union S.R.L.</strong> · Empresa de limpieza profesional corporativa, industrial e institucional con Sistema de Gestión de la Calidad certificado bajo norma <a href="https://www.certipedia.com/quality_marks/9000041847" target="_blank" rel="noopener noreferrer" onclick="if(typeof gtag==='function'){gtag('event','click_iso_certipedia',{source_page:'footer'});}" class="text-white font-extrabold underline decoration-white/60 hover:decoration-white transition">ISO 9001:2015 por TÜV Rheinland (ID 9000041847)</a> (<a href="../certificacion-iso/index.html" class="text-white/90 underline hover:text-white">ver alcance</a>).
                     </p>
                     <div class="bg-[#0e2719] p-4 rounded-xl border border-white/10 text-xs space-y-1.5">
-                        <div><strong class="text-white/95 uppercase font-semibold">Base operativa propia en CABA:</strong> <a href="../la-empresa/index.html" class="hover:underline text-white/90">Guaminí 5052 / 5657 (C1439HAW), CABA (3.000 m²)</a></div>
+                        <div><strong class="text-white/95 uppercase font-semibold">Base operativa propia en CABA:</strong> <a href="../la-empresa/index.html" class="hover:underline text-white/90">Guaminí 5657 (C1440), CABA (3.000 m²)</a></div>
                         <div><strong class="text-white/95 uppercase font-semibold">Atención comercial:</strong> <a href="tel:08103338646" class="hover:underline font-bold text-white">0810-333-UNION (8646)</a> · <span>WhatsApp Comercial: +54 9 11 2275-9369</span></div>
                         <div><strong class="text-white/95 uppercase font-semibold">Email:</strong> <a href="mailto:contacto@starunion.com.ar" class="hover:underline text-white/90">contacto@starunion.com.ar</a></div>
                     </div>
@@ -422,6 +422,28 @@
             });
 
             if (fileInput && fileList) {
+                var dropzone = document.getElementById('rfp-dropzone');
+                if (dropzone) {
+                    dropzone.addEventListener('dragover', function (e) {
+                        e.preventDefault();
+                        dropzone.classList.add('border-brand', 'bg-[#eef6f1]');
+                    });
+                    dropzone.addEventListener('dragleave', function () {
+                        dropzone.classList.remove('border-brand', 'bg-[#eef6f1]');
+                    });
+                    dropzone.addEventListener('drop', function (e) {
+                        e.preventDefault();
+                        dropzone.classList.remove('border-brand', 'bg-[#eef6f1]');
+                        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+                            try {
+                                var dt = new DataTransfer();
+                                Array.prototype.slice.call(e.dataTransfer.files).forEach(function (f) { dt.items.add(f); });
+                                fileInput.files = dt.files;
+                            } catch (err) {}
+                            fileInput.dispatchEvent(new Event('change'));
+                        }
+                    });
+                }
                 fileInput.addEventListener('change', function () {
                     fileList.innerHTML = '';
                     var files = Array.prototype.slice.call(fileInput.files || []);
@@ -514,9 +536,7 @@
                         var heading = (safeEmp && safeEmp.toLowerCase() !== safeNom.toLowerCase())
                             ? ('Gracias, ' + safeNom + '. Registramos la invitación de ' + safeEmp + '.')
                             : ('Gracias, ' + safeNom + '. Registramos tu documentación de licitación.');
-                        var previewBlock = (resData && resData.preview_url)
-                            ? '<div class="bg-[#f4f7f5] border border-brand/25 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs"><span class="font-semibold text-[#133522]">' + (isStagingHost ? 'Modo prueba activo (sin disparar correos a contacto@starunion.com.ar):' : 'Comprobante estructurado de recepción:') + '</span><a href="' + resData.preview_url + '" target="_blank" rel="noopener noreferrer" class="font-extrabold text-brand underline">Ver correo generado y archivos adjuntos ↗</a></div>'
-                            : '';
+                        var previewBlock = '';
 
                         form.innerHTML = [
                             '<div class="bg-white border border-gray-200 border-t-4 border-t-brand rounded-2xl p-6 space-y-3 shadow-sm">',

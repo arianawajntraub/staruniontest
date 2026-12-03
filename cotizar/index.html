@@ -12,7 +12,7 @@
     <meta property="og:title" content="Cotizar servicio de limpieza corporativa | Star Union S.R.L.">
     <meta property="og:description" content="Armá tu pedido de cotización para una o varias sedes en menos de un minuto o adjuntá tu pliego técnico.">
     <meta property="og:url" content="https://wajntraub.ar/staruniontest/cotizar/">
-    <meta property="og:image" content="https://wajntraub.ar/staruniontest/assets/img/cards-unificadas/card-limpieza-industrial.jpg">
+    <meta property="og:image" content="https://wajntraub.ar/staruniontest/logo-horizontal-1200x300.png">
     <link rel="llms-txt" href="../llms.txt" title="GEO & AI Context Profile - Star Union S.R.L.">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-YDDJQHK8VC"></script>
@@ -214,7 +214,7 @@
                 <div class="ig-seg" data-step="5" title="Paso 5: Envío"><div class="ig-seg-fill"></div></div>
             </div>
         </div>
-        <div class="max-w-3xl mx-auto px-4 h-13 py-2.5 flex items-center justify-between gap-3">
+        <div class="max-w-3xl mx-auto px-4 h-14 py-2.5 flex items-center justify-between gap-3">
             <a href="../index.html" id="tf-logo-back" class="flex items-center gap-2.5 shrink-0">
                 <img src="../assets/img/logo-star-union.png?v=20261028" alt="Star Union S.R.L." class="h-8 sm:h-9 w-auto object-contain">
             </a>
@@ -260,7 +260,7 @@
             <div class="flex flex-wrap items-center justify-center gap-3">
                 <a href="../postulaciones/index.html" class="hover:text-brand underline">Postulaciones laborales (RRHH) →</a>
                 <span>·</span>
-                <a href="https://pro.browix.com/login" target="_blank" rel="noopener noreferrer" class="hover:text-brand underline">Acceso empleados ↗</a>
+                <a href="https://pro.browix.com/login" target="_blank" rel="noopener noreferrer" class="hover:text-brand underline">Portal del equipo (Browix) ↗</a>
                 <span>·</span>
                 <span>Proveedores: <strong class="text-[#111827] select-all">compras@starunion.com.ar</strong></span>
             </div>
@@ -839,7 +839,7 @@
                     '  </div>',
                     '  <div class="pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#676b67]">',
                     '    <div class="flex flex-wrap items-center gap-3">',
-                    '      <a href="' + RRHH_FORM + '" target="_blank" rel="noopener noreferrer" class="font-bold text-[#4b5563] hover:text-brand underline">Busco empleo (RRHH) ↗</a>',
+                    '      <a href="../postulaciones/index.html" target="_blank" rel="noopener noreferrer" class="font-bold text-[#4b5563] hover:text-brand underline">Busco empleo (RRHH) ↗</a>',
                     '      <button type="button" id="btn-go-compras" class="font-bold text-[#4b5563] hover:text-brand underline cursor-pointer">Soy proveedor</button>',
                     '      <button type="button" id="btn-go-part" class="text-[#676b67] hover:text-[#111827] underline cursor-pointer">Vivienda particular</button>',
                     '    </div>',
@@ -905,12 +905,19 @@
                     '    </button>',
                     '  </div>',
                     '  <div id="pliego-drop-wrap" class="' + (state.modoPliego ? 'block' : 'hidden') + ' bg-[#f4f7f5] border border-brand/30 rounded-2xl p-4 space-y-3">',
-                    '    <input type="file" id="inp-pliego-files" multiple accept=".pdf,.doc,.docx,.xls,.xlsx" class="block w-full text-xs text-[#374151] file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-extrabold file:bg-brand file:text-white hover:file:bg-brand-dark cursor-pointer">',
+                    '    <label for="inp-pliego-files" id="cotizar-pliego-dropzone" class="flex items-center justify-between gap-3 border-2 border-dashed border-brand/40 hover:border-brand bg-white rounded-xl px-4 py-3 cursor-pointer transition">',
+                    '      <div class="flex items-center gap-3 min-w-0">',
+                    '        <svg class="w-5 h-5 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>',
+                    '        <span class="text-xs sm:text-sm font-bold text-[#111827] truncate">Seleccionar o arrastrar PDF, Word o Excel (hasta 3 archivos)</span>',
+                    '      </div>',
+                    '      <span class="shrink-0 bg-brand text-white text-xs font-extrabold px-3 py-1.5 rounded-lg">Elegir</span>',
+                    '      <input type="file" id="inp-pliego-files" multiple accept=".pdf,.doc,.docx,.xls,.xlsx" class="hidden">',
+                    '    </label>',
                     '    <div id="pliego-files-list" class="space-y-1.5 text-xs"></div>',
                     '    <p class="text-[11px] text-[#4b5563]">El archivo queda resguardado al subirlo: llega adjunto tanto si enviás por acá como si al final preferís seguir por WhatsApp.</p>',
                     '    <button type="button" id="btn-continue-pliego" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm py-3 rounded-xl transition cursor-pointer">Continuar con esta documentación →</button>',
                     '  </div>',
-                    '  <div id="step2-warn" class="hidden bg-gray-100 border border-gray-300 text-[#111827] rounded-xl px-3.5 py-2.5 text-xs font-bold"></div>',
+                    '  <div id="step2-warn" class="hidden bg-[#fff7d6] border-2 border-[#ffcc29] text-[#133522] shadow-md rounded-xl px-3.5 py-2.5 text-xs font-extrabold"></div>',
                     '</div>'
                 ].join('');
 
@@ -954,13 +961,33 @@
                     render();
                 });
 
+                var cotizarDropzone = document.getElementById('cotizar-pliego-dropzone');
                 var fileInp = document.getElementById('inp-pliego-files');
+                function handleCotizarFiles(rawFiles) {
+                    var arr = Array.prototype.slice.call(rawFiles || []).slice(0, 3);
+                    state.files = arr;
+                    renderSelectedFiles();
+                    uploadSelectedFilesToCloud(arr);
+                }
+                if (cotizarDropzone) {
+                    cotizarDropzone.addEventListener('dragover', function (e) {
+                        e.preventDefault();
+                        cotizarDropzone.classList.add('border-brand', 'bg-[#eef6f1]');
+                    });
+                    cotizarDropzone.addEventListener('dragleave', function () {
+                        cotizarDropzone.classList.remove('border-brand', 'bg-[#eef6f1]');
+                    });
+                    cotizarDropzone.addEventListener('drop', function (e) {
+                        e.preventDefault();
+                        cotizarDropzone.classList.remove('border-brand', 'bg-[#eef6f1]');
+                        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+                            handleCotizarFiles(e.dataTransfer.files);
+                        }
+                    });
+                }
                 if (fileInp) {
                     fileInp.addEventListener('change', function () {
-                        var arr = Array.prototype.slice.call(fileInp.files || []).slice(0, 3);
-                        state.files = arr;
-                        renderSelectedFiles();
-                        uploadSelectedFilesToCloud(arr);
+                        handleCotizarFiles(fileInp.files);
                     });
                 }
 
@@ -1012,7 +1039,7 @@
                         '  <div>',
                         '    <input type="text" id="inp-escala-esp" class="tf-input" value="' + esc(state.escalaEspecial) + '" placeholder="Ej.: 2.500 m² de nave, fachada vidriada de 8 pisos, 15 hectáreas...">',
                         '  </div>',
-                        '  <div id="step3-warn" class="hidden bg-gray-100 border border-gray-300 text-[#111827] rounded-xl px-3.5 py-2.5 text-xs font-bold"></div>',
+                        '  <div id="step3-warn" class="hidden bg-[#fff7d6] border-2 border-[#ffcc29] text-[#133522] shadow-md rounded-xl px-3.5 py-2.5 text-xs font-extrabold"></div>',
                         '  <button type="button" id="btn-step3-next" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm py-3.5 rounded-xl transition cursor-pointer">Continuar →</button>',
                         '</div>'
                     ].join('');
@@ -1052,7 +1079,7 @@
                     '  </div>',
                     '  <div class="space-y-2">',
                     '    <label class="block text-xs font-extrabold text-[#111827]">Días de cobertura</label>',
-                    '    <div class="grid grid-cols-3 gap-2">',
+                    '    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">',
                     DIAS.map(function (d) {
                         var sel = state.dias === d ? ' is-selected' : '';
                         return '<button type="button" class="tf-pill js-pick-dias' + sel + '" data-val="' + esc(d) + '">' + esc(d) + '</button>';
@@ -1122,7 +1149,7 @@
                     }).join(''),
                     '    </div>',
                     '  </div>',
-                    '  <div id="step4-warn" class="hidden bg-gray-100 border border-gray-300 text-[#111827] rounded-xl px-3.5 py-2.5 text-xs font-bold"></div>',
+                    '  <div id="step4-warn" class="hidden bg-[#fff7d6] border-2 border-[#ffcc29] text-[#133522] shadow-md rounded-xl px-3.5 py-2.5 text-xs font-extrabold"></div>',
                     '  <button type="button" id="btn-step4-next" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm py-3.5 rounded-xl transition cursor-pointer">Continuar al último paso →</button>',
                     '</div>'
                 ].join('');

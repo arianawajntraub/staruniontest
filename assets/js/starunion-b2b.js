@@ -143,7 +143,7 @@
       return 'Hola Star Union, nos interesa evaluar una propuesta de higiene institucional para nuestra clínica, sanatorio o laboratorio. Les comparto institución, localidad y áreas a cubrir: ';
     }
     if (p.indexOf('/limpieza-en-altura') !== -1) {
-      return 'Hola Star Union, nos interesa evaluar una propuesta de limpieza de vidrios o trabajos en altura con cuadrillas propias trabajo en altura. Les comparto edificio o planta, localidad y alcance estimado: ';
+      return 'Hola Star Union, nos interesa evaluar una propuesta de limpieza de vidrios o trabajos en altura con cuadrillas propias certificadas. Les comparto edificio o planta, localidad y alcance estimado: ';
     }
     if (p.indexOf('/servicios-especiales') !== -1) {
       return 'Hola Star Union, nos interesa evaluar una propuesta de servicios especiales (altura, final de obra, predios o MIP) para nuestra empresa. Les comparto localidad y superficie aproximada: ';
@@ -620,7 +620,7 @@
             '</div>',
             '<div style="margin-bottom:12px;">',
             '  <label style="display:block;font-size:12.5px;font-weight:700;color:#111827;margin-bottom:5px;">Superficie aproximada (m² / hectáreas) *</label>',
-            '  <input type="text" id="su-wiz-escala-esp" class="su-wiz-input" value="' + escHtml(state.escalaEspecial) + '" placeholder="Ej.: 1.3.000 m² de nave, 4 ha de predio o fachada vidriada">',
+            '  <input type="text" id="su-wiz-escala-esp" class="su-wiz-input" value="' + escHtml(state.escalaEspecial) + '" placeholder="Ej.: 3.000 m² de nave, 4 ha de predio o fachada vidriada">',
             '</div>'
           ].join('');
         } else {
@@ -671,9 +671,9 @@
         }
 
         var extraSedesHtml = state.sedesExtras.map(function (s, idx) {
-          return '<div style="display:flex;gap:6px;margin-top:6px;">' +
-            '<input type="text" class="su-wiz-input js-wiz-sede-loc" data-idx="' + idx + '" value="' + escHtml(s.loc) + '" placeholder="Otra sede (localidad / dirección)" style="flex:1;padding:8px 10px;font-size:13px;">' +
-            '<input type="text" class="su-wiz-input js-wiz-sede-dot" data-idx="' + idx + '" value="' + escHtml(s.dot) + '" placeholder="Dotación u horario" style="flex:1;padding:8px 10px;font-size:13px;">' +
+          return '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">' +
+            '<input type="text" class="su-wiz-input js-wiz-sede-loc" data-idx="' + idx + '" value="' + escHtml(s.loc) + '" placeholder="Otra sede (localidad / dirección)" style="flex:1;min-width:130px;padding:8px 10px;font-size:13px;">' +
+            '<input type="text" class="su-wiz-input js-wiz-sede-dot" data-idx="' + idx + '" value="' + escHtml(s.dot) + '" placeholder="Dotación u horario" style="flex:1;min-width:130px;padding:8px 10px;font-size:13px;">' +
             '<button type="button" class="js-wiz-del-sede" data-idx="' + idx + '" style="background:#f3f4f6;border:none;border-radius:8px;padding:0 10px;cursor:pointer;font-weight:700;color:#4b5563;">✕</button>' +
           '</div>';
         }).join('');
@@ -685,7 +685,7 @@
           '</div>',
           otroHtml,
           middleHtml,
-          '<div id="su-wiz-step2-warn" style="display:none;background:#f3f4f6;border:1px solid #d1d5db;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:600;color:#111827;margin-bottom:12px;line-height:1.45;"></div>',
+          '<div id="su-wiz-step2-warn" style="display:none;background:#fff7d6;border:2px solid #ffcc29;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:700;color:#133522;margin-bottom:12px;line-height:1.45;"></div>',
           '<div style="margin-bottom:14px;">',
           '  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">',
           '    <label style="font-size:12.5px;font-weight:700;color:#111827;">Localidad del servicio *</label>',
@@ -842,7 +842,7 @@
           '    <textarea id="su-wiz-obs" rows="2" class="su-wiz-input" style="resize:none;" placeholder="Ej.: visita de relevamiento o requisito puntual">' + escHtml(state.observaciones) + '</textarea>',
           '    <div style="font-size:11.5px;color:#676b67;margin-top:5px;">¿Invitación a licitar o pliego en PDF? <a href="' + escHtml(rfpUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#03582d;font-weight:700;text-decoration:underline;">Subir pliego / RFP acá ↗</a></div>',
           '  </div>',
-          '  <div id="su-wiz-step3-err" style="display:none;background:#f3f4f6;border:1px solid #d1d5db;color:#111827;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:600;"></div>',
+          '  <div id="su-wiz-step3-err" style="display:none;background:#fff7d6;border:2px solid #ffcc29;color:#133522;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:700;"></div>',
           '  <button type="submit" id="su-wiz-submit" style="margin-top:4px;width:100%;background:#03582d;color:#ffffff;border:none;border-radius:12px;padding:14px 16px;font-size:14.5px;font-weight:800;cursor:pointer;min-height:50px;font-family:\'Open Sans\',sans-serif;">Enviar solicitud a Comercial</button>',
           '  <div style="margin-top:4px;text-align:center;">',
           '    <a href="#" id="su-wiz-wa-step3" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#03582d;text-decoration:underline;">O enviar estos datos por WhatsApp Comercial ↗</a>',
@@ -1252,13 +1252,13 @@
                 "<span style='display:block;font-size:11.5px;font-weight:400;color:rgba(255,255,255,0.88);margin-top:3px;'>Exclusivo empresas, industrias, instituciones y consorcios (sin viviendas particulares).</span>",
               "</a>",
 
-              "<a id='su-wa-go-rrhh' href='" + resolveRrhhFormUrl() + "' style='display:flex;align-items:center;justify-content:space-between;background:#f9fafb;color:#111827;font-weight:700;font-size:13px;padding:12px 16px;border-radius:10px;border:1px solid #d1d5db;text-decoration:none;'>",
+              "<a id='su-wa-go-rrhh' href='" + resolveRrhhFormUrl() + "' target='_blank' rel='noopener noreferrer' style='display:flex;align-items:center;justify-content:space-between;background:#f9fafb;color:#111827;font-weight:700;font-size:13px;padding:12px 16px;border-radius:10px;border:1px solid #d1d5db;text-decoration:none;'>",
                 "<span>Busco trabajo / Cargar CV en Recursos Humanos</span>",
                 "<svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='#03582d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 5l7 7-7 7'/></svg>",
               "</a>",
 
               "<a id='su-wa-go-browix' href='" + BROWIX_LOGIN_URL + "' target='_blank' rel='noopener noreferrer' style='display:flex;align-items:center;justify-content:space-between;background:#ffffff;color:#374151;font-weight:700;font-size:13px;padding:11px 16px;border-radius:10px;border:1px solid #e5e7eb;text-decoration:none;'>",
-                "<span>Acceso empleados (Portal Browix)</span>",
+                "<span>Portal del equipo (Browix)</span>",
                 "<svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='#6b7280' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 17L17 7M9 7h8v8'/></svg>",
               "</a>",
 

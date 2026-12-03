@@ -1,0 +1,247 @@
+// =========================================================================
+// STAR UNION S.R.L. — PUENTE NIVEL 1 (GOOGLE SHEET + DRIVE + 2 MAILS · $0)
+// =========================================================================
+// 1) Mail interno (prueba: mrepetto@ + CC ariana@ / producción: contacto@) con Reply-To al cliente
+// 2) Comprobante automático al cliente con su pedido completo y Reply-To a comercial@starunion.com.ar
+
+const CONFIG = {
+  MODO_PRUEBA: true, // Cambiar a false al pasar a www.starunion.com.ar
+  SHEET_NAME: '1. Pedidos entrantes',
+  DRIVE_FOLDER_ID: '1Ej5GKIBQZs2HExQgUopGc3OU95uwibNH',
+  MAIL_PRUEBA_TO: 'mrepetto@starunion.com.ar',
+  MAIL_PRUEBA_CC: 'ariana@starunion.com.ar',
+  MAIL_PRODUCCION_TO: 'contacto@starunion.com.ar',
+  MAIL_PRODUCCION_CC: '',
+  MAIL_CLIENTE_REPLY_TO: 'comercial@starunion.com.ar'
+};
+
+function doGet() {
+  return ContentService.createTextOutput(JSON.stringify({
+    ok: true,
+    service: 'star-union-nivel1-google-sheet',
+    modo_prueba: CONFIG.MODO_PRUEBA,
+    auto_respuesta_cliente: true
+  })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  try {
+    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
+    const data = JSON.parse(raw);
+    if (data.website_hp || data.website_url) return jsonOut({ ok: true, filtered: true });
+    if (data.action === 'preupload') {
+      return jsonOut({ ok: true, files: guardarArchivosEnDrive(data.archivos || [], data.empresa || 'Pliego') });
+    }
+
+    const ss = SpreadsheetApp.openById('1cw_tDx8zbKNCV5ufPrYcMi_UO19KfFnAri6h65WRAxk');
+    const sheet = ss.getSheetByName(CONFIG.SHEET_NAME) || ss.getSheets()[0];
+    const fechaAr = Utilities.formatDate(new Date(), 'America/Argentina/Buenos_Aires', 'dd/MM/yyyy HH:mm');
+    const esPrueba = CONFIG.MODO_PRUEBA || data.entorno === 'staging';
+    const tipo = String(data.tipo_solicitud || 'cotizacion');
+    const esWhatsapp = tipo === 'derivacion_whatsapp';
+    const esLicitacion = tipo === 'licitacion_pliego' || (data.archivos && data.archivos.length > 0);
+
+    const driveFiles = Array.isArray(data.archivos_guardados) && data.archivos_guardados.length
+      ? data.archivos_guardados
+      : guardarArchivosEnDrive(data.archivos || [], data.empresa || 'Consulta');
+    const linksPliegos = driveFiles.map(function (f) { return f.name + ': ' + f.url; }).join('\n');
+    const nombresPliegos = driveFiles.map(function (f) { return f.name; }).join(', ');
+
+    const canalLabel = esWhatsapp ? 'WhatsApp (desde web)' : (esLicitacion ? 'Licitaciones / Pliegos (Web)' : 'Cotizador Web');
+    const origenParts = [
+      data.utm_source ? ('Fuente: ' + data.utm_source) : '',
+      data.utm_medium ? ('Medio: ' + data.utm_medium) : '',
+      data.utm_campaign ? ('Campaña: ' + data.utm_campaign) : '',
+      data.origen_pagina ? ('Página: ' + data.origen_pagina) : ''
+    ].filter(Boolean).join(' | ') || 'Directo / Orgánico';
+    const jornadaTexto = [data.horas_dia || data.cantidad_horas || '', data.dias_semana || data.dias_servicio || ''].filter(Boolean).join(' · ');
+    const localidadTexto = [data.localidad || data.ubicacion || '', data.sedes_adicionales ? ('Sedes: ' + data.sedes_adicionales) : ''].filter(Boolean).join(' | ');
+    const rubroTxt = data.rubro || data.tipo_organizacion || 'Servicio corporativo';
+    const alcanceTxt = data.alcance || data.cantidad_personas || '-';
+
+    // 1) Guardar fila en Google Sheet
+    sheet.appendRow([
+      fechaAr, canalLabel, esPrueba ? 'PRUEBA (TEST)' : 'Producción',
+      data.empresa || '-', data.nombre || (esWhatsapp ? 'Vía WhatsApp' : '-'),
+      data.email || '-', data.telefono || '-',
+      rubroTxt, alcanceTxt,
+      jornadaTexto || '-', localidadTexto || '-',
+      linksPliegos || '-', origenParts, 'Nuevo', data.comentarios || data.escala || ''
+    ]);
+
+    let mailInternoEnviado = false;
+    let mailClienteEnviado = false;
+
+    if (!esWhatsapp && data.silent !== '1') {
+      const sheetUrl = ss.getUrl();
+
+      // 2A) CORREO INTERNO A STAR UNION (Reply-To al cliente)
+      const toAddr = esPrueba ? CONFIG.MAIL_PRUEBA_TO : CONFIG.MAIL_PRODUCCION_TO;
+      const ccAddr = esPrueba ? CONFIG.MAIL_PRUEBA_CC : CONFIG.MAIL_PRODUCCION_CC;
+      const prefijo = esPrueba
+        ? (esLicitacion ? '[PRUEBA SITIO NUEVO · LICITACIÓN]' : '[PRUEBA SITIO NUEVO · COTIZACIÓN]')
+        : (esLicitacion ? '[LICITACIÓN / PLIEGO WEB]' : '[Web Corporativa]');
+      const asuntoInterno = prefijo + ' ' + (data.empresa || 'Nueva consulta') + ' — ' + rubroTxt;
+
+      const bannerPruebaHtml = esPrueba
+        ? '<div style="background:#fff7d6;border:2px solid #ffcc29;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:#133522;"><strong>⚠️ CORREO DE PRUEBA (TEST) — SITIO WEB NUEVO STAR UNION</strong><br>Este mensaje es una prueba en vivo (enviado a <strong>mrepetto@starunion.com.ar</strong> con copia a <strong>ariana@starunion.com.ar</strong>). Al publicar en <em>www.starunion.com.ar</em> entrará directo a <strong>contacto@starunion.com.ar</strong> sin este cartel.</div>'
+        : '';
+      const bannerPruebaTxt = esPrueba ? '⚠️ [CORREO DE PRUEBA / TEST — SITIO WEB NUEVO STAR UNION]\n\n' : '';
+
+      const bodyTxt = bannerPruebaTxt +
+        'Fecha y hora: ' + fechaAr + '\nCanal: ' + canalLabel + '\nEmpresa: ' + (data.empresa || '-') +
+        '\nContacto: ' + (data.nombre || '-') + '\nCorreo: ' + (data.email || '-') + '\nTeléfono: ' + (data.telefono || '-') +
+        '\nRubro: ' + rubroTxt + '\nDotación / Alcance: ' + alcanceTxt +
+        '\nJornada y días: ' + (jornadaTexto || '-') + '\nLocalidad / Sedes: ' + (localidadTexto || '-') +
+        (linksPliegos ? ('\nPliegos en Drive:\n' + linksPliegos) : '') +
+        (data.comentarios ? ('\nComentarios: ' + data.comentarios) : '') +
+        '\nOrigen: ' + origenParts + '\n\nPlanilla de seguimiento: ' + sheetUrl;
+
+      const bodyHtml = '<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><div style="font-family:\'Open Sans\',-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif;max-width:640px;color:#111827;line-height:1.5;">' + bannerPruebaHtml +
+        '<div style="background:#03582d;color:#ffffff;padding:16px 20px;border-radius:12px 12px 0 0;">' +
+        '<div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;opacity:0.9;">Star Union S.R.L. · ' + esc(canalLabel) + '</div>' +
+        '<div style="font-size:19px;font-weight:bold;margin-top:4px;">' + esc(data.empresa || 'Nueva consulta corporativa') + '</div></div>' +
+        '<div style="border:1px solid #e5e7eb;border-top:none;padding:20px;border-radius:0 0 12px 12px;background:#ffffff;">' +
+        '<table style="width:100%;border-collapse:collapse;font-size:14px;">' +
+        filaHtml('Fecha y hora', fechaAr) + filaHtml('Contacto', data.nombre) + filaHtml('Correo (Responder directo)', data.email) +
+        filaHtml('Teléfono', data.telefono) + filaHtml('Rubro', rubroTxt) +
+        filaHtml('Dotación / Alcance', alcanceTxt) + filaHtml('Jornada y días', jornadaTexto) +
+        filaHtml('Localidad / Sedes', localidadTexto) + (data.comentarios ? filaHtml('Comentarios', data.comentarios) : '') +
+        filaHtml('Origen', origenParts) + '</table>' +
+        (driveFiles.length ? '<div style="margin-top:14px;padding:12px;background:#f4f7f5;border-radius:8px;font-size:13px;"><strong>📎 Pliegos guardados en Google Drive:</strong><br>' + driveFiles.map(function (f) { return '• <a href="' + f.url + '" style="color:#03582d;font-weight:bold;">' + esc(f.name) + '</a>'; }).join('<br>') + '</div>' : '') +
+        '<div style="margin-top:18px;padding-top:14px;border-top:1px solid #e5e7eb;font-size:13px;">' +
+        '<a href="' + sheetUrl + '" style="display:inline-block;background:#03582d;color:#ffffff;text-decoration:none;font-weight:bold;padding:10px 16px;border-radius:8px;">Abrir planilla de consultas (cambiar estado) →</a>' +
+        '<p style="color:#676b67;font-size:12px;margin-top:10px;">Al tocar <strong>Responder</strong> en este correo, tu respuesta sale directo a <strong>' + esc(data.email || 'el cliente') + '</strong>.</p></div></div></div>';
+
+      const mailOpts = { htmlBody: bodyHtml, name: esPrueba ? 'PRUEBA Sitio Nuevo Star Union' : 'Sitio Web Star Union' };
+      if (ccAddr) mailOpts.cc = ccAddr;
+      if (data.email && String(data.email).indexOf('@') !== -1) {
+        mailOpts.replyTo = String(data.email).split(/[,;]/).map(function (x) { return x.trim(); }).filter(Boolean).join(', ');
+      }
+      if (driveFiles.length) {
+        const blobs = [];
+        driveFiles.forEach(function (f) {
+          if (f.id && (!f.size || f.size < 10 * 1024 * 1024)) {
+            try { blobs.push(DriveApp.getFileById(f.id).getBlob()); } catch (err) {}
+          }
+        });
+        if (blobs.length) mailOpts.attachments = blobs;
+      }
+      MailApp.sendEmail(toAddr, asuntoInterno, bodyTxt, mailOpts);
+      mailInternoEnviado = true;
+
+      // 2B) COMPROBANTE AUTOMÁTICO AL CLIENTE (Reply-To a comercial@starunion.com.ar)
+      const clienteEmails = String(data.email || '').split(/[,;]+/)
+        .map(function (x) { return x.trim(); })
+        .filter(function (x) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x); });
+
+      if (clienteEmails.length > 0) {
+        const asuntoCliente = (esPrueba ? '[PRUEBA SITIO NUEVO] ' : '') +
+          'Recibimos tu solicitud de cotización — Star Union S.R.L.';
+
+        const bannerClientePrueba = esPrueba
+          ? '<div style="background:#fff7d6;border:2px solid #ffcc29;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#133522;"><strong>⚠️ AVISO DE PRUEBA (TEST):</strong> Este es el comprobante automático que recibirá cada empresa al completar el cotizador en <em>www.starunion.com.ar</em>.</div>'
+          : '';
+
+        const clienteTxt =
+          (esPrueba ? '[PRUEBA SITIO NUEVO]\n\n' : '') +
+          '¡Hola ' + (data.nombre || '') + '!\n\n' +
+          'Recibimos correctamente tu solicitud para ' + (data.empresa || 'tu organización') + '. Nuestro equipo comercial ya tiene el detalle y se pondrá en contacto a la brevedad.\n\n' +
+          'RESUMEN DE TU SOLICITUD:\n' +
+          '• Fecha y hora: ' + fechaAr + '\n' +
+          '• Organización: ' + (data.empresa || '-') + '\n' +
+          '• Rubro / servicio: ' + rubroTxt + '\n' +
+          '• Dotación / alcance: ' + alcanceTxt + '\n' +
+          (jornadaTexto ? ('• Jornada y días: ' + jornadaTexto + '\n') : '') +
+          '• Localidad / sedes: ' + (localidadTexto || '-') + '\n' +
+          (nombresPliegos ? ('• Archivos recibidos: ' + nombresPliegos + '\n') : '') +
+          (data.comentarios ? ('• Observaciones: ' + data.comentarios + '\n') : '') +
+          '\nSi querés sumar información, planos o documentación adicional, podés responder directamente a este correo (llega directo a ' + CONFIG.MAIL_CLIENTE_REPLY_TO + ').\n\n' +
+          'Star Union S.R.L. · Limpieza profesional corporativa e industrial\n' +
+          'Certificación ISO 9001:2015 TÜV Rheinland · Base operativa CABA (3.000 m²)\n' +
+          'Atención empresas: 0810-333-UNION (8646) · www.starunion.com.ar';
+
+        const clienteHtml =
+          '<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><div style="font-family:\'Open Sans\',-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif;max-width:620px;color:#111827;line-height:1.55;">' +
+          bannerClientePrueba +
+          '<div style="background:#03582d;color:#ffffff;padding:18px 22px;border-radius:12px 12px 0 0;">' +
+          '<div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;opacity:0.9;">Star Union S.R.L. · Confirmación de solicitud</div>' +
+          '<div style="font-size:19px;font-weight:bold;margin-top:4px;">Recibimos tu pedido de cotización</div>' +
+          '</div>' +
+          '<div style="border:1px solid #e5e7eb;border-top:none;padding:22px;border-radius:0 0 12px 12px;background:#ffffff;">' +
+          '<p style="margin:0 0 14px 0;font-size:14px;">¡Hola <strong>' + esc(data.nombre || '') + '</strong>! Confirmamos la recepción de tu solicitud para <strong>' + esc(data.empresa || 'tu organización') + '</strong>. Nuestro equipo comercial revisará el alcance y responderá a la brevedad.</p>' +
+          '<div style="background:#f4f7f5;border:1px solid #d1e7da;border-radius:10px;padding:14px 16px;margin-bottom:16px;">' +
+          '<div style="font-size:11px;font-weight:bold;text-transform:uppercase;color:#03582d;margin-bottom:8px;">Detalle de tu solicitud</div>' +
+          '<table style="width:100%;border-collapse:collapse;font-size:13.5px;">' +
+          filaHtml('Fecha y hora', fechaAr) +
+          filaHtml('Organización', data.empresa) +
+          filaHtml('Rubro / servicio', rubroTxt) +
+          filaHtml('Dotación / alcance', alcanceTxt) +
+          (jornadaTexto ? filaHtml('Jornada y días', jornadaTexto) : '') +
+          filaHtml('Localidad / sedes', localidadTexto) +
+          (nombresPliegos ? filaHtml('Archivos recibidos', nombresPliegos) : '') +
+          (data.comentarios ? filaHtml('Observaciones', data.comentarios) : '') +
+          '</table></div>' +
+          '<p style="margin:0 0 16px 0;font-size:13px;color:#374151;">Si necesitás sumar un dato o enviar documentación complementaria, <strong>respondé directamente a este correo</strong> y le llegará al equipo en <strong>' + CONFIG.MAIL_CLIENTE_REPLY_TO + '</strong>.</p>' +
+          '<div style="padding-top:14px;border-top:1px solid #e5e7eb;font-size:12px;color:#676b67;">' +
+          '<strong style="color:#133522;">Star Union S.R.L.</strong> · Sistema de Gestión Certificado ISO 9001:2015 (TÜV Rheinland)<br>' +
+          'Base operativa CABA (3.000 m²) · Atención empresas: <strong>0810-333-UNION (8646)</strong> · www.starunion.com.ar' +
+          '</div></div></div>';
+
+        try {
+          MailApp.sendEmail(clienteEmails.join(', '), asuntoCliente, clienteTxt, {
+            htmlBody: clienteHtml,
+            name: 'Star Union S.R.L. · Atención Comercial',
+            replyTo: CONFIG.MAIL_CLIENTE_REPLY_TO
+          });
+          mailClienteEnviado = true;
+        } catch (errCli) {}
+      }
+    }
+
+    return jsonOut({
+      ok: true,
+      entorno: esPrueba ? 'staging' : 'produccion',
+      mail_sent: mailInternoEnviado,
+      client_mail_sent: mailClienteEnviado,
+      files: driveFiles
+    });
+  } catch (err) {
+    return jsonOut({ ok: false, error: String(err) });
+  }
+}
+
+function guardarArchivosEnDrive(archivos, empresa) {
+  if (!archivos || !archivos.length) return [];
+  const folder = DriveApp.getFolderById(CONFIG.DRIVE_FOLDER_ID);
+  const stamp = Utilities.formatDate(new Date(), 'America/Argentina/Buenos_Aires', 'yyyyMMdd_HHmm');
+  const safeEmp = String(empresa || 'Consulta').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 35);
+  const res = [];
+  archivos.slice(0, 3).forEach(function (a) {
+    if (!a || !a.base64 || !a.name) return;
+    const bytes = Utilities.base64Decode(a.base64);
+    const blob = Utilities.newBlob(bytes, a.type || 'application/octet-stream', stamp + '_' + safeEmp + '_' + a.name);
+    const file = folder.createFile(blob);
+    try { file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (err) {}
+    res.push({ id: file.getId(), name: a.name, url: file.getUrl(), size: bytes.length });
+  });
+  return res;
+}
+
+function filaHtml(label, val) {
+  return '<tr><td style="padding:5px 8px 5px 0;color:#676b67;font-weight:bold;width:155px;vertical-align:top;">' + esc(label) + '</td><td style="padding:5px 0;color:#111827;">' + esc(val || '-') + '</td></tr>';
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function jsonOut(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function activarPermisos() {
+  SpreadsheetApp.openById('1cw_tDx8zbKNCV5ufPrYcMi_UO19KfFnAri6h65WRAxk').getName();
+  DriveApp.getFolderById('1Ej5GKIBQZs2HExQgUopGc3OU95uwibNH').getName();
+  MailApp.getRemainingDailyQuota();
+}
