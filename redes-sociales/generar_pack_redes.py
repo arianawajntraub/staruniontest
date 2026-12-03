@@ -43,7 +43,7 @@ Solicitá un relevamiento técnico para tu planta o centro logístico en www.sta
 
 Por eso en Star Union estructuramos nuestro servicio de limpieza industrial sobre tres pilares verificables:
 
-1. Infraestructura propia: operamos desde nuestra Base Operativa Central de 800 m² (3 niveles) en Guaminí 5657, CABA, con stock permanente de insumos aprobados por ANMAT y flota propia de respuesta rápida en CABA y GBA.
+1. Infraestructura propia: operamos desde nuestra Base Operativa Central de 800 m² (3 niveles) en Guaminí 5657, CABA, con stock permanente de insumos profesionales y flota propia de respuesta rápida en CABA y GBA.
 2. Cero paradas por maquinaria: contamos con taller electromecánico propio in-house activo desde fines de 2010 para mantenimiento preventivo y reemplazo en el día de equipos en planta.
 3. Calidad certificada: procesos auditados bajo Norma ISO 9001:2015 por TÜV Rheinland (Certipedia ID 9000041847).
 
@@ -102,7 +102,7 @@ Fundada en 2001, Star Union centraliza toda su operación en su Base Operativa P
         "yt_desc": """Star Union — Empresa de limpieza profesional e industrial con Base Operativa Propia de 800 m² en Guaminí 5657 (CABA) y Taller Electromecánico In-House.
 
 • Parque propio de autolavadoras, barredoras e hidrolavadoras con mantenimiento preventivo in-house.
-• Stock permanente de insumos aprobados por ANMAT y equipos de respaldo para reemplazo en el día.
+• Stock permanente de insumos profesionales y equipos de respaldo para reemplazo en planta.
 • Servicio de limpieza para empresas, industrias, consorcios y oficinas en CABA y GBA bajo Norma ISO 9001:2015.
 
 Conocé nuestra infraestructura en: https://www.starunion.com.ar
@@ -164,27 +164,27 @@ WhatsApp Comercial B2B: +54 9 11 2275-9369
         "id": "04",
         "slug": "salud_laboratorios",
         "day_label": "Publicación 4 · Viernes 06 Nov (Clínicas, Sanatorios y Laboratorios)",
-        "tag": "SALUD Y LABORATORIOS · PROTOCOLOS ANMAT",
+        "tag": "SALUD Y LABORATORIOS · BIOSEGURIDAD",
         "title": "Higiene técnica para clínicas, sanatorios y laboratorios de alta exigencia.",
-        "subtitle": "Protocolos contra contaminación cruzada, insumos aprobados por ANMAT con hojas de seguridad (MSDS) y supervisión auditada bajo ISO 9001:2015.",
-        "kpis": ["Insumos ANMAT + MSDS", "Cero Contaminación Cruzada", "ISO 9001:2015 TÜV"],
+        "subtitle": "Protocolos contra contaminación cruzada, fichas técnicas y hojas de seguridad de productos, y supervisión auditada bajo ISO 9001:2015.",
+        "kpis": ["Hojas de Seguridad", "Cero Contaminación Cruzada", "ISO 9001:2015 TÜV"],
         "photo": "../../assets/img/perfit-curadas/perfit-salud-laboratorio.jpg",
         "use_cleany": False,
         "cta_pill": "www.starunion.com.ar",
         "copy_ig_fb": """En clínicas, centros de diagnóstico y laboratorios, el servicio de limpieza e higiene institucional exige rigor técnico verificable y trazabilidad documental.
 
 ✔️ Protocolos estrictos de zonificación por áreas críticas, semicríticas y comunes para prevenir la contaminación cruzada.
-✔️ Insumos desinfectantes de grado profesional aprobados por ANMAT, con fichas técnicas y hojas de seguridad (MSDS) disponibles en el objetivo.
+✔️ Insumos desinfectantes de grado profesional con habilitaciones, fichas técnicas y hojas de seguridad disponibles en cada servicio.
 ✔️ Procesos auditados bajo Norma ISO 9001:2015 por TÜV Rheinland.
 
 Conocé nuestra división de Salud y Laboratorios en www.starunion.com.ar
 
-#EmpresaDeLimpieza #ServicioDeLimpieza #LimpiezaDeClinicas #LimpiezaDeLaboratorios #HigieneHospitalaria #LimpiezaProfesional #ISO9001 #ANMAT #StarUnion""",
+#EmpresaDeLimpieza #ServicioDeLimpieza #LimpiezaDeClinicas #LimpiezaDeLaboratorios #HigieneHospitalaria #LimpiezaProfesional #ISO9001 #StarUnion""",
         "copy_linkedin": """La gestión de higiene en instituciones de salud, centros médicos y laboratorios farmacéuticos requiere estándares auditables en cada turno.
 
 Desde nuestra división especializada en Salud y Laboratorios, en Star Union implementamos:
 • Codificación estricta de elementos y paños por área para prevenir la contaminación cruzada.
-• Utilización exclusiva de productos aprobados por ANMAT con documentación técnica y hojas de seguridad (MSDS) en carpeta de planta.
+• Carpeta técnica en cada servicio con habilitaciones, fichas técnicas y hojas de seguridad de productos.
 • Supervisión técnica periódica y auditoría de procesos certificada bajo Norma ISO 9001:2015 por TÜV Rheinland (Certipedia ID 9000041847).
 
 👉 Consultá el protocolo técnico para instituciones médicas en: https://www.starunion.com.ar
@@ -194,15 +194,15 @@ Desde nuestra división especializada en Salud y Laboratorios, en Star Union imp
         "yt_desc": """Servicio de limpieza e higiene técnica institucional para clínicas, sanatorios, centros de diagnóstico y laboratorios en CABA y GBA bajo Norma ISO 9001:2015 — Star Union.
 
 • Zonificación técnica por áreas críticas y prevención de contaminación cruzada.
-• Insumos desinfectantes aprobados por ANMAT con hojas de seguridad (MSDS) en el objetivo.
+• Insumos desinfectantes profesionales con fichas técnicas y hojas de seguridad.
 • Supervisión auditada bajo certificación internacional TÜV Rheinland ISO 9001:2015.
 
 Conocé más en: https://www.starunion.com.ar
 WhatsApp Comercial B2B: +54 9 11 2275-9369
 
 #EmpresaDeLimpieza #LimpiezaDeClinicas #LimpiezaDeLaboratorios #HigieneHospitalaria #StarUnion""",
-        "yt_tags": "empresa de limpieza, limpieza de clinicas, limpieza hospitalaria, limpieza de laboratorios, servicio de limpieza para clinicas, insumos anmat, iso 9001 salud, star union",
-        "copy_wa": "Empresa de limpieza certificada ISO 9001:2015 para clínicas, sanatorios y laboratorios con insumos aprobados por ANMAT. 👉 https://www.starunion.com.ar"
+        "yt_tags": "empresa de limpieza, limpieza de clinicas, limpieza hospitalaria, limpieza de laboratorios, servicio de limpieza para clinicas, higiene hospitalaria, iso 9001 salud, star union",
+        "copy_wa": "Empresa de limpieza certificada ISO 9001:2015 para clínicas, sanatorios y laboratorios con trazabilidad y hojas de seguridad. 👉 https://www.starunion.com.ar"
     },
     {
         "id": "05",
@@ -649,7 +649,7 @@ def main():
         <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 flex flex-col sm:flex-row items-center gap-4">
           <video src="piezas/short_02_verticales_iso9001_1080x1920.mp4" controls class="w-40 rounded-lg border border-gray-300 shadow-sm"></video>
           <div class="space-y-2">
-            <h3 class="font-extrabold text-sm text-gray-900">Short #2: Verticales de Alta Exigencia (Logística, Salud ANMAT y Educación) · ISO 9001</h3>
+            <h3 class="font-extrabold text-sm text-gray-900">Short #2: Verticales de Alta Exigencia (Logística, Salud y Educación) · ISO 9001</h3>
             <p class="text-xs text-gray-600">Formato 1080×1920 H.264 MP4 (12 seg). Ideal para YouTube Shorts, Reels y Estados de WhatsApp.</p>
             <a href="piezas/short_02_verticales_iso9001_1080x1920.mp4" download class="inline-block bg-[#03582d] text-white text-xs font-extrabold px-4 py-2 rounded-lg">
               ⬇ Descargar Video Short #2 (.MP4)

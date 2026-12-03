@@ -26,7 +26,7 @@
   En las licitaciones privadas de **4 sub-sectores industriales regulados**, el área de **Compras + Calidad (QA) + HSE** usa una grilla eliminatoria antes de mirar el precio: *"¿El proveedor tiene ISO 9001 vigente emitida por ente acreditado IAF con alcance explícito en ZONAS PRODUCTIVAS?"*.
   El 90% de los competidores medianos queda descalificado en el Día 1 porque no tienen ISO o porque su alcance dice *"limpieza de oficinas administrativas"*. El certificado de Star Union (`01 10006 2529826`) dice textualmente: ***"prestación del servicio de limpieza en zonas productivas y no productivas de empresas industriales"***.
   - **Los 4 sub-rubros industriales a atacar con este diferencial en el nuevo sitio y Ads:**
-    1. **Laboratorios Farmacéuticos, Cosméticos y Veterinarios (Normas GMP / ANMAT):** Donde exigen trazabilidad de limpieza en áreas de elaboración y empaque.
+    1. **Laboratorios Farmacéuticos, Cosméticos y Veterinarios (Normas GMP):** Donde exigen trazabilidad de limpieza en áreas de elaboración y empaque.
     2. **Autopartistas Tier-1 y Metalmecánicas Pesadas (Corredor Pacheco / Pilar / Zárate):** Proveedores de terminales como Toyota que deben auditar a sus propios subcontratistas bajo estándares ISO.
     3. **Industria Alimenticia, Bebidas y Envases en Contacto con Alimentos ( como Bella Cup):** Donde las auditorías de inocuidad (BPM / HACCP / FSSC 22000) exigen proveedor de higiene certificado.
     4. **Parques Logísticos AAA (>10.000 m²):** Donde el diferencial ganador es el **taller electromecánico propio en Guaminí 5657** (si una lavadora hombre a bordo LAV/LUT se detiene, Star Union la reemplaza en el día con su propia flota).
@@ -40,7 +40,7 @@
 ### Oportunidad #3: Verticales Clínicas, Hospitales y Laboratorios + Universidades, Colegios y Clubes ("HACELO")
 - **Estado:** **100% EJECUTADO en el nuevo sitio web.**
 - Creadas las páginas dedicadas con sus palabras clave específicas, protocolos técnicos y casos de éxito reales:
-  - [`/clinicas-y-hospitales/index.html`](file:///Users/arianawajntraub/Documents/antigravity/star-union/clinicas-y-hospitales/index.html): Áreas críticas (quirófanos, UTI, shockroom, esterilización), semicríticas, control de infecciones (IACS), técnica de doble balde, ANMAT y el caso real del **Hospital de Alta Complejidad de Trelew**.
+  - [`/clinicas-y-hospitales/index.html`](file:///Users/arianawajntraub/Documents/antigravity/star-union/clinicas-y-hospitales/index.html): Áreas críticas (quirófanos, UTI, shockroom, esterilización), semicríticas, control de infecciones (IACS), técnica de doble balde y el caso real del **Hospital de Alta Complejidad de Trelew**.
   - [`/universidades-y-clubes/index.html`](file:///Users/arianawajntraub/Documents/antigravity/star-union/universidades-y-clubes/index.html): Operación en ventanas cortas entre turnos para campus universitarios (**UTDT**), colegios bilingües (**Colegio Lincoln, BDS**), clubes deportivos (**Club de Amigos**), gimnasios en cadena y centros comerciales.
 
 ### Oportunidad #4: Entrar a Nuevas Cuentas con Vidrios en Altura y Final de Obra ("TIENE QUE OCURRIR")

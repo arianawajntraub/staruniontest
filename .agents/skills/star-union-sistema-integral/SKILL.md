@@ -36,7 +36,7 @@ Todo el contexto estratégico y operativo rescatado del trabajo de Ariana para *
 
 ## 4. 🤝 ICP B2B, Ventas, Mailing (Perfit) y Radar Comercial
 - **Regla Anti-Chicos:** **NO se buscan cuentas chicas, NO se hacen casas particulares ni consorcios pequeños.** Foco 100% en empresas, industrias, instituciones y edificios corporativos.
-- **Prohibiciones en Copy Público:** Jamás nombrar "post-paritaria" en público ni usar tono agresivo contra el proveedor actual del prospecto.
+- **Prohibiciones en Copy Público:** Jamás nombrar "post-paritaria" en público ni usar tono agresivo contra el proveedor actual del prospecto. **PROHIBIDO ABSOLUTAMENTE mencionar `Mat. CPQ 6999` / `CPQ 6999`, `productos aprobados por ANMAT` / `biodegradables`, sigla `MSDS` ni `código de 4 colores` / `código de colores` en web, dossier, brochures, redes o mailings**: usar solo hechos documentados (**Higiene y Seguridad Laboral** y **habilitaciones, fichas técnicas y hojas de seguridad de productos**).
 - **Sistema de Mailing (Perfit) + Circuito Comercial "De Atrás hacia Adelante" (REGLA OBLIGATORIA):**
   - **Cadencia probada:** Envío mensual principal + **reenvío a los 5 días** a quienes tienen correo activo y no abrieron (ej. Campaña #116 $\rightarrow$ Reenvío #119).
   - **Por qué mirar siempre primero el historial de Perfit (links `/shares/...`):**
@@ -89,7 +89,7 @@ Todo el contexto estratégico y operativo rescatado del trabajo de Ariana para *
 - **Qué tracciona más clics en los decisores B2B de Star Union:**
   1. **Logística, Depósitos y Plantas Industriales:** Es el vertical #1 todo el año (#92 Nov con 220 clics, #110 Jul con 184 clics, #116/#119 Oct con 197 clics).
   2. **Educación y Clubes en ventana estacional (Enero/Febrero y Septiembre):** #102 Febrero logró 208 clics únicos (15% CTR) con inicio del ciclo lectivo y temporada deportiva.
-  3. **Infraestructura física en Base Operativa (Taller Propio + Stock ANMAT) y Laboratorios/Salud:** #103 Marzo logró 172 clics en Taller Propio y 169 clics en Salud/Laboratorios.
+  3. **Infraestructura física en Base Operativa (Taller Propio + Stock de Insumos) y Laboratorios/Salud:** #103 Marzo logró 172 clics en Taller Propio y 169 clics en Salud/Laboratorios.
   4. **Validación TÜV Rheinland ISO 9001:2015 + Uniforme Oficial Bordado:** #110 Julio sumó 183 clics al compromiso de calidad y 182 clics al sello de Certipedia (`9000041847`).
   5. **CTA Directo a WhatsApp (`📩 Hablemos hoy si querés una propuesta adaptada!`):** Generó 116 clics en el reenvío de Septiembre (#117) y 179 clics en Octubre (#116 + #119).
 - **Regla Visual del Banco Curado (`assets/img/perfit-curadas/`):** Usar siempre las 21 fotos limpias extraídas de Perfit (`perfit-industria-fregadora.jpg`, `perfit-logistica-pallets.jpg`, `perfit-planta-industrial.jpg`, `perfit-corporativo-oficinas.jpg`, `perfit-consorcios-cocheras.jpg`, `perfit-salud-laboratorio.jpg`, `perfit-salud-mesada.jpg`, `perfit-educacion-aula.jpg`, `perfit-educacion-lockers.jpg`, `perfit-clubes-parquet.jpg`, `perfit-altura-cuadrilla.jpg`, `perfit-shopping-escaleras.jpg`, `perfit-aeropuerto-hall.jpg`, `perfit-flota-utilitario.jpg`, `perfit-final-de-obra.jpg`, `perfit-espacios-verdes.jpg`, `perfit-taller-propio.jpg`, `perfit-uniforme-oficial.jpg`, `perfit-base-maquinas.jpg`, `perfit-base-insumos.jpg`), que no tienen doble logo ni zócalos de texto pegados ni cabezas cortadas.

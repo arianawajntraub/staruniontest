@@ -197,7 +197,7 @@ def main():
             <tr>
               <td class="p-3 font-extrabold text-[#03582d] whitespace-nowrap">#04 · Vie 06 Nov · 10:35 hs</td>
               <td class="p-3 font-bold">Salud, Clínicas y Laboratorios</td>
-              <td class="p-3">Insumos ANMAT + Hojas MSDS + Cero Contaminación Cruzada</td>
+              <td class="p-3">Fichas Técnicas + Hojas de Seguridad + Cero Contaminación Cruzada</td>
               <td class="p-3 text-gray-700">Vertical regulado de alta retención en época de auditorías anuales ISO 9001:2015 TÜV Rheinland.</td>
               <td class="p-3 font-semibold text-gray-800">#EmpresaDeLimpieza #LimpiezaDeClinicas #LimpiezaDeLaboratorios</td>
             </tr>

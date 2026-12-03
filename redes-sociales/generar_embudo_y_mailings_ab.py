@@ -319,7 +319,7 @@ def build_template_a():
             </td>
           </tr>
 
-          <!-- VERTICAL 4 Y 5 EN DOBLE COLUMNA: SALUD ANMAT + UNIVERSIDADES/CLUBES -->
+          <!-- VERTICAL 4 Y 5 EN DOBLE COLUMNA: SALUD + UNIVERSIDADES/CLUBES -->
           <tr>
             <td style="padding:8px 28px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
@@ -333,11 +333,11 @@ def build_template_a():
                       <div style="font-size:10px;font-weight:800;color:#03582D;">4. SALUD Y LABORATORIOS</div>
                       <h3 style="margin:4px 0 6px 0;font-size:15px;font-weight:800;color:#133522;">Clínicas, sanatorios y laboratorios</h3>
                       <p style="margin:0 0 12px 0;font-size:12px;line-height:1.45;color:#374151;">
-                        Zonificación contra contaminación cruzada e insumos aprobados por ANMAT con hojas de seguridad (MSDS) en planta.
+                        Zonificación contra contaminación cruzada, fichas técnicas y hojas de seguridad en planta.
                       </p>
                       <div style="margin-bottom:6px;">
                         <a href="{LANDING_SALUD}" target="_blank" style="display:block;text-align:center;background-color:#03582D;color:#FFFFFF;font-size:11px;font-weight:800;text-decoration:none;padding:9px 10px;border-radius:8px;">
-                          Ver protocolo clínico / ANMAT →
+                          Ver protocolo clínico y bioseguridad →
                         </a>
                       </div>
                       <div>
@@ -414,7 +414,7 @@ def build_template_b():
         ("🏭 1. Centros Logísticos, Depósitos y Plantas Industriales", "Autolavadoras hombre a bordo, barredoras y taller propio en CABA.", "Ver protocolo industrial →", LANDING_LOGISTICA, WA_LOGISTICA),
         ("🏢 2. Oficinas Corporativas, Bancos y Centros Comerciales", "Control biométrico en tiempo real e indemnidad laboral Art. 30 LCT.", "Ver servicio corporativo →", LANDING_OFICINAS, WA_OFICINAS),
         ("🏙️ 3. Grandes Consorcios, Torres y Barrios Cerrados", "Cobertura de ausencias en menos de 2 horas con guardia móvil propia.", "Ver servicio en consorcios →", LANDING_CONSORCIOS, WA_CONSORCIOS),
-        ("🏥 4. Clínicas, Sanatorios y Laboratorios (Protocolo ANMAT)", "Prevención de contaminación cruzada e insumos ANMAT con hojas MSDS.", "Ver protocolo clínico / ANMAT →", LANDING_SALUD, WA_SALUD),
+        ("🏥 4. Clínicas, Sanatorios y Laboratorios (Áreas Críticas)", "Prevención de contaminación cruzada y hojas de seguridad de productos.", "Ver protocolo clínico y bioseguridad →", LANDING_SALUD, WA_SALUD),
         ("🎓 5. Universidades, Colegios Bilingües y Clubes Deportivos", "Operación sincronizada en contraturno y cuidado de pisos deportivos.", "Ver servicio educativo y clubes →", LANDING_EDUCACION, WA_EDUCACION),
     ]
 
@@ -503,7 +503,7 @@ def build_template_b():
                 </tr>
                 <tr style="background-color:#F9FAFB;">
                   <td style="padding:12px 14px;font-size:12px;font-weight:700;color:#133522;">4. Desvíos en auditorías de calidad o salud</td>
-                  <td style="padding:12px 14px;font-size:12px;color:#374151;"><strong style="color:#03582D;">Norma ISO 9001:2015 (TÜV Rheinland)</strong> + insumos aprobados por ANMAT con hojas de seguridad (MSDS).</td>
+                  <td style="padding:12px 14px;font-size:12px;color:#374151;"><strong style="color:#03582D;">Norma ISO 9001:2015 (TÜV Rheinland)</strong> + fichas técnicas y hojas de seguridad de productos.</td>
                 </tr>
               </table>
             </td>
@@ -782,7 +782,7 @@ def build_showcase_html(html_a, html_b):
             </tr>
             <tr>
               <td class="p-3 font-bold text-[#133522]">Dirección Médica / Compras<br><span class="text-[11px] text-gray-600">compras@clinica-salud.com.ar</span></td>
-              <td class="p-3 font-extrabold text-[#133522]">🏅 Certificado TÜV ISO 9001 + Ver protocolo clínico / ANMAT →</td>
+              <td class="p-3 font-extrabold text-[#133522]">🏅 Certificado TÜV ISO 9001 + Ver protocolo clínico y bioseguridad →</td>
               <td class="p-3"><span class="bg-amber-500 text-gray-950 font-extrabold px-2 py-0.5 rounded-full text-[10px]">🎯 TIBIO AUDITORÍA (Rama 2)</span></td>
               <td class="p-3 font-bold text-emerald-800">✅ Dominio Cliente Actual (Fidelización)</td>
               <td class="p-3 text-gray-800"><strong>Ejecutivo de Cuenta:</strong> Enviar actualización de certificado TÜV Rheinland y consultar si suma nuevos consultorios/sedes.</td>
