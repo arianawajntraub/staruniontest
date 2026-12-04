@@ -77,7 +77,7 @@ def build_shared_top_header(utm_tag):
                     </a>
                   </td>
                   <td align="right" valign="middle" width="54%">
-                    <a href="https://www.certipedia.com/quality_marks/9000041847" target="_blank" style="text-decoration:none;display:inline-block;">
+                    <a href="https://www.starunion.com.ar/iso9001" target="_blank" style="text-decoration:none;display:inline-block;">
                       <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="background-color:#F9FAFB;border:2px solid #03582D;border-radius:12px;padding:8px 12px;box-shadow:0 2px 6px rgba(3,88,45,0.10);">
                         <tr>
                           <td valign="middle" style="padding-right:10px;">
@@ -130,7 +130,7 @@ def build_shared_footer(utm_tag):
               <div style="margin-bottom:14px;">
                 <a href="https://www.starunion.com.ar/?utm_source=perfit&utm_medium=email&utm_campaign={utm_tag}" target="_blank" style="display:inline-block;background-color:#03582D;color:#FFFFFF;font-size:11px;font-weight:800;text-decoration:none;padding:7px 14px;border-radius:999px;margin:3px;">🌐 Sitio Web Oficial</a>
                 <a href="mailto:ventas@starunion.com.ar" style="display:inline-block;background-color:#FFFFFF;border:1px solid #03582D;color:#03582D;font-size:11px;font-weight:800;text-decoration:none;padding:6px 13px;border-radius:999px;margin:3px;">✉️ ventas@starunion.com.ar</a>
-                <a href="https://www.certipedia.com/quality_marks/9000041847" target="_blank" style="display:inline-block;background-color:#FFFFFF;border:1px solid #03582D;color:#03582D;font-size:11px;font-weight:800;text-decoration:none;padding:6px 13px;border-radius:999px;margin:3px;">🏅 Certificado TÜV ISO 9001</a>
+                <a href="https://www.starunion.com.ar/iso9001" target="_blank" style="display:inline-block;background-color:#FFFFFF;border:1px solid #03582D;color:#03582D;font-size:11px;font-weight:800;text-decoration:none;padding:6px 13px;border-radius:999px;margin:3px;">🏅 Certificado TÜV ISO 9001</a>
                 <a href="https://www.instagram.com/starunionservicios/" target="_blank" style="display:inline-block;background-color:#FFFFFF;border:1px solid #03582D;color:#133522;font-size:11px;font-weight:700;text-decoration:none;padding:6px 13px;border-radius:999px;margin:3px;">Instagram</a>
                 <a href="https://www.linkedin.com/company/star-union-srl/" target="_blank" style="display:inline-block;background-color:#FFFFFF;border:1px solid #03582D;color:#133522;font-size:11px;font-weight:700;text-decoration:none;padding:6px 13px;border-radius:999px;margin:3px;">LinkedIn</a>
               </div>
