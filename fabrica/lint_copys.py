@@ -25,7 +25,8 @@ RE_FORBIDDEN = re.compile(
     r'marcas\s+de\s+autoelevadores|convertamatic|\b20b\b|franqueros?|'
     r'recambio\s+inmediato|reemplazo\s+inmediato|reemplazo\s+en\s+el\s+d[ií]a|'
     r'en\s+menos\s+de\s+2\s+horas|cobertura\s+r[aá]pida|f\.?931|\bafip\b|'
-    r'indemnidad\s+solidaria|cl[aá]usula\s+de\s+no\s+repetici[oó]n|socios\s+gerentes|del\s+1\s+al\s+10)\b',
+    r'indemnidad\s+solidaria|cl[aá]usula\s+de\s+no\s+repetici[oó]n|socios\s+gerentes|del\s+1\s+al\s+10|'
+    r'juan\s+a\.?\s*repetto|juan\s+repetto|mauro\s+y\s+juan|juan\s+y\s+mauro)\b',
     re.IGNORECASE
 )
 RE_GUAMINI_2001 = re.compile(r'guamin[ií]\s+desde\s+(el\s+)?2001|desde\s+(el\s+)?2001\s+en\s+guamin[ií]', re.IGNORECASE)

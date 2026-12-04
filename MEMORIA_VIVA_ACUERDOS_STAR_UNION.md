@@ -359,3 +359,4 @@ Prohibido usar un único tono plano para todo Star Union. El sistema distingue o
 8. **Definiciones cerradas de Mauro para Google Ads / Mariel y criterio comercial (03-DIC-2026):**
    - **Hoteles:** sacar/pausar Hoteles en Google Ads para optimizar presupuesto; mantener habilitada la cotización solo si ingresa consulta directa u orgánica de **hoteles grandes**.
    - **Servicios especiales en Google Ads:** dejar activo **únicamente `Trabajos en Altura`** y sacar todo el resto (cortar todo `Final de obra`, incluso industrial, galpones o genérico, y demás servicios especiales pagos en Ads).
+9. **Prohibición absoluta de mencionar a Juan / Juan A. Repetto (04-DIC-2026):** Juan ya no trabaja en Star Union; no mencionarlo en piezas, chats, mails, accesos ni brochures (toda referencia a dirección o aprobaciones va únicamente a Mauro Repetto en singular).
