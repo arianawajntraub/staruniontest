@@ -340,4 +340,17 @@ Prohibido usar un único tono plano para todo Star Union. El sistema distingue o
 
 - **Prohibido ofrecer, linkear o proponer enviar a terceros** (socios o clientes) cualquier brochure, dossier, planilla o dato sin haber auditado en ese mismo turno el **100% de sus elementos reales**: tipografía oficial (`Open Sans`), imágenes reales inspeccionadas con `read_file` (cero collages viejos o fotos saturadas), todas las celdas de todas las solapas leídas literalmente y asuntos/métricas leídas desde la fuente viva (jamás deducir ni adivinar un campo que devolvió `None`).
 - **Prohibido inflar resultados ni automatismos:** jamás exagerar conclusiones (ej. no decir *"demostró cerrar/capitalizar"* cuando solo hay una hipótesis o puerta de entrada posible) ni redactar como automático algo que requiere acción humana (ej. si alguien debe monitorear una casilla, decir *"la tenés que monitorear"*, jamás *"queda monitoreada"*).
-- **Prohibición absoluta de afirmaciones técnicas/legales no documentadas (03-DIC-2026):** queda prohibido al 100% mencionar `Mat. CPQ 6999` / `CPQ 6999` (matrícula histórica de Ricardo Galarza en protocolo Covid 2020), `productos aprobados por ANMAT` / `biodegradables`, sigla `MSDS` y `código de 4 colores` / `código de colores` en web, dossier, brochures, redes o mailings. Usar únicamente hechos documentados vigentes: **Higiene y Seguridad Laboral** y **habilitaciones, fichas técnicas y hojas de seguridad de productos**.
+- **Prohibición absoluta de afirmaciones técnicas/legales no documentadas (03-DIC-2026):** queda prohibido al 100% mencionar `Mat. CPQ 6999` / `CPQ 6999`, `ANMAT`, `biodegradables`, `MSDS`, `código de 4 colores`, `C1440`, `Pergamino`, `cabriadas`, `lucernarios`, `bandejas portacables`, `hormigón alisado`, `marcas de autoelevadores`, `Convertamatic 20B`, `franqueros`, `reemplazo/recambio inmediato / en el día / en menos de 2 horas / cobertura rápida`, `F931`, `AFIP`, `del 1 al 10`, `indemnidad solidaria`, `cláusula de no repetición` y `socios gerentes` en web, dossier, brochures, blogs, formularios, mailings o redes.
+
+---
+
+## 19. CANDADOS DEFINITIVOS DE DIRECCIÓN, COBERTURA, MAIL Y REDIRECCIÓN TÜV `/iso/` (03-DIC-2026)
+
+1. **Dirección fija en brochures y piezas:** `Guaminí 5667 (C1439HAW), CABA` (nunca `C1440`, nunca mencionar calle `Pergamino`, nunca volver a preguntar `5657` vs `5667` porque el frente de 3.000 m² abarca varios números).
+2. **Mail institucional en brochures:** `contacto@starunion.com.ar` (prohibido exponer `mrepetto@` o duplicar `comercial@`).
+3. **Cobertura geográfica:**
+   - **Brochures y piezas generales:** `CABA, GBA, La Plata y Zárate` (no hace falta mencionar interior ni Vaca Muerta / Puerto Madryn).
+   - **Sitio web / SEO / Google Ads (Mariel):** las páginas regionales (`bahia-blanca/`, `neuquen-vaca-muerta/`, `trelew/`, `puerto-madryn/`) quedan activas como foco estratégico de expansión comercial para Ads, sin afirmar operación actual inventada en Vaca Muerta o Puerto Madryn dentro de brochures.
+4. **Link propio anti-vencimiento para TÜV Rheinland (`/iso/`):**
+   - Todo PDF y enlace externo al sello ISO 9001:2015 apunta a `https://www.starunion.com.ar/iso/` (`/iso/index.html` redirige a la URL vigente de Certipedia). Cuando el certificado cambie o se renueve en próximos años, se actualiza **únicamente `/iso/index.html`** sin romper PDFs impresos o enviados. **Recordatorio obligatorio al pasar a producción en HostGator:** subir también `/iso/index.html` vivo en `www.starunion.com.ar/iso/`.
+5. **Links del Brochure #1:** mientras el sitio nuevo no esté publicado en `www.starunion.com.ar`, todos los links del PDF apuntan a `https://www.starunion.com.ar/` y a `https://www.starunion.com.ar/iso/` (cero rutas internas que hoy darían 404).

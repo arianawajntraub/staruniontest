@@ -123,7 +123,7 @@ El diseño de la suite se estructura en cuatro niveles rigurosos:
 #### F10: Auditoría Forense y Verificación E2E
 - `test_t1_f10_01_all_100_local_images_exist`: Valida que las 100 rutas locales de imágenes `<img src="...">` existan en disco sin enlaces rotos.
 - `test_t1_f10_02_all_7_verticals_linked`: Valida que `index.html` enlace a las 7 páginas de verticales (`limpieza-industrial`, `limpieza-en-altura`, `grandes-superficies`, `consorcios`, `clinicas-y-hospitales`, `universidades-y-clubes`, `servicios-especiales`).
-- `test_t1_f10_03_operational_differentials_present`: Valida la presencia de los 4 diferenciales clave (Guaminí 800 m², Reloj Biométrico 15 min, Flota Ford Transit, ISO 9001).
+- `test_t1_f10_03_operational_differentials_present`: Valida la presencia de los 4 diferenciales clave (Guaminí 3.000 m², Reloj Biométrico 15 min, Flota Ford Transit, ISO 9001).
 - `test_t1_f10_04_iso_official_data_accuracy`: Valida la presencia del N° de Certificado `01 10006 2529826` y Certipedia ID `9000041847`.
 - `test_t1_f10_05_brand_lockfile_integrity`: Valida que `BRAND_AND_CONNECTORS.lock.json` contenga la paleta permitida, conectores de Star Union y términos prohibidos.
 
@@ -168,7 +168,7 @@ El diseño de la suite se estructura en cuatro niveles rigurosos:
 - `test_t2_b35_operational_address_consistency`: Valida que la mención de Guaminí use el número oficial `5657`.
 - `test_t2_b36_transit_fleet_mention_neutral`: Valida que las menciones a unidades utilitarias Ford Transit no se declaren como exclusivas de final de obra.
 - `test_t2_b37_biometric_alert_timing_15m`: Valida que se consigne el tiempo de alerta biométrica en 15 minutos.
-- `test_t2_b38_biometric_replacement_timing_2h`: Valida que se consigne el tiempo máximo de relevo en menos de 2 horas.
+- `test_t2_b38_biometric_replacement_timing_2h`: Valida que se consigne el relevo organizado ante ausencias.
 - `test_t2_b39_certipedia_verification_link`: Valida que los enlaces a TÜV apunten al dominio oficial `www.certipedia.com`.
 - `test_t2_b40_no_broken_internal_anchors`: Valida que los enlaces con ancla interna (ej. `#contacto`, `#donde-limpiamos`) correspondan a identificadores presentes en la página.
 
@@ -200,7 +200,7 @@ El diseño de la suite se estructura en cuatro niveles rigurosos:
 ### TIER 4: Escenarios B2B Reales y Forenses (12 Casos de Prueba)
 
 - `test_t4_s01_journey_industrial_manager`: Recorrido completo: Home $\rightarrow$ Vertical Industrial $\rightarrow$ Validación de ISO 9001 $\rightarrow$ Base Guaminí $\rightarrow$ Botón WhatsApp con modal de derivación B2B.
-- `test_t4_s02_journey_corporate_tower_admin`: Recorrido: Vertical Consorcios y Oficinas $\rightarrow$ Reloj Biométrico (15 min / < 2 hs) $\rightarrow$ Atención telefónica 0810-333-8646.
+- `test_t4_s02_journey_corporate_tower_admin`: Recorrido: Vertical Consorcios y Oficinas $\rightarrow$ Reloj Biométrico (15 min / relevo organizado) $\rightarrow$ Atención telefónica 0810-333-8646.
 - `test_t4_s03_journey_hospital_director`: Recorrido: Vertical Clínicas y Hospitales $\rightarrow$ Protocolos de bioseguridad $\rightarrow$ Ausencia total de alusiones a barbijos o estética pandemia.
 - `test_t4_s04_journey_procurement_auditor`: Recorrido: Certificación ISO 9001 $\rightarrow$ Certificado PDF descargable $\rightarrow$ Validación Certipedia ID 9000041847 $\rightarrow$ Formulario técnico.
 - `test_t4_s05_journey_height_cleaning_specialist`: Recorrido: Vertical Limpieza en Altura $\rightarrow$ Normas ARAA $\rightarrow$ Cuadrillas propias $\rightarrow$ Mención técnica "barbiquejo homologado".

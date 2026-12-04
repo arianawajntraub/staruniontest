@@ -40,7 +40,7 @@ SCENES_REEL = [
         "step": "ESCENA 2 DE 5 · EL RIESGO EN CAMPO (3 a 6 seg)",
         "cat": "PUNTO CRÍTICO EN OPERACIÓN",
         "title": "Riesgo solidario Art. 30 LCT y máquinas paradas por falta de taller propio",
-        "body": "Sin nómina 100% propia ni taller electromecánico de reemplazo inmediato, el servicio se corta en plena operación.",
+        "body": "Sin nómina 100% propia ni taller mecánico propio, el servicio queda expuesto ante cualquier falla.",
         "highlight": "DIAGNÓSTICO EN PLANTA Y EN BASE PROPIA",
         "img": "/Users/arianawajntraub/Documents/antigravity/star-union/assets/img/hero_option_2_field_1774550794303.png"
     },
@@ -56,7 +56,7 @@ SCENES_REEL = [
         "step": "ESCENA 4 DE 5 · EVIDENCIA Y NORMA (9 a 12 seg)",
         "cat": "CERTIFICACIÓN PARA AUDITORÍA",
         "title": "Calidad Certificada ISO 9001:2015 TÜV Rheinland (ID 9000041847) + Blindaje Art. 30",
-        "body": "Carpetas mensuales F.931, ART con cláusula de no repetición, seguros e higiene y seguridad al día.",
+        "body": "Personal 100% en relación de dependencia directa, seguros vigentes y lineamientos de higiene y seguridad.",
         "highlight": "TRAZABILIDAD DOCUMENTAL 100% COMPLETA",
         "img": "/Users/arianawajntraub/Documents/antigravity/star-union/assets/img/iso_3_1774566497461.png"
     },

@@ -46,7 +46,7 @@ SCENES = [
     {
         "step": "ESCENA 3/5 · INFRAESTRUCTURA PROPIA (6-9s)",
         "cat": "BASE PROPIA 800 M² · GUAMINÍ 5657 CABA",
-        "title": "Taller Electromecánico In-House y Flota Propia de Reemplazo Inmediato",
+        "title": "Taller Mecánico Propio y Flota de Soporte Operativo",
         "body": "Mantenimiento preventivo de fregadoras, barredoras e hidrolavadoras en nuestra base de 3 niveles sin depender de terceros.",
         "cta": "BASE PROPIA GUAMINÍ · RESPUESTA EN EL DÍA →",
         "img": os.path.join(ROOT_DIR, "assets/img/perfit-curadas/perfit-base-maquinas.jpg"),
@@ -56,7 +56,7 @@ SCENES = [
         "step": "ESCENA 4/5 · TRAZABILIDAD Y NORMA (9-12s)",
         "cat": "CERTIFICACIÓN ISO 9001:2015 TÜV RHEINLAND",
         "title": "Presentismo Biométrico Auditado (Alerta 15 min) + Blindaje Art. 30 LCT",
-        "body": "Cobertura de ausencias en menos de 2 horas con guardia móvil y legajo mensual F.931 + ART al día.",
+        "body": "Control biométrico con alerta a los 15 minutos y relevo organizado y legajo mensual personal 100% registrado y capacitado.",
         "cta": "CERTIPEDIA ID 9000041847 · 100% AUDITABLE →",
         "img": os.path.join(ROOT_DIR, "assets/img/base-guamini-biometrico.jpg"),
         "obj_pos": "center 30%"

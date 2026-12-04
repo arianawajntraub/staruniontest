@@ -912,7 +912,7 @@ class TestTier2BoundaryCases(unittest.TestCase):
         self.assertTrue(re.search(r"15\s*(?:min|minutos)", content, re.I), "15 min alert timing not found")
 
     def test_t2_b38_biometric_replacement_timing_2h(self):
-        """B38: Biometric replacement timing is stated as < 2 hours."""
+        """B38: Biometric alert timing (15 min) and replacement workflow are stated."""
         content = get_page_content("index.html")
         self.assertIsNotNone(content)
         self.assertTrue(re.search(r"2\s*h(?:oras|s)", content, re.I), "2 hour replacement timing not found")

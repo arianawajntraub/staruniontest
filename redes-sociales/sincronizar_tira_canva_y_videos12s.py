@@ -212,7 +212,7 @@ CANVA_SERIES = [
         "copy_linkedin": (
             "La limpieza de una planta industrial o centro logístico depende directamente de la disponibilidad mecánica del equipamiento.\n\n"
             "En Star Union garantizamos continuidad operativa desde nuestra base propia de 800 m² en CABA:\n"
-            "✔️ Taller electromecánico in-house para mantenimiento preventivo y reemplazo inmediato de fregadoras, barredoras e hidrolavadoras.\n"
+            "✔️ Taller electromecánico in-house para mantenimiento preventivo y correctivo con vehículos de auxilio mecánico.\n"
             "✔️ Stock permanente de insumos habilitados y distribución con flota utilitaria propia.\n"
             "✔️ Gestión auditada bajo Norma ISO 9001:2015 por TÜV Rheinland.\n\n"
             "Cotizá hoy el servicio para tu planta o centro logístico:\n"

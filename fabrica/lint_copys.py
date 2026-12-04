@@ -7,8 +7,8 @@ Reglas aplicadas sin preguntarle a Ariana:
 3. Cero estética pandemia: prohibido 'barbijo', 'barbijos', 'tapabocas', 'COVID', 'COVID-19'.
 4. Cero términos despectivos/bajo ticket: prohibido 'chicos', 'empleaditas', 'mucamas', 'barato', 'low cost', 'domiciliaria', 'por hora'.
 5. Cero gatillos gremiales prohibidos: 'paritaria', 'paritarias', 'post-paritaria', 'comparar tu servicio actual'.
-6. Cronología exacta de sedes: prohibido decir 'en Guaminí desde 2001' (fundada en 2001, sede histórica Pergamino -> base actual 800 m2 Guaminí).
-7. Prohibición absoluta de cruce con Zaguán, Fabricio Rivas, Entretelado o Eliezer Shemtov.
+6. Cronología exacta de sedes: prohibido mencionar calle Pergamino ni usar código postal C1440 (usar Guaminí 5667 (C1439HAW), CABA; base operativa 3.000 m²).
+7. Prohibición absoluta de afirmaciones no documentadas ni cruce con Zaguán, Fabricio Rivas, Entretelado o Eliezer Shemtov.
 """
 import re, sys, glob, os
 
@@ -19,7 +19,13 @@ RE_GENDER = re.compile(r'\b(bienvenidos(\s+a\s+star\s+union)?|bienvenides|todes|
 RE_FORBIDDEN = re.compile(
     r'\b(barbijos?|tapabocas|covid(-19)?|chicos|empleaditas|mucamas|barato|low\s*cost|'
     r'paritarias?|post-?paritarias?|comparar\s+tu\s+servicio\s+actual|v[aá]lvulas?|oil\s*&\s*gas|'
-    r'zagu[aá]n|fabricio\s+rivas|entretelado|betania|golden\s+rise|eve\s+tower|artower)\b',
+    r'zagu[aá]n|fabricio\s+rivas|entretelado|betania|golden\s+rise|eve\s+tower|artower|'
+    r'cpq\s*6999|6999|msds|anmat|c[oó]digo\s+de\s+(?:4\s+)?colores?|4\s+colores|biodegradables?|'
+    r'c1440|pergamino|cabriadas?|lucernarios?|bandejas?\s+portacables|hormig[oó]n\s+alisado|'
+    r'marcas\s+de\s+autoelevadores|convertamatic|\b20b\b|franqueros?|'
+    r'recambio\s+inmediato|reemplazo\s+inmediato|reemplazo\s+en\s+el\s+d[ií]a|'
+    r'en\s+menos\s+de\s+2\s+horas|cobertura\s+r[aá]pida|f\.?931|\bafip\b|'
+    r'indemnidad\s+solidaria|cl[aá]usula\s+de\s+no\s+repetici[oó]n|socios\s+gerentes|del\s+1\s+al\s+10)\b',
     re.IGNORECASE
 )
 RE_GUAMINI_2001 = re.compile(r'guamin[ií]\s+desde\s+(el\s+)?2001|desde\s+(el\s+)?2001\s+en\s+guamin[ií]', re.IGNORECASE)

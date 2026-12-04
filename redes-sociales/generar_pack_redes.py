@@ -44,7 +44,7 @@ Solicitá un relevamiento técnico para tu planta o centro logístico en www.sta
 Por eso en Star Union estructuramos nuestro servicio de limpieza industrial sobre tres pilares verificables:
 
 1. Infraestructura propia: operamos desde nuestra Base Operativa Central de 800 m² (3 niveles) en Guaminí 5657, CABA, con stock permanente de insumos profesionales y flota propia de respuesta rápida en CABA y GBA.
-2. Cero paradas por maquinaria: contamos con taller electromecánico propio in-house activo desde fines de 2010 para mantenimiento preventivo y reemplazo en el día de equipos en planta.
+2. Cero paradas por maquinaria: contamos con taller electromecánico propio in-house activo desde fines de 2010 para mantenimiento preventivo y correctivo de equipos en planta.
 3. Calidad certificada: procesos auditados bajo Norma ISO 9001:2015 por TÜV Rheinland (Certipedia ID 9000041847).
 
 👉 Conocé nuestro protocolo para plantas y centros logísticos en: https://www.starunion.com.ar
@@ -81,7 +81,7 @@ En Star Union contamos con Taller Electromecánico Propio dentro de nuestra Base
 
 ✔️ Mantenimiento preventivo in-house de autolavadoras, barredoras, lustradoras y aspiradoras industriales.
 ✔️ Cabina de arenado, pintura y banco de pruebas propio.
-✔️ Flota propia de asistencia técnica para reemplazo en el día en tu objetivo.
+✔️ Flota propia de asistencia técnica para soporte y mantenimiento en cada servicio.
 
 Conocé nuestra empresa de limpieza profesional en www.starunion.com.ar
 
@@ -116,10 +116,10 @@ WhatsApp Comercial B2B: +54 9 11 2275-9369
         "id": "03",
         "slug": "presentismo_biometrico",
         "day_label": "Publicación 3 · Miércoles 04 Nov (El Dato Técnico de Cleany)",
-        "tag": "CONTROL BIOMÉTRICO · COBERTURA < 2 HORAS",
-        "title": "Presentismo auditado en tiempo real y cobertura de ausencias en menos de 2 horas.",
+        "tag": "CONTROL BIOMÉTRICO · RELEVO ORGANIZADO",
+        "title": "Presentismo auditado en tiempo real y relevo organizado ante ausencias.",
         "subtitle": "Reloj biométrico conectado a nuestra central operativa: alerta temprana a los 15 minutos y envío en el acto de personal de reemplazo.",
-        "kpis": ["Alerta Temprana 15 min", "Cobertura < 2 Horas", "Personal Registrado"],
+        "kpis": ["Alerta Temprana 15 min", "Relevo Organizado", "Personal Registrado"],
         "photo": "../../assets/img/perfit-curadas/perfit-uniforme-oficial.jpg",
         "obj_pos": "center 65%",
         "use_cleany": True,
@@ -131,7 +131,7 @@ En oficinas corporativas, grandes consorcios, clínicas e industrias, una ausenc
 
 ✔️ Fichaje biométrico en el objetivo con alerta a los 15 minutos de tolerancia.
 ✔️ Activación en el acto de nuestra guardia operativa móvil.
-✔️ Cobertura efectiva en menos de 2 horas con personal capacitado, uniformado y 100% registrado (ART y cargas sociales al día).
+✔️ Control biométrico en tiempo real y relevo organizado con personal capacitado, uniformado y 100% registrado.
 
 Consultá por nuestros abonos para empresas y consorcios en www.starunion.com.ar
 
@@ -141,7 +141,7 @@ Consultá por nuestros abonos para empresas y consorcios en www.starunion.com.ar
 En Star Union combinamos tecnología biométrica con guardia operativa propia:
 • Cada ingreso se valida mediante reloj biométrico conectado a nuestra central en CABA.
 • Ante cualquier demora superior a 15 minutos, el sistema dispara una alerta temprana a Supervisión.
-• Nuestra flota móvil traslada personal de guardia capacitado y registrado para cubrir la posición en menos de 2 horas, cuidando la continuidad operativa y la indemnidad laboral (Art. 30 LCT).
+• Nuestra flota móvil traslada personal de guardia capacitado y registrado para cubrir la posición organizada ante ausencias, cuidando la continuidad operativa y la indemnidad laboral (Art. 30 LCT).
 
 👉 Conocé nuestro servicio de limpieza para oficinas, consorcios e industrias en: https://www.starunion.com.ar
 
@@ -150,15 +150,15 @@ En Star Union combinamos tecnología biométrica con guardia operativa propia:
         "yt_desc": """Cómo funciona el sistema de control de presentismo biométrico en tiempo real de Star Union para garantizar puestos 100% cubiertos en oficinas, consorcios, clínicas y plantas industriales.
 
 • Fichaje biométrico en tiempo real con alerta a los 15 minutos en nuestra central operativa de CABA.
-• Cobertura de ausencias en menos de 2 horas mediante guardia móvil propia.
-• Personal 100% registrado en relación de dependencia con ART y F.931 al día.
+• Relevo organizado ante ausencias para cuidar la continuidad operativa.
+• Personal 100% registrado en relación de dependencia con sueldos, aportes y seguros al día.
 
 Solicitá una propuesta técnica en: https://www.starunion.com.ar
 WhatsApp Comercial B2B: +54 9 11 2275-9369
 
 #EmpresaDeLimpieza #LimpiezaDeOficinas #LimpiezaDeConsorcios #ServicioDeLimpieza #StarUnion""",
         "yt_tags": "empresa de limpieza, limpieza de oficinas, limpieza de consorcios, servicio de limpieza caba, empresas de limpieza en buenos aires, control biometrico limpieza, edificios corporativos limpieza, star union",
-        "copy_wa": "Empresa de limpieza con presentismo auditado por reloj biométrico y cobertura en menos de 2 horas para oficinas, consorcios e industrias 👉 https://www.starunion.com.ar"
+        "copy_wa": "Empresa de limpieza con presentismo auditado por reloj biométrico y relevo organizado para oficinas, consorcios e industrias 👉 https://www.starunion.com.ar"
     },
     {
         "id": "04",

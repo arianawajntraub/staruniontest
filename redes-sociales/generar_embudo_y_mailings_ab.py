@@ -192,7 +192,7 @@ def build_template_a():
                   <td width="2%"></td>
                   <td width="32%" valign="top" style="background-color:#F9FAFB;border:1.5px solid #C6DDD0;border-radius:10px;padding:12px;text-align:center;">
                     <div style="font-size:18px;font-weight:800;color:#03582D;">In-House</div>
-                    <div style="font-size:11px;color:#374151;font-weight:700;margin-top:3px;">Taller Propio y Reemplazo en el Día</div>
+                    <div style="font-size:11px;color:#374151;font-weight:700;margin-top:3px;">Taller Mecánico Propio y Auxilio Operativo</div>
                   </td>
                 </tr>
               </table>
@@ -300,7 +300,7 @@ def build_template_a():
                       <div style="font-size:10px;font-weight:800;color:#03582D;">3. CONSORCIOS Y TORRES</div>
                       <h3 style="margin:4px 0 6px 0;font-size:15px;font-weight:800;color:#133522;">Grandes consorcios y barrios cerrados</h3>
                       <p style="margin:0 0 12px 0;font-size:12px;line-height:1.45;color:#374151;">
-                        Cobertura de ausencias en menos de 2 horas con guardia móvil propia para que ningún turno quede sin cubrir.
+                        Control biométrico en tiempo real con alerta a los 15 minutos y relevo organizado para que tu servicio no quede descubierto.
                       </p>
                       <div style="margin-bottom:6px;">
                         <a href="{LANDING_CONSORCIOS}" target="_blank" style="display:block;text-align:center;background-color:#03582D;color:#FFFFFF;font-size:11px;font-weight:800;text-decoration:none;padding:9px 10px;border-radius:8px;">
@@ -413,7 +413,7 @@ def build_template_b():
     rows_data = [
         ("🏭 1. Centros Logísticos, Depósitos y Plantas Industriales", "Autolavadoras hombre a bordo, barredoras y taller propio en CABA.", "Ver protocolo industrial →", LANDING_LOGISTICA, WA_LOGISTICA),
         ("🏢 2. Oficinas Corporativas, Bancos y Centros Comerciales", "Control biométrico en tiempo real e indemnidad laboral Art. 30 LCT.", "Ver servicio corporativo →", LANDING_OFICINAS, WA_OFICINAS),
-        ("🏙️ 3. Grandes Consorcios, Torres y Barrios Cerrados", "Cobertura de ausencias en menos de 2 horas con guardia móvil propia.", "Ver servicio en consorcios →", LANDING_CONSORCIOS, WA_CONSORCIOS),
+        ("🏙️ 3. Grandes Consorcios, Torres y Barrios Cerrados", "Control biométrico en tiempo real y relevo organizado ante ausencias.", "Ver servicio en consorcios →", LANDING_CONSORCIOS, WA_CONSORCIOS),
         ("🏥 4. Clínicas, Sanatorios y Laboratorios (Áreas Críticas)", "Prevención de contaminación cruzada y hojas de seguridad de productos.", "Ver protocolo clínico y bioseguridad →", LANDING_SALUD, WA_SALUD),
         ("🎓 5. Universidades, Colegios Bilingües y Clubes Deportivos", "Operación sincronizada en contraturno y cuidado de pisos deportivos.", "Ver servicio educativo y clubes →", LANDING_EDUCACION, WA_EDUCACION),
     ]
@@ -499,7 +499,7 @@ def build_template_b():
                 </tr>
                 <tr style="border-bottom:1px solid #E5E7EB;background-color:#FFFFFF;">
                   <td style="padding:12px 14px;font-size:12px;font-weight:700;color:#133522;">3. Contingencia laboral solidaria (Art. 30 LCT)</td>
-                  <td style="padding:12px 14px;font-size:12px;color:#374151;"><strong style="color:#03582D;">Indemnidad documental:</strong> 100% del personal en relación de dependencia con entrega mensual de F.931, ART y seguros.</td>
+                  <td style="padding:12px 14px;font-size:12px;color:#374151;"><strong style="color:#03582D;">Indemnidad documental:</strong> 100% del personal en relación de dependencia directa con entrega mensual de sueldos, aportes, seguros y cargas sociales.</td>
                 </tr>
                 <tr style="background-color:#F9FAFB;">
                   <td style="padding:12px 14px;font-size:12px;font-weight:700;color:#133522;">4. Desvíos en auditorías de calidad o salud</td>

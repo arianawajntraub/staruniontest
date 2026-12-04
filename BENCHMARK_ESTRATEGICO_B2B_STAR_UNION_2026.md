@@ -14,7 +14,7 @@
 | :--- | :--- | :--- | :--- |
 | **Tier 1: Multinacionales / Grupos Masivos (+2.000 empleados)** | Limpiolux, Grupo L (Lynen), Martin & Cía, ISS, Serza | Estructura corporativa grande, presencia en grandes licitaciones. | **Burocracia lenta y sobreprecio (+25% a +40%):** Tardan semanas en cotizar o reemplazar una máquina rota porque dependen de terceros. No tienen la agilidad directa de **Mauro Repetto** ni el taller electromecánico propio de Guaminí 5657 que resuelve en el día. |
 | **Tier 2: Empresas Medianas B2B (150 a 600 empleados)** | La Mantovana, Rex, Dimalimp, Eco Clean, LimpAr | Precios competitivos en oficinas y edificios. | **Falta de ISO 9001 en Zona Productiva o falta de Cobertura Patagónica:** La mayoría no tiene auditada la limpieza en **líneas de producción industrial** por un ente alemán IAF/DAkkS como **TÜV Rheinland**, ni opera simultáneamente en AMBA + Bahía Blanca + Neuquén + Patagonia. |
-| **Tier 3: Cooperativas y Pymes Informales (<80 empleados)** | Cientos de pymes locales en AMBA | Precio aparente más bajo por hora. | **Altísimo riesgo de juicio solidario (Art. 30 LCT):** No pasan el filtro de Compras ni Higiene y Seguridad de ninguna empresa seria, no tienen flota ni maquinaria hombre a bordo propia, ni reemplazo de ausencias en <2 horas. |
+| **Tier 3: Cooperativas y Pymes Informales (<80 empleados)** | Cientos de pymes locales en AMBA | Precio aparente más bajo por hora. | **Altísimo riesgo de juicio solidario (Art. 30 LCT):** No pasan el filtro de Compras ni Higiene y Seguridad de ninguna empresa seria, no tienen flota ni maquinaria hombre a bordo propia, ni relevo organizado de ausencias. |
 
 ---
 
@@ -32,7 +32,7 @@
     4. **Parques Logísticos AAA (>10.000 m²):** Donde el diferencial ganador es el **taller electromecánico propio en Guaminí 5657** (si una lavadora hombre a bordo LAV/LUT se detiene, Star Union la reemplaza en el día con su propia flota).
 
 ### Oportunidad #2: ¿Cómo aprovechamos comercialmente el Corredor CABA $\leftrightarrow$ Bahía Blanca / Neuquén / Patagonia?
-- **El problema de las grandes empresas:** Un banco, una petrolera/energética, una logística o un grupo médico tiene su **Directorio y Gerencia de Compras en CABA**, pero tiene plantas, bases o sucursales en **Bahía Blanca, Neuquén, Trelew, Puerto Madryn o Comodoro Rivadavia**. Contratar un proveedor distinto en cada ciudad les multiplica por 5 el control de F931, ART, facturación y auditorías.
+- **El problema de las grandes empresas:** Un banco, una petrolera/energética, una logística o un grupo médico tiene su **Directorio y Gerencia de Compras en CABA**, pero tiene plantas, bases o sucursales en **Bahía Blanca, Neuquén, Trelew, Puerto Madryn o Comodoro Rivadavia**. Contratar un proveedor distinto en cada ciudad les multiplica por 5 el control documental, seguros, facturación y auditorías.
 - **Cómo lo ejecutamos desde hoy:**
   1. **Sección y posicionamiento "Operación Multi-Sede Unificada" en el nuevo sitio web:** Posicionamos a Star Union para búsquedas B2B de decisores en CABA que buscan *"empresa de limpieza industrial en Bahía Blanca"*, *"servicio de limpieza corporativa en Neuquén"*, *"limpieza hospitalaria e industrial en Trelew / Puerto Madryn / Comodoro Rivadavia"*.
   2. **Argumento comercial directo para Mauro:** *"Unificá tu sede central de AMBA y tus bases de Bahía Blanca, Neuquén y Patagonia bajo un único contrato auditado por TÜV Rheinland, un solo legajo Art. 30 LCT y una sola gerencia operativa"*.
