@@ -216,31 +216,31 @@
 
   /* SELLO TÜV RHEINLAND DISCRETO Y EDITORIAL EN CARÁTULA */
   .cover-iso-discrete {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 4.5px 9px;
+    display: inline-block;
+    padding: 5.5px 10px;
     background: #f4f7f5;
     border-left: 3.5px solid #03582d;
     border-radius: 3px;
     margin-left: 1mm;
   }
-  .cover-iso-discrete img {
-    height: 27px;
-    width: auto;
-    display: block;
-  }
   .cover-iso-text {
     font-family: 'Open Sans', sans-serif;
-    font-size: 7.2pt;
-    line-height: 1.25;
-    color: #1f2937;
-    font-weight: 600;
+    font-size: 8.1pt;
+    line-height: 1.38;
+    color: #374151;
+    font-weight: 400;
   }
   .cover-iso-text strong {
     color: #03582d;
-    font-weight: 700;
+    font-weight: 600;
+    font-size: 8.6pt;
     display: block;
+    margin-bottom: 1px;
+  }
+  .cover-iso-text a.iso-link {
+    color: #03582d;
+    font-weight: 600;
+    text-decoration: underline;
   }
 
   /* 3 GRANDES MEDALLONES CIRCULARES DE TAPA */
@@ -606,10 +606,6 @@
     align-items: center;
     gap: 7px;
   }
-  .sig-tuv-row img.tuv-qr {
-    height: 30px;
-    width: auto;
-  }
   .sig-tuv-row img.cleany-mini {
     height: 46px;
     width: auto;
@@ -617,15 +613,15 @@
   }
   .sig-tuv-meta {
     font-family: 'Open Sans', sans-serif;
-    font-size: 7.4pt;
-    line-height: 1.28;
-    color: #676b67;
+    font-size: 8.1pt;
+    line-height: 1.36;
+    color: #4b5563;
   }
   .sig-tuv-meta strong {
     color: #03582d;
     display: block;
-    font-size: 7.8pt;
-    font-weight: 700;
+    font-size: 8.6pt;
+    font-weight: 600;
   }
   .sig-contact-lines {
     font-family: 'Open Sans', sans-serif;
@@ -720,14 +716,9 @@
     <a href="https://www.starunion.com.ar/?utm_source=brochure_pdf&utm_medium=pdf&utm_campaign=fabricas_industrias&utm_content=web_tapa" target="_blank" class="cover-web" contenteditable="true">www.starunion.com.ar</a>
 
     <div class="cover-iso-discrete">
-      <a href="https://www.starunion.com.ar/iso/" target="_blank" title="Validar Certificación ISO 9001:2015 en TÜV Rheinland">
-        <img src="../../assets/img/tuv-iso-9001-qr.png" alt="TÜV Rheinland ISO 9001:2015">
-      </a>
       <div class="cover-iso-text" contenteditable="true">
-        <a href="https://www.starunion.com.ar/iso/" target="_blank">
-          <strong>Certificación ISO 9001:2015</strong>
-          TÜV Rheinland · Star Union desde 2001 · Ver certificación vigente
-        </a>
+        <strong>Certificación ISO 9001:2015 · TÜV Rheinland</strong>
+        Star Union desde 2001 · <a href="https://www.starunion.com.ar/iso/" target="_blank" class="iso-link">www.starunion.com.ar/iso</a>
       </div>
     </div>
   </div>
@@ -848,13 +839,10 @@
 
     <div class="folder-signature">
       <div class="sig-tuv-row">
-        <a href="https://www.starunion.com.ar/iso/" target="_blank" title="Validar Certificación ISO 9001:2015 en TÜV Rheinland">
-          <img src="../../assets/img/tuv-iso-9001-qr.png" alt="TÜV Rheinland ISO 9001:2015" class="tuv-qr">
-        </a>
         <div class="sig-tuv-meta" contenteditable="true">
-          <strong>TÜV Rheinland · ISO 9001:2015</strong>
-          <a href="https://www.starunion.com.ar/iso/" target="_blank" style="text-decoration:underline; color:#03582d; font-weight:700;">Ver certificación vigente</a><br>
-          <span style="white-space:nowrap;">Zonas productivas y no productivas</span>
+          <strong>Certificación ISO 9001:2015 · TÜV Rheinland</strong>
+          <a href="https://www.starunion.com.ar/iso/" target="_blank" style="text-decoration:underline; color:#03582d; font-weight:600;">www.starunion.com.ar/iso</a><br>
+          <span>Zonas productivas y no productivas</span>
         </div>
         <img src="../../assets/img/cleany-transparente.png" alt="Cleany Star Union" class="cleany-mini img-editable">
       </div>
@@ -875,7 +863,7 @@
 </section>
 
 <script>
-  const STORAGE_KEY = 'star_union_brochure_fabricas_2026_opensans_v6';
+  const STORAGE_KEY = 'star_union_brochure_fabricas_2026_opensans_v7';
   let activeImgElement = null;
   const imgInput = document.getElementById('imageInputPicker');
   const toast = document.getElementById('toastSaved');
