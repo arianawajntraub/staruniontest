@@ -2,10 +2,12 @@
 <html lang="es-AR">
 <head>
 <meta charset="UTF-8">
-<title>Limpieza de Oficinas Corporativas, Bancos y Sedes Centrales | Star Union S.R.L.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Star Union S.R.L. — Brochure oficial 2026: Limpieza de oficinas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400;1,600;1,700&display=swap" rel="stylesheet">
 <style>
   @page {
     size: A4 portrait;
@@ -18,703 +20,962 @@
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
-  body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    color: #4b5563;
-    background: #e5e7eb;
+  html, body {
     width: 210mm;
-    margin: 0 auto;
+    background: #d6dcd8;
+    font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #1f2937;
+    font-size: 10pt;
+    line-height: 1.48;
   }
-  h1, h2, h3, h4, .font-display {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    color: #000000;
+  a {
+    color: inherit;
+    text-decoration: none;
   }
-  /* BARRA DE EDICIÓN DE TEXTOS (SOLO EN PANTALLA - SE OCULTA AL EXPORTAR PDF) */
+
+  /* BARRA SUPERIOR DE EDICIÓN INTERACTIVA (OCULTA POR DEFECTO; SE ACTIVA CON ?edit=1) */
   .editor-toolbar {
     position: sticky;
     top: 0;
     z-index: 9999;
     background: #133522;
     color: #ffffff;
-    padding: 12px 18px;
-    display: flex;
+    padding: 8px 14px;
+    display: none;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    border-bottom: 3px solid #03582d;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.18);
-    width: 210mm;
-    margin: 0 auto;
-    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 2px solid #ffcc29;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    font-family: 'Open Sans', sans-serif;
+    font-size: 11px;
+  }
+  body.show-editor-toolbar .editor-toolbar {
+    display: flex;
   }
   .editor-toolbar .toolbar-title {
-    font-size: 12px;
-    font-weight: 700;
     display: flex;
     align-items: center;
     gap: 8px;
+    font-weight: 600;
   }
   .editor-toolbar .toolbar-badge {
     background: #ffcc29;
-    color: #000000;
+    color: #133522;
+    font-weight: 700;
+    padding: 2.5px 8px;
+    border-radius: 999px;
     font-size: 10px;
-    font-weight: 800;
-    padding: 3px 8px;
-    border-radius: 99px;
     text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
   .editor-toolbar .toolbar-actions {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 5px;
+    flex-wrap: wrap;
   }
-  .editor-toolbar .btn-tool {
+  .btn-tool {
     background: rgba(255,255,255,0.12);
     color: #ffffff;
-    border: 1px solid rgba(255,255,255,0.25);
-    padding: 6px 11px;
-    border-radius: 7px;
-    font-size: 11px;
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 4.5px 8.5px;
+    border-radius: 5px;
+    font-size: 10.5px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.15s;
+    font-family: 'Open Sans', sans-serif;
   }
-  .editor-toolbar .btn-tool:hover {
+  .btn-tool:hover {
     background: rgba(255,255,255,0.22);
   }
-  .editor-toolbar .btn-export {
+  .btn-export {
     background: #ffcc29;
-    color: #000000;
+    color: #133522;
     border: none;
-    padding: 7px 13px;
-    border-radius: 7px;
-    font-size: 11.5px;
-    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 5px;
+    font-size: 10.5px;
+    font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    font-family: 'Open Sans', sans-serif;
   }
-  .editor-toolbar .btn-export:hover {
-    background: #e5b622;
-  }
-  body.editable-mode [contenteditable="true"]:hover {
-    outline: 1.5px dashed #03582d;
-    outline-offset: 2px;
-    cursor: text;
-  }
-  body.editable-mode [contenteditable="true"]:focus {
-    outline: 2px solid #03582d;
-    background: #f0fdf4;
+
+  .editable-mode [contenteditable="true"] {
+    outline: 1px dashed transparent;
+    transition: outline 0.15s ease, background 0.15s ease;
     border-radius: 3px;
   }
-  body.preview-clean [contenteditable="true"]:hover,
-  body.preview-clean [contenteditable="true"]:focus {
-    outline: none !important;
-    background: transparent !important;
+  .editable-mode [contenteditable="true"]:hover {
+    outline: 1px dashed #056f39;
   }
-  @media print {
-    body {
-      background: #ffffff;
-    }
-    .no-print {
-      display: none !important;
-    }
-    .page {
-      margin: 0 !important;
-      box-shadow: none !important;
-    }
+  .editable-mode [contenteditable="true"]:focus {
+    outline: 2px solid #ffcc29;
   }
+  .img-editable {
+    cursor: pointer;
+  }
+
+  /* LIENZO A4 EXACTO */
   .page {
     width: 210mm;
     height: 297mm;
+    background: #ffffff;
+    margin: 0 auto 8mm auto;
     position: relative;
     overflow: hidden;
-    background: #ffffff;
     page-break-after: always;
-    display: flex;
-    flex-direction: column;
-    margin: 0 auto 14px auto;
-    box-shadow: 0 8px 28px rgba(0,0,0,0.10);
+    box-shadow: 0 10px 32px rgba(0,0,0,0.18);
   }
-  /* HEADER BLANCO LIMPIO */
-  .top-header {
-    background: #ffffff;
-    padding: 14px 28px 12px 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid #e5e7eb;
-  }
-  .top-header .logo-main {
-    height: 44px;
-    width: auto;
-    object-fit: contain;
-  }
-  .top-header .iso-pill {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
-    padding: 6px 14px;
-  }
-  .top-header .iso-pill img.tuv-qr {
-    height: 40px;
-    width: auto;
-    object-fit: contain;
-  }
-  .top-header .iso-pill img.cleany-top {
-    height: 42px;
-    width: auto;
-    object-fit: contain;
-  }
-  .top-header .iso-text {
-    font-size: 9.5px;
-    line-height: 1.35;
-    color: #4b5563;
-  }
-  .top-header .iso-text strong {
-    color: #03582d;
-    display: block;
-    font-size: 10.5px;
-    font-weight: 800;
+  .page:last-of-type {
+    page-break-after: auto;
+    margin-bottom: 0;
   }
 
-  /* HERO AIREADO EN BLANCO */
-  .hero-band {
-    background: #ffffff;
-    padding: 16px 28px 14px 28px;
-    border-top: 4px solid #03582d;
-    border-bottom: 1px solid #f3f4f6;
-  }
-  .hero-badge {
-    display: inline-block;
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    color: #03582d;
-    font-size: 9.5px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 4px 10px;
-    border-radius: 6px;
-    margin-bottom: 7px;
-  }
-  .hero-band h1 {
-    font-size: 23px;
-    font-weight: 800;
-    line-height: 1.16;
-    color: #000000;
-    margin-bottom: 6px;
-    letter-spacing: -0.02em;
-  }
-  .hero-band p.subtitle {
-    font-size: 11.2px;
-    line-height: 1.48;
-    color: #4b5563;
-    max-width: 96%;
+  @media print {
+    html, body {
+      background: #ffffff;
+    }
+    .editor-toolbar, .toast-saved {
+      display: none !important;
+    }
+    .page {
+      margin: 0;
+      box-shadow: none;
+    }
   }
 
-  /* KPI ROW */
-  .kpi-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    padding: 10px 28px;
-    background: #ffffff;
-  }
-  .kpi-item {
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
-    border-top: 3px solid #03582d;
-    border-radius: 8px;
-    padding: 8px 12px;
-  }
-  .kpi-val {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 15px;
-    font-weight: 800;
-    color: #03582d;
-    line-height: 1.15;
-  }
-  .kpi-lbl {
-    font-size: 9px;
-    font-weight: 600;
-    color: #4b5563;
-    margin-top: 2px;
-  }
-
-  /* GALERÍA 3 FOTOS PÁGINA 1 */
-  .photo-trio {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr 1fr;
-    gap: 12px;
-    padding: 8px 28px 12px 28px;
-  }
-  .photo-card {
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid #e5e7eb;
-    background: #f9fafb;
-    display: flex;
-    flex-direction: column;
-  }
-  .photo-card img {
-    width: 100%;
-    height: 156px;
-    object-fit: cover;
-    display: block;
-  }
-  .photo-caption {
-    padding: 7px 10px;
-    font-size: 9px;
-    font-weight: 600;
-    color: #111827;
-    background: #f9fafb;
-    border-top: 1px solid #e5e7eb;
-    line-height: 1.35;
-  }
-
-  /* SECCIÓN 6 PILARES PÁGINA 1 */
-  .section-box {
-    padding: 8px 28px 12px 28px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-  .section-eyebrow {
-    font-size: 9px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #03582d;
-    margin-bottom: 2px;
-  }
-  .section-title {
-    font-size: 15.5px;
-    font-weight: 800;
-    color: #000000;
-    margin-bottom: 10px;
-    padding-bottom: 5px;
-    border-bottom: 1px solid #e5e7eb;
-  }
-  .bullets-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: repeat(3, 1fr);
-    gap: 11px;
-    flex: 1;
-  }
-  .bullet-card {
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
-    border-left: 3.5px solid #03582d;
-    border-radius: 8px;
-    padding: 12px 14px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .bullet-card h3 {
-    font-size: 11.4px;
-    font-weight: 800;
-    color: #000000;
-    margin-bottom: 4px;
-    line-height: 1.25;
-  }
-  .bullet-card p {
-    font-size: 9.8px;
-    line-height: 1.45;
-    color: #4b5563;
-  }
-
-  .clients-strip {
-    margin: 0 28px 12px 28px;
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
-    border-left: 3.5px solid #03582d;
-    border-radius: 8px;
-    padding: 9px 14px;
-    font-size: 9.5px;
-    color: #4b5563;
-    line-height: 1.4;
-  }
-  .clients-strip strong {
-    color: #000000;
-    text-transform: uppercase;
-    font-size: 9px;
-    letter-spacing: 0.04em;
-    margin-right: 4px;
-  }
-
-  /* PÁGINA 2: DESAPELMAZADA, 4 TARJETAS GRANDES 2x2 + FILA INFERIOR AMPLIA */
-  .guamini-grid-2x2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-top: 6px;
-  }
-  .guamini-card-lg {
-    border: 1px solid #e5e7eb;
-    border-top: 3px solid #03582d;
-    border-radius: 10px;
-    overflow: hidden;
-    background: #f9fafb;
-    display: flex;
-    flex-direction: column;
-  }
-  .guamini-card-lg img {
-    width: 100%;
-    height: 148px;
-    object-fit: cover;
-    display: block;
-  }
-  .guamini-card-lg .gc-body {
-    padding: 12px 15px;
-  }
-  .guamini-card-lg h4 {
-    font-size: 12.2px;
-    font-weight: 800;
-    color: #000000;
-    margin-bottom: 4px;
-  }
-  .guamini-card-lg p {
-    font-size: 10.4px;
-    line-height: 1.46;
-    color: #4b5563;
-  }
-
-  .compliance-row {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 14px;
-    padding: 4px 28px 14px 28px;
-    flex: 1;
-  }
-  .comp-box {
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
-    border-top: 3.5px solid #03582d;
-    border-radius: 10px;
-    padding: 16px 18px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .comp-box h3 {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: #000000;
-    margin-bottom: 10px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid #e5e7eb;
-  }
-  .comp-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex: 1;
-    gap: 8px;
-  }
-  .comp-list li {
-    font-size: 10.6px;
-    line-height: 1.48;
-    color: #374151;
+  /* ==========================================================================
+     PÁGINA 1 — TAPA / CARÁTULA INSTITUCIONAL
+     ========================================================================== */
+  .cover-page {
     position: relative;
-    padding-left: 16px;
-  }
-  .comp-list li::before {
-    content: "✓";
-    position: absolute;
-    left: 0;
-    top: 0;
-    color: #03582d;
-    font-weight: 900;
-  }
-  .comp-list li strong {
-    color: #000000;
+    width: 210mm;
+    height: 297mm;
+    background: #03582d;
   }
 
-  .cta-box {
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
-    border-top: 3.5px solid #03582d;
-    color: #4b5563;
-    border-radius: 10px;
-    padding: 16px 18px;
+  .cover-svg-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* ESQUINA SUPERIOR IZQUIERDA BLANCA DE MARCA */
+  .cover-brand-corner {
+    position: absolute;
+    top: 11mm;
+    left: 13mm;
+    width: 90mm;
+    z-index: 5;
+  }
+  .cover-logo {
+    width: 71mm;
+    height: auto;
+    display: block;
+    margin-bottom: 2.2mm;
+  }
+  .cover-tagline {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 12.2pt;
+    font-weight: 700;
+    color: #676b67;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-left: 1mm;
+    margin-bottom: 2mm;
+  }
+  .cover-phone {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14.2pt;
+    font-weight: 600;
+    color: #133522;
+    letter-spacing: 0.015em;
+    line-height: 1.15;
+    margin-left: 1mm;
+    margin-bottom: 1.2mm;
+  }
+  .cover-phone strong {
+    color: #03582d;
+    font-weight: 800;
+  }
+  .cover-web {
+    display: block;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 9.6pt;
+    font-weight: 600;
+    color: #03582d;
+    letter-spacing: 0.18em;
+    margin-left: 1mm;
+    margin-bottom: 2.8mm;
+  }
+
+  /* SELLO TÜV RHEINLAND DISCRETO Y EDITORIAL EN CARÁTULA */
+  .cover-iso-discrete {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4.5px 9px;
+    background: #f4f7f5;
+    border-left: 3.5px solid #03582d;
+    border-radius: 3px;
+    margin-left: 1mm;
+  }
+  .cover-iso-discrete img {
+    height: 27px;
+    width: auto;
+    display: block;
+  }
+  .cover-iso-text {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 7.2pt;
+    line-height: 1.25;
+    color: #1f2937;
+    font-weight: 600;
+  }
+  .cover-iso-text strong {
+    color: #03582d;
+    font-weight: 700;
+    display: block;
+  }
+
+  /* 3 GRANDES MEDALLONES CIRCULARES DE TAPA */
+  .cover-medallion {
+    position: absolute;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #ffffff;
+    z-index: 4;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24);
+  }
+  .cover-medallion img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Medallón 1: Superior Derecho (Operario uniformado en pasillo de oficinas vidriadas) */
+  .med-top-right {
+    width: 82mm;
+    height: 82mm;
+    top: 19mm;
+    right: 19mm;
+    border: 5.5mm solid #1d8366;
+    z-index: 4;
+  }
+  .med-top-right img {
+    object-position: center 32%;
+  }
+
+  /* Medallón 2: Central Izquierdo Gigante (Acondicionamiento de escritorio con canasto oficial Star Union) */
+  .med-center-left {
+    width: 110mm;
+    height: 110mm;
+    top: 83mm;
+    left: 6mm;
+    border: 6.5mm solid #8ab33e;
+    z-index: 6;
+  }
+  .med-center-left img {
+    object-position: center center;
+  }
+
+  /* Medallón 3: Medio Derecho (Limpieza de tabique vidriado con uniforme oficial) */
+  .med-mid-right {
+    width: 82mm;
+    height: 82mm;
+    top: 113mm;
+    right: 8mm;
+    border: 5.5mm solid #1d8366;
+    z-index: 5;
+  }
+  .med-mid-right img {
+    object-position: center 40%;
+  }
+
+  /* TÍTULO DE TAPA EN OPEN SANS LIGHT (300) */
+  .cover-title-block {
+    position: absolute;
+    bottom: 15mm;
+    right: 15mm;
+    left: 14mm;
+    z-index: 7;
+    text-align: right;
+    color: #ffffff;
+  }
+  .cover-title-line1 {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 42pt;
+    font-weight: 300;
+    line-height: 1.02;
+    letter-spacing: 0.01em;
+    color: #ffffff;
+    display: block;
+  }
+  .cover-title-line2 {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 74pt;
+    font-weight: 300;
+    line-height: 0.94;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+    display: block;
+    margin-bottom: 4mm;
+  }
+  .cover-subtitle-gold {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 13.5pt;
+    font-weight: 400;
+    color: #ffcc29;
+    letter-spacing: 0.01em;
+    line-height: 1.32;
+    margin-bottom: 2.2mm;
+  }
+  .cover-lead-white {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 8.8pt;
+    font-weight: 300;
+    color: #ffffff;
+    line-height: 1.48;
+    letter-spacing: 0.005em;
+  }
+
+  /* ==========================================================================
+     PÁGINA 2 — REVERSO EDITORIAL ABIERTO IMPRESO
+     ========================================================================== */
+  .back-page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    background: #ffffff;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-  }
-  .cta-box .cta-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .cta-box h3 {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: #000000;
-    margin-bottom: 4px;
-    line-height: 1.25;
-  }
-  .cta-box p {
-    font-size: 10.4px;
-    line-height: 1.46;
-    color: #4b5563;
-  }
-  .cta-contact-item {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    padding: 12px 14px;
-    font-size: 10.6px;
-    line-height: 1.65;
-    color: #374151;
-  }
-  .cta-contact-item strong {
-    color: #000000;
+    justify-content: flex-start;
   }
 
-  /* FOOTER OFICIAL (#133522 - CERO AZUL) */
-  .footer-bar {
-    background: #133522;
-    color: #e5e7eb;
-    padding: 10px 28px;
-    font-size: 9px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 3px solid #03582d;
-    margin-top: auto;
+  /* CABECERA CON CURVA ORGÁNICA Y MEDALLONES DE BASE OPERATIVA GUAMINÍ */
+  .back-header {
+    position: relative;
+    width: 210mm;
+    height: 58mm;
+    flex-shrink: 0;
   }
-  .footer-bar strong {
+  .back-header-svg-wrap {
+    position: absolute;
+    inset: 0 0 3mm 0;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .back-header-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .back-brand-left {
+    position: relative;
+    z-index: 4;
+    padding: 5.5mm 0 0 14mm;
+    width: 82mm;
+  }
+  .back-brand-left .back-logo {
+    width: 56mm;
+    height: auto;
+    display: block;
+    margin-bottom: 2mm;
+  }
+  .back-brand-left .back-phone {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 12.2pt;
+    font-weight: 600;
+    color: #133522;
+    line-height: 1.15;
+    margin-bottom: 1.2mm;
+  }
+  .back-brand-left .back-phone strong {
+    color: #03582d;
+    font-weight: 800;
+  }
+  .back-brand-left .back-web {
+    display: block;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 8.6pt;
+    font-weight: 600;
+    color: #03582d;
+    letter-spacing: 0.18em;
+  }
+
+  /* Medallones circulares de la cabecera de Página 2 */
+  .back-medallion {
+    position: absolute;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.16);
+  }
+  .back-medallion img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .back-med-main {
+    width: 49mm;
+    height: 49mm;
+    top: 3mm;
+    left: 84mm;
+    border: 3.3mm solid #1d8366;
+    z-index: 5;
+  }
+  .back-med-main img {
+    object-position: 88% center;
+  }
+  .back-med-sec {
+    width: 42mm;
+    height: 42mm;
+    top: 2.5mm;
+    right: 12mm;
+    border: 3mm solid #8ab33e;
+    z-index: 4;
+  }
+  .back-med-sec img {
+    object-position: 84% center;
+  }
+  .back-med-third {
+    width: 33mm;
+    height: 33mm;
+    top: 19.5mm;
+    left: 129mm;
+    border: 2.6mm solid #0b6535;
+    z-index: 6;
+  }
+  .back-med-third img {
+    object-position: center 26%;
+  }
+
+  /* CUERPO EDITORIAL ABIERTO SOBRE BLANCO PURO */
+  .editorial-section {
+    padding: 3mm 16mm 7mm 16mm;
+    background: #ffffff;
+  }
+  .editorial-main-title {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 26pt;
+    font-weight: 300;
+    color: #0b6535;
+    text-align: center;
+    letter-spacing: 0.01em;
+    line-height: 1.08;
+    margin-bottom: 4.5mm;
+  }
+  .editorial-p {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 9.15pt;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #1f2937;
+    margin-bottom: 3.2mm;
+    text-align: left;
+  }
+  .editorial-p:last-child {
+    margin-bottom: 0;
+  }
+  .editorial-p strong {
+    color: #03582d;
+    font-weight: 700;
+  }
+  .editorial-p .star-accent,
+  .quality-p .star-accent {
+    color: #133522;
+  }
+
+  /* FRANJA GRIS PIEDRA DE ANCHO COMPLETO: SERVICIO RESPONSABLE Y RESPALDO LABORAL */
+  .responsible-band {
+    background: #f2f4f3;
+    border-top: 1px solid #d1d5db;
+    border-bottom: 1px solid #d1d5db;
+    padding: 5mm 16mm;
+    display: grid;
+    grid-template-columns: 42mm 1fr;
+    gap: 6.5mm;
+    align-items: center;
+  }
+  .resp-medallion-wrap {
+    position: relative;
+    width: 40mm;
+    height: 40mm;
+  }
+  .resp-medallion-crescent {
+    position: absolute;
+    inset: -1.6mm -1.6mm -2.8mm -1.6mm;
+    border-radius: 50%;
+    background: linear-gradient(160deg, #1d8366 0%, #8ab33e 100%);
+    z-index: 1;
+  }
+  .resp-medallion {
+    position: relative;
+    width: 40mm;
+    height: 40mm;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2.6mm solid #1d8366;
+    background: #ffffff;
+    z-index: 2;
+  }
+  .resp-medallion img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 56%;
+    display: block;
+  }
+  .resp-copy {
+    text-align: left;
+  }
+  .resp-title {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 11.4pt;
+    font-weight: 800;
+    color: #03582d;
+    letter-spacing: 0.015em;
+    margin-bottom: 1.5mm;
+    text-transform: uppercase;
+  }
+  .resp-text {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 8.85pt;
+    font-weight: 400;
+    line-height: 1.46;
+    color: #133522;
+  }
+  .resp-text strong {
+    font-weight: 700;
+    color: #03582d;
+  }
+
+  /* SECCIÓN INFERIOR BLANCA: CALIDAD Y GARANTÍA DE SERVICIO + FIRMA / CONTACTO */
+  .quality-section {
+    padding: 5mm 16mm 5mm 16mm;
+    margin: auto 0;
+    background: #ffffff;
+    display: grid;
+    grid-template-columns: 1.24fr 0.96fr;
+    gap: 6mm;
+    align-items: center;
+  }
+  .quality-heading {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 9.2pt;
+    font-weight: 800;
+    color: #03582d;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5mm;
+    text-transform: uppercase;
+  }
+  .quality-p {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 8.7pt;
+    font-weight: 400;
+    line-height: 1.45;
+    color: #1f2937;
+    margin-bottom: 2mm;
+  }
+  .quality-p:last-child {
+    margin-bottom: 0;
+  }
+  .quality-p strong {
+    color: #03582d;
+    font-weight: 700;
+  }
+
+  /* BLOQUE EDITORIAL DE CERTIFICADO + CLEANY */
+  .folder-signature {
+    border-left: 2.5px solid #03582d;
+    padding-left: 4.8mm;
+    display: flex;
+    flex-direction: column;
+    gap: 2.2mm;
+  }
+  .sig-tuv-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .sig-tuv-row img.tuv-qr {
+    height: 30px;
+    width: auto;
+  }
+  .sig-tuv-row img.cleany-mini {
+    height: 46px;
+    width: auto;
+    margin-left: auto;
+  }
+  .sig-tuv-meta {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 7.4pt;
+    line-height: 1.28;
+    color: #676b67;
+  }
+  .sig-tuv-meta strong {
+    color: #03582d;
+    display: block;
+    font-size: 7.8pt;
+    font-weight: 700;
+  }
+  .sig-contact-lines {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 7.9pt;
+    line-height: 1.44;
+    color: #1f2937;
+  }
+  .sig-contact-lines strong {
+    color: #03582d;
+    font-weight: 700;
+  }
+
+  /* PIE DE PÁGINA VERDE INSTITUCIONAL (#03582D) */
+  .back-footer-bar {
+    width: 210mm;
+    height: 9mm;
+    margin-top: auto;
+    background: #03582d;
     color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 8.4pt;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+  .back-footer-bar a {
+    color: #ffffff;
+  }
+
+  .toast-saved {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: #03582d;
+    color: #ffffff;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    display: none;
+    z-index: 10000;
   }
 </style>
 </head>
-<body class="editable-mode">
+<body class="">
 
-<!-- BARRA INTERACTIVA DE EDICIÓN DE TEXTOS (SE OCULTA AUTOMÁTICAMENTE AL IMPRIMIR/GUARDAR PDF) -->
-<div class="editor-toolbar no-print">
+<!-- BARRA DE HERRAMIENTAS INTERACTIVA (OCULTA PARA CLIENTES; SE ACTIVA CON ?edit=1 PARA ARIANA) -->
+<div class="editor-toolbar">
   <div class="toolbar-title">
-    <span class="toolbar-badge">Editor de Textos</span>
-    <span>Hacé clic sobre cualquier título o párrafo para editarlo</span>
+    <span class="toolbar-badge">BROCHURE OFICIAL 2026</span>
+    <span>Limpieza de oficinas corporativas — Clic en textos o fotos para editar</span>
   </div>
   <div class="toolbar-actions">
-    <button class="btn-tool" onclick="undoLastChange()" title="Deshacer el último cambio de texto">↩️ Deshacer</button>
-    <button class="btn-tool" onclick="resetOriginalContent()" title="Volver al texto original de fábrica">🔄 Reiniciar Original</button>
-    <button class="btn-tool" id="btn-preview-toggle" onclick="toggleCleanPreview()">👁️ Vista Previa Limpia</button>
-    <button class="btn-export" onclick="window.print()">🖨️ Guardar como PDF A4</button>
+    <button class="btn-tool" id="btnToggleEdit" onclick="toggleEditMode()">🔒 Bloquear vista</button>
+    <button class="btn-tool" onclick="resetChanges()">↺ Restaurar original</button>
+    <a class="btn-tool" href="../pdf/brochure-oficinas-corporativas.pdf" target="_blank">⬇ PDF Compilado</a>
+    <button class="btn-export" onclick="window.print()">🖨 Imprimir / Guardar PDF A4</button>
   </div>
 </div>
 
-<div id="brochure-canvas">
-<!-- PÁGINA 1: VERTICAL ESPECÍFICA -->
-<div class="page">
-  <div class="top-header">
-    <img src="../../logo-horizontal-1200x300.png" alt="Star Union S.R.L." class="logo-main">
-    <div class="iso-pill">
-      <img src="../../assets/img/tuv-iso-9001-qr.png" alt="TÜV Rheinland ISO 9001:2015" class="tuv-qr">
-      <div class="iso-text">
-        <strong>SISTEMA DE GESTIÓN CERTIFICADO ISO 9001:2015</strong>
-        TÜV Rheinland · Certipedia ID 9000041847 · Reg. 01 100 062529826
-      </div>
-      <img src="../../assets/img/cleany-hd.png" alt="Cleany Star Union" class="cleany-top">
-    </div>
-  </div>
+<input type="file" id="imageInputPicker" accept="image/*" style="display:none">
+<div class="toast-saved" id="toastSaved">✓ Cambio guardado automáticamente</div>
 
-  <div class="hero-band">
-    <div class="hero-badge">Facility Services Corporativo · Imagen y Continuidad</div>
-    <h1>Limpieza de Oficinas Corporativas, Bancos y Sedes Centrales</h1>
-    <p class="subtitle">Mantenimiento silencioso y detallista para directorios, pisos corporativos open-space, salas de servidores, entidades financieras y edificios administrativos con control biométrico de presentismo en tiempo real.</p>
-  </div>
+<!-- ==========================================================================
+     PÁGINA 1 — TAPA / CARÁTULA INSTITUCIONAL
+     ========================================================================== -->
+<section class="page cover-page" id="page1">
 
-  <div class="kpi-strip">
-    <div class="kpi-item">
-      <div class="kpi-val">Base 3.000 m²</div>
-      <div class="kpi-lbl">Calle Guaminí, CABA</div>
-    </div>
-    <div class="kpi-item">
-      <div class="kpi-val">Alerta 15 Min</div>
-      <div class="kpi-lbl">Reloj Biométrico en Sitio</div>
-    </div>
-    <div class="kpi-item">
-      <div class="kpi-val">&lt; 2 Horas</div>
-      <div class="kpi-lbl">Relevo Organizado</div>
-    </div>
-    <div class="kpi-item">
-      <div class="kpi-val">100% Propio</div>
-      <div class="kpi-lbl">Nómina Directa y Maquinaria</div>
-    </div>
-  </div>
+  <!-- FONDO VECTORIAL DE CURVAS ORGÁNICAS INSTITUCIONALES (VERDE BOSQUE, ESMERALDA Y VERDE LIMA #8ab33e) -->
+  <svg class="cover-svg-bg" viewBox="0 0 794 1123" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="794" height="1123" fill="#0b6535"/>
+    <path d="M440,0 L794,0 L794,540 C660,510 530,420 460,260 C410,150 420,55 440,0 Z" fill="#084d27"/>
+    <path d="M585,0 L794,0 L794,820 C675,790 545,700 470,545 C395,390 465,160 585,0 Z" fill="#1d8366"/>
+    <path d="M745,0 L794,0 L794,75 C590,340 330,680 0,1045 L0,965 C305,625 555,300 745,0 Z" fill="#8ab33e"/>
+    <path d="M0,335 C120,390 245,380 355,315 L385,375 C255,445 120,455 0,395 Z" fill="#8ab33e"/>
+    <path d="M0,0 L610,0 C575,165 455,310 265,348 C135,372 45,348 0,315 Z" fill="#ffffff"/>
+  </svg>
 
-  <div class="photo-trio">
-    <div class="photo-card">
-      <img src="../img/oficinas-corporativas-1.jpg" alt="Limpieza técnica de tabiques vidriados y salas de directorio">
-      <div class="photo-caption">Limpieza técnica de tabiques vidriados y salas de directorio</div>
+  <!-- ESQUINA SUPERIOR IZQUIERDA BLANCA -->
+  <div class="cover-brand-corner">
+    <a href="https://www.starunion.com.ar/?utm_source=brochure_pdf&utm_medium=pdf&utm_campaign=oficinas_corporativas&utm_content=logo_tapa" target="_blank">
+      <img src="../../assets/img/logo-star-union.png" alt="Star Union S.R.L." class="cover-logo img-editable">
+    </a>
+    <div class="cover-tagline" contenteditable="true">SABEMOS DE LIMPIEZA</div>
+    <div class="cover-phone" contenteditable="true">
+      <a href="tel:08103338646">0810 . 333 . <strong>UNION</strong> (8646)</a>
     </div>
-    <div class="photo-card">
-      <img src="../img/oficinas-corporativas-2.jpg" alt="Acondicionamiento de puestos de trabajo e insumos de primera línea">
-      <div class="photo-caption">Acondicionamiento de puestos de trabajo e insumos de primera línea</div>
-    </div>
-    <div class="photo-card">
-      <img src="../img/oficinas-corporativas-3.jpg" alt="Personal uniformado en tela ARCIEL indanthren de impecable presencia">
-      <div class="photo-caption">Personal uniformado en tela ARCIEL indanthren de impecable presencia</div>
-    </div>
-  </div>
+    <a href="https://www.starunion.com.ar/?utm_source=brochure_pdf&utm_medium=pdf&utm_campaign=oficinas_corporativas&utm_content=web_tapa" target="_blank" class="cover-web" contenteditable="true">www.starunion.com.ar</a>
 
-  <div class="section-box">
-    <div class="section-eyebrow">Ingeniería de Procesos · Calidad Auditada ISO 9001:2015</div>
-    <div class="section-title">Estándar Ejecutivo para Espacios de Trabajo Modernos</div>
-    <div class="bullets-grid">
-      <div class="bullet-card"><h3>Rutinas Diurnas (Guardia Pasiva) y Nocturnas / Contraturno</h3><p>Limpieza profunda fuera del horario laboral y mantenimiento continuo de sanitarios, cafeterías, salas de reuniones y recepciones durante el día.</p></div>
-<div class="bullet-card"><h3>Cuidado de Mobiliario, Pantallas y Puestos de Trabajo</h3><p>Desempolvado con paños de microfibra antiestática y productos neutros que protegen equipamiento informático, escritorios y sillería ergonómica.</p></div>
-<div class="bullet-card"><h3>Sanitización Diferenciada por Áreas y Circuitos</h3><p>Separación estricta de elementos entre sanitarios, puestos operativos de oficina y áreas de comedores/office.</p></div>
-<div class="bullet-card"><h3>Lavado Profesional de Alfombras y Tratamiento de Pisos</h3><p>Equipos propios de inyección-extracción en acero inoxidable para moquettes y tapizados, más lustrado rotativo de porcelanatos, madera y mármol.</p></div>
-<div class="bullet-card"><h3>Limpieza de Vidrios Interiores y Fachadas Curtain Wall</h3><p>Mantenimiento permanente de blindex divisorios, barandas vidriadas y frentes exteriores en altura mediante cuadrillas propias.</p></div>
-<div class="bullet-card"><h3>Control Biométrico con Alerta Automática a los 15 Minutos</h3><p>Garantía de dotación con alerta a los 15 minutos y relevo organizado ante ausencias desde nuestra Base en Guaminí 5667.</p></div>
-
-    </div>
-  </div>
-
-  <div class="clients-strip">
-    <strong>Referencias y Trayectoria Comprobable:</strong> Bain & Company · Under Armour · Häfele · Makita · Maped · Entidades Bancarias · Sedes Corporativas en CABA y GBA
-  </div>
-
-  <div class="footer-bar">
-    <div><strong>Star Union S.R.L.</strong> · Base Operativa Propia: <strong>Guaminí 5052 / 5657 (C1439HAW), CABA</strong></div>
-    <div><strong>0810-333-UNION (8646)</strong> · comercial@starunion.com.ar · www.starunion.com.ar</div>
-  </div>
-</div>
-
-<!-- PÁGINA 2: INFRAESTRUCTURA PROPIA EN GUAMINÍ 5657 (DESAPELMAZADA Y LEGIBLE) -->
-<div class="page">
-  <div class="top-header">
-    <img src="../../logo-horizontal-1200x300.png" alt="Star Union S.R.L." class="logo-main">
-    <div class="iso-pill">
-      <img src="../../assets/img/cleany-hd.png" alt="Cleany Star Union" class="cleany-top">
-      <div class="iso-text">
-        <strong>RESPALDO FÍSICO, LOGÍSTICO Y LEGAL EN CABA</strong>
-        Base Operativa Propia en Calle Guaminí (3.000 m²) · Dirección: Juan A. Repetto y Mauro Repetto
+    <div class="cover-iso-discrete">
+      <a href="https://www.starunion.com.ar/iso/" target="_blank" title="Validar Certificación ISO 9001:2015 en TÜV Rheinland">
+        <img src="../../assets/img/tuv-iso-9001-qr.png" alt="TÜV Rheinland ISO 9001:2015">
+      </a>
+      <div class="cover-iso-text" contenteditable="true">
+        <a href="https://www.starunion.com.ar/iso/" target="_blank">
+          <strong>Certificación ISO 9001:2015</strong>
+          TÜV Rheinland · Star Union desde 2001 · Ver certificación vigente
+        </a>
       </div>
     </div>
   </div>
 
-  <div class="section-box" style="padding-top: 14px; flex: 0 0 auto;">
-    <div class="section-eyebrow">Transparencia Operativa · Infraestructura 100% Verificable</div>
-    <div class="section-title">Por Dentro de Nuestra Base Operativa de 3.000 m² en Calle Guaminí (CABA)</div>
+  <!-- 3 MEDALLONES CIRCULARES DE TAPA (100% VERIFICADOS Y ENCUADRADOS) -->
+  <a href="https://www.starunion.com.ar/?utm_source=brochure_pdf&utm_medium=pdf&utm_campaign=oficinas_corporativas&utm_content=foto_tapa_pasillo" target="_blank" class="cover-medallion med-top-right" title="Star Union en www.starunion.com.ar">
+    <img src="../img/oficinas-corporativas-1.jpg" alt="Operario uniformado de Star Union en pasillo de oficinas vidriadas con canasto oficial" class="img-editable">
+  </a>
 
-    <div class="guamini-grid-2x2">
-      <div class="guamini-card-lg">
-        <img src="../../assets/img/base-guamini-fachada.jpg" alt="Base Operativa Calle Guaminí CABA">
-        <div class="gc-body">
-          <h4>1. Edificio Propio de 3.000 m² y Flota en Calle Guaminí</h4>
-          <p>Sede central propia de 3 plantas en CABA con depósito mayorista de insumos profesionales y flota de utilitarios equipados.</p>
+  <a href="https://www.starunion.com.ar/?utm_source=brochure_pdf&utm_medium=pdf&utm_campaign=oficinas_corporativas&utm_content=foto_tapa_escritorio" target="_blank" class="cover-medallion med-center-left" title="Star Union en www.starunion.com.ar">
+    <img src="../img/oficinas-corporativas-2.jpg" alt="Acondicionamiento de escritorio de vidrio y canasto oficial Star Union" class="img-editable">
+  </a>
+
+  <a href="https://www.starunion.com.ar/?utm_source=brochure_pdf&utm_medium=pdf&utm_campaign=oficinas_corporativas&utm_content=foto_tapa_tabique" target="_blank" class="cover-medallion med-mid-right" title="Star Union en www.starunion.com.ar">
+    <img src="../img/oficinas-corporativas-3.jpg" alt="Limpieza de tabique vidriado en oficinas con uniforme y gorra oficial Star Union" class="img-editable">
+  </a>
+
+  <!-- TÍTULO PRINCIPAL EN OPEN SANS LIGHT (300) -->
+  <div class="cover-title-block">
+    <span class="cover-title-line1" contenteditable="true">Limpieza de</span>
+    <span class="cover-title-line2" contenteditable="true">Oficinas</span>
+    <div class="cover-subtitle-gold" contenteditable="true">
+      Servicio a medida para oficinas corporativas y edificios administrativos
+    </div>
+    <div class="cover-lead-white" contenteditable="true">
+      Personal 100% registrado y capacitado. Base operativa con 3.000 m² para dar soporte al servicio que ofrecemos.<br>
+      Centro de Capacitación, Depósito de Materiales y Maquinarias, Taller mecánico propio · CABA, GBA, La Plata y Zárate.
+    </div>
+  </div>
+
+</section>
+
+<!-- ==========================================================================
+     PÁGINA 2 — REVERSO EDITORIAL ABIERTO
+     ========================================================================== -->
+<section class="page back-page" id="page2">
+
+  <!-- CABECERA CON CURVA ORGÁNICA Y MEDALLONES DE BASE OPERATIVA GUAMINÍ -->
+  <div class="back-header">
+    <div class="back-header-svg-wrap">
+      <svg class="back-header-svg" viewBox="0 0 794 235" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,155 C180,190 340,165 495,88 C610,30 700,0 794,0 L794,175 C635,222 450,226 265,202 C140,186 55,184 0,192 Z" fill="#8ab33e"/>
+        <path d="M0,168 C185,198 355,175 525,88 C635,30 715,0 794,0 L794,155 C625,202 435,214 245,192 C125,178 50,178 0,185 Z" fill="#1d8366"/>
+        <path d="M0,182 C195,208 375,182 555,88 C655,35 730,0 794,0 L794,132 C620,186 430,204 235,186 C115,174 45,180 0,194 Z" fill="#0b6535"/>
+      </svg>
+    </div>
+
+    <div class="back-brand-left">
+      <a href="https://www.starunion.com.ar/?utm_source=brochure_pdf&utm_medium=pdf&utm_campaign=oficinas_corporativas&utm_content=logo_dorso" target="_blank">
+        <img src="../../assets/img/logo-star-union.png" alt="Star Union S.R.L." class="back-logo img-editable">
+      </a>
+      <div class="back-phone" contenteditable="true">
+        <a href="tel:08103338646">0810 . 333 . <strong>UNION</strong> (8646)</a>
+      </div>
+      <a href="https://www.starunion.com.ar/?utm_source=brochure_pdf&utm_medium=pdf&utm_campaign=oficinas_corporativas&utm_content=web_dorso" target="_blank" class="back-web" contenteditable="true">www.starunion.com.ar</a>
+    </div>
+
+    <!-- Medallones de infraestructura en calle Guaminí -->
+    <a href="https://www.starunion.com.ar/?utm_source=brochure_pdf&utm_medium=pdf&utm_campaign=oficinas_corporativas&utm_content=medallon_guamini_fachada" target="_blank" class="back-medallion back-med-main" title="Base operativa propia de 3.000 m² en Guaminí 5667">
+      <img src="../img/p2-guamini-fachada-flota-hd.jpg" alt="Base operativa propia en calle Guaminí y flota Star Union" class="img-editable">
+    </a>
+    <a href="https://www.starunion.com.ar/?utm_source=brochure_pdf&utm_medium=pdf&utm_campaign=oficinas_corporativas&utm_content=medallon_guamini_maquinas" target="_blank" class="back-medallion back-med-sec" title="Parque propio de maquinaria en Guaminí">
+      <img src="../img/p2-guamini-parque-maquinas-hd.jpg" alt="Parque de lustradoras y maquinaria industrial en Guaminí" class="img-editable">
+    </a>
+    <a href="https://www.starunion.com.ar/?utm_source=brochure_pdf&utm_medium=pdf&utm_campaign=oficinas_corporativas&utm_content=medallon_guamini_uniforme" target="_blank" class="back-medallion back-med-third" title="Uniforme oficial Star Union">
+      <img src="../../assets/img/perfit-curadas/perfit-uniforme-oficial.jpg" alt="Uniforme oficial Star Union" class="img-editable">
+    </a>
+  </div>
+
+  <!-- CUERPO EDITORIAL ABIERTO SOBRE BLANCO PURO -->
+  <div class="editorial-section">
+    <h1 class="editorial-main-title" contenteditable="true">Limpieza de oficinas corporativas</h1>
+
+    <p class="editorial-p" contenteditable="true">
+      <strong>STAR<span class="star-accent">★</span>UNION</strong> respalda tu operación desde el año 2001 con <a href="https://www.starunion.com.ar/?utm_source=brochure_pdf&utm_medium=pdf&utm_campaign=oficinas_corporativas&utm_content=texto_base_guamini" target="_blank"><strong>base operativa propia de 3.000 m² en Guaminí 5667 (CABA)</strong></a>, acompañando a oficinas corporativas, edificios administrativos y sedes empresariales en CABA, GBA, La Plata y Zárate.
+    </p>
+
+    <p class="editorial-p" contenteditable="true">
+      Un entorno limpio, ordenado y saludable acompaña el bienestar diario y la imagen de cada espacio de trabajo. Bajo nuestro Sistema de Gestión de la Calidad certificado <a href="https://www.starunion.com.ar/iso/" target="_blank"><strong>ISO 9001:2015 por TÜV Rheinland</strong></a> (con alcance en organizaciones proveedoras de servicios), diseñamos cada plan de limpieza a medida de tus horarios y dinámica operativa.
+    </p>
+
+    <p class="editorial-p" contenteditable="true">
+      Cubrimos puestos de trabajo, salas de reuniones, recepciones, comedores, sanitarios, pisos, alfombras y tapizados con equipamiento propio: <strong>rotativas, aspiradoras agua-polvo, lava alfombras y tapizados profesional y extensibles de aluminio de hasta 6 metros</strong>. Sumamos <strong>cuadrilla propia de limpieza de vidrios en altura (&gt; 1,8 m) certificada bajo normas ARAA</strong>.
+    </p>
+
+    <p class="editorial-p" contenteditable="true">
+      Sostenemos la continuidad de cada jornada con <strong>dispositivo biométrico de control de presentismo en sitio (alerta por mail al supervisor a los 15 minutos)</strong> y relevo organizado ante ausencias, flota propia de utilitarios equipados y nuestra <strong>base operativa con 3.000 m² para dar soporte al servicio que ofrecemos: Centro de Capacitación, Depósito de Materiales y Maquinarias, y Taller mecánico propio</strong> (mantenimiento preventivo y correctivo con vehículos de auxilio mecánico).
+    </p>
+  </div>
+
+  <!-- FRANJA GRIS PIEDRA DE ANCHO COMPLETO: SERVICIO RESPONSABLE Y RESPALDO LABORAL -->
+  <div class="responsible-band">
+    <div class="resp-medallion-wrap">
+      <div class="resp-medallion-crescent"></div>
+      <a href="https://www.starunion.com.ar/?utm_source=brochure_pdf&utm_medium=pdf&utm_campaign=oficinas_corporativas&utm_content=medallon_flota_transit" target="_blank" class="resp-medallion" style="display:block;" title="Flota propia y soporte operativo">
+        <img src="../../assets/img/perfit-curadas/perfit-flota-utilitario.jpg" alt="Flota propia de utilitarios Star Union" class="img-editable">
+      </a>
+    </div>
+    <div class="resp-copy">
+      <div class="resp-title" contenteditable="true">Servicio responsable y respaldo laboral</div>
+      <p class="resp-text" contenteditable="true">
+        <strong>Personal 100% registrado y capacitado. Todo el equipo trabaja bajo relación de dependencia directa de Star Union S.R.L., con sueldos, aportes, seguros y cargas sociales a cargo exclusivo de nuestra empresa.</strong> Trabajamos con supervisión operativa constante, bajo lineamientos de Higiene y Seguridad Laboral, y entregamos carpeta en el servicio con habilitaciones, fichas técnicas, diluciones recomendadas y hojas de seguridad de todos los productos utilizados.
+      </p>
+    </div>
+  </div>
+
+  <!-- SECCIÓN INFERIOR BLANCA: CALIDAD Y GARANTÍA DE SERVICIO + FIRMA / CONTACTO -->
+  <div class="quality-section">
+    <div>
+      <div class="quality-heading" contenteditable="true">Calidad y garantía de servicio</div>
+      <p class="quality-p" contenteditable="true">
+        En <strong>STAR<span class="star-accent">★</span>UNION</strong> priorizamos la trazabilidad y la mejora continua para que tu equipo trabaje con tranquilidad, orden e higiene en cada jornada.
+      </p>
+      <p class="quality-p" contenteditable="true">
+        Combinamos protocolos auditados bajo norma <strong>ISO 9001:2015</strong>, equipamiento propio, trato directo con la dirección y supervisión operativa constante para responder con agilidad ante cada requerimiento de tu edificio o sede corporativa.
+      </p>
+    </div>
+
+    <div class="folder-signature">
+      <div class="sig-tuv-row">
+        <a href="https://www.starunion.com.ar/iso/" target="_blank" title="Validar Certificación ISO 9001:2015 en TÜV Rheinland">
+          <img src="../../assets/img/tuv-iso-9001-qr.png" alt="TÜV Rheinland ISO 9001:2015" class="tuv-qr">
+        </a>
+        <div class="sig-tuv-meta" contenteditable="true">
+          <strong>TÜV Rheinland · ISO 9001:2015</strong>
+          <a href="https://www.starunion.com.ar/iso/" target="_blank" style="text-decoration:underline; color:#03582d; font-weight:700;">Ver certificación vigente</a><br>
+          <span style="white-space:nowrap;">Organizaciones de servicios</span>
         </div>
+        <img src="../../assets/img/cleany-transparente.png" alt="Cleany Star Union" class="cleany-mini img-editable">
       </div>
-      <div class="guamini-card-lg">
-        <img src="../../assets/img/base-guamini-lab-maquinas.jpg" alt="Parque de Maquinaria Propia Star Union">
-        <div class="gc-body">
-          <h4>2. Parque Propio de Maquinaria Pesada (LAV / LUT)</h4>
-          <p>Fregadoras automáticas hombre a bordo y de empuje, rotativas, aspiradoras inox y equipamiento de limpieza profesional.</p>
-        </div>
-      </div>
-      <div class="guamini-card-lg">
-        <img src="../../assets/img/base-guamini-2.jpg" alt="Taller Electromecánico y Escuela de Capacitación">
-        <div class="gc-body">
-          <h4>3. Taller con Arenado y Pintura + Escuela de 6 Pisos</h4>
-          <p>Mantenimiento propio en el día desde 2010 y auditorio de capacitación con 6 superficies reales de pisos instaladas.</p>
-        </div>
-      </div>
-      <div class="guamini-card-lg">
-        <img src="../../assets/img/uniforme-arciel-1.jpg" alt="Reloj Biométrico y Uniformes ARCIEL">
-        <div class="gc-body">
-          <h4>4. Biometría (Alerta 15 Min) y Uniformes ARCIEL</h4>
-          <p>Reloj dactilar en el cliente con alerta a los 15 minutos, relevo organizado y uniformes ARCIEL por servicio.</p>
-        </div>
+      <div class="sig-contact-lines" contenteditable="true">
+        <a href="https://www.starunion.com.ar/?utm_source=brochure_pdf&utm_medium=pdf&utm_campaign=oficinas_corporativas&utm_content=cta_relevamiento" target="_blank"><strong>Relevamiento técnico en oficinas<br>CABA, GBA, La Plata y Zárate</strong></a><br>
+        Tel.: <a href="tel:08103338646"><strong>0810-333-UNION (8646)</strong></a><br>
+        WhatsApp comercial: <a href="https://wa.me/5491122759369?text=Hola%20Star%20Union%2C%20estoy%20viendo%20el%20brochure%20de%20limpieza%20de%20oficinas%20corporativas%20y%20quiero%20coordinar%20un%20relevamiento%20t%C3%A9cnico." target="_blank" style="color:#03582d; text-decoration:underline;"><strong>+54 9 11 2275-9369</strong></a><br>
+        <a href="mailto:contacto@starunion.com.ar?subject=Solicitud%20de%20relevamiento%20t%C3%A9cnico%20%E2%80%94%20Limpieza%20de%20oficinas"><strong>contacto@starunion.com.ar</strong></a>
       </div>
     </div>
   </div>
 
-  <div class="compliance-row">
-    <div class="comp-box">
-      <h3>Blindaje Legal (Art. 30 LCT) y Seguridad</h3>
-      <ul class="comp-list">
-        <li><strong>100% Nómina Directa:</strong> Personal registrado bajo relación de dependencia directa con sueldos, aportes y cargas sociales a cargo de la empresa.</li>
-        <li><strong>Cobertura ART y Seguros Vigentes:</strong> Protección integral para todo el equipo operativo asignado a cada servicio.</li>
-        <li><strong>Higiene y Seguridad Laboral:</strong> Programas de seguridad SRT, capacitación auditada y entrega de EPP.</li>
-        <li><strong>Habilitaciones y Fichas Técnicas:</strong> Carpeta con habilitaciones, fichas técnicas y hojas de seguridad de todos los productos utilizados.</li>
-      </ul>
-    </div>
+  <!-- PIE DE PÁGINA VERDE INSTITUCIONAL -->
+  <footer class="back-footer-bar" contenteditable="true">
+    <span>Guaminí 5667 (C1439HAW), CABA &nbsp;·&nbsp; Base operativa 3.000 m² &nbsp;·&nbsp; <a href="mailto:contacto@starunion.com.ar?subject=Consulta%20Brochure%20Limpieza%20de%20oficinas">contacto@starunion.com.ar</a> &nbsp;·&nbsp; <a href="https://www.starunion.com.ar/?utm_source=brochure_pdf&utm_medium=pdf&utm_campaign=oficinas_corporativas&utm_content=footer_web" target="_blank">www.starunion.com.ar</a></span>
+  </footer>
 
-    <div class="cta-box">
-      <div class="cta-top">
-        <div>
-          <div style="font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #03582d; margin-bottom: 3px;">
-            Relevamiento Técnico Sin Cargo
-          </div>
-          <h3>Solicite una Visita de Diagnóstico</h3>
-          <p>Relevamos sus instalaciones para dimensionar dotación, frecuencias y maquinaria óptima a medida de su operación.</p>
-        </div>
-        <img src="../../assets/img/cleany-hd.png" alt="Cleany" style="height: 52px; width: auto; object-fit: contain; flex-shrink: 0;">
-      </div>
+</section>
 
-      <div class="cta-contact-item">
-        <div><strong>Base Propia:</strong> Guaminí 5052 / 5657, CABA</div>
-        <div><strong>Atención 0810:</strong> 0810-333-UNION (8646)</div>
-        <div><strong>Rotativas:</strong> 0810-333-UNION (8646)</div>
-        <div><strong>WhatsApp comercial:</strong> +54 9 11 2275-9369</div>
-        <div><strong>Gerencia:</strong> mrepetto@starunion.com.ar</div>
-        <div><strong>Comercial:</strong> comercial@starunion.com.ar</div>
-      </div>
-    </div>
-  </div>
+<script>
+  const STORAGE_KEY = 'star_union_brochure_oficinas_2026_opensans_v1';
+  let activeImgElement = null;
+  const imgInput = document.getElementById('imageInputPicker');
+  const toast = document.getElementById('toastSaved');
+  const isEditParam = new URLSearchParams(window.location.search).get('edit') === '1';
 
-  <div class="footer-bar">
-    <div>© 2001–2026 <strong>Star Union S.R.L.</strong> · Todos los derechos reservados · Base Operativa Calle Guaminí, CABA</div>
-    <div><strong>Edición Técnica 2026</strong> · TÜV Rheinland ISO 9001:2015 (ID 9000041847)</div>
-  </div>
-</div>
-</div>
+  function showToast(msg) {
+    toast.textContent = msg || '✓ Cambio guardado automáticamente';
+    toast.style.display = 'block';
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 2000);
+  }
 
-<script class="no-print">
-  let initialSnapshot = "";
-  window.addEventListener("DOMContentLoaded", () => {
-    const canvas = document.getElementById("brochure-canvas");
-    const editables = canvas.querySelectorAll("h1, h2, h3, h4, p, li, .hero-badge, .kpi-val, .kpi-lbl, .photo-caption, .section-eyebrow, .section-title, .clients-strip, .cta-contact-item div, .iso-text");
-    editables.forEach(el => {
-      el.setAttribute("contenteditable", "true");
-      el.setAttribute("spellcheck", "false");
+  function saveState() {
+    const data = {
+      p1: document.getElementById('page1').innerHTML,
+      p2: document.getElementById('page2').innerHTML
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      showToast('✓ Cambio guardado automáticamente');
+    } catch (e) {
+      console.warn('No se pudo guardar en localStorage:', e);
+    }
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (data.p1) document.getElementById('page1').innerHTML = data.p1;
+      if (data.p2) document.getElementById('page2').innerHTML = data.p2;
+      bindEvents();
+    } catch (e) {
+      console.warn(e);
+    }
+  }
+
+  function resetChanges() {
+    if (confirm('¿Restaurar el diseño original del Brochure oficial 2026?')) {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+  }
+
+  function setEditableState(enabled) {
+    document.body.classList.toggle('editable-mode', enabled);
+    document.querySelectorAll('#page1 [contenteditable], #page2 [contenteditable]').forEach(el => {
+      el.setAttribute('contenteditable', enabled ? 'true' : 'false');
     });
-    initialSnapshot = canvas.innerHTML;
+    const btn = document.getElementById('btnToggleEdit');
+    if (btn) btn.textContent = enabled ? '🔒 Bloquear vista' : '✏️ Activar edición';
+  }
+
+  function toggleEditMode() {
+    const nextState = !document.body.classList.contains('editable-mode');
+    setEditableState(nextState);
+  }
+
+  function bindEvents() {
+    document.querySelectorAll('#page1 [contenteditable], #page2 [contenteditable]').forEach(el => {
+      el.oninput = () => {
+        clearTimeout(window._saveTimer);
+        window._saveTimer = setTimeout(saveState, 500);
+      };
+    });
+
+    document.querySelectorAll('.img-editable').forEach(img => {
+      img.onclick = (e) => {
+        if (!document.body.classList.contains('editable-mode')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        activeImgElement = img;
+        imgInput.click();
+      };
+    });
+  }
+
+  imgInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file || !activeImgElement) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      activeImgElement.src = ev.target.result;
+      saveState();
+    };
+    reader.readAsDataURL(file);
+    imgInput.value = '';
   });
 
-  function undoLastChange() {
-    document.execCommand("undo", false, null);
-  }
-
-  function resetOriginalContent() {
-    if (confirm("¿Querés restaurar todo el texto original de este brochure?")) {
-      document.getElementById("brochure-canvas").innerHTML = initialSnapshot;
-    }
-  }
-
-  function toggleCleanPreview() {
-    const body = document.body;
-    const btn = document.getElementById("btn-preview-toggle");
-    body.classList.toggle("preview-clean");
-    if (body.classList.contains("preview-clean")) {
-      btn.textContent = "✏️ Volver a Modo Edición";
-      btn.style.background = "#03582d";
+  window.addEventListener('DOMContentLoaded', () => {
+    loadState();
+    if (isEditParam) {
+      document.body.classList.add('show-editor-toolbar');
+      setEditableState(true);
     } else {
-      btn.textContent = "👁️ Vista Previa Limpia";
-      btn.style.background = "rgba(255,255,255,0.12)";
+      setEditableState(false);
     }
-  }
+    bindEvents();
+  });
 </script>
-
 </body>
 </html>
