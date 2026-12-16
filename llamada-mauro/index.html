@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tablero de llamada con Mauro · Decisiones blanco sobre negro | Star Union S.R.L.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --su-green: #03582d;
+      --su-green-dark: #024121;
+      --su-green-tint: #eef6f1;
+      --su-yellow: #ffcc29;
+      --su-yellow-tint: #fffbeb;
+      --su-gray: #676b67;
+      --su-bg: #f9fafb;
+      --su-white: #ffffff;
+      --su-border: #e5e7eb;
+      --su-ink: #111827;
+      --su-ink-soft: #374151;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--su-bg);
+      color: var(--su-ink);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    a { color: var(--su-green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--su-white);
+      border-top: 4px solid var(--su-green);
+      border-bottom: 1px solid var(--su-border);
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topbar-row-1 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--su-green-dark);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--su-gray);
+      font-weight: 600;
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .save-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--su-green);
+      background: var(--su-green-tint);
+      border: 1px solid #cce3d5;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--su-border);
+      background: var(--su-white);
+      color: var(--su-ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #f3f4f6;
+      border-color: #d1d5db;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--su-green);
+      border-color: var(--su-green);
+      color: var(--su-white);
+    }
+
+    .btn-primary:hover {
+      background: var(--su-green-dark);
+      border-color: var(--su-green-dark);
+    }
+
+    .btn-dark {
+      background: var(--su-ink);
+      border-color: var(--su-ink);
+      color: var(--su-white);
+    }
+
+    .btn-dark:hover {
+      background: #1f2937;
+    }
+
+    .btn-mode-active {
+      background: var(--su-ink);
+      border-color: var(--su-ink);
+      color: var(--su-white);
+    }
+
+    .topbar-row-2 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid #f3f4f6;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-bar-box {
+      width: 170px;
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--su-green);
+      transition: width 0.2s ease;
+    }
+
+    .progress-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stat-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--su-border);
+      background: var(--su-bg);
+      color: var(--su-ink-soft);
+    }
+
+    .stat-pill.si { background: var(--su-green-tint); border-color: #b7dec6; color: var(--su-green-dark); }
+    .stat-pill.no { background: #111827; border-color: #111827; color: #ffffff; }
+    .stat-pill.chg { background: var(--su-yellow-tint); border-color: var(--su-yellow); color: var(--su-ink); }
+
+    .nav-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--su-border);
+      background: var(--su-white);
+      color: var(--su-ink-soft);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--su-green);
+      border-color: var(--su-green);
+      color: var(--su-white);
+    }
+
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .jump-link {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--su-bg);
+      border: 1px solid var(--su-border);
+      color: var(--su-green-dark);
+    }
+
+    .jump-link:hover {
+      background: var(--su-green-tint);
+      border-color: var(--su-green);
+      text-decoration: none;
+    }
+
+    /* Main Workspace Layout (Split-Screen Ready) */
+    .workspace {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 20px 20px 64px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .workspace.with-preview {
+      grid-template-columns: minmax(0, 1.15fr) minmax(380px, 0.85fr);
+    }
+
+    @media (max-width: 1099px) {
+      .workspace.with-preview {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .main-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Preview Split Drawer */
+    .preview-drawer {
+      display: none;
+      position: sticky;
+      top: 136px;
+      background: var(--su-white);
+      border: 1px solid var(--su-border);
+      border-top: 4px solid var(--su-green);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+      height: calc(100vh - 156px);
+      flex-direction: column;
+    }
+
+    .workspace.with-preview .preview-drawer {
+      display: flex;
+    }
+
+    @media (max-width: 1099px) {
+      .preview-drawer {
+        position: fixed;
+        inset: 12px;
+        top: 12px;
+        height: calc(100vh - 24px);
+        z-index: 60;
+      }
+    }
+
+    .preview-head {
+      padding: 10px 14px;
+      background: var(--su-bg);
+      border-bottom: 1px solid var(--su-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .preview-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--su-green-dark);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .preview-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .preview-frame {
+      width: 100%;
+      flex: 1;
+      border: 0;
+      background: #ffffff;
+    }
+
+    /* Private Note Visibility (hidden in Share Screen mode) */
+    body.share-mode .private-note {
+      display: none !important;
+    }
+
+    .private-banner {
+      background: var(--su-white);
+      border: 1px solid var(--su-border);
+      border-left: 5px solid var(--su-yellow);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+
+    .private-banner summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--su-green-dark);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .private-banner-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--su-border);
+      font-size: 14px;
+      color: var(--su-ink-soft);
+    }
+
+    .private-banner-body ul {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Section Card */
+    .block-card {
+      background: var(--su-white);
+      border: 1px solid var(--su-border);
+      border-radius: 14px;
+      padding: 22px;
+      scroll-margin-top: 148px;
+    }
+
+    .block-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--su-green-tint);
+      margin-bottom: 16px;
+    }
+
+    .block-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--su-green);
+      margin-bottom: 2px;
+    }
+
+    .block-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--su-green-dark);
+      margin: 0;
+    }
+
+    .block-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--su-gray);
+    }
+
+    .resource-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 14px;
+      background: var(--su-bg);
+      border: 1px solid var(--su-border);
+      border-radius: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    .resource-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--su-gray);
+      margin-right: 4px;
+    }
+
+    .res-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--su-white);
+      border: 1px solid var(--su-border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--su-ink);
+    }
+
+    .res-btn {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid #cce3d5;
+      background: var(--su-green-tint);
+      color: var(--su-green-dark);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .res-btn:hover {
+      background: var(--su-green);
+      color: var(--su-white);
+      text-decoration: none;
+    }
+
+    /* Subgroups (used in FAQs) */
+    .subgroup-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 18px 0 10px;
+      padding: 8px 12px;
+      background: var(--su-green-tint);
+      border-radius: 8px;
+    }
+
+    .subgroup-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--su-green-dark);
+    }
+
+    /* Item Row */
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item-row {
+      border: 1px solid var(--su-border);
+      border-left: 4px solid #d1d5db;
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: var(--su-white);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .item-row.state-si {
+      border-left-color: var(--su-green);
+      background: #fcfefd;
+    }
+
+    .item-row.state-no {
+      border-left-color: var(--su-ink);
+      background: #fafafa;
+    }
+
+    .item-row.state-chg {
+      border-left-color: var(--su-yellow);
+      background: #fffdf5;
+    }
+
+    .item-row.hidden-by-filter {
+      display: none;
+    }
+
+    .item-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .item-head-left {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .item-id {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--su-bg);
+      border: 1px solid var(--su-border);
+      color: var(--su-green-dark);
+      flex-shrink: 0;
+    }
+
+    .item-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--su-ink);
+      margin: 0;
+    }
+
+    .item-context {
+      font-size: 13px;
+      color: var(--su-ink-soft);
+      margin: 4px 0 10px;
+    }
+
+    .item-private-alert {
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--su-yellow-tint);
+      border: 1px solid var(--su-yellow);
+      color: var(--su-ink);
+      padding: 7px 10px;
+      border-radius: 7px;
+      margin: 8px 0 10px;
+    }
+
+    .item-links-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Literal Alternatives Box */
+    .literal-details {
+      margin: 8px 0 10px;
+      border: 1px solid var(--su-border);
+      border-radius: 8px;
+      background: var(--su-bg);
+      padding: 8px 12px;
+    }
+
+    .literal-details summary {
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--su-green-dark);
+    }
+
+    .literal-grid {
+      margin-top: 10px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .literal-card {
+      background: var(--su-white);
+      border: 1px solid var(--su-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .literal-card strong {
+      color: var(--su-green-dark);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .literal-card pre {
+      margin: 6px 0 0;
+      font-family: inherit;
+      white-space: pre-wrap;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--su-ink-soft);
+      background: var(--su-bg);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--su-border);
+    }
+
+    /* Decision Pills */
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .opt-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      background: var(--su-white);
+      color: var(--su-ink);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--su-green);
+      background: var(--su-green-tint);
+    }
+
+    .opt-btn.selected-si {
+      background: var(--su-green);
+      border-color: var(--su-green);
+      color: var(--su-white);
+    }
+
+    .opt-btn.selected-no {
+      background: var(--su-ink);
+      border-color: var(--su-ink);
+      color: var(--su-white);
+    }
+
+    .opt-btn.selected-chg {
+      background: var(--su-yellow-tint);
+      border-color: #eab308;
+      color: var(--su-ink);
+      box-shadow: inset 0 -2px 0 var(--su-yellow);
+    }
+
+    /* Quick Chips for Block 5 */
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .chip-insert {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #cce3d5;
+      background: var(--su-green-tint);
+      color: var(--su-green-dark);
+      cursor: pointer;
+    }
+
+    .chip-insert:hover {
+      background: var(--su-green);
+      color: var(--su-white);
+    }
+
+    .note-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--su-border);
+      background: var(--su-bg);
+      color: var(--su-ink);
+      resize: vertical;
+    }
+
+    .note-input:focus {
+      outline: none;
+      border-color: var(--su-green);
+      background: var(--su-white);
+      box-shadow: 0 0 0 2px rgba(3, 88, 45, 0.12);
+    }
+
+    /* Acta Table */
+    .acta-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .acta-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--su-border);
+      border-radius: 10px;
+    }
+
+    table.acta-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--su-white);
+    }
+
+    table.acta-table th {
+      background: var(--su-green-dark);
+      color: var(--su-white);
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    table.acta-table td {
+      padding: 9px 12px;
+      border-top: 1px solid var(--su-border);
+      vertical-align: top;
+    }
+
+    table.acta-table tr:nth-child(even) td {
+      background: var(--su-bg);
+    }
+
+    .badge-res {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .badge-res.si { background: var(--su-green-tint); color: var(--su-green-dark); border: 1px solid #b7dec6; }
+    .badge-res.no { background: #111827; color: #ffffff; }
+    .badge-res.chg { background: var(--su-yellow-tint); color: #111827; border: 1px solid var(--su-yellow); }
+    .badge-res.pend { background: #f3f4f6; color: var(--su-gray); border: 1px solid var(--su-border); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      background: var(--su-ink);
+      color: var(--su-white);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Clean Print / PDF */
+    @media print {
+      body { background: #ffffff !important; font-size: 11pt; }
+      .topbar, .jump-bar, .nav-filters, .preview-drawer, .private-banner, .private-note, .resource-strip, .item-links-inline, .options-row, .chips-row, .acta-controls, .no-print, .toast {
+        display: none !important;
+      }
+      .workspace {
+        display: block !important;
+        padding: 0 !important;
+      }
+      .block-card {
+        border: none !important;
+        padding: 0 0 14px !important;
+        break-inside: auto;
+      }
+      #bloque-1, #bloque-2, #bloque-3, #bloque-4, #bloque-5, #bloque-6 {
+        display: none !important;
+      }
+      #acta-final {
+        display: block !important;
+      }
+      table.acta-table th {
+        background: #024121 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .badge-res {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row-1">
+        <div class="brand-block">
+          <img class="brand-logo" src="https://wajntraub.ar/staruniontest/assets/img/logo-star-union.png" alt="Star Union S.R.L.">
+          <div>
+            <h1 class="brand-title">Tablero de llamada con Mauro · Decisiones blanco sobre negro</h1>
+            <div class="brand-sub" id="todayLabel">Star Union S.R.L. · Minuta interactiva con visor en vivo</div>
+          </div>
+        </div>
+        <div class="topbar-controls">
+          <span class="save-badge" id="saveStatus">Listo · Guardado automático</span>
+          <button type="button" class="btn" id="shareModeBtn" onclick="toggleShareMode()">👁 Modo Compartir pantalla</button>
+          <button type="button" class="btn btn-primary" onclick="copyActaMarkdown()">📋 Copiar acta (blanco sobre negro)</button>
+          <button type="button" class="btn" onclick="downloadActaMd()">📥 Descargar .md</button>
+          <button type="button" class="btn" onclick="downloadActaJson()">📥 Descargar .json</button>
+          <button type="button" class="btn" onclick="window.print()">🖨️ PDF limpio</button>
+          <button type="button" class="btn" onclick="resetAll()">↺ Reiniciar</button>
+        </div>
+      </div>
+
+      <div class="topbar-row-2">
+        <div class="progress-wrap">
+          <div class="progress-bar-box"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-stats">
+            <span class="stat-pill" id="statTotal">0 / 49 resueltos</span>
+            <span class="stat-pill si" id="statSi">SÍ: 0</span>
+            <span class="stat-pill no" id="statNo">NO: 0</span>
+            <span class="stat-pill chg" id="statChg">Cambios / Opción: 0</span>
+            <span class="stat-pill" id="statPend">Pendientes: 49</span>
+          </div>
+        </div>
+
+        <div class="nav-filters">
+          <button type="button" class="filter-btn active" data-filter="all" onclick="setFilter('all')">Todos</button>
+          <button type="button" class="filter-btn" data-filter="pending" onclick="setFilter('pending')">Solo pendientes</button>
+          <button type="button" class="filter-btn" data-filter="si" onclick="setFilter('si')">Solo SÍ</button>
+          <button type="button" class="filter-btn" data-filter="nochg" onclick="setFilter('nochg')">Solo NO / Cambios</button>
+        </div>
+
+        <nav class="jump-bar" aria-label="Bloques">
+          <a class="jump-link" href="#bloque-1">1. Sitio</a>
+          <a class="jump-link" href="#bloque-2">2. Brochures</a>
+          <a class="jump-link" href="#bloque-3">3. Palabras y datos</a>
+          <a class="jump-link" href="#bloque-4">4. FAQs</a>
+          <a class="jump-link" href="#bloque-5">5. Redes</a>
+          <a class="jump-link" href="#bloque-6">6. Cierre comercial</a>
+          <a class="jump-link" href="#acta-final">Acta final</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace">
+    <div class="main-col" id="mainCol">
+
+      <!-- Recordatorio privado de Ariana -->
+      <details class="private-banner private-note" open>
+        <summary>
+          <span>🔒 Recordatorio privado para Ariana: ya cerrado con Mauro (evitar preguntar de nuevo)</span>
+          <span style="font-size:12px;color:#676b67;">Clic para contraer</span>
+        </summary>
+        <div class="private-banner-body">
+          <ul>
+            <li><strong>Orden comercial 1° a 6°:</strong> 1° Plantas industriales y logística, 2° Oficinas corporativas y bancos, 3° Colegios, universidades y clubes, 4° Consorcios grandes y torres, 5° Clínicas y laboratorios, 6° Altura industrial / Final de obra corporativo. Hoteles: grandes hoteles o cadenas.</li>
+            <li><strong>Escala y reglas de corte:</strong> cotización por dotación, días y jornada (sin m²). Piso L–V × 4 hs corridas (20 hs semanales). Fuera de alcance: 1 a 3 días/semana, horarios partidos, viviendas particulares, eventos/stands, tanques de agua potable.</li>
+            <li><strong>Bases entregadas:</strong> listado de 110 clientes actuales y 33 competidoras procesados en las planillas compartidas.</li>
+            <li><strong>Datos fijos institucionales:</strong> dirección <code>Guaminí 5667 (C1439HAW), CABA</code>, mail <code>contacto@starunion.com.ar</code>, link ISO <code>www.starunion.com.ar/iso9001</code>, cobertura fija <code>CABA, GBA, La Plata y Zárate</code> + focos del interior (Bahía Blanca, Neuquén/Vaca Muerta, Trelew, Puerto Madryn).</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Contenedor dinámico de los 6 bloques -->
+      <div id="blocksContainer"></div>
+
+      <!-- Bloque Final: Acta viva -->
+      <section class="block-card" id="acta-final">
+        <div class="block-head">
+          <div>
+            <div class="block-eyebrow">Resumen ejecutivo en vivo</div>
+            <h2 class="block-title">Acta blanco sobre negro · Acuerdos de la llamada con Mauro</h2>
+            <p class="block-desc">Se actualiza al instante con cada botón que tocás. Copiá el acta en Markdown o exportá PDF limpio al terminar.</p>
+          </div>
+        </div>
+        <div class="acta-controls no-print">
+          <button type="button" class="btn btn-primary" onclick="copyActaMarkdown()">📋 Copiar acta (blanco sobre negro)</button>
+          <button type="button" class="btn" onclick="downloadActaMd()">📥 Descargar .md</button>
+          <button type="button" class="btn" onclick="downloadActaJson()">📥 Descargar .json</button>
+          <button type="button" class="btn" onclick="window.print()">🖨️ Exportar PDF limpio</button>
+        </div>
+        <div class="acta-table-wrap">
+          <table class="acta-table">
+            <thead>
+              <tr>
+                <th style="width:155px;">Bloque</th>
+                <th style="width:78px;">ID</th>
+                <th>Tema</th>
+                <th style="width:230px;">Decisión</th>
+                <th style="width:260px;">Nota de Mauro</th>
+              </tr>
+            </thead>
+            <tbody id="actaTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Visor lateral integrado -->
+    <aside class="preview-drawer" id="previewDrawer" aria-label="Visor en vivo">
+      <div class="preview-head">
+        <div class="preview-title" id="previewTitle">Visor en vivo</div>
+        <div class="preview-actions">
+          <a class="btn" id="previewExtLink" href="#" target="_blank" rel="noopener">↗ Abrir pestaña</a>
+          <button type="button" class="btn btn-dark" onclick="closePreview()">✕ Cerrar</button>
+        </div>
+      </div>
+      <iframe class="preview-frame" id="previewFrame" title="Vista previa del material Star Union"></iframe>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "starunion_llamada_mauro_2026_v1";
+
+    const BASE_URL = "https://wajntraub.ar/staruniontest/";
+
+    const BLOCKS = [
+      {
+        id: "bloque-1",
+        num: "Bloque 1",
+        title: "1. Sitio web nuevo, cotizador y pliegos",
+        desc: "Recorrida del sitio en staging, flujo de cotización, carga de pliegos, alternativas de portada y saludo de WhatsApp.",
+        resources: [
+          { label: "Portada", url: BASE_URL, iframe: true },
+          { label: "Cotizador (/cotizar/)", url: BASE_URL + "cotizar/", iframe: true },
+          { label: "Pliegos (/licitaciones-y-pliegos/)", url: BASE_URL + "licitaciones-y-pliegos/", iframe: true },
+          { label: "La Empresa", url: BASE_URL + "la-empresa/", iframe: true },
+          { label: "ISO 9001", url: BASE_URL + "certificacion-iso/", iframe: true },
+          { label: "Postulaciones RRHH", url: BASE_URL + "postulaciones/", iframe: true },
+          { label: "Multi-sede", url: BASE_URL + "cobertura-y-operaciones-multi-sede/", iframe: true }
+        ],
+        items: [
+          {
+            id: "W-01",
+            title: "Aprobación general de la estructura del nuevo sitio (19 páginas) para publicar en www.starunion.com.ar",
+            context: "Incluye portada, cotizador, pliegos, 8 landings por especialidad (1° a 6°), 5 páginas regionales (cabecera + Bahía Blanca, Neuquén/Vaca Muerta, Trelew y Puerto Madryn + AMBA SEO), La Empresa, Certificación ISO y Postulaciones RRHH.",
+            links: [
+              { label: "Portada", url: BASE_URL, iframe: true },
+              { label: "Multi-sede", url: BASE_URL + "cobertura-y-operaciones-multi-sede/", iframe: true }
+            ],
+            options: [
+              { value: "SÍ", tone: "si" },
+              { value: "NO", tone: "no" },
+              { value: "CON CAMBIOS", tone: "chg" }
+            ],
+            notePlaceholder: "Anotar ajustes de páginas, menú o secciones..."
+          },
+          {
+            id: "W-02",
+            title: "Cotizador guiado paso a paso (/cotizar/)",
+            context: "Una pregunta por pantalla: rubro, operarios, días, jornada desde 4 hs, una o varias zonas y subida de pliego antes de abrir WhatsApp o enviar mail.",
+            links: [
+              { label: "Cotizador (/cotizar/)", url: BASE_URL + "cotizar/", iframe: true }
+            ],
+            options: [
+              { value: "SÍ, paso a paso", tone: "si" },
+              { value: "NO, formulario tradicional", tone: "no" },
+              { value: "CON CAMBIOS", tone: "chg" }
+            ],
+            notePlaceholder: "Ajustes de pasos, campos o mails receptores..."
+          },
+          {
+            id: "W-03",
+            title: "Landing de Carga de Pliegos / Licitaciones (/licitaciones-y-pliegos/)",
+            context: "Acceso directo para áreas de Compras con datos de alta de proveedor y subida de hasta 3 archivos en PDF, Word o Excel.",
+            links: [
+              { label: "Pliegos", url: BASE_URL + "licitaciones-y-pliegos/", iframe: true }
+            ],
+            options: [
+              { value: "SÍ", tone: "si" },
+              { value: "NO", tone: "no" },
+              { value: "CON CAMBIOS", tone: "chg" }
+            ],
+            notePlaceholder: "Validar datos de alta mostrados o formato de recepción..."
+          },
+          {
+            id: "W-04",
+            title: "Escala de jornadas y Servicios especiales (Alternativa E)",
+            context: "Define cómo cotizan horarios y tareas especiales sin pedir metros cuadrados en abonos fijos.",
+            options: [
+              { value: "Opción 1 (Activa: 4/6/8/24 hs + 4 divisiones cerradas)", tone: "si" },
+              { value: "Opción 2 (+ referencia de superficie)", tone: "chg" },
+              { value: "Opción 3 (campo abierto)", tone: "chg" }
+            ],
+            notePlaceholder: "Confirmar las 4 divisiones (altura, final de obra corporativo, corte con tractores, fumigación/MIP)..."
+          },
+          {
+            id: "W-05",
+            title: "Alternativas de portada A, B y C (título principal, segundo botón y línea comercial)",
+            context: "En staging está activa la Opción 1 en los tres puntos. Desplegá abajo para leer las 3 variantes textuales.",
+            links: [
+              { label: "Ver en Portada", url: BASE_URL, iframe: true }
+            ],
+            literalBlock: {
+              summary: "Ver textos literales de Alternativas A, B y C",
+              cards: [
+                {
+                  heading: "A. Título principal de portada",
+                  body: "• Opción 1 (activa): \"Empresa de limpieza profesional para industrias, oficinas e instituciones.\"\n• Opción 2: \"Empresa de limpieza profesional para organizaciones que exigen cumplimiento operativo.\"\n• Opción 3: \"Empresa de limpieza profesional con base propia en CABA y personal 100% en nómina directa.\""
+                },
+                {
+                  heading: "B. Segundo botón de portada (junto a \"Cotizá tu servicio hoy\")",
+                  body: "• Opción 1 (activa): \"Ver dónde limpiamos\" — baja a las plazas operativas y 6 especialidades.\n• Opción 2: \"Operaciones multi-sede y plazas\" — abre landing multi-sede.\n• Opción 3: \"Conocer nuestra base propia (3.000 m²)\" — lleva a Base Guaminí."
+                },
+                {
+                  heading: "C. Línea comercial debajo de los botones",
+                  body: "• Opción 1 (activa): \"Propuestas técnicas y económicas a medida para una o varias sedes bajo Sistema de Gestión certificado ISO 9001:2015.\"\n• Opción 2: \"¿Evaluás cambiar de proveedor actual? Relevamos tu operación con reserva y planificamos la puesta en marcha desde el primer turno.\"\n• Opción 3: \"Presupuestamos tu esquema con personal 100% en nómina directa, control biométrico de presentismo y legajo Art. 30 LCT al día.\""
+                }
+              ]
+            },
+            options: [
+              { value: "Dejar Opción 1 activa en A, B y C", tone: "si" },
+              { value: "Elegir cambios en nota", tone: "chg" }
+            ],
+            notePlaceholder: "Si elige otra variante, anotar letra y número (ej. A2, B1, C3)..."
+          },
+          {
+            id: "W-06",
+            title: "Nuevo saludo automático de WhatsApp Business (Alternativa F)",
+            context: "Reemplaza el mensaje genérico actual para pedir los 4 datos B2B clave y derivar CVs y proveedores.",
+            literalBlock: {
+              summary: "Ver ambos textos literales del saludo automático",
+              cards: [
+                {
+                  heading: "Opción 1 (4 datos + link /cotizar/ + desvío RRHH y Proveedores)",
+                  body: "Gracias por comunicarte con Star Union S.R.L. · Canal Comercial para empresas, industrias, instituciones y consorcios.\nPara armar tu cotización o coordinar visita técnica, indicanos:\n1. Empresa, institución o consorcio y rubro\n2. Localidad (o sedes a cubrir)\n3. Dotación estimada o alcance del servicio\n4. Días y horario requerido\nTambién podés completarlo paso a paso o adjuntar pliego en https://www.starunion.com.ar/cotizar/\n— • Postulaciones laborales (RRHH): https://www.starunion.com.ar/postulaciones/ • Proveedores: compras@starunion.com.ar"
+                },
+                {
+                  heading: "Opción 2 (versión breve)",
+                  body: "Gracias por comunicarte con Dirección Comercial de Star Union S.R.L. (exclusivo empresas, industrias, instituciones y consorcios).\nIndicanos por favor: empresa, localidad, dotación estimada, días y horario requerido, o cargalo con tu pliego en https://www.starunion.com.ar/cotizar/\n• Postulaciones laborales (CV): https://www.starunion.com.ar/postulaciones/ · Proveedores: compras@starunion.com.ar"
+                }
+              ]
+            },
+            options: [
+              { value: "Opción 1 (4 datos + /cotizar/ + desvío RRHH/Proveedores)", tone: "si" },
+              { value: "Opción 2 (breve)", tone: "si" },
+              { value: "NO cambiar hoy", tone: "no" }
+            ],
+            notePlaceholder: "Cambios de redacción o aclaración para el saludo..."
+          }
+        ]
+      },
+      {
+        id: "bloque-2",
+        num: "Bloque 2",
+        title: "2. Brochures y dossier interactivo",
+        desc: "Validación del piloto de Fábricas y Oficinas en matriz verde, réplica al resto de los rubros, destino de las 16 fichas blancas A4 y dossier online.",
+        resources: [
+          { label: "PDF Fábricas", url: BASE_URL + "brochures/pdf/brochure-fabricas-e-industrias-version-b.pdf", iframe: true },
+          { label: "PDF Oficinas", url: BASE_URL + "brochures/pdf/brochure-oficinas-corporativas.pdf", iframe: true },
+          { label: "Dossier Interactivo", url: BASE_URL + "dossier/index.html?vertical=fabricas", iframe: true },
+          { label: "Biblioteca 16 fichas", url: BASE_URL + "brochures/", iframe: true }
+        ],
+        items: [
+          {
+            id: "B-01",
+            title: "Brochure piloto Fábricas e Industrias (matriz verde institucional con links vivos)",
+            context: "Carátula verde bosque + aros institucionales, Base Guaminí 3.000 m², respaldo Art. 30 LCT y enlace www.starunion.com.ar/iso9001 cliqueable dentro del PDF.",
+            links: [
+              { label: "PDF Fábricas", url: BASE_URL + "brochures/pdf/brochure-fabricas-e-industrias-version-b.pdf", iframe: true }
+            ],
+            options: [
+              { value: "SÍ", tone: "si" },
+              { value: "NO", tone: "no" },
+              { value: "CON CAMBIOS", tone: "chg" }
+            ],
+            notePlaceholder: "Cambios de texto, fotos o datos en Fábricas..."
+          },
+          {
+            id: "B-02",
+            title: "Brochure Oficinas Corporativas (misma matriz verde institucional)",
+            context: "Segunda pieza terminada con la misma matriz gráfica y fotografías en tono natural.",
+            links: [
+              { label: "PDF Oficinas", url: BASE_URL + "brochures/pdf/brochure-oficinas-corporativas.pdf", iframe: true }
+            ],
+            options: [
+              { value: "SÍ", tone: "si" },
+              { value: "NO", tone: "no" },
+              { value: "CON CAMBIOS", tone: "chg" }
+            ],
+            notePlaceholder: "Ajustes puntuales en Oficinas..."
+          },
+          {
+            id: "B-03",
+            title: "Replicar la matriz verde a los demás rubros prioritarios (3° Colegios/Clubes, 4° Consorcios, 5° Clínicas, 6° Altura/Especiales)",
+            context: "Define si avanzamos con la producción del resto de los rubros usando la misma matriz de Fábricas y Oficinas.",
+            options: [
+              { value: "SÍ, replicar", tone: "si" },
+              { value: "NO, frenar acá", tone: "no" },
+              { value: "CON CAMBIOS", tone: "chg" }
+            ],
+            notePlaceholder: "Orden de entrega o rubros prioritarios para armar primero..."
+          },
+          {
+            id: "B-04",
+            title: "Fichas blancas A4 livianas (uso interno / impresión de oficina y anexos)",
+            context: "Define si mantenemos las fichas blancas livianas para imprimir en Guaminí y adjuntar como anexo técnico.",
+            privateAlert: "Nota interna Ariana: brochures/index.html y fichas blancas de octubre todavía mencionan ARAA, biometría 15 min, GMP/BPM, baños públicos y Guaminí 5052; si siguen, requieren limpieza previa.",
+            links: [
+              { label: "Biblioteca 16 fichas", url: BASE_URL + "brochures/", iframe: true }
+            ],
+            options: [
+              { value: "SÍ, limpiar términos viejos y mantener", tone: "si" },
+              { value: "NO, usar solo matriz verde", tone: "no" },
+              { value: "CON CAMBIOS", tone: "chg" }
+            ],
+            notePlaceholder: "Aclarar cuáles fichas de los 16 rubros se conservan o fusionan..."
+          },
+          {
+            id: "B-05",
+            title: "Dossier Interactivo Online (/dossier/) para enviar por WhatsApp o mail",
+            context: "Abre directo en el rubro elegido sin adjuntar PDFs pesados y permite cambiar de especialidad arriba.",
+            links: [
+              { label: "Dossier Interactivo", url: BASE_URL + "dossier/index.html?vertical=fabricas", iframe: true }
+            ],
+            options: [
+              { value: "SÍ", tone: "si" },
+              { value: "NO", tone: "no" },
+              { value: "CON CAMBIOS", tone: "chg" }
+            ],
+            notePlaceholder: "Observaciones sobre textos, pestañas o botones..."
+          }
+        ]
+      },
+      {
+        id: "bloque-3",
+        num: "Bloque 3",
+        title: "3. Palabras a definir y datos técnicos/comerciales — SÍ se afirma / NO se afirma",
+        desc: "Definiciones blanco sobre negro para unificar web, brochures y redes sociales evitando afirmar datos sin aval comercial.",
+        resources: [],
+        items: [
+          {
+            id: "P-01",
+            title: "Retiro total de la sigla ARAA en web, brochures y redes",
+            context: "En Divisiones técnicas y /limpieza-en-altura/ se quitó ARAA para evitar conflictos o menciones no habilitadas.",
+            links: [
+              { label: "Ver /limpieza-en-altura/", url: BASE_URL + "limpieza-en-altura/", iframe: true }
+            ],
+            options: [
+              { value: "SÍ, retirar", tone: "si" },
+              { value: "NO, mantener", tone: "no" }
+            ],
+            notePlaceholder: "Qué fórmula usar en su lugar para habilitación de altura..."
+          },
+          {
+            id: "P-02",
+            title: "Cifra oficial de nómina para web y piezas",
+            context: "En documentos previos figuraba \"más de 450\", luego mencionaste 430; en staging quedó \"100% personal en nómina directa (Art. 30 LCT)\" sin número fijo.",
+            options: [
+              { value: "Sin número fijo (\"100% nómina directa\")", tone: "si" },
+              { value: "+400", tone: "chg" },
+              { value: "+430", tone: "chg" },
+              { value: "+450", tone: "chg" }
+            ],
+            notePlaceholder: "Confirmar si el número va público o solo como frase institucional..."
+          },
+          {
+            id: "P-03",
+            title: "Superficie oficial de Base Operativa Guaminí",
+            context: "Unificar el metraje oficial entre web, brochures y fichas de redes.",
+            privateAlert: "Nota interna Ariana: las fichas de noviembre en cosas de prompt (hechos-validados.json y Mes 1 Canva) todavía dicen 800 m², mientras web y brochures 2026 dicen 3.000 m².",
+            options: [
+              { value: "3.000 m²", tone: "si" },
+              { value: "800 m²", tone: "no" },
+              { value: "Otra cifra en nota", tone: "chg" }
+            ],
+            notePlaceholder: "Detalle de superficie cubierta vs. predio total si hace falta distinguir..."
+          },
+          {
+            id: "P-04",
+            title: "Afirmar \"documentación laboral mensual\"",
+            context: "En fichas anteriores figuraba pendiente de validación comercial; hoy se usa solo \"documentación laboral\".",
+            options: [
+              { value: "SÍ, mensual", tone: "si" },
+              { value: "NO, solo \"documentación laboral\"", tone: "no" }
+            ],
+            notePlaceholder: "Aclarar periodicidad real entregada al cliente..."
+          },
+          {
+            id: "P-05",
+            title: "Afirmar \"servicio o atención 24 horas / turnos 24 hs\"",
+            context: "Define si se puede ofrecer operación o cobertura las 24 horas al público general o solo en rubros puntuales.",
+            options: [
+              { value: "SÍ", tone: "si" },
+              { value: "NO", tone: "no" },
+              { value: "Solo ciertos rubros", tone: "chg" }
+            ],
+            notePlaceholder: "Indicar en qué rubros o contratos aplica turno 24 hs..."
+          },
+          {
+            id: "P-06",
+            title: "Afirmar \"productos o desinfectantes aprobados por ANMAT\"",
+            context: "Define si se nombra ANMAT en forma directa o se mantiene la fórmula documentada de hojas de seguridad y fichas técnicas.",
+            options: [
+              { value: "SÍ", tone: "si" },
+              { value: "NO, solo \"hojas de seguridad y fichas técnicas\"", tone: "no" }
+            ],
+            notePlaceholder: "Aclaraciones sobre productos en salud, farma o alimentos..."
+          },
+          {
+            id: "P-07",
+            title: "Afirmar \"taller electromecánico propio desde 2010\"",
+            context: "Define si se incluye el año 2010 como hito del taller propio en Guaminí.",
+            options: [
+              { value: "SÍ, con 2010", tone: "si" },
+              { value: "NO, solo \"taller propio\"", tone: "no" }
+            ],
+            notePlaceholder: "Año real o comentario sobre el taller y cabina de arenado/pintura..."
+          },
+          {
+            id: "P-08",
+            title: "Promesa ante máquina averiada o ausencias de personal",
+            context: "Define si se promete un plazo fijo público o si se destaca solo la estructura propia de respaldo.",
+            options: [
+              { value: "SÍ \"reposición en el día\"", tone: "si" },
+              { value: "NO plazo fijo, solo \"parque y taller propio\"", tone: "no" },
+              { value: "Otro plazo en nota", tone: "chg" }
+            ],
+            notePlaceholder: "Texto o plazo comercial autorizado para comunicar..."
+          },
+          {
+            id: "P-09",
+            title: "Mencionar \"código de 4 colores\" y \"técnica de doble balde\" en Salud y Plantas",
+            context: "Hoy el \"código de 4 colores\" está vetado en reglas de diciembre hasta confirmación directa.",
+            options: [
+              { value: "SÍ ambos", tone: "si" },
+              { value: "Solo doble balde", tone: "chg" },
+              { value: "NO mencionar", tone: "no" }
+            ],
+            notePlaceholder: "Precisiones operativas para clínicas, laboratorios e industrias..."
+          },
+          {
+            id: "P-10",
+            title: "Mencionar nombres o logos de clientes reales en web, brochures y redes",
+            context: "Hoy se muestran solo sectores y rubros genéricos salvo autorización expresa.",
+            options: [
+              { value: "SÍ, anotar cuáles", tone: "si" },
+              { value: "NO, cero nombres sin permiso escrito", tone: "no" }
+            ],
+            notePlaceholder: "Si autoriza alguno puntual, escribir razón social y en qué pieza..."
+          }
+        ]
+      },
+      {
+        id: "bloque-4",
+        num: "Bloque 4",
+        title: "4. Preguntas frecuentes (FAQs) — SÍ o NO",
+        desc: "Las 4 preguntas visibles hoy en la portada más las 14 propuestas por rubro para SEO, buscadores con IA y guía rápida.",
+        resources: [
+          { label: "Ver FAQs en portada", url: BASE_URL + "#preguntas-frecuentes", iframe: true }
+        ],
+        subgroups: [
+          {
+            key: "faq-portada",
+            title: "Portada principal (4 FAQs ya activas en staging)",
+            items: [
+              {
+                id: "FAQ-P1",
+                title: "¿Con qué dotación y carga horaria trabaja Star Union en empresas, industrias y consorcios?",
+                context: "Respuesta actual: esquemas a medida en 4, 6 u 8 hs diarias o turnos 24 hs, desde 1–2 a más de 10 operarios + cuadrillas de altura y especiales.",
+                privateAlert: "Nota interna Ariana: la respuesta en index.html menciona 'turnos rotativos las 24 horas' — validar coherencia con P-05.",
+                options: [{ value: "SÍ", tone: "si" }, { value: "NO", tone: "no" }, { value: "AJUSTAR", tone: "chg" }],
+                notePlaceholder: "Ajuste en la pregunta o respuesta..."
+              },
+              {
+                id: "FAQ-P2",
+                title: "¿Cómo controlan el presentismo y cómo cubren las ausencias del personal?",
+                context: "Respuesta actual: reloj biométrico con alerta a los 15 minutos y reemplazo con personal propio en relación de dependencia entrenado en la base de 3.000 m².",
+                privateAlert: "Nota interna Ariana: menciona 'alerta a los 15 minutos', término hoy bloqueado en redes (prohibidos.json) — confirmar si queda en web/dossier.",
+                options: [{ value: "SÍ", tone: "si" }, { value: "NO", tone: "no" }, { value: "AJUSTAR", tone: "chg" }],
+                notePlaceholder: "Ajuste en la pregunta o respuesta..."
+              },
+              {
+                id: "FAQ-P3",
+                title: "¿Qué documentación laboral entregan para el control de contratistas (Art. 30 LCT)?",
+                context: "Respuesta actual: 100% nómina directa de Star Union S.R.L., sueldos, aportes, seguros de ley y programas de higiene y seguridad.",
+                options: [{ value: "SÍ", tone: "si" }, { value: "NO", tone: "no" }, { value: "AJUSTAR", tone: "chg" }],
+                notePlaceholder: "Ajuste en la pregunta o respuesta..."
+              },
+              {
+                id: "FAQ-P4",
+                title: "¿En qué zonas geográficas prestan servicio y cómo gestionan contratos multi-sede?",
+                context: "Respuesta actual: AMBA, Bahía Blanca, Neuquén y Vaca Muerta, Trelew y Puerto Madryn, coordinando con Compras en casa matriz y gerencias locales.",
+                privateAlert: "Nota interna Ariana: revisar fraseo sobre Vaca Muerta y Puerto Madryn ('operamos' vs. 'disponibilidad operativa') según C-02.",
+                options: [{ value: "SÍ", tone: "si" }, { value: "NO", tone: "no" }, { value: "AJUSTAR", tone: "chg" }],
+                notePlaceholder: "Ajuste en la pregunta o respuesta..."
+              }
+            ]
+          },
+          {
+            key: "faq-industria",
+            title: "1° Plantas industriales y logística (3 FAQs)",
+            items: [
+              {
+                id: "FAQ-01",
+                title: "¿Cómo operan en naves logísticas y plantas con tránsito continuo de autoelevadores sin frenar turnos?",
+                options: [{ value: "SÍ", tone: "si" }, { value: "NO", tone: "no" }, { value: "AJUSTAR", tone: "chg" }],
+                notePlaceholder: "Nota o respuesta técnica real..."
+              },
+              {
+                id: "FAQ-02",
+                title: "¿Qué pasa si se avería una maquinaria industrial o barredora industrial asignada a nuestra planta?",
+                options: [{ value: "SÍ", tone: "si" }, { value: "NO", tone: "no" }, { value: "AJUSTAR", tone: "chg" }],
+                notePlaceholder: "Nota o criterio de reposición..."
+              },
+              {
+                id: "FAQ-03",
+                title: "¿Qué documentación de Higiene y Seguridad e ingreso a planta entregan antes del arranque?",
+                options: [{ value: "SÍ", tone: "si" }, { value: "NO", tone: "no" }, { value: "AJUSTAR", tone: "chg" }],
+                notePlaceholder: "Nota o listado permitido..."
+              }
+            ]
+          },
+          {
+            key: "faq-oficinas",
+            title: "2° Edificios de oficinas y bancos (3 FAQs)",
+            items: [
+              {
+                id: "FAQ-04",
+                title: "¿En qué franjas horarias realizan la limpieza de edificios corporativos y casas centrales?",
+                options: [{ value: "SÍ", tone: "si" }, { value: "NO", tone: "no" }, { value: "AJUSTAR", tone: "chg" }],
+                notePlaceholder: "Nota o franjas reales..."
+              },
+              {
+                id: "FAQ-05",
+                title: "¿Cómo funciona la guardia pasiva de mantenimiento de toilettes y salas de directorio durante el horario de oficina?",
+                options: [{ value: "SÍ", tone: "si" }, { value: "NO", tone: "no" }, { value: "AJUSTAR", tone: "chg" }],
+                notePlaceholder: "Nota o ajuste de palabras (ej. sanitarios)..."
+              },
+              {
+                id: "FAQ-06",
+                title: "¿Podemos unificar en un solo contrato la sede central y las sucursales o depósitos de la empresa?",
+                options: [{ value: "SÍ", tone: "si" }, { value: "NO", tone: "no" }, { value: "AJUSTAR", tone: "chg" }],
+                notePlaceholder: "Nota o alcance..."
+              }
+            ]
+          },
+          {
+            key: "faq-educacion",
+            title: "3° Universidades, colegios y clubes (2 FAQs)",
+            items: [
+              {
+                id: "FAQ-07",
+                title: "¿Cómo organizan el refuerzo operativo en los cambios de turno de aulas, vestuarios y comedores?",
+                options: [{ value: "SÍ", tone: "si" }, { value: "NO", tone: "no" }, { value: "AJUSTAR", tone: "chg" }],
+                notePlaceholder: "Nota o detalle..."
+              },
+              {
+                id: "FAQ-08",
+                title: "¿Realizan puesta a punto intensiva de verano y receso escolar antes del inicio del ciclo lectivo?",
+                options: [{ value: "SÍ", tone: "si" }, { value: "NO", tone: "no" }, { value: "AJUSTAR", tone: "chg" }],
+                notePlaceholder: "Nota o detalle..."
+              }
+            ]
+          },
+          {
+            key: "faq-consorcios",
+            title: "4° Consorcios y torres (2 FAQs)",
+            items: [
+              {
+                id: "FAQ-09",
+                title: "¿Cómo cubren las ausencias o licencias para que el edificio nunca quede sin personal de limpieza?",
+                options: [{ value: "SÍ", tone: "si" }, { value: "NO", tone: "no" }, { value: "AJUSTAR", tone: "chg" }],
+                notePlaceholder: "Nota o detalle..."
+              },
+              {
+                id: "FAQ-10",
+                title: "¿Qué documentación mensual recibe la administración para auditar el cumplimiento del Art. 30 LCT?",
+                privateAlert: "Nota interna Ariana: revisá consistencia con P-04 ('documentación mensual' hoy está marcada como pendiente de validación).",
+                options: [{ value: "SÍ", tone: "si" }, { value: "NO", tone: "no" }, { value: "AJUSTAR", tone: "chg" }],
+                notePlaceholder: "Nota o ajuste de redacción..."
+              }
+            ]
+          },
+          {
+            key: "faq-salud",
+            title: "5° Clínicas, hospitales y laboratorios (2 FAQs)",
+            items: [
+              {
+                id: "FAQ-11",
+                title: "¿Cómo evitan la contaminación cruzada entre áreas críticas, consultorios y zonas comunes?",
+                options: [{ value: "SÍ", tone: "si" }, { value: "NO", tone: "no" }, { value: "AJUSTAR", tone: "chg" }],
+                notePlaceholder: "Nota o protocolo aprobado..."
+              },
+              {
+                id: "FAQ-12",
+                title: "¿Qué trazabilidad e insumos hospitalarios con hojas de seguridad aplican en cada turno?",
+                options: [{ value: "SÍ", tone: "si" }, { value: "NO", tone: "no" }, { value: "AJUSTAR", tone: "chg" }],
+                notePlaceholder: "Nota o detalle..."
+              }
+            ]
+          },
+          {
+            key: "faq-iso",
+            title: "6° Certificación ISO 9001:2015 (2 FAQs)",
+            items: [
+              {
+                id: "FAQ-13",
+                title: "¿Qué alcance exacto tiene el certificado ISO 9001:2015 N° 01 10006 2529826 de Star Union?",
+                options: [{ value: "SÍ", tone: "si" }, { value: "NO", tone: "no" }, { value: "AJUSTAR", tone: "chg" }],
+                notePlaceholder: "Nota o verificación de texto..."
+              },
+              {
+                id: "FAQ-14",
+                title: "¿Cómo puede el área de Compras o Auditoría verificar la validez del certificado en línea?",
+                options: [{ value: "SÍ", tone: "si" }, { value: "NO", tone: "no" }, { value: "AJUSTAR", tone: "chg" }],
+                notePlaceholder: "Nota o link www.starunion.com.ar/iso9001..."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "bloque-5",
+        num: "Bloque 5",
+        title: "5. Preguntas técnicas para alimentar redes sociales",
+        desc: "Insumos reales aprobados por Mauro para producir piezas técnicas con cero datos inventados. Tocá los chips rápidos o dictá la respuesta en la nota.",
+        resources: [
+          { label: "Central de redes", url: BASE_URL + "redes-sociales/", iframe: true }
+        ],
+        items: [
+          {
+            id: "R-01",
+            title: "Maquinaria real que sí podemos nombrar y mostrar",
+            context: "Recordá: queda prohibido inventar medidas, pulgadas, presiones o marcas que Mauro no confirme.",
+            chips: [
+              "Fregadoras hombre a bordo",
+              "Fregadoras de empuje",
+              "Barredoras",
+              "Lustradoras rotativas",
+              "Hidrolavadoras",
+              "Aspiradoras polvo/agua",
+              "Tractores de césped"
+            ],
+            options: [
+              { value: "Respondido", tone: "si" },
+              { value: "Pendiente", tone: "no" }
+            ],
+            notePlaceholder: "Anotar maquinaria confirmada y si hay modelos/características autorizadas..."
+          },
+          {
+            id: "R-02",
+            title: "Superficies y pisos reales que trabajamos en planta y oficina",
+            context: "Define qué tratamientos y materiales concretos podemos nombrar en placas de redes y brochures.",
+            chips: [
+              "Epoxi",
+              "Hormigón",
+              "Porcelanato",
+              "Alfombras alto tránsito",
+              "Vidrios / curtain wall",
+              "Acero inoxidable"
+            ],
+            options: [
+              { value: "Respondido", tone: "si" },
+              { value: "Pendiente", tone: "no" }
+            ],
+            notePlaceholder: "Superficies confirmadas y aclaraciones (ej. qué NO hacemos)..."
+          },
+          {
+            id: "R-03",
+            title: "Trabajos en altura (sin mencionar ARAA): qué técnica y habilitación real decimos",
+            context: "Sirve para destacar una de las puertas de entrada que más cierres orgánicos generó.",
+            chips: [
+              "Cuadrilla propia",
+              "Silletas",
+              "Balancines",
+              "Hidroelevadores",
+              "Descenso con cuerdas",
+              "Higiene y Seguridad"
+            ],
+            options: [
+              { value: "Respondido", tone: "si" },
+              { value: "Pendiente", tone: "no" }
+            ],
+            notePlaceholder: "Técnica autorizada, límites reales de altura o requisitos que comunicamos..."
+          },
+          {
+            id: "R-04",
+            title: "Fumigación / MIP y Espacios verdes: ¿se comunican en redes y brochures? ¿Habilitaciones vigentes CABA/PBA?",
+            context: "Confirma si ambos servicios se impulsan en redes y bajo qué habilitación oficial actual se mencionan.",
+            chips: [
+              "Fumigación SÍ",
+              "Fumigación NO",
+              "Espacios verdes SÍ",
+              "Espacios verdes NO",
+              "Habilitación CABA",
+              "Habilitación PBA"
+            ],
+            options: [
+              { value: "Respondido", tone: "si" },
+              { value: "Pendiente", tone: "no" }
+            ],
+            notePlaceholder: "Detalle de habilitaciones actuales CABA / Provincia y servicios incluidos..."
+          },
+          {
+            id: "R-05",
+            title: "Argumento comercial real que hoy gana contratos cuando el cliente cambia de proveedor",
+            context: "Qué pesa de verdad en la decisión de Compras o Mantenimiento frente a la competencia.",
+            options: [
+              { value: "Respondido", tone: "si" },
+              { value: "Pendiente", tone: "no" }
+            ],
+            notePlaceholder: "Anotar textual lo que dice Mauro sobre dolor del cliente y cierre..."
+          },
+          {
+            id: "R-06",
+            title: "Lugares u operaciones donde se puedan grabar 15 segundos de video real o fotos con uniforme oficial completo",
+            context: "Para redes B2B solo usamos personal con uniforme oficial completo, EPP y equipamiento profesional.",
+            options: [
+              { value: "Respondido", tone: "si" },
+              { value: "Pendiente", tone: "no" }
+            ],
+            notePlaceholder: "Base Guaminí, taller, predio, cliente autorizado o fecha estimada de rodaje..."
+          },
+          {
+            id: "R-07",
+            title: "Estilo visual de redes al publicar el sitio nuevo",
+            context: "Hasta publicar el sitio corre el estilo anterior; definimos qué matriz visual se usa al salir el sitio nuevo.",
+            links: [
+              { label: "Central de redes", url: BASE_URL + "redes-sociales/", iframe: true }
+            ],
+            options: [
+              { value: "Pasar al estilo nuevo limpio", tone: "si" },
+              { value: "Mantener estilo anterior", tone: "no" },
+              { value: "Testear ambos", tone: "chg" }
+            ],
+            notePlaceholder: "Preferencia visual de Mauro entre piezas tipográficas limpias vs. tira clásica..."
+          }
+        ]
+      },
+      {
+        id: "bloque-6",
+        num: "Bloque 6",
+        title: "6. Cierre operativo comercial",
+        desc: "Últimas 3 definiciones operativas vinculadas a WhatsApp, interior del país y fecha/condición de salida del sitio nuevo.",
+        resources: [
+          { label: "Radiografía WhatsApp", url: BASE_URL + "relevamiento-gerencia/", iframe: true },
+          { label: "Planilla Mauro (Google Sheets)", url: "https://docs.google.com/spreadsheets/d/1Pl8VOkzIyRo_q4DdWoMNGDOp_eVTmAeDaJuvppWA3oo/edit", iframe: false }
+        ],
+        items: [
+          {
+            id: "C-01",
+            title: "Criterio de Final de obra en web y redes",
+            context: "Fue la 2.ª más pedida en WhatsApp, mientras Mauro la ubicó 6.ª en prioridad comercial.",
+            links: [
+              { label: "Radiografía WhatsApp", url: BASE_URL + "relevamiento-gerencia/", iframe: true }
+            ],
+            options: [
+              { value: "SÍ, solo obras corporativas/grandes", tone: "si" },
+              { value: "NO impulsarlo", tone: "no" },
+              { value: "CON CAMBIOS", tone: "chg" }
+            ],
+            notePlaceholder: "Umbral mínimo de obra (ej. cantidad de operarios, empresa o posibilidad de abono posterior)..."
+          },
+          {
+            id: "C-02",
+            title: "Páginas del interior (Bahía Blanca, Neuquén/Vaca Muerta, Trelew, Puerto Madryn) y fórmula \"disponibilidad operativa\" para Vaca Muerta y Puerto Madryn",
+            context: "Define si salen las 4 páginas por plaza además de la cabecera multi-sede y valida la distinción entre plazas con operación actual y disponibilidad operativa.",
+            links: [
+              { label: "Multi-sede", url: BASE_URL + "cobertura-y-operaciones-multi-sede/", iframe: true },
+              { label: "Bahía Blanca", url: BASE_URL + "bahia-blanca/", iframe: true },
+              { label: "Neuquén/VM", url: BASE_URL + "neuquen-vaca-muerta/", iframe: true },
+              { label: "Trelew", url: BASE_URL + "trelew/", iframe: true },
+              { label: "Madryn", url: BASE_URL + "puerto-madryn/", iframe: true }
+            ],
+            options: [
+              { value: "SÍ, 4 páginas activas", tone: "si" },
+              { value: "NO, solo página unificada", tone: "no" },
+              { value: "CON CAMBIOS", tone: "chg" }
+            ],
+            notePlaceholder: "Confirmar ciudades con operación hoy vs. disponibilidad operativa..."
+          },
+          {
+            id: "C-03",
+            title: "Condición o fecha para pasar el sitio nuevo a www.starunion.com.ar",
+            context: "Cierre de la llamada: qué falta o qué día pasamos a producción y activamos formularios reales.",
+            options: [
+              { value: "SÍ, sale tras estos ajustes", tone: "si" },
+              { value: "Otra revisión antes", tone: "chg" }
+            ],
+            notePlaceholder: "Fecha objetivo, responsable de DNS/HostGator o condición concreta de cierre..."
+          }
+        ]
+      }
+    ];
+
+    function getAllItems() {
+      const list = [];
+      BLOCKS.forEach((b) => {
+        if (b.items) {
+          b.items.forEach((it) => list.push({ block: b.num, blockTitle: b.title, ...it }));
+        }
+        if (b.subgroups) {
+          b.subgroups.forEach((sg) => {
+            sg.items.forEach((it) => list.push({ block: b.num + " · " + sg.title, blockTitle: b.title, ...it }));
+          });
+        }
+      });
+      return list;
+    }
+
+    let state = loadState();
+    let currentFilter = "all";
+    let shareMode = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") return parsed;
+        }
+      } catch (e) {}
+      return { answers: {}, notes: {}, updatedAt: null };
+    }
+
+    function saveState() {
+      state.updatedAt = new Date().toISOString();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const ss = String(now.getSeconds()).padStart(2, "0");
+      const badge = document.getElementById("saveStatus");
+      if (badge) badge.textContent = "Guardado " + hh + ":" + mm + ":" + ss;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getToneForAnswer(item, val) {
+      if (!val) return "pend";
+      const found = (item.options || []).find((o) => o.value === val);
+      return found ? found.tone : "chg";
+    }
+
+    function selectOption(itemId, value) {
+      if (state.answers[itemId] === value) {
+        delete state.answers[itemId];
+      } else {
+        state.answers[itemId] = value;
+      }
+      saveState();
+      refreshItemUI(itemId);
+      updateProgressAndActa();
+    }
+
+    function updateNote(itemId, text) {
+      if (text && text.trim() !== "") {
+        state.notes[itemId] = text;
+      } else {
+        delete state.notes[itemId];
+      }
+      saveState();
+      updateProgressAndActa();
+    }
+
+    function appendChip(itemId, chipText) {
+      const textarea = document.getElementById("note-" + itemId);
+      if (!textarea) return;
+      const cur = textarea.value.trim();
+      const parts = cur ? cur.split(",").map((s) => s.trim()).filter(Boolean) : [];
+      if (!parts.includes(chipText)) {
+        parts.push(chipText);
+      }
+      textarea.value = parts.join(", ");
+      state.notes[itemId] = textarea.value;
+      if (!state.answers[itemId]) {
+        state.answers[itemId] = "Respondido";
+      }
+      saveState();
+      refreshItemUI(itemId);
+      updateProgressAndActa();
+    }
+
+    function markSubgroupYes(subgroupKey) {
+      const bloque4 = BLOCKS.find((b) => b.id === "bloque-4");
+      if (!bloque4 || !bloque4.subgroups) return;
+      const sg = bloque4.subgroups.find((s) => s.key === subgroupKey);
+      if (!sg) return;
+      sg.items.forEach((it) => {
+        state.answers[it.id] = "SÍ";
+        refreshItemUI(it.id);
+      });
+      saveState();
+      updateProgressAndActa();
+      showToast("Grupo marcado SÍ (" + sg.items.length + " preguntas)");
+    }
+
+    function renderLinkButtons(links) {
+      if (!links || !links.length) return "";
+      return links
+        .map((lnk) => {
+          const safeUrl = escapeHtml(lnk.url);
+          const safeLabel = escapeHtml(lnk.label);
+          if (lnk.iframe) {
+            return (
+              '<span class="res-chip">' +
+              "<span>" + safeLabel + "</span>" +
+              '<button type="button" class="res-btn" onclick="openPreview(\'' + safeUrl + '\', \'' + safeLabel.replace(/'/g, "\\'") + '\')">👁 Mostrar acá</button>' +
+              '<a class="res-btn" href="' + safeUrl + '" target="_blank" rel="noopener">↗ Abrir pestaña</a>' +
+              "</span>"
+            );
+          }
+          return (
+            '<span class="res-chip">' +
+            "<span>" + safeLabel + "</span>" +
+            '<a class="res-btn" href="' + safeUrl + '" target="_blank" rel="noopener">↗ Abrir planilla</a>' +
+            "</span>"
+          );
+        })
+        .join("");
+    }
+
+    function renderItemHtml(item) {
+      const ans = state.answers[item.id] || "";
+      const note = state.notes[item.id] || "";
+      const tone = getToneForAnswer(item, ans);
+      const stateClass = tone === "si" ? "state-si" : tone === "no" ? "state-no" : tone === "chg" ? "state-chg" : "";
+
+      let html = '<article class="item-row ' + stateClass + '" id="row-' + item.id + '" data-item-id="' + item.id + '">';
+      html += '<div class="item-top">';
+      html += '<div class="item-head-left">';
+      html += '<span class="item-id">' + escapeHtml(item.id) + "</span>";
+      html += '<h3 class="item-title">' + escapeHtml(item.title) + "</h3>";
+      html += "</div>";
+      if (item.links && item.links.length) {
+        html += '<div class="item-links-inline">' + renderLinkButtons(item.links) + "</div>";
+      }
+      html += "</div>";
+
+      if (item.context) {
+        html += '<p class="item-context">' + escapeHtml(item.context) + "</p>";
+      }
+
+      if (item.privateAlert) {
+        html += '<div class="item-private-alert private-note">🔒 ' + escapeHtml(item.privateAlert) + "</div>";
+      }
+
+      if (item.literalBlock) {
+        html += '<details class="literal-details">';
+        html += "<summary>" + escapeHtml(item.literalBlock.summary) + "</summary>";
+        html += '<div class="literal-grid">';
+        item.literalBlock.cards.forEach((c) => {
+          html += '<div class="literal-card"><strong>' + escapeHtml(c.heading) + "</strong><pre>" + escapeHtml(c.body) + "</pre></div>";
+        });
+        html += "</div></details>";
+      }
+
+      if (item.chips && item.chips.length) {
+        html += '<div class="chips-row">';
+        item.chips.forEach((ch) => {
+          html += '<button type="button" class="chip-insert" onclick="appendChip(\'' + item.id + '\', \'' + escapeHtml(ch).replace(/'/g, "\\'") + '\')">+ ' + escapeHtml(ch) + "</button>";
+        });
+        html += "</div>";
+      }
+
+      html += '<div class="options-row">';
+      item.options.forEach((opt) => {
+        const isSelected = ans === opt.value;
+        const selClass = isSelected ? ("selected-" + opt.tone) : "";
+        html +=
+          '<button type="button" class="opt-btn ' + selClass + '" data-opt="' + escapeHtml(opt.value) + '" onclick="selectOption(\'' + item.id + '\', \'' + escapeHtml(opt.value).replace(/'/g, "\\'") + '\')">' +
+          escapeHtml(opt.value) +
+          "</button>";
+      });
+      html += "</div>";
+
+      const rowsCount = item.id.startsWith("R-") ? 2 : 1;
+      html +=
+        '<textarea class="note-input" id="note-' + item.id + '" rows="' + rowsCount + '" placeholder="' + escapeHtml(item.notePlaceholder || "Nota de Mauro...") + '" oninput="updateNote(\'' + item.id + '\', this.value)">' +
+        escapeHtml(note) +
+        "</textarea>";
+
+      html += "</article>";
+      return html;
+    }
+
+    function renderBlocks() {
+      const container = document.getElementById("blocksContainer");
+      let out = "";
+
+      BLOCKS.forEach((b) => {
+        out += '<section class="block-card" id="' + b.id + '">';
+        out += '<div class="block-head">';
+        out += "<div>";
+        out += '<div class="block-eyebrow">' + escapeHtml(b.num) + "</div>";
+        out += '<h2 class="block-title">' + escapeHtml(b.title) + "</h2>";
+        out += '<p class="block-desc">' + escapeHtml(b.desc) + "</p>";
+        out += "</div>";
+        out += "</div>";
+
+        if (b.resources && b.resources.length) {
+          out += '<div class="resource-strip">';
+          out += '<span class="resource-label">Material para mostrar en vivo:</span>';
+          out += renderLinkButtons(b.resources);
+          out += "</div>";
+        }
+
+        if (b.items) {
+          out += '<div class="items-list">';
+          b.items.forEach((it) => {
+            out += renderItemHtml(it);
+          });
+          out += "</div>";
+        }
+
+        if (b.subgroups) {
+          b.subgroups.forEach((sg) => {
+            out += '<div class="subgroup-bar">';
+            out += '<span class="subgroup-title">' + escapeHtml(sg.title) + "</span>";
+            out += '<button type="button" class="btn" onclick="markSubgroupYes(\'' + sg.key + '\')">✓ Marcar todo el grupo SÍ</button>';
+            out += "</div>";
+            out += '<div class="items-list">';
+            sg.items.forEach((it) => {
+              out += renderItemHtml(it);
+            });
+            out += "</div>";
+          });
+        }
+
+        out += "</section>";
+      });
+
+      container.innerHTML = out;
+    }
+
+    function refreshItemUI(itemId) {
+      const all = getAllItems();
+      const item = all.find((x) => x.id === itemId);
+      const row = document.getElementById("row-" + itemId);
+      if (!item || !row) return;
+
+      const ans = state.answers[itemId] || "";
+      const tone = getToneForAnswer(item, ans);
+      row.classList.remove("state-si", "state-no", "state-chg");
+      if (tone === "si") row.classList.add("state-si");
+      else if (tone === "no") row.classList.add("state-no");
+      else if (tone === "chg") row.classList.add("state-chg");
+
+      row.querySelectorAll(".opt-btn").forEach((btn) => {
+        const val = btn.getAttribute("data-opt");
+        btn.classList.remove("selected-si", "selected-no", "selected-chg");
+        if (val === ans) {
+          btn.classList.add("selected-" + tone);
+        }
+      });
+
+      applyFilterToRow(row, item);
+    }
+
+    function applyFilterToRow(row, item) {
+      const ans = state.answers[item.id] || "";
+      const tone = getToneForAnswer(item, ans);
+      let show = true;
+      if (currentFilter === "pending") show = !ans;
+      else if (currentFilter === "si") show = tone === "si";
+      else if (currentFilter === "nochg") show = tone === "no" || tone === "chg";
+      row.classList.toggle("hidden-by-filter", !show);
+    }
+
+    function setFilter(filterName) {
+      currentFilter = filterName;
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-filter") === filterName);
+      });
+      const all = getAllItems();
+      all.forEach((it) => {
+        const row = document.getElementById("row-" + it.id);
+        if (row) applyFilterToRow(row, it);
+      });
+    }
+
+    function updateProgressAndActa() {
+      const all = getAllItems();
+      const total = all.length;
+      let resolved = 0;
+      let countSi = 0;
+      let countNo = 0;
+      let countChg = 0;
+
+      let tbodyHtml = "";
+      all.forEach((it) => {
+        const ans = state.answers[it.id] || "";
+        const note = (state.notes[it.id] || "").trim();
+        const tone = getToneForAnswer(it, ans);
+
+        if (ans) {
+          resolved++;
+          if (tone === "si") countSi++;
+          else if (tone === "no") countNo++;
+          else countChg++;
+        }
+
+        const badgeLabel = ans || "Pendiente";
+        tbodyHtml += "<tr>";
+        tbodyHtml += "<td>" + escapeHtml(it.block) + "</td>";
+        tbodyHtml += "<td><strong>" + escapeHtml(it.id) + "</strong></td>";
+        tbodyHtml += "<td>" + escapeHtml(it.title) + "</td>";
+        tbodyHtml += '<td><span class="badge-res ' + tone + '">' + escapeHtml(badgeLabel) + "</span></td>";
+        tbodyHtml += "<td>" + (note ? escapeHtml(note) : '<span style="color:#9ca3af;">—</span>') + "</td>";
+        tbodyHtml += "</tr>";
+      });
+
+      const pct = total ? Math.round((resolved / total) * 100) : 0;
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("statTotal").textContent = resolved + " / " + total + " resueltos";
+      document.getElementById("statSi").textContent = "SÍ: " + countSi;
+      document.getElementById("statNo").textContent = "NO: " + countNo;
+      document.getElementById("statChg").textContent = "Cambios / Opción: " + countChg;
+      document.getElementById("statPend").textContent = "Pendientes: " + (total - resolved);
+      document.getElementById("actaTbody").innerHTML = tbodyHtml;
+    }
+
+    function openPreview(url, title) {
+      const ws = document.getElementById("workspace");
+      const frame = document.getElementById("previewFrame");
+      const titleEl = document.getElementById("previewTitle");
+      const extEl = document.getElementById("previewExtLink");
+      titleEl.textContent = "Vista en vivo · " + title;
+      extEl.href = url;
+      frame.src = url;
+      ws.classList.add("with-preview");
+    }
+
+    function closePreview() {
+      const ws = document.getElementById("workspace");
+      const frame = document.getElementById("previewFrame");
+      ws.classList.remove("with-preview");
+      frame.src = "about:blank";
+    }
+
+    function toggleShareMode() {
+      shareMode = !shareMode;
+      document.body.classList.toggle("share-mode", shareMode);
+      const btn = document.getElementById("shareModeBtn");
+      btn.classList.toggle("btn-mode-active", shareMode);
+      btn.textContent = shareMode ? "🔒 Volver a Modo Llamada" : "👁 Modo Compartir pantalla";
+      showToast(shareMode ? "Modo Compartir pantalla activo: notas privadas ocultas" : "Modo Llamada activo: notas privadas visibles");
+    }
+
+    function buildActaMarkdown() {
+      const all = getAllItems();
+      const now = new Date();
+      const stamp = now.toLocaleDateString("es-AR") + " " + now.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+      let lines = [
+        "# Acta de llamada con Mauro · Decisiones blanco sobre negro (Star Union S.R.L.)",
+        "Fecha: " + stamp,
+        "",
+        "| Bloque | ID | Tema | Decisión | Nota de Mauro |",
+        "| :--- | :--- | :--- | :--- | :--- |"
+      ];
+
+      all.forEach((it) => {
+        const ans = state.answers[it.id] || "Pendiente";
+        const note = (state.notes[it.id] || "").replace(/\r?\n/g, " ").replace(/\|/g, "/").trim() || "—";
+        const cleanTitle = it.title.replace(/\|/g, "/");
+        const cleanBlock = it.block.replace(/\|/g, "/");
+        lines.push("| " + cleanBlock + " | `" + it.id + "` | " + cleanTitle + " | **" + ans + "** | " + note + " |");
+      });
+
+      return lines.join("\n");
+    }
+
+    function copyActaMarkdown() {
+      const md = buildActaMarkdown();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(md).then(
+          () => showToast("Acta copiada al portapapeles en blanco sobre negro"),
+          () => fallbackCopy(md)
+        );
+      } else {
+        fallbackCopy(md);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Acta copiada al portapapeles");
+      } catch (e) {
+        showToast("Usá Descargar .md para guardar el acta");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function dateSlug() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function downloadActaMd() {
+      downloadFile("Acta_Llamada_Mauro_Star_Union_" + dateSlug() + ".md", buildActaMarkdown(), "text/markdown;charset=utf-8");
+      showToast("Archivo .md descargado");
+    }
+
+    function downloadActaJson() {
+      const payload = {
+        proyecto: "Star Union S.R.L.",
+        fecha: new Date().toISOString(),
+        items: getAllItems().map((it) => ({
+          id: it.id,
+          bloque: it.block,
+          tema: it.title,
+          decision: state.answers[it.id] || "Pendiente",
+          nota: (state.notes[it.id] || "").trim()
+        }))
+      };
+      downloadFile("Acta_Llamada_Mauro_Star_Union_" + dateSlug() + ".json", JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+      showToast("Archivo .json descargado");
+    }
+
+    function resetAll() {
+      if (!window.confirm("¿Seguro que querés borrar todas las respuestas y notas guardadas en este navegador?")) return;
+      state = { answers: {}, notes: {}, updatedAt: null };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      renderBlocks();
+      setFilter(currentFilter);
+      updateProgressAndActa();
+      document.getElementById("saveStatus").textContent = "Reiniciado · Listo";
+      showToast("Tablero reiniciado en blanco");
+    }
+
+    (function init() {
+      const d = new Date();
+      const label = document.getElementById("todayLabel");
+      if (label) {
+        label.textContent = "Star Union S.R.L. · Llamada con Mauro · " + d.toLocaleDateString("es-AR", { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
+      }
+      renderBlocks();
+      updateProgressAndActa();
+    })();
+  </script>
+</body>
+</html>
