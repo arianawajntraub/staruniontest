@@ -870,11 +870,11 @@
         <div class="progress-wrap">
           <div class="progress-bar-box"><div class="progress-fill" id="progressFill"></div></div>
           <div class="progress-stats">
-            <span class="stat-pill" id="statTotal">0 / 49 resueltos</span>
+            <span class="stat-pill" id="statTotal">0 / 57 resueltos</span>
             <span class="stat-pill si" id="statSi">SÍ: 0</span>
             <span class="stat-pill no" id="statNo">NO: 0</span>
             <span class="stat-pill chg" id="statChg">Cambios / Opción: 0</span>
-            <span class="stat-pill" id="statPend">Pendientes: 49</span>
+            <span class="stat-pill" id="statPend">Pendientes: 57</span>
           </div>
         </div>
 
@@ -986,7 +986,8 @@
           { label: "La Empresa", url: BASE_URL + "la-empresa/", iframe: true },
           { label: "ISO 9001", url: BASE_URL + "certificacion-iso/", iframe: true },
           { label: "Postulaciones RRHH", url: BASE_URL + "postulaciones/", iframe: true },
-          { label: "Multi-sede", url: BASE_URL + "cobertura-y-operaciones-multi-sede/", iframe: true }
+          { label: "Multi-sede", url: BASE_URL + "cobertura-y-operaciones-multi-sede/", iframe: true },
+          { label: "Planilla Nivel 1 (en vivo)", url: "https://docs.google.com/spreadsheets/d/1cw_tDx8zbKNCV5ufPrYcMi_UO19KfFnAri6h65WRAxk/edit", iframe: false }
         ],
         items: [
           {
@@ -1096,6 +1097,33 @@
               { value: "NO cambiar hoy", tone: "no" }
             ],
             notePlaceholder: "Cambios de redacción o aclaración para el saludo..."
+          },
+          {
+            id: "W-07",
+            title: "Casillas receptoras en producción y monitoreo de info@starunion.com.ar",
+            context: "Confirmar el correo receptor final de /cotizar/ y /licitaciones-y-pliegos/ al pasar a producción (contacto@, comercial@, mrepetto@) y mantener el reenvío de info@ a Comercial por licitaciones como Prüne 5×44.",
+            links: [
+              { label: "Planilla Nivel 1 (en vivo)", url: "https://docs.google.com/spreadsheets/d/1cw_tDx8zbKNCV5ufPrYcMi_UO19KfFnAri6h65WRAxk/edit", iframe: false }
+            ],
+            options: [
+              { value: "SÍ, contacto@ + info@ monitoreada", tone: "si" },
+              { value: "Otra casilla en nota", tone: "chg" }
+            ],
+            notePlaceholder: "Confirmar casillas exactas de recepción y quién monitorea info@..."
+          },
+          {
+            id: "W-08",
+            title: "Datos visibles hoy en portada: evaluación 96 / 100 (industria química) y línea 0810-333-8646",
+            context: "Define si la evaluación anónima 96 / 100 queda publicada en portada y si el 0810 sigue arriba o pasa solo al pie dando prioridad a Cotizador y WhatsApp.",
+            links: [
+              { label: "Ver Portada", url: BASE_URL, iframe: true }
+            ],
+            options: [
+              { value: "SÍ, dejar ambos", tone: "si" },
+              { value: "Ajustar en nota", tone: "chg" },
+              { value: "NO publicar 96/100", tone: "no" }
+            ],
+            notePlaceholder: "Aclarar ubicación del 0810 y autorización sobre la evaluación 96/100..."
           }
         ]
       },
@@ -1297,6 +1325,17 @@
               { value: "NO, cero nombres sin permiso escrito", tone: "no" }
             ],
             notePlaceholder: "Si autoriza alguno puntual, escribir razón social y en qué pieza..."
+          },
+          {
+            id: "P-11",
+            title: "Reloj biométrico con alerta a los 15 minutos",
+            context: "Hoy figura en FAQ-P2 de la portada y en el Dossier, mientras en las reglas de redes figura vetado.",
+            options: [
+              { value: "SÍ queda en web y dossier", tone: "si" },
+              { value: "NO, retirar de todos los canales", tone: "no" },
+              { value: "Solo reloj biométrico sin plazo", tone: "chg" }
+            ],
+            notePlaceholder: "Confirmar criterio unificado entre sitio web, dossier y redes..."
           }
         ]
       },
@@ -1591,10 +1630,14 @@
         id: "bloque-6",
         num: "Bloque 6",
         title: "6. Cierre operativo comercial",
-        desc: "Últimas 3 definiciones operativas vinculadas a WhatsApp, interior del país y fecha/condición de salida del sitio nuevo.",
+        desc: "Definiciones operativas de WhatsApp, interior, pauta con Mariel, casos vivos, economía de referencia y pase a producción.",
         resources: [
           { label: "Radiografía WhatsApp", url: BASE_URL + "relevamiento-gerencia/", iframe: true },
-          { label: "Planilla Mauro (Google Sheets)", url: "https://docs.google.com/spreadsheets/d/1Pl8VOkzIyRo_q4DdWoMNGDOp_eVTmAeDaJuvppWA3oo/edit", iframe: false }
+          { label: "Planilla Mauro (Google Sheets)", url: "https://docs.google.com/spreadsheets/d/1Pl8VOkzIyRo_q4DdWoMNGDOp_eVTmAeDaJuvppWA3oo/edit", iframe: false },
+          { label: "Doc reunión (5 solapas)", url: "https://docs.google.com/document/d/1B7IZIxYr-fR2KdArOTOrPabpC1yevRW2be75AtM2GFA/edit", iframe: false },
+          { label: "Cruce comercial (5 solapas)", url: "https://docs.google.com/spreadsheets/d/1SEjf8iWfagB1S2fVw1jeEYPpx7n3-9O3kcR0ECqzKWA/edit", iframe: false },
+          { label: "Planilla Nivel 1", url: "https://docs.google.com/spreadsheets/d/1cw_tDx8zbKNCV5ufPrYcMi_UO19KfFnAri6h65WRAxk/edit", iframe: false },
+          { label: "Video institucional 35 s", url: BASE_URL + "redes-sociales/piezas/VIDEO_INSTITUCIONAL_HORIZONTAL_WEB_YOUTUBE_35SEG.mp4", iframe: true }
         ],
         items: [
           {
@@ -1638,6 +1681,69 @@
               { value: "Otra revisión antes", tone: "chg" }
             ],
             notePlaceholder: "Fecha objetivo, responsable de DNS/HostGator o condición concreta de cierre..."
+          },
+          {
+            id: "C-04",
+            title: "Google Ads con Mariel: presupuesto (~USD 500–550/mes) y Search-Marca",
+            context: "Definir si concentramos el presupuesto actual en 2 o 3 frentes prioritarios antes de evaluar una suba y si bajamos Search-Marca al mínimo o a horario hábil.",
+            privateAlert: "Nota interna Ariana: Red de Búsqueda ya corre L–V 8 a 17 hs y la caída real de Ads fue 871 → 168 clics (-81%); Search-Marca es la única que corre 24/7.",
+            options: [
+              { value: "Concentrar presu actual + revisar Marca", tone: "si" },
+              { value: "Evaluar suba tras limpiar fugas", tone: "chg" },
+              { value: "Mantener esquema actual", tone: "no" }
+            ],
+            notePlaceholder: "Frentes elegidos (ej. Fábricas + Oficinas + 1 plaza) y criterio sobre Search-Marca..."
+          },
+          {
+            id: "C-05",
+            title: "Economía de referencia y meta 2027 (para techo de CPL/CAC con Mariel)",
+            context: "Valor mensual promedio de un contrato o referencia por operario, permanencia promedio del cliente y objetivo mensual de altas para 2027.",
+            options: [
+              { value: "Respondido", tone: "si" },
+              { value: "Queda pendiente", tone: "no" }
+            ],
+            notePlaceholder: "Ticket mensual promedio, permanencia en meses, CPL/CAC máximo y meta de altas..."
+          },
+          {
+            id: "C-06",
+            title: "Seguimiento de casos vivos + 2 contactos humanos de Perfit (30/11)",
+            context: "Repasar estado actual de Claudio Marcelo Pérez y Rosa Nilda Urquiza (Perfit 30/11), 5 presupuestos abiertos (Talar, Anunciación, Sideco, Riera, Adm. F&P), 2 reactivaciones (Genixar, Glensol), ingresos nov–dic (Prüne, EAM, Medifé, Neverland) y oferta de abono mensual en Siegwerk y Seetiquetas.",
+            links: [
+              { label: "Cruce comercial (5 solapas)", url: "https://docs.google.com/spreadsheets/d/1SEjf8iWfagB1S2fVw1jeEYPpx7n3-9O3kcR0ECqzKWA/edit", iframe: false }
+            ],
+            options: [
+              { value: "Revisado con Mauro", tone: "si" },
+              { value: "Queda pendiente", tone: "no" }
+            ],
+            notePlaceholder: "Estado de casos avanzados, perdidos, reactivaciones y quién contacta Perfit..."
+          },
+          {
+            id: "C-07",
+            title: "Operación diaria WhatsApp Business (+54 9 11 2275-9369) y Planilla Nivel 1",
+            context: "Definir quién contesta tras el saludo automático, si retoma etiquetas (92% sin etiqueta hoy), si usa la Planilla Nivel 1 para marcar estados y confirmar baja definitiva del número viejo +54 9 11 6801-9958.",
+            links: [
+              { label: "Planilla Nivel 1", url: "https://docs.google.com/spreadsheets/d/1cw_tDx8zbKNCV5ufPrYcMi_UO19KfFnAri6h65WRAxk/edit", iframe: false }
+            ],
+            options: [
+              { value: "SÍ, acordado", tone: "si" },
+              { value: "CON CAMBIOS", tone: "chg" },
+              { value: "Queda pendiente", tone: "no" }
+            ],
+            notePlaceholder: "Responsable de respuesta, plazo y a quién reenvía para cotizar..."
+          },
+          {
+            id: "C-08",
+            title: "Accesos HostGator / cPanel (www.starunion.com.ar) y Video Institucional (35 s)",
+            context: "Confirmar quién tiene las claves o ejecuta la subida del sitio nuevo, llms.txt y 301 al aprobar, y si autoriza publicar el video institucional de 35 s en web, YouTube y campañas.",
+            links: [
+              { label: "Video institucional 35 s", url: BASE_URL + "redes-sociales/piezas/VIDEO_INSTITUCIONAL_HORIZONTAL_WEB_YOUTUBE_35SEG.mp4", iframe: true }
+            ],
+            options: [
+              { value: "SÍ, todo definido", tone: "si" },
+              { value: "CON CAMBIOS", tone: "chg" },
+              { value: "Pendiente", tone: "no" }
+            ],
+            notePlaceholder: "Responsable de HostGator / cPanel y OK sobre el video 35 s..."
           }
         ]
       }
@@ -1779,7 +1885,7 @@
           return (
             '<span class="res-chip">' +
             "<span>" + safeLabel + "</span>" +
-            '<a class="res-btn" href="' + safeUrl + '" target="_blank" rel="noopener">↗ Abrir planilla</a>' +
+            '<a class="res-btn" href="' + safeUrl + '" target="_blank" rel="noopener">↗ Abrir</a>' +
             "</span>"
           );
         })
