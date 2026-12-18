@@ -69,7 +69,7 @@
     if (p.indexOf('/limpieza-industrial') !== -1) {
       res.rubro = 'Plantas industriales, fábricas y centros logísticos';
     } else if (p.indexOf('/oficinas-corporativas') !== -1) {
-      res.rubro = 'Edificios corporativos de oficinas, bancos y sedes';
+      res.rubro = 'Oficinas corporativas';
     } else if (p.indexOf('/universidades-y-clubes') !== -1) {
       res.rubro = 'Universidades, colegios y clubes deportivos';
     } else if (p.indexOf('/consorcios') !== -1) {
@@ -77,21 +77,21 @@
     } else if (p.indexOf('/clinicas-y-hospitales') !== -1) {
       res.rubro = 'Clínicas, sanatorios, hospitales y laboratorios';
     } else if (p.indexOf('/limpieza-en-altura') !== -1) {
-      res.rubro = 'Servicios especiales (altura, final de obra, predios y MIP)';
+      res.rubro = 'Servicios especiales (altura, final de obra, predios y plagas)';
       res.especialidad = '1. Lavado de naves, vidrios o cartelería en altura';
     } else if (p.indexOf('/servicios-especiales') !== -1) {
-      res.rubro = 'Servicios especiales (altura, final de obra, predios y MIP)';
+      res.rubro = 'Servicios especiales (altura, final de obra, predios y plagas)';
     } else if (p.indexOf('/grandes-superficies') !== -1) {
       res.rubro = 'Otro espacio empresarial o comercial';
       res.otroDetalle = 'Grandes superficies / centro comercial / red de sucursales';
     }
 
     if (p.indexOf('/buenos-aires-amba') !== -1) {
-      res.localidad = 'CABA, GBA Norte, GBA Oeste / Sur';
+      res.localidad = 'AMBA';
     } else if (p.indexOf('/bahia-blanca') !== -1) {
       res.localidad = 'Bahía Blanca';
     } else if (p.indexOf('/neuquen-vaca-muerta') !== -1) {
-      res.localidad = 'Neuquén / Vaca Muerta';
+      res.localidad = 'Neuquén';
     } else if (p.indexOf('/trelew') !== -1) {
       res.localidad = 'Trelew, Chubut';
     } else if (p.indexOf('/puerto-madryn') !== -1) {
@@ -120,7 +120,7 @@
             return 'Hola Star Union, nos interesa evaluar una propuesta de corte mecanizado y mantenimiento de grandes predios. Les comparto empresa, localidad y superficie aproximada: ';
           }
           if (lowerRaw.indexOf('control de plagas') !== -1) {
-            return 'Hola Star Union, nos interesa evaluar una propuesta de fumigación certificada y manejo integrado de plagas (MIP) para nuestra empresa. Les comparto localidad y rubro: ';
+            return 'Hola Star Union, nos interesa evaluar una propuesta de fumigación certificada y control de plagas para nuestra empresa. Les comparto localidad y rubro: ';
           }
         }
       } catch (err) {}
@@ -146,7 +146,7 @@
       return 'Hola Star Union, nos interesa evaluar una propuesta de limpieza de vidrios o trabajos en altura con cuadrillas propias certificadas. Les comparto edificio o planta, localidad y alcance estimado: ';
     }
     if (p.indexOf('/servicios-especiales') !== -1) {
-      return 'Hola Star Union, nos interesa evaluar una propuesta de servicios especiales (altura, final de obra, predios o MIP) para nuestra empresa. Les comparto localidad y superficie aproximada: ';
+      return 'Hola Star Union, nos interesa evaluar una propuesta de servicios especiales (altura, final de obra, predios o plagas) para nuestra empresa. Les comparto localidad y superficie aproximada: ';
     }
     if (p.indexOf('/grandes-superficies') !== -1) {
       return 'Hola Star Union, nos interesa evaluar una propuesta de limpieza profesional para grandes superficies o red de sucursales. Les comparto empresa, localidades y esquema buscado: ';
@@ -439,11 +439,11 @@
 
     var RUBROS = [
       { val: 'Plantas industriales, fábricas y centros logísticos', label: '1. Plantas industriales, fábricas y logística' },
-      { val: 'Edificios corporativos de oficinas, bancos y sedes', label: '2. Oficinas corporativas, bancos y sedes' },
+      { val: 'Oficinas corporativas', label: '2. Oficinas corporativas' },
       { val: 'Universidades, colegios y clubes deportivos', label: '3. Universidades, colegios y clubes' },
       { val: 'Consorcios de vivienda y grandes torres', label: '4. Consorcios y grandes torres' },
       { val: 'Clínicas, sanatorios, hospitales y laboratorios', label: '5. Clínicas, sanatorios y laboratorios' },
-      { val: 'Servicios especiales (altura, final de obra, predios y MIP)', label: '6. Trabajos en altura, final de obra y predios' },
+      { val: 'Servicios especiales (altura, final de obra, predios y plagas)', label: '6. Trabajos en altura, final de obra y predios' },
       { val: 'Otro espacio empresarial o comercial', label: 'Otro espacio empresarial o comercial' }
     ];
 
@@ -606,7 +606,7 @@
             '1. Lavado de naves, vidrios o cartelería en altura',
             '2. Final de obra industrial, corporativo o comercial de escala',
             '3. Corte mecanizado con tractores en grandes predios',
-            '4. Fumigación certificada y manejo integrado de plagas (MIP)'
+            '4. Fumigación certificada y control de plagas'
           ];
           middleHtml = [
             '<div style="margin-bottom:12px;">',
@@ -1064,7 +1064,7 @@
         if (val.indexOf('NO_CALIFICA') === 0) {
           blockedMsg = 'Star Union S.R.L. presta servicios exclusivos para empresas, industrias, edificios corporativos, consorcios e instituciones.';
         } else if (!isEspecial && horasVal.indexOf('NO_CALIFICA') === 0) {
-          blockedMsg = 'Nuestros esquemas corporativos se organizan en jornadas de 4, 6 u 8 horas diarias o turnos rotativos.';
+          blockedMsg = 'Nuestros esquemas corporativos se organizan en jornada completa (8 hs) o jornada reducida (4 hs).';
         } else if (isEspecial && espVal.indexOf('NO_CALIFICA') === 0) {
           blockedMsg = 'Nuestra división de Servicios Especiales opera en forma exclusiva para plantas industriales, edificios corporativos, grandes predios y centros comerciales.';
         }
@@ -1258,7 +1258,7 @@
               "</a>",
 
               "<a id='su-wa-go-browix' href='" + BROWIX_LOGIN_URL + "' target='_blank' rel='noopener noreferrer' style='display:flex;align-items:center;justify-content:space-between;background:#ffffff;color:#374151;font-weight:700;font-size:13px;padding:11px 16px;border-radius:10px;border:1px solid #e5e7eb;text-decoration:none;'>",
-                "<span>Portal del equipo (Browix)</span>",
+                "<span>Soy parte de Star Union. Acceso empleados</span>",
                 "<svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='#6b7280' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 17L17 7M9 7h8v8'/></svg>",
               "</a>",
 

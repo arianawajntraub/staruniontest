@@ -362,3 +362,68 @@ Prohibido usar un único tono plano para todo Star Union. El sistema distingue o
 9. **Prohibición absoluta de mencionar a Juan / Juan A. Repetto (04-DIC-2026):** Juan ya no trabaja en Star Union; no mencionarlo en piezas, chats, mails, accesos ni brochures (toda referencia a dirección o aprobaciones va únicamente a Mauro Repetto en singular).
 10. **Acuerdo permanente de carpeta única en Google Drive (`su para AG`) y nombres comerciales limpios (04-DIC-2026):** `Documents/antigravity/star-union` queda únicamente como repositorio técnico interno (Ariana no mueve ni borra nada ahí para no romper Git/deploy); todo entregable final para Ariana, Mauro, Mariel o clientes se copia automáticamente en `su para AG/` (ej. `Brochures_2026_Aprobados/Star Union - Limpieza de Fabricas.pdf`) con nombre comercial limpio sin `version-b`, `piloto` ni `v2`.
 11. **Medidor GA4 real en `/iso9001` (04-DIC-2026):** `iso9001/index.html` (y copia en `su para AG/Brochures_2026_Aprobados/para_hostgator_iso9001/index.html`) registra `click_iso_certipedia` + `utm_source`/`utm_medium`/`utm_campaign`/`utm_content` en `G-YDDJQHK8VC` antes de redirigir en <= 450 ms a Certipedia. Todos los enlaces `/iso9001` en brochures llevan UTM propio (`iso9001_tapa`, `iso9001_texto`, `iso9001_dorso`).
+
+---
+
+## 18. ESTÁNDAR INTEGRAL DE VIDEOS VERTICALES 9:16 Y BANCO DE CAPACITACIONES (08-DIC-2026)
+- **Propósito:** Evitar empezar de cero en comunicaciones semanales de Browix, YouTube no listado y Comunidad Star Union.
+- **Formato y márgenes reales YouTube Shorts + Browix:** `1080×1920`, `30 fps`, fotos y videos a pantalla completa (`full-bleed`, cero barras negras). Como todo video vertical `<= 3 min` en YouTube abre en Shorts móvil (`🔍`/`•••` en `y <= 189`, columna derecha `x >= 907` desde `y ~ 950`, canal/título desde `y >= 1570`, recorte lateral iOS `~30 px`), la caja segura obligatoria es **`SAFE_L = 72 px`**, **`SAFE_T = 225 px`**, **`SAFE_B = 1520 px`** (`400 px` margen inferior) y **`SAFE_R = 875 px`** en franja media/inferior (`205 px` margen derecho, textos de cierre centrados `<= 660 px` en `y <= 1350`). Sin límite rígido de duración en internos: dar aire real para leer y ver a cada persona.
+- **Tipografía y paleta:** `Open Sans` (`assets/fonts/OpenSans-*.ttf`, oblicua `10°` para cursiva) al 100%; `#024121`/`#03582d` dominantes, `#ffffff`, `#676b67` y `#ffcc29 <= 4,5%`.
+- **Mosca transparente giratoria superior derecha (`x: 770–990, y: 226–354`):** Fondo **100% transparente** (sin caja blanca), resplandor y micro-sombra sutil para contrastar sobre fondos claros y oscuros, ubicada debajo de `🔍`/`•••` (`y >= 226`) y `600 px` arriba del botón `♡`, alternando con giro horizontal suave entre `logo-horizontal-1200x300.png` y **Cleany cuerpo completo** (`TRANSP BORLA CAPACITACIONES CERTIFICADO GORRITA EGRESO 2025 CLEANY .png`, gorra a borcegos, jamás recortado a la mitad).
+- **Audio Star Union (PROHIBIDOS `raw_funk.opus` / `Infraction` / `raw_upbeat_corp.mp3` — en cuarentena por Content ID):** `audio/vo_firma_corta.mp3` (`0,35 s`, voz IA propia) está verificada limpia; todas las pistas de terceros (`Infraction - Sax Beat` / `SourceAudio Holdings LLC` y `Rafael Krux`) quedaron movidas a `audio/_CUARENTENA_CONTENT_ID_PROHIBIDO/` y prohibidas. Toda nueva pieza exige pista `100%` propia o licencia comercial multicanal verificada antes de renderizar (`afade` `0,45 s` / `1,8 s` + realce `>300 Hz`).
+- **Ritmo visual, orientaciones y cero rostros tapados:**
+  - Todo zócalo y placa flotante entra y sale con **transición suave a transparencia** para dejar ver a cada integrante.
+  - Verticales (`9:16` / `3:4`) van **100% enteras** a pantalla completa.
+  - Horizontales (`4:3` / `16:9`) usan **efecto escalera vertical intercalada** (`abajo -> sube arriba 100% descubierta al ingresar la siguiente abajo`) o **paneo horizontal panorámico (`pan_x: 0 -> 1`)** recorriendo personas en grupales.
+  - Miniaturas internas de tarjetas flotantes con esquinas redondeadas; avisos de Browix/WhatsApp solo en zonas sin cabezas/rostros.
+  - Al centrar a `Cleany` con birrete/accesorio lateral (`BANCO_IMAGENES_SU/05_REFERENCIAS_COMUNICACIONES_RRHH_2026/06_Cleany_Gorro_Borla_Egresado.png`, silueteado sin parche blanco), **alinear el eje del cuerpo/gorra/borcegos al centro (`x = 540`)**, no el borde de la caja con accesorio.
+- **Tono y voz en piezas generales:** Voz **Comunidad Star Union** (toda la empresa, sin encabezado administrativo de RRHH), presente vivo (`lleva`), cierre de empuje (`Seguí desafiándote. Crecé en Star Union.`, `Elevemos nuestro servicio todos los días.`), sin palabras negativas (`examen aprobado`) ni marcas de género, y enlaces de inscripción únicamente en el cuerpo del texto de Browix.
+- **Banco clasificado de capacitaciones:** `su para AG/BANCO_IMAGENES_SU/` (`00_INDICE_MAESTRO_IMAGENES.csv`, `93` tomas `N1`–`N4`, `.HEIC` convertidas y enderezadas a `.jpg`, respaldos `_ORIGINALES_RESPALDO/` y `05_REFERENCIAS_COMUNICACIONES_RRHH_2026/`). Auditar siempre `8–15` fotogramas clave con la **máscara roja real de YouTube Shorts móvil superpuesta (`0` solapamientos)** antes de entregar.
+
+---
+
+## 20. ESTILO VIGENTE EN REDES SOCIALES: ESTILO ANTERIOR HOY VS. ESQUEMA FUTURO CON SITIO NUEVO (10-DIC-2026)
+
+1. **HOY (hasta que se apruebe y publique el sitio web nuevo):**
+   - Mantener **100% Estilo Anterior** en **ambos formatos**: tanto el carrusel `4:5` (`4` placas Canva) como el video Reel/Shorts `9:16` (`4` placas Canva `9:16` a `3,0 s` cada una = `12,0 s`, sin cambiar estética ni portada).
+   - En página 1 de las placas de redes en Estilo Anterior va siempre el **sello TÜV Rheinland ISO 9001:2015 con QR apuntando a `www.starunion.com.ar/iso9001`** (`assets/img/tuv-iso-9001-qr-starunion.png`), no la pastilla verde de texto sola.
+   - **Única modificación respecto a noviembre:** usar la música libre de derechos oficial (`audio/MUSICA PARA USAR SU LIBRE DE DERECHOS EDIT/MUSICA PARA USAR LIBRE DE DERECHOS SU 1.wav`) con `audio/vo_firma_corta.mp3` alternando de forma flexible entre **voz al inicio** y **voz al cierre** (`starunion_audio_oficial_12s_voz_inicio.{wav,mp3}` / `starunion_audio_oficial_12s_voz_cierre.{wav,mp3}`; cero pistas de `audio/_CUARENTENA_CONTENT_ID_PROHIBIDO/`).
+2. **PARA CUANDO ESTÉ EL SITIO NUEVO:**
+   - Retomar del esquema de video armado el `09/12` (referencia técnica: `/Users/arianawajntraub/.gemini/antigravity/brain/828117d8-0890-4b6f-821a-4d25c1f60b73/scratch/build_su_reels_dic09.py`) **NO la portada oscura**, **SINO**:
+     - La **mosca transparente giratoria de Cleany (`Logo ↔ Cleany entero`)** arriba a la derecha respetando los márgenes reales de YouTube Shorts (`SAFE_L=90, SAFE_T=225, SAFE_B=420, SAFE_R=205`).
+     - La **estructura de bloques escritos** sobre escena/video.
+
+---
+
+## 21. PROHIBICIÓN ABSOLUTA DE INVENTAR DATOS TÉCNICOS — CONSULTAR ANTES DE PRODUCIR (11-DIC-2026)
+
+- **Regla innegociable:** queda **prohibido al 100%** inventar, asumir o arrastrar de sesiones previas especificaciones técnicas, medidas, presiones, marcas o modelos de máquinas que no figuren en un documento oficial de Star Union.
+- **Si hace falta un dato técnico específico** antes de producir cualquier tanda de redes, brochure o página web, **preguntarle primero a Ariana** antes de redactar o diseñar.
+- **Relevamientos industriales in situ (prohibido escribir `"relevamientos por mensaje directo"`):** un relevamiento técnico o industrial se hace siempre *in situ*; jamás ofrecer o pedir relevamientos por mensaje directo en placas, videos o copies.
+
+---
+
+## 22. AUDIO OFICIAL LIBRE DE DERECHOS Y ALTERNANCIA FLEXIBLE DE VOZ FIRMA (13-DIC-2026)
+
+- **Pista musical oficial única (limpia, sin derechos, sin voz pegada):** `audio/MUSICA PARA USAR SU LIBRE DE DERECHOS EDIT/MUSICA PARA USAR LIBRE DE DERECHOS SU 1.wav` (`WAV` estéreo `44.100 Hz`, `110,08 s`, `0` clipping). Dejar siempre ese `.wav` original solo instrumental para adaptarlo con `FFmpeg` a piezas de `12 s`, `15 s`, `30 s` o videos internos de Browix.
+- **Voz firma oficial:** `audio/vo_firma_corta.mp3` (`"Star Union. Sabemos de limpieza."`, habla real entre `0,15 s` y `2,51 s`).
+- **Dos masters listos de `12 s` (estéreo `48.000 Hz`, `I: -15,4` / `-14,9 LUFS`, `True Peak: -1,5 dBFS`):**
+  1. **Voz al inicio:** `audio/starunion_audio_oficial_12s_voz_inicio.{wav,mp3}` (equivalente a `con_firma`) — voz a los `0,25 s`, *ducking* suave hasta `~3,35 s`, recuperación y `fade out` de `1,8 s` al final.
+  2. **Voz al cierre:** `audio/starunion_audio_oficial_12s_voz_cierre.{wav,mp3}` — corre la música sola arriba durante el cuerpo del video, entra la voz limpia al empezar la placa final (`9,00 s`, con *ducking* desde `8,65 s`) y cierra con `fade out` de `1,2 s`.
+- **Regla de alternancia flexible (no rígida):** en las publicaciones sucesivas de Reels/Shorts ir intercalando **voz al inicio** y **voz al cierre** para evitar repetición, pero sin exigir perfección `1` a `1` si Ariana corrige, saltea o mueve fechas en la agenda de Aprobalo.
+
+---
+
+## 23. ACUERDOS DE LA REUNIÓN MEET CON MAURO (17-DIC-2026)
+
+- **Publicación y ajuste continuo del sitio nuevo:** acuerdo de avanzar para subir el sitio nuevo a `www.starunion.com.ar` en cuanto se resuelvan los accesos técnicos (`HostGator` / `cPanel` y ruteo de casillas `contacto@`, `comercial@`, `info@`) y ajustar en paralelo lo que surja en la operatoria real.
+- **Superficie oficial de Base Guaminí:** **`3.000 m²`** unificado en todo el sitio público y `llms.txt` / `LLM.txt` (eliminadas todas las menciones residuales a `800 m²`).
+- **Acceso empleados (cero mención visible a Browix en el sitio público y lenguaje sin marca de género):** todo enlace a `https://pro.browix.com/login` (HTML público, `assets/js/starunion-b2b.js` y `llms.txt`/`LLM.txt`) usa exactamente **`Soy parte de Star Union. Acceso empleados`** (prohibido el masculino genérico `"Soy empleado..."`).
+- **Cobertura geográfica:** en portada, `/cotizar/`, `/licitaciones-y-pliegos/` y `/cobertura-y-operaciones-multi-sede/` comunicar **cobertura en todo el país** (sin limitar a `"6 Plazas"` / `"multi-plaza"` y sin `"Vaca Muerta"` en botones/fichas de cotización o pliegos), manteniendo intactas las páginas regionales SEO (`bahia-blanca/`, `neuquen-vaca-muerta/`, `trelew/`, `puerto-madryn/`).
+- **Cotizador guiado (`/cotizar/`) simplificado a 4 pasos:**
+  1. **Paso 1 · Tus datos de contacto:** `Nombre y apellido`, `Teléfono directo` y `Correo corporativo` (obligatorios; sin pedir empresa ni dirección al inicio).
+  2. **Paso 2 · Rubro o servicio:** `Oficinas corporativas` simplificado (sin `"bancos y sedes"`).
+  3. **Paso 3 · Dimensión del servicio (1 solo paso unificado):** campo abierto por **cantidad de personas por tipo de jornada**, admitiendo únicamente **jornada completa (`8 hs`)** y **jornada reducida (`4 hs`)** (sin botones de bandas ni `6 hs` ni días de semana), con opción de subir pliego (`PDF`, `Word`, `Excel`) y rama de `Servicios especiales`.
+  4. **Paso 4 · Ubicación y envío:** pastillas multi-selección **`AMBA`, `Bahía Blanca`, `Neuquén`, `Chubut`, `Otros`** + detalle libre opcional, empresa opcional y comentarios opcionales.
+- **Licitaciones y pliegos (`/licitaciones-y-pliegos/`):** eliminados los campos redundantes `Localidad o sedes a relevar` y `Fecha de visita o cierre` para agilizar la carga directa del pliego.
+- **Pendiente de confirmación escrita de Mauro (antes de editar):** 1) accesos a `HostGator` / `cPanel` y ruteo de mails en producción; 2) definiciones SÍ/NO sobre `ARAA` y trabajos en altura, nómina (`+450` vs `+400`), `96/100` y `0810` en portada, reloj biométrico `15 min`, promesa ante ausencias/averías, taller `2010`, `24 hs`, `ANMAT`, `4 colores`/`doble balde`, `MIP`/espacios verdes, logos de clientes y `Final de obra`; 3) validación rápida de las `18` FAQs GEO (alojadas hoy únicamente como borrador en `llamada-mauro/index.html` y Drive `Tablero_Llamada_Mauro_2026.html`, todavía sin inyectar en las landings verticales).

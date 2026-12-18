@@ -26,10 +26,17 @@ RE_FORBIDDEN = re.compile(
     r'recambio\s+inmediato|reemplazo\s+inmediato|reemplazo\s+en\s+el\s+d[ií]a|'
     r'en\s+menos\s+de\s+2\s+horas|cobertura\s+r[aá]pida|f\.?931|\bafip\b|'
     r'indemnidad\s+solidaria|cl[aá]usula\s+de\s+no\s+repetici[oó]n|socios\s+gerentes|del\s+1\s+al\s+10|'
-    r'juan\s+a\.?\s*repetto|juan\s+repetto|mauro\s+y\s+juan|juan\s+y\s+mauro)\b',
+    r'juan\s+a\.?\s*repetto|juan\s+repetto|mauro\s+y\s+juan|juan\s+y\s+mauro|'
+    r'relevamiento[^.\n]*mensaje\s+directo|mensaje\s+directo[^.\n]*relevamiento|'
+    r'800\s*m(?:2|²)|arciel|ford\s+transit|mip|manejo\s+integrado\s+de\s+plagas|'
+    r'salud\s+y\s+grandes\s+torres)\b',
     re.IGNORECASE
 )
 RE_GUAMINI_2001 = re.compile(r'guamin[ií]\s+desde\s+(el\s+)?2001|desde\s+(el\s+)?2001\s+en\s+guamin[ií]', re.IGNORECASE)
+RE_VIDEO_FORBIDDEN = re.compile(
+    r'(\bguamin[ií]\b|01\s*10006\s*2529826|\b9000041847\b|(?<!\d)[1-9]/[1-9](?!\d)|\+?\s*450\s+empleados?\b|m[aá]s\s+de\s+450\b)',
+    re.IGNORECASE
+)
 
 def lint_text(text, fname=""):
     errs = []
@@ -44,15 +51,24 @@ def lint_text(text, fname=""):
         for m in RE_FORBIDDEN.finditer(line):
             errs.append(f"{fname}:{idx} [término NO permitido en Star Union] '{m.group(0)}'")
         for m in RE_GUAMINI_2001.finditer(line):
-            errs.append(f"{fname}:{idx} [error cronología sedes: 2001 Pergamino -> hoy Guaminí 800m2] '{m.group(0)}'")
+            errs.append(f"{fname}:{idx} [error cronología sedes: 2001 Pergamino -> hoy Guaminí 3.000 m²] '{m.group(0)}'")
+    return errs
+
+def lint_video_text(text, fname=""):
+    errs = lint_text(text, fname)
+    for idx, line in enumerate(text.splitlines(), 1):
+        for m in RE_VIDEO_FORBIDDEN.finditer(line):
+            errs.append(f"{fname}:{idx} [bloqueado en video institucional] '{m.group(0)}'")
     return errs
 
 if __name__ == "__main__":
-    files = sys.argv[1:]
+    use_video = "--video" in sys.argv
+    files = [a for a in sys.argv[1:] if a != "--video"]
     all_errs = []
+    fn = lint_video_text if use_video else lint_text
     for f in files:
         if os.path.isfile(f):
-            all_errs.extend(lint_text(open(f, encoding="utf-8", errors="ignore").read(), f))
+            all_errs.extend(fn(open(f, encoding="utf-8", errors="ignore").read(), f))
     if all_errs:
         print("\n".join(all_errs[:30]))
         sys.exit(1)

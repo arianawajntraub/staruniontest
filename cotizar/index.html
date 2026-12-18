@@ -201,7 +201,7 @@
             "telephone": "0810-333-8646",
             "email": "contacto@starunion.com.ar"
           },
-          "areaServed": ["CABA", "Gran Buenos Aires (AMBA)", "Bahía Blanca", "Neuquén", "Trelew", "Puerto Madryn"]
+          "areaServed": ["Argentina", "AMBA", "Bahía Blanca", "Neuquén", "Chubut"]
         }
       ]
     }
@@ -213,11 +213,10 @@
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-gray-200">
         <div class="max-w-3xl mx-auto px-4 pt-2.5 pb-1">
             <div id="ig-progress-bars" class="flex items-center gap-1.5" aria-label="Progreso de tu cotización">
-                <div class="ig-seg is-active" data-step="1" title="Paso 1: Rubro o servicio"><div class="ig-seg-fill"></div></div>
-                <div class="ig-seg" data-step="2" title="Paso 2: Escala o pliego"><div class="ig-seg-fill"></div></div>
-                <div class="ig-seg" data-step="3" title="Paso 3: Horario y días"><div class="ig-seg-fill"></div></div>
-                <div class="ig-seg" data-step="4" title="Paso 4: Zonas o sedes"><div class="ig-seg-fill"></div></div>
-                <div class="ig-seg" data-step="5" title="Paso 5: Envío"><div class="ig-seg-fill"></div></div>
+                <div class="ig-seg is-active" data-step="1" title="Paso 1: Tus datos"><div class="ig-seg-fill"></div></div>
+                <div class="ig-seg" data-step="2" title="Paso 2: Rubro o servicio"><div class="ig-seg-fill"></div></div>
+                <div class="ig-seg" data-step="3" title="Paso 3: Dimensión del servicio"><div class="ig-seg-fill"></div></div>
+                <div class="ig-seg" data-step="4" title="Paso 4: Ubicación y envío"><div class="ig-seg-fill"></div></div>
             </div>
         </div>
         <div class="max-w-3xl mx-auto px-4 h-14 py-2.5 flex items-center justify-between gap-3">
@@ -225,7 +224,7 @@
                 <img src="../assets/img/logo-star-union.png?v=20261028" alt="Star Union S.R.L." class="h-8 sm:h-9 w-auto object-contain">
             </a>
             <div class="flex items-center gap-2 sm:gap-3">
-                <span id="tf-step-counter" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-brand bg-[#eef6f1] px-2.5 py-1 rounded-full">Paso 1 de 5</span>
+                <span id="tf-step-counter" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-brand bg-[#eef6f1] px-2.5 py-1 rounded-full">Paso 1 de 4</span>
                 <a href="../index.html" id="tf-exit-link" class="text-xs font-bold text-[#4b5563] hover:text-[#111827] border border-gray-200 hover:border-gray-300 bg-gray-50 px-3 py-1.5 rounded-lg transition">
                     ← Volver
                 </a>
@@ -253,7 +252,7 @@
                 Respaldo propio:
                 <a href="../la-empresa/index.html" class="text-brand font-semibold underline decoration-brand/35 hover:decoration-brand">base de 3.000 m² en CABA</a> ·
                 <a href="../certificacion-iso/index.html" class="text-brand font-semibold underline decoration-brand/35 hover:decoration-brand">Sistema de Gestión ISO 9001:2015</a> ·
-                <a href="../cobertura-y-operaciones-multi-sede/index.html" class="text-brand font-semibold underline decoration-brand/35 hover:decoration-brand">cobertura multi-plaza</a> ·
+                <a href="../cobertura-y-operaciones-multi-sede/index.html" class="text-brand font-semibold underline decoration-brand/35 hover:decoration-brand">cobertura en todo el país</a> ·
                 <a href="../licitaciones-y-pliegos/index.html" class="text-brand font-semibold underline decoration-brand/35 hover:decoration-brand">recepción directa de pliegos</a>.
             </div>
         </div>
@@ -266,7 +265,7 @@
             <div class="flex flex-wrap items-center justify-center gap-3">
                 <a href="../postulaciones/index.html" class="hover:text-brand underline">Postulaciones laborales (RRHH) →</a>
                 <span>·</span>
-                <a href="https://pro.browix.com/login" target="_blank" rel="noopener noreferrer" class="hover:text-brand underline">Portal del equipo (Browix) ↗</a>
+                <a href="https://pro.browix.com/login" target="_blank" rel="noopener noreferrer" class="hover:text-brand underline">Soy parte de Star Union. Acceso empleados ↗</a>
                 <span>·</span>
                 <span>Proveedores: <strong class="text-[#111827] select-all">compras@starunion.com.ar</strong></span>
             </div>
@@ -281,49 +280,27 @@
 
         var RUBROS = [
             { key: '1', slug: 'industrial', val: 'Plantas industriales, fábricas y centros logísticos', short: 'Plantas industriales, fábricas y logística' },
-            { key: '2', slug: 'oficinas', val: 'Edificios corporativos de oficinas, bancos y sedes', short: 'Oficinas corporativas, bancos y sedes' },
+            { key: '2', slug: 'oficinas', val: 'Oficinas corporativas', short: 'Oficinas corporativas' },
             { key: '3', slug: 'educacion', val: 'Universidades, colegios y clubes deportivos', short: 'Universidades, colegios y clubes' },
             { key: '4', slug: 'consorcios', val: 'Consorcios de vivienda y grandes torres', short: 'Consorcios y grandes torres' },
             { key: '5', slug: 'salud', val: 'Clínicas, sanatorios, hospitales y laboratorios', short: 'Clínicas, sanatorios y laboratorios' },
-            { key: '6', slug: 'especiales', val: 'Servicios especiales (altura, final de obra, predios y MIP)', short: 'Trabajos en altura, final de obra y predios' },
+            { key: '6', slug: 'especiales', val: 'Servicios especiales (altura, final de obra, predios y plagas)', short: 'Trabajos en altura, final de obra y predios' },
             { key: '7', slug: 'otro', val: 'Otro espacio empresarial o comercial', short: 'Otro espacio empresarial o comercial' }
-        ];
-
-        var DOTACIONES = [
-            { key: 'A', val: '1 a 2 personas operativas' },
-            { key: 'B', val: '3 a 5 personas operativas' },
-            { key: 'C', val: '6 a 10 personas operativas' },
-            { key: 'D', val: 'Más de 10 personas operativas' }
         ];
 
         var ESPECIALIDADES = [
             { key: 'A', val: '1. Lavado de naves, vidrios o cartelería en altura' },
             { key: 'B', val: '2. Final de obra industrial, corporativo o comercial de escala' },
             { key: 'C', val: '3. Corte mecanizado con tractores en grandes predios' },
-            { key: 'D', val: '4. Fumigación certificada y manejo integrado de plagas (MIP)' }
-        ];
-
-        var HORAS = [
-            '4 hs diarias',
-            '6 hs diarias',
-            '8 hs diarias',
-            'Turnos rotativos / 24 hs'
-        ];
-
-        var DIAS = [
-            'Lunes a viernes',
-            'Lunes a sábado',
-            'Lunes a lunes'
+            { key: 'D', val: '4. Fumigación certificada y control de plagas' }
         ];
 
         var PLAZAS = [
-            'CABA',
-            'GBA Norte',
-            'GBA Oeste / Sur',
+            'AMBA',
             'Bahía Blanca',
-            'Neuquén / Vaca Muerta',
-            'Trelew',
-            'Puerto Madryn'
+            'Neuquén',
+            'Chubut',
+            'Otros'
         ];
 
         var EMAIL_SINGLE_RE = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/;
@@ -391,13 +368,22 @@
 
         function initPlazasFromParam(lp) {
             if (!lp) return { plazas: [], detalle: '' };
+            var l = lp.toLowerCase();
             var matched = [];
-            for (var i = 0; i < PLAZAS.length; i++) {
-                if (lp.toLowerCase().indexOf(PLAZAS[i].toLowerCase().split(' ')[0]) !== -1) {
-                    if (PLAZAS[i] === 'GBA Norte' && lp.toLowerCase().indexOf('norte') === -1) continue;
-                    if (PLAZAS[i] === 'GBA Oeste / Sur' && lp.toLowerCase().indexOf('oeste') === -1 && lp.toLowerCase().indexOf('sur') === -1) continue;
-                    matched.push(PLAZAS[i]);
-                }
+            function addOnce(z) {
+                if (matched.indexOf(z) === -1) matched.push(z);
+            }
+            if (l.indexOf('amba') !== -1 || l.indexOf('caba') !== -1 || l.indexOf('gba') !== -1 || l.indexOf('norte') !== -1 || l.indexOf('oeste') !== -1 || l.indexOf('sur') !== -1) {
+                addOnce('AMBA');
+            }
+            if (l.indexOf('bahia') !== -1 || l.indexOf('bahía') !== -1) {
+                addOnce('Bahía Blanca');
+            }
+            if (l.indexOf('neuquen') !== -1 || l.indexOf('neuquén') !== -1 || l.indexOf('vaca') !== -1) {
+                addOnce('Neuquén');
+            }
+            if (l.indexOf('chubut') !== -1 || l.indexOf('trelew') !== -1 || l.indexOf('madryn') !== -1) {
+                addOnce('Chubut');
             }
             return matched.length ? { plazas: matched, detalle: '' } : { plazas: [], detalle: lp };
         }
@@ -406,7 +392,7 @@
         var initialLoc = initPlazasFromParam(locParam);
 
         var state = {
-            step: initialRubro ? 2 : 1,
+            step: 1,
             subview: '',
             rubro: initialRubro,
             otroDetalle: otroParam || '',
@@ -420,11 +406,9 @@
             bundleToken: '',
             docBundleUrl: '',
             waLogged: false,
-            dotacion: '3 a 5 personas operativas',
+            alcanceServicio: '',
             especialidad: espParam || ESPECIALIDADES[0].val,
             escalaEspecial: '',
-            horas: '8 hs diarias',
-            dias: 'Lunes a viernes',
             plazasSeleccionadas: initialLoc.plazas,
             detalleUbicacion: initialLoc.detalle,
             sedesExtras: [],
@@ -584,7 +568,7 @@
                 stepCounter.textContent = 'Derivación directa';
                 return;
             }
-            stepCounter.textContent = 'Paso ' + state.step + ' de 5';
+            stepCounter.textContent = 'Paso ' + state.step + ' de 4';
             igBars.forEach(function (b) {
                 var s = parseInt(b.getAttribute('data-step'), 10);
                 if (s < state.step) {
@@ -609,23 +593,41 @@
             });
         });
 
+        function buildAlcanceResumen() {
+            var chunks = [];
+            if (isEspecial()) {
+                chunks.push(state.especialidad);
+                if (state.escalaEspecial && state.escalaEspecial.trim()) {
+                    chunks.push(state.escalaEspecial.trim());
+                }
+            } else if (state.alcanceServicio && state.alcanceServicio.trim()) {
+                chunks.push(state.alcanceServicio.trim());
+            }
+            if (state.files.length > 0) {
+                chunks.push('Pliego adjunto (' + state.files.length + ' archivo/s)');
+            }
+            return chunks.join(' · ') || 'A definir';
+        }
+
         function buildWaSummaryUrl() {
             var rubroTxt = isOtro() && state.otroDetalle ? state.otroDetalle : state.rubro;
             var locTxt = buildLocalidadResumen();
             var sedesStr = state.sedesExtras.map(function (x) { return x.trim(); }).filter(Boolean).join(', ');
 
             var parts = ['Hola Star Union, quiero cotizar un servicio de limpieza.'];
+            if (state.nombre) parts.push('Contacto: ' + state.nombre.replace(/\.+$/, '') + '.');
             if (state.empresa) parts.push('Empresa: ' + state.empresa.replace(/\.+$/, '') + '.');
             if (rubroTxt) parts.push('Rubro: ' + rubroTxt.replace(/\.+$/, '') + '.');
             if (state.files.length > 0 && state.docBundleUrl) {
                 parts.push('Documentación / pliego cargado online (' + state.files.length + ' archivo/s): ' + state.docBundleUrl);
-            } else if (isEspecial()) {
+            }
+            if (isEspecial()) {
                 parts.push('Servicio: ' + state.especialidad + (state.escalaEspecial ? ' (' + state.escalaEspecial + ')' : '') + '.');
-            } else {
-                parts.push('Esquema: ' + state.dotacion + ' · ' + state.horas + ' · ' + state.dias + '.');
+            } else if (state.alcanceServicio && state.alcanceServicio.trim()) {
+                parts.push('Alcance: ' + state.alcanceServicio.trim().replace(/\.+$/, '') + '.');
             }
             if (locTxt) {
-                parts.push('Zonas / sedes: ' + locTxt + (sedesStr ? ' (+ ' + sedesStr + ')' : '') + '.');
+                parts.push('Ubicación: ' + locTxt + (sedesStr ? ' (+ ' + sedesStr + ')' : '') + '.');
             }
             return 'https://api.whatsapp.com/send?phone=' + WA_PHONE + '&text=' + encodeURIComponent(parts.join(' '));
         }
@@ -637,9 +639,7 @@
                                 window.location.hostname === 'localhost' ||
                                 window.location.hostname === '127.0.0.1';
             var rubroFinal = isOtro() && state.otroDetalle ? ('Otro: ' + state.otroDetalle) : state.rubro;
-            var alcanceFinal = state.files.length > 0
-                ? ('Pliego adjunto (' + state.files.length + ' archivo/s)')
-                : (isEspecial() ? state.especialidad : state.dotacion);
+            var alcanceFinal = buildAlcanceResumen();
             var payload = {
                 tipo_solicitud: 'derivacion_whatsapp',
                 entorno: isStagingHost ? 'staging' : 'produccion',
@@ -649,8 +649,8 @@
                 telefono: state.telefono,
                 rubro: rubroFinal,
                 alcance: alcanceFinal,
-                horas_dia: isEspecial() ? (state.escalaEspecial || 'A relevar') : state.horas,
-                dias_semana: isEspecial() ? '' : state.dias,
+                horas_dia: isEspecial() ? (state.escalaEspecial || 'A relevar') : '',
+                dias_semana: '',
                 localidad: buildLocalidadResumen(),
                 sedes_adicionales: state.sedesExtras.map(function (x) { return x.trim(); }).filter(Boolean).join(' | '),
                 comentarios: state.comentarios,
@@ -688,24 +688,14 @@
             var prevVal = '';
 
             if (state.step === 2) {
-                prevLabel = 'Rubro o servicio';
-                prevVal = isOtro() && state.otroDetalle ? state.otroDetalle : state.rubro;
+                prevLabel = 'Tus datos de contacto';
+                prevVal = [state.nombre, state.telefono, state.email].filter(Boolean).join(' · ');
             } else if (state.step === 3) {
-                prevLabel = isEspecial() ? 'Servicio especial' : 'Escala o documentación';
-                if (state.files.length > 0) {
-                    prevVal = 'Documentación adjunta (' + state.files.map(function (f) { return f.name; }).join(', ') + ')';
-                } else {
-                    prevVal = isEspecial() ? state.especialidad : state.dotacion;
-                }
+                prevLabel = 'Rubro o servicio';
+                prevVal = state.rubro || 'Seleccionado';
             } else if (state.step === 4) {
-                prevLabel = isEspecial() ? 'Superficie o alcance' : 'Horario y días';
-                prevVal = isEspecial()
-                    ? (state.escalaEspecial || 'A relevar en visita técnica')
-                    : (state.files.length > 0 ? ('Pliego cargado (' + state.files.length + ' archivo/s)') : (state.horas + ' · ' + state.dias));
-            } else if (state.step === 5) {
-                prevLabel = 'Zonas y sedes';
-                var extras = state.sedesExtras.map(function (x) { return x.trim(); }).filter(Boolean);
-                prevVal = buildLocalidadResumen() + (extras.length ? ' + ' + extras.length + ' sede(s) detallada(s)' : '');
+                prevLabel = 'Dimensión del servicio';
+                prevVal = buildAlcanceResumen();
             }
 
             prevSlot.innerHTML = [
@@ -721,11 +711,7 @@
             var jumpBtn = document.getElementById('btn-jump-prev');
             if (jumpBtn) {
                 jumpBtn.addEventListener('click', function () {
-                    if (state.step === 4 && state.files.length > 0) {
-                        state.step = 2;
-                    } else {
-                        state.step -= 1;
-                    }
+                    state.step -= 1;
                     render();
                 });
             }
@@ -736,7 +722,7 @@
                 nextSlot.innerHTML = '';
                 return;
             }
-            if (state.step === 5) {
+            if (state.step === 4) {
                 nextSlot.innerHTML = [
                     '<div class="tf-dim-next bg-white rounded-2xl border border-gray-200 px-5 py-3.5 flex items-center justify-between gap-3 text-xs">',
                     '  <span class="font-bold text-[#111827]">Confirmación en pantalla · Respuesta directa al correo corporativo</span>',
@@ -751,21 +737,14 @@
             var nextPills = [];
 
             if (state.step === 1) {
-                nextTitle = '¿Cuántas personas operativas estimás o tenés pliego?';
-                nextPills = ['1 a 2 personas', '3 a 5 personas', '6 a 10 personas', '+10 personas', 'Subir pliego PDF/Excel'];
+                nextTitle = '¿Qué necesitás cotizar?';
+                nextPills = ['Plantas industriales', 'Oficinas corporativas', 'Colegios y clubes', 'Consorcios', 'Salud'];
             } else if (state.step === 2) {
-                nextTitle = isEspecial()
-                    ? '¿Qué superficie aproximada tiene el lugar?'
-                    : '¿En qué horario y días necesitás el servicio?';
-                nextPills = isEspecial()
-                    ? ['m² de nave o vidrios', 'Hectáreas de predio', 'A relevar en visita']
-                    : ['4 hs diarias', '6 hs diarias', '8 hs diarias', 'Turnos 24 hs'];
+                nextTitle = 'Definí el alcance del servicio';
+                nextPills = ['Jornada completa (8 hs)', 'Jornada reducida (4 hs)', 'Subir pliego PDF/Excel'];
             } else if (state.step === 3) {
-                nextTitle = '¿Dónde queda el lugar (o las sedes)?';
-                nextPills = ['CABA', 'GBA', 'Bahía Blanca', 'Neuquén', 'Trelew', 'Puerto Madryn'];
-            } else if (state.step === 4) {
-                nextTitle = '¿A dónde te enviamos la cotización?';
-                nextPills = ['Empresa u organización', 'Uno o más correos', 'Teléfono directo'];
+                nextTitle = '¿Dónde queda el lugar?';
+                nextPills = ['AMBA', 'Bahía Blanca', 'Neuquén', 'Chubut', 'Otros'];
             }
 
             nextSlot.innerHTML = [
@@ -836,9 +815,7 @@
                     ? ('Gracias, ' + esc(cleanNombre) + '. Recibimos el pedido de cotización de ' + esc(cleanEmpresa) + '.')
                     : ('Gracias, ' + esc(cleanNombre) + '. Recibimos tu pedido de cotización.');
 
-                var alcanceResumen = state.files.length > 0
-                    ? ('Documentación adjunta (' + state.files.length + ' archivo/s)')
-                    : (isEspecial() ? state.especialidad : (state.dotacion + ' · ' + state.horas + ' · ' + state.dias));
+                var alcanceResumen = buildAlcanceResumen();
 
                 activeSlot.innerHTML = [
                     '<div class="tf-active-card bg-white rounded-2xl sm:rounded-3xl shadow-[0_20px_50px_-15px_rgba(3,88,45,0.14)] border border-gray-200 border-t-4 border-t-brand p-6 sm:p-9 space-y-5">',
@@ -867,12 +844,97 @@
                 return;
             }
 
-            // PASO 1: ¿QUÉ NECESITÁS COTIZAR?
+            // PASO 1: TUS DATOS DE CONTACTO
             if (state.step === 1) {
                 activeSlot.innerHTML = [
                     '<div class="tf-active-card bg-white rounded-2xl sm:rounded-3xl shadow-[0_20px_50px_-15px_rgba(3,88,45,0.13)] border border-gray-200 border-l-4 border-l-brand p-5 sm:p-8 space-y-4">',
                     '  <div>',
-                    '    <span class="text-xs font-extrabold uppercase tracking-wider text-brand">01 → Rubro o servicio</span>',
+                    '    <span class="text-xs font-extrabold uppercase tracking-wider text-brand">01 → Tus datos de contacto</span>',
+                    '    <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] mt-1 leading-snug">¿Cómo te contactamos para enviarte la cotización?</h2>',
+                    '    <p class="text-xs sm:text-sm text-[#676b67] mt-1">Dirección Comercial responde en forma directa a tu correo corporativo o teléfono.</p>',
+                    '  </div>',
+                    '  <div class="space-y-3">',
+                    '    <div class="grid sm:grid-cols-2 sm:items-end gap-3">',
+                    '      <div>',
+                    '        <label for="inp-nombre" class="block text-xs font-extrabold text-[#111827] mb-1">Nombre y apellido *</label>',
+                    '        <input type="text" id="inp-nombre" required class="tf-input" value="' + esc(state.nombre) + '" placeholder="Ej.: Martín Gómez">',
+                    '      </div>',
+                    '      <div>',
+                    '        <label for="inp-tel" class="block text-xs font-extrabold text-[#111827] mb-1">Teléfono directo *</label>',
+                    '        <input type="tel" id="inp-tel" required class="tf-input" value="' + esc(state.telefono) + '" placeholder="Ej.: 011 4000-0000">',
+                    '      </div>',
+                    '    </div>',
+                    '    <div>',
+                    '      <label for="inp-email" class="block text-xs font-extrabold text-[#111827] mb-1">Correo corporativo * <span class="font-normal text-[#676b67]">(varios con coma)</span></label>',
+                    '      <input type="text" inputmode="email" autocomplete="email" id="inp-email" required class="tf-input" value="' + esc(state.email) + '" placeholder="nombre@empresa.com.ar, otro@empresa.com.ar">',
+                    '    </div>',
+                    '    <div id="step1-warn" class="hidden bg-[#fff7d6] border-2 border-[#ffcc29] text-[#133522] shadow-md rounded-xl px-3.5 py-2.5 text-xs font-extrabold"></div>',
+                    '    <button type="button" id="btn-step1-next" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm py-3.5 rounded-xl transition cursor-pointer">Continuar →</button>',
+                    '  </div>',
+                    '  <div class="pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#676b67]">',
+                    '    <div class="flex flex-wrap items-center gap-3">',
+                    '      <a href="../postulaciones/index.html" target="_blank" rel="noopener noreferrer" class="font-bold text-[#4b5563] hover:text-brand underline">Busco empleo (RRHH) ↗</a>',
+                    '      <button type="button" id="btn-go-compras" class="font-bold text-[#4b5563] hover:text-brand underline cursor-pointer">Soy proveedor</button>',
+                    '      <button type="button" id="btn-go-part" class="text-[#676b67] hover:text-[#111827] underline cursor-pointer">Vivienda particular</button>',
+                    '    </div>',
+                    '  </div>',
+                    '</div>'
+                ].join('');
+
+                function syncStep1() {
+                    state.nombre = (document.getElementById('inp-nombre')?.value || '').trim();
+                    state.telefono = (document.getElementById('inp-tel')?.value || '').trim();
+                    state.email = (document.getElementById('inp-email')?.value || '').trim();
+                }
+
+                ['inp-nombre', 'inp-tel', 'inp-email'].forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el) el.addEventListener('input', syncStep1);
+                });
+
+                document.getElementById('btn-step1-next').addEventListener('click', function () {
+                    syncStep1();
+                    var warnEl = document.getElementById('step1-warn');
+                    warnEl.classList.add('hidden');
+                    if (!state.nombre || !state.telefono) {
+                        warnEl.textContent = 'Completá nombre y apellido y teléfono directo.';
+                        warnEl.classList.remove('hidden');
+                        document.getElementById(!state.nombre ? 'inp-nombre' : 'inp-tel').focus();
+                        return;
+                    }
+                    var emailCheck = parseEmailList(state.email);
+                    if (!emailCheck.valid) {
+                        warnEl.textContent = emailCheck.bad
+                            ? ('Revisá el formato del correo "' + emailCheck.bad + '". Podés ingresar varios separados con coma.')
+                            : 'Ingresá al menos un correo corporativo válido (podés separar varios con coma).';
+                        warnEl.classList.remove('hidden');
+                        document.getElementById('inp-email').focus();
+                        return;
+                    }
+                    state.email = emailCheck.normalized;
+                    state.step = 2;
+                    render();
+                });
+
+                document.getElementById('btn-go-compras').addEventListener('click', function () {
+                    syncStep1();
+                    state.subview = 'compras';
+                    render();
+                });
+                document.getElementById('btn-go-part').addEventListener('click', function () {
+                    syncStep1();
+                    state.subview = 'particular';
+                    render();
+                });
+                return;
+            }
+
+            // PASO 2: ¿QUÉ NECESITÁS COTIZAR?
+            if (state.step === 2) {
+                activeSlot.innerHTML = [
+                    '<div class="tf-active-card bg-white rounded-2xl sm:rounded-3xl shadow-[0_20px_50px_-15px_rgba(3,88,45,0.13)] border border-gray-200 border-l-4 border-l-brand p-5 sm:p-8 space-y-4">',
+                    '  <div>',
+                    '    <span class="text-xs font-extrabold uppercase tracking-wider text-brand">02 → Rubro o servicio</span>',
                     '    <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] mt-1 leading-snug">¿Qué necesitás cotizar?</h2>',
                     '    <p class="text-xs sm:text-sm text-[#676b67] mt-1">Elegí el sector o tipo de servicio para avanzar:</p>',
                     '  </div>',
@@ -888,74 +950,70 @@
                             '</button>';
                     }).join(''),
                     '  </div>',
-                    '  <div class="pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#676b67]">',
-                    '    <div class="flex flex-wrap items-center gap-3">',
-                    '      <a href="../postulaciones/index.html" target="_blank" rel="noopener noreferrer" class="font-bold text-[#4b5563] hover:text-brand underline">Busco empleo (RRHH) ↗</a>',
-                    '      <button type="button" id="btn-go-compras" class="font-bold text-[#4b5563] hover:text-brand underline cursor-pointer">Soy proveedor</button>',
-                    '      <button type="button" id="btn-go-part" class="text-[#676b67] hover:text-[#111827] underline cursor-pointer">Vivienda particular</button>',
-                    '    </div>',
-                    '  </div>',
                     '</div>'
                 ].join('');
 
                 activeSlot.querySelectorAll('.js-pick-rubro').forEach(function (btn) {
                     btn.addEventListener('click', function () {
                         state.rubro = btn.getAttribute('data-val');
-                        state.step = 2;
+                        state.step = 3;
                         render();
                     });
-                });
-                document.getElementById('btn-go-compras').addEventListener('click', function () {
-                    state.subview = 'compras';
-                    render();
-                });
-                document.getElementById('btn-go-part').addEventListener('click', function () {
-                    state.subview = 'particular';
-                    render();
                 });
                 return;
             }
 
-            // PASO 2: DOTACIÓN / SERVICIO ESPECIAL O SUBIDA DE PLIEGO CON RESGUARDO INSTANTÁNEO
-            if (state.step === 2) {
+            // PASO 3: DIMENSIÓN / ALCANCE DEL SERVICIO (1 SOLO PASO UNIFICADO)
+            if (state.step === 3) {
                 var esp = isEspecial();
                 var otro = isOtro();
-                var optsList = esp ? ESPECIALIDADES : DOTACIONES;
 
                 activeSlot.innerHTML = [
                     '<div class="tf-active-card bg-white rounded-2xl sm:rounded-3xl shadow-[0_20px_50px_-15px_rgba(3,88,45,0.13)] border border-gray-200 border-l-4 border-l-brand p-5 sm:p-8 space-y-4">',
                     '  <div>',
-                    '    <span class="text-xs font-extrabold uppercase tracking-wider text-brand">02 → ' + (esp ? 'Servicio especial' : 'Escala o documentación') + '</span>',
-                    '    <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] mt-1 leading-snug">' + (esp ? '¿Qué servicio especial necesitás cotizar?' : '¿Cuántas personas operativas estimás?') + '</h2>',
-                    '    <p class="text-xs sm:text-sm text-[#676b67] mt-1">' + (esp ? 'Elegí la especialidad o subí el pliego técnico:' : 'Elegí una referencia aproximada o subí tu pliego / especificaciones:') + '</p>',
+                    '    <span class="text-xs font-extrabold uppercase tracking-wider text-brand">03 → Dimensión del servicio</span>',
+                    '    <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] mt-1 leading-snug">' + (esp ? '¿Qué servicio especial necesitás cotizar?' : 'Definí el alcance del servicio') + '</h2>',
+                    '    <p class="text-xs sm:text-sm text-[#676b67] mt-1">' + (esp ? 'Elegí la especialidad y sumá una referencia o subí tu pliego:' : 'Indicanos cuántas personas necesitás cotizar en jornada completa (8 hs) o jornada reducida (4 hs), o subí tu pliego.') + '</p>',
                     '  </div>',
                     (otro ? [
                         '  <div>',
-                        '    <label class="block text-xs font-extrabold text-[#111827] mb-1.5">Contanos qué espacio necesitás cubrir *</label>',
+                        '    <label for="inp-otro-rubro" class="block text-xs font-extrabold text-[#111827] mb-1.5">Contanos qué espacio necesitás cubrir *</label>',
                         '    <input type="text" id="inp-otro-rubro" class="tf-input" value="' + esc(state.otroDetalle) + '" placeholder="Ej.: Centro comercial, red de sucursales, predio ferial fijo...">',
                         '  </div>'
                     ].join('') : ''),
-                    '  <div class="grid grid-cols-1 gap-2">',
-                    optsList.map(function (o) {
-                        var currentVal = esp ? state.especialidad : state.dotacion;
-                        var sel = (!state.modoPliego && currentVal === o.val) ? ' is-selected' : '';
-                        return '<button type="button" class="tf-opt-btn js-pick-step2' + sel + '" data-val="' + esc(o.val) + '">' +
-                            '<div class="flex items-center gap-3 min-w-0">' +
-                            '  <span class="tf-key-badge">' + esc(o.key) + '</span>' +
-                            '  <span class="text-[13.5px] sm:text-sm font-bold text-[#111827] leading-snug">' + esc(o.val) + '</span>' +
-                            '</div>' +
-                            '<svg class="w-4 h-4 shrink-0 text-gray-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>' +
-                            '</button>';
-                    }).join(''),
-                    '    <button type="button" id="btn-toggle-pliego" class="tf-opt-btn' + (state.modoPliego ? ' is-selected' : '') + '">',
+                    (esp ? [
+                        '  <div class="grid grid-cols-1 gap-2">',
+                        ESPECIALIDADES.map(function (o) {
+                            var sel = state.especialidad === o.val ? ' is-selected' : '';
+                            return '<button type="button" class="tf-opt-btn js-pick-esp' + sel + '" data-val="' + esc(o.val) + '">' +
+                                '<div class="flex items-center gap-3 min-w-0">' +
+                                '  <span class="tf-key-badge">' + esc(o.key) + '</span>' +
+                                '  <span class="text-[13.5px] sm:text-sm font-bold text-[#111827] leading-snug">' + esc(o.val) + '</span>' +
+                                '</div>' +
+                                '<svg class="w-4 h-4 shrink-0 text-gray-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>' +
+                                '</button>';
+                        }).join(''),
+                        '  </div>',
+                        '  <div>',
+                        '    <label for="inp-escala-esp" class="block text-xs font-extrabold text-[#111827] mb-1.5">Dimensión o referencia aproximada <span class="font-normal text-[#676b67]">(opcional)</span></label>',
+                        '    <input type="text" id="inp-escala-esp" class="tf-input" value="' + esc(state.escalaEspecial) + '" placeholder="Ej.: 2.500 m² de nave, fachada vidriada de 8 pisos, 15 hectáreas...">',
+                        '  </div>'
+                    ].join('') : [
+                        '  <div>',
+                        '    <label for="inp-alcance-servicio" class="block text-xs font-extrabold text-[#111827] mb-1.5">Cantidad de personas por tipo de jornada</label>',
+                        '    <textarea id="inp-alcance-servicio" rows="3" class="tf-input resize-y" placeholder="Ej.: 3 personas jornada completa (8 hs), 1 persona jornada reducida (4 hs)">' + esc(state.alcanceServicio) + '</textarea>',
+                        '  </div>'
+                    ].join('')),
+                    '  <div>',
+                    '    <button type="button" id="btn-toggle-pliego" class="tf-opt-btn' + (state.modoPliego || state.files.length > 0 ? ' is-selected' : '') + '">',
                     '      <div class="flex items-center gap-3 min-w-0">',
-                    '        <span class="tf-key-badge">E</span>',
-                    '        <span class="text-[13.5px] sm:text-sm font-bold text-brand leading-snug">📎 Subir pliego o especificaciones (PDF, Word o Excel)</span>',
+                    '        <span class="tf-key-badge">📎</span>',
+                    '        <span class="text-[13.5px] sm:text-sm font-bold text-brand leading-snug">Subir pliego o especificaciones (PDF, Word o Excel)</span>',
                     '      </div>',
                     '      <span class="text-[11px] font-bold text-[#676b67] shrink-0">Hasta 3 archivos</span>',
                     '    </button>',
                     '  </div>',
-                    '  <div id="pliego-drop-wrap" class="' + (state.modoPliego ? 'block' : 'hidden') + ' bg-[#f4f7f5] border border-brand/30 rounded-2xl p-4 space-y-3">',
+                    '  <div id="pliego-drop-wrap" class="' + (state.modoPliego || state.files.length > 0 ? 'block' : 'hidden') + ' bg-[#f4f7f5] border border-brand/30 rounded-2xl p-4 space-y-3">',
                     '    <label for="inp-pliego-files" id="cotizar-pliego-dropzone" class="flex items-center justify-between gap-3 border-2 border-dashed border-brand/40 hover:border-brand bg-white rounded-xl px-4 py-3 cursor-pointer transition">',
                     '      <div class="flex items-center gap-3 min-w-0">',
                     '        <svg class="w-5 h-5 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>',
@@ -967,11 +1025,25 @@
                     '    <div id="pliego-files-list" class="space-y-1.5 text-xs"></div>',
                     '    <div id="cotizar-file-counter" class="hidden text-[11.5px] font-semibold text-brand"></div>',
                     '    <p class="text-[11px] text-[#4b5563]">El archivo queda resguardado al subirlo: llega adjunto tanto si enviás por acá como si al final preferís seguir por WhatsApp.</p>',
-                    '    <button type="button" id="btn-continue-pliego" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm py-3 rounded-xl transition cursor-pointer">Continuar con esta documentación →</button>',
                     '  </div>',
-                    '  <div id="step2-warn" class="hidden bg-[#fff7d6] border-2 border-[#ffcc29] text-[#133522] shadow-md rounded-xl px-3.5 py-2.5 text-xs font-extrabold"></div>',
+                    '  <div id="step3-warn" class="hidden bg-[#fff7d6] border-2 border-[#ffcc29] text-[#133522] shadow-md rounded-xl px-3.5 py-2.5 text-xs font-extrabold"></div>',
+                    '  <button type="button" id="btn-step3-next" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm py-3.5 rounded-xl transition cursor-pointer">Continuar →</button>',
                     '</div>'
                 ].join('');
+
+                function syncStep3Inputs() {
+                    var ot = document.getElementById('inp-otro-rubro');
+                    if (ot) state.otroDetalle = ot.value;
+                    var alc = document.getElementById('inp-alcance-servicio');
+                    if (alc) state.alcanceServicio = alc.value;
+                    var ee = document.getElementById('inp-escala-esp');
+                    if (ee) state.escalaEspecial = ee.value;
+                }
+
+                ['inp-otro-rubro', 'inp-alcance-servicio', 'inp-escala-esp'].forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el) el.addEventListener('input', syncStep3Inputs);
+                });
 
                 function renderSelectedFiles() {
                     var listEl = document.getElementById('pliego-files-list');
@@ -998,7 +1070,7 @@
                             var rIdx = parseInt(rb.getAttribute('data-idx'), 10);
                             state.files.splice(rIdx, 1);
                             refreshSavedFilesFromState();
-                            var warnEl = document.getElementById('step2-warn');
+                            var warnEl = document.getElementById('step3-warn');
                             if (warnEl) warnEl.classList.add('hidden');
                             renderSelectedFiles();
                         });
@@ -1019,31 +1091,21 @@
                 }
                 renderSelectedFiles();
 
-                activeSlot.querySelectorAll('.js-pick-step2').forEach(function (btn) {
+                activeSlot.querySelectorAll('.js-pick-esp').forEach(function (btn) {
                     btn.addEventListener('click', function () {
-                        if (otro) {
-                            var oVal = (document.getElementById('inp-otro-rubro').value || '').trim();
-                            if (!oVal) {
-                                var w = document.getElementById('step2-warn');
-                                w.textContent = 'Contanos en pocas palabras qué espacio necesitás cubrir.';
-                                w.classList.remove('hidden');
-                                document.getElementById('inp-otro-rubro').focus();
-                                return;
-                            }
-                            state.otroDetalle = oVal;
-                        }
-                        state.modoPliego = false;
-                        if (esp) state.especialidad = btn.getAttribute('data-val');
-                        else state.dotacion = btn.getAttribute('data-val');
-                        state.step = 3;
+                        syncStep3Inputs();
+                        state.especialidad = btn.getAttribute('data-val');
                         render();
                     });
                 });
 
                 document.getElementById('btn-toggle-pliego').addEventListener('click', function () {
-                    if (otro) state.otroDetalle = (document.getElementById('inp-otro-rubro')?.value || '').trim();
-                    state.modoPliego = true;
-                    render();
+                    syncStep3Inputs();
+                    state.modoPliego = !state.modoPliego;
+                    var wrap = document.getElementById('pliego-drop-wrap');
+                    var toggleBtn = document.getElementById('btn-toggle-pliego');
+                    if (wrap) wrap.className = (state.modoPliego || state.files.length > 0 ? 'block' : 'hidden') + ' bg-[#f4f7f5] border border-brand/30 rounded-2xl p-4 space-y-3';
+                    if (toggleBtn) toggleBtn.className = 'tf-opt-btn' + (state.modoPliego || state.files.length > 0 ? ' is-selected' : '');
                 });
 
                 var cotizarDropzone = document.getElementById('cotizar-pliego-dropzone');
@@ -1051,7 +1113,7 @@
                 function handleCotizarFiles(rawFiles) {
                     var incoming = Array.prototype.slice.call(rawFiles || []);
                     if (!incoming.length) return;
-                    var warnEl = document.getElementById('step2-warn');
+                    var warnEl = document.getElementById('step3-warn');
                     if (warnEl) warnEl.classList.add('hidden');
                     var nextList = state.files.slice();
                     var overflowCount = false;
@@ -1104,134 +1166,48 @@
                     });
                 }
 
-                var contPliego = document.getElementById('btn-continue-pliego');
-                if (contPliego) {
-                    contPliego.addEventListener('click', function () {
-                        if (otro) {
-                            var oVal2 = (document.getElementById('inp-otro-rubro')?.value || '').trim();
-                            if (!oVal2) {
-                                var w2 = document.getElementById('step2-warn');
-                                w2.textContent = 'Contanos qué espacio necesitás cubrir antes de avanzar.';
-                                w2.classList.remove('hidden');
-                                return;
-                            }
-                            state.otroDetalle = oVal2;
-                        }
-                        if (!state.files.length) {
-                            var w3 = document.getElementById('step2-warn');
-                            w3.textContent = 'Seleccioná al menos un archivo PDF, Word o Excel, o elegí una de las opciones de arriba.';
-                            w3.classList.remove('hidden');
-                            return;
-                        }
-                        if (state.uploadingFiles && state.uploadPromise) {
-                            contPliego.disabled = true;
-                            contPliego.innerHTML = '<span class="inline-flex items-center justify-center gap-2"><svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path></svg><span>Guardando documentación...</span></span>';
-                            state.uploadPromise.finally(function () {
-                                state.step = 4;
-                                render();
-                            });
-                            return;
-                        }
-                        state.step = 4;
-                        render();
-                    });
-                }
-                return;
-            }
-
-            // PASO 3: HORARIO Y DÍAS (SIN MACHACAR MÍNIMOS)
-            if (state.step === 3) {
-                if (isEspecial()) {
-                    activeSlot.innerHTML = [
-                        '<div class="tf-active-card bg-white rounded-2xl sm:rounded-3xl shadow-[0_20px_50px_-15px_rgba(3,88,45,0.13)] border border-gray-200 border-l-4 border-l-brand p-5 sm:p-8 space-y-4">',
-                        '  <div>',
-                        '    <span class="text-xs font-extrabold uppercase tracking-wider text-brand">03 → Superficie aproximada</span>',
-                        '    <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] mt-1 leading-snug">¿Qué dimensión aproximada tiene el trabajo?</h2>',
-                        '    <p class="text-xs sm:text-sm text-[#676b67] mt-1">Una referencia orientativa alcanza para organizar el relevamiento:</p>',
-                        '  </div>',
-                        '  <div>',
-                        '    <input type="text" id="inp-escala-esp" class="tf-input" value="' + esc(state.escalaEspecial) + '" placeholder="Ej.: 2.500 m² de nave, fachada vidriada de 8 pisos, 15 hectáreas...">',
-                        '  </div>',
-                        '  <div id="step3-warn" class="hidden bg-[#fff7d6] border-2 border-[#ffcc29] text-[#133522] shadow-md rounded-xl px-3.5 py-2.5 text-xs font-extrabold"></div>',
-                        '  <button type="button" id="btn-step3-next" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm py-3.5 rounded-xl transition cursor-pointer">Continuar →</button>',
-                        '</div>'
-                    ].join('');
-                    var inpEsp = document.getElementById('inp-escala-esp');
-                    inpEsp.focus();
-                    document.getElementById('btn-step3-next').addEventListener('click', function () {
-                        var v = (inpEsp.value || '').trim();
-                        if (!v) {
-                            var w = document.getElementById('step3-warn');
-                            w.textContent = 'Indicá una superficie aproximada o escribí "A relevar en visita".';
-                            w.classList.remove('hidden');
-                            inpEsp.focus();
-                            return;
-                        }
-                        state.escalaEspecial = v;
-                        state.step = 4;
-                        render();
-                    });
-                    return;
-                }
-
-                activeSlot.innerHTML = [
-                    '<div class="tf-active-card bg-white rounded-2xl sm:rounded-3xl shadow-[0_20px_50px_-15px_rgba(3,88,45,0.13)] border border-gray-200 border-l-4 border-l-brand p-5 sm:p-8 space-y-5">',
-                    '  <div>',
-                    '    <span class="text-xs font-extrabold uppercase tracking-wider text-brand">03 → Horario y frecuencia</span>',
-                    '    <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] mt-1 leading-snug">¿En qué horario y días necesitás el servicio?</h2>',
-                    '    <p class="text-xs sm:text-sm text-[#676b67] mt-1">Elegí la jornada operativa y los días de cobertura:</p>',
-                    '  </div>',
-                    '  <div class="space-y-2">',
-                    '    <label class="block text-xs font-extrabold text-[#111827]">Jornada por turno</label>',
-                    '    <div class="grid grid-cols-2 gap-2">',
-                    HORAS.map(function (h) {
-                        var sel = state.horas === h ? ' is-selected' : '';
-                        return '<button type="button" class="tf-pill js-pick-horas' + sel + '" data-val="' + esc(h) + '">' + esc(h) + '</button>';
-                    }).join(''),
-                    '    </div>',
-                    '  </div>',
-                    '  <div class="space-y-2">',
-                    '    <label class="block text-xs font-extrabold text-[#111827]">Días de cobertura</label>',
-                    '    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">',
-                    DIAS.map(function (d) {
-                        var sel = state.dias === d ? ' is-selected' : '';
-                        return '<button type="button" class="tf-pill js-pick-dias' + sel + '" data-val="' + esc(d) + '">' + esc(d) + '</button>';
-                    }).join(''),
-                    '    </div>',
-                    '  </div>',
-                    '  <button type="button" id="btn-step3-next" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm py-3.5 rounded-xl transition cursor-pointer">Continuar →</button>',
-                    '</div>'
-                ].join('');
-
-                activeSlot.querySelectorAll('.js-pick-horas').forEach(function (b) {
-                    b.addEventListener('click', function () {
-                        state.horas = b.getAttribute('data-val');
-                        render();
-                    });
-                });
-                activeSlot.querySelectorAll('.js-pick-dias').forEach(function (b) {
-                    b.addEventListener('click', function () {
-                        state.dias = b.getAttribute('data-val');
-                        render();
-                    });
-                });
                 document.getElementById('btn-step3-next').addEventListener('click', function () {
+                    syncStep3Inputs();
+                    var w = document.getElementById('step3-warn');
+                    w.classList.add('hidden');
+                    if (otro && !state.otroDetalle.trim()) {
+                        w.textContent = 'Contanos en pocas palabras qué espacio necesitás cubrir.';
+                        w.classList.remove('hidden');
+                        document.getElementById('inp-otro-rubro').focus();
+                        return;
+                    }
+                    if (!esp && !state.alcanceServicio.trim() && !state.files.length) {
+                        w.textContent = 'Indicá la cantidad de personas por tipo de jornada (8 hs o 4 hs) o subí tu pliego.';
+                        w.classList.remove('hidden');
+                        document.getElementById('inp-alcance-servicio').focus();
+                        return;
+                    }
+                    var nextBtn = document.getElementById('btn-step3-next');
+                    if (state.uploadingFiles && state.uploadPromise) {
+                        nextBtn.disabled = true;
+                        nextBtn.innerHTML = '<span class="inline-flex items-center justify-center gap-2"><svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path></svg><span>Guardando documentación...</span></span>';
+                        state.uploadPromise.finally(function () {
+                            state.step = 4;
+                            render();
+                        });
+                        return;
+                    }
                     state.step = 4;
                     render();
                 });
                 return;
             }
 
-            // PASO 4: MULTI-SELECCIÓN DE ZONAS EN SIMULTÁNEO + CAMPO LIBRE SIN PISARSE
+            // PASO 4: UBICACIÓN, OPCIONALES Y ENVÍO
             if (state.step === 4) {
                 var cantZonas = state.plazasSeleccionadas.length;
                 activeSlot.innerHTML = [
                     '<div class="tf-active-card bg-white rounded-2xl sm:rounded-3xl shadow-[0_20px_50px_-15px_rgba(3,88,45,0.13)] border border-gray-200 border-l-4 border-l-brand p-5 sm:p-8 space-y-4">',
                     '  <div class="flex flex-wrap items-start justify-between gap-2">',
                     '    <div>',
-                    '      <span class="text-xs font-extrabold uppercase tracking-wider text-brand">04 → Zonas o sedes</span>',
-                    '      <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] mt-1 leading-snug">¿Dónde queda el lugar (o las sedes)?</h2>',
-                    '      <p class="text-xs sm:text-sm text-[#676b67] mt-1">Podés tocar <strong>una o varias zonas a la vez</strong>, y sumar barrio, parque industrial u otras ciudades abajo:</p>',
+                    '      <span class="text-xs font-extrabold uppercase tracking-wider text-brand">04 → Ubicación y envío</span>',
+                    '      <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] mt-1 leading-snug">¿Dónde queda el lugar?</h2>',
+                    '      <p class="text-xs sm:text-sm text-[#676b67] mt-1">Podés marcar una o más zonas y sumar detalles opcionales abajo:</p>',
                     '    </div>',
                     (cantZonas > 0 ? '<span class="text-[11px] font-extrabold text-brand bg-[#eef6f1] px-2.5 py-1 rounded-full shrink-0">' + cantZonas + (cantZonas === 1 ? ' zona marcada' : ' zonas marcadas') + '</span>' : ''),
                     '  </div>',
@@ -1244,118 +1220,21 @@
                             '</button>';
                     }).join(''),
                     '  </div>',
-                    '  <div>',
-                    '    <label for="inp-detalle-ubicacion" class="block text-xs font-bold text-[#374151] mb-1.5">Barrios, parques industriales, direcciones u otras ciudades <span class="font-normal text-[#676b67]">(podés escribir varias separadas por coma)</span></label>',
-                    '    <input type="text" id="inp-detalle-ubicacion" class="tf-input" value="' + esc(state.detalleUbicacion) + '" placeholder="Ej.: Parque Industrial Pilar, Microcentro, sucursal Rosario...">',
-                    '  </div>',
-                    '  <div class="space-y-2">',
-                    '    <div class="flex items-center justify-between">',
-                    '      <span class="text-xs text-[#676b67]">¿Querés desglosar dotación u horario distinto por sede?</span>',
-                    '      <button type="button" id="btn-add-sede" class="text-xs font-extrabold text-brand underline cursor-pointer">+ Desglosar sede</button>',
-                    '    </div>',
-                    '    <div id="sedes-extra-wrap" class="space-y-2">',
-                    state.sedesExtras.map(function (s, idx) {
-                        return '<div class="flex items-center gap-2">' +
-                            '<input type="text" data-idx="' + idx + '" class="tf-input js-sede-extra !py-2 !text-xs" value="' + esc(s) + '" placeholder="Ej.: Sede 2 — Pacheco (4 personas · 8 hs)">' +
-                            '<button type="button" data-idx="' + idx + '" class="js-del-sede shrink-0 text-xs font-bold text-gray-500 hover:text-[#111827] px-2.5 py-2 border border-gray-200 rounded-lg cursor-pointer">✕</button>' +
-                            '</div>';
-                    }).join(''),
-                    '    </div>',
-                    '  </div>',
-                    '  <div id="step4-warn" class="hidden bg-[#fff7d6] border-2 border-[#ffcc29] text-[#133522] shadow-md rounded-xl px-3.5 py-2.5 text-xs font-extrabold"></div>',
-                    '  <button type="button" id="btn-step4-next" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm py-3.5 rounded-xl transition cursor-pointer">Continuar al último paso →</button>',
-                    '</div>'
-                ].join('');
-
-                function syncLocState() {
-                    var inp = document.getElementById('inp-detalle-ubicacion');
-                    if (inp) state.detalleUbicacion = inp.value;
-                    activeSlot.querySelectorAll('.js-sede-extra').forEach(function (el) {
-                        var idx = parseInt(el.getAttribute('data-idx'), 10);
-                        state.sedesExtras[idx] = el.value;
-                    });
-                }
-
-                activeSlot.querySelectorAll('.js-toggle-plaza').forEach(function (b) {
-                    b.addEventListener('click', function () {
-                        syncLocState();
-                        var val = b.getAttribute('data-val');
-                        var pos = state.plazasSeleccionadas.indexOf(val);
-                        if (pos === -1) {
-                            state.plazasSeleccionadas.push(val);
-                        } else {
-                            state.plazasSeleccionadas.splice(pos, 1);
-                        }
-                        render();
-                    });
-                });
-
-                document.getElementById('btn-add-sede').addEventListener('click', function () {
-                    syncLocState();
-                    if (state.sedesExtras.length < 8) {
-                        state.sedesExtras.push('');
-                        render();
-                    }
-                });
-
-                activeSlot.querySelectorAll('.js-del-sede').forEach(function (b) {
-                    b.addEventListener('click', function () {
-                        syncLocState();
-                        var idx = parseInt(b.getAttribute('data-idx'), 10);
-                        state.sedesExtras.splice(idx, 1);
-                        render();
-                    });
-                });
-
-                document.getElementById('btn-step4-next').addEventListener('click', function () {
-                    syncLocState();
-                    if (!buildLocalidadResumen()) {
-                        var w = document.getElementById('step4-warn');
-                        w.textContent = 'Marcá una o más zonas arriba, o escribí la localidad en el campo de texto.';
-                        w.classList.remove('hidden');
-                        document.getElementById('inp-detalle-ubicacion').focus();
-                        return;
-                    }
-                    state.step = 5;
-                    render();
-                });
-                return;
-            }
-
-            // PASO 5: ENVÍO MULTI-CORREO (SEPARADOS CON COMA) + DERIVACIÓN WHATSAPP CON LINK REAL DEL ARCHIVO
-            if (state.step === 5) {
-                activeSlot.innerHTML = [
-                    '<div class="tf-active-card bg-white rounded-2xl sm:rounded-3xl shadow-[0_20px_50px_-15px_rgba(3,88,45,0.13)] border border-gray-200 border-l-4 border-l-brand p-5 sm:p-8 space-y-4">',
-                    '  <div>',
-                    '    <span class="text-xs font-extrabold uppercase tracking-wider text-brand">05 → Datos de envío</span>',
-                    '    <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] mt-1 leading-snug">¿A dónde te enviamos la cotización?</h2>',
-                    '    <p class="text-xs sm:text-sm text-[#676b67] mt-1">Dirección Comercial responde en forma directa a tu correo corporativo o teléfono.</p>',
-                    '  </div>',
                     '  <form id="tf-final-form" class="space-y-3" novalidate>',
                     '    <input type="text" name="website_url" value="" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">',
-                    '    <div class="grid sm:grid-cols-2 gap-3">',
-                    '      <div>',
-                    '        <label for="inp-empresa" class="block text-xs font-extrabold text-[#111827] mb-1">Empresa, institución o consorcio *</label>',
-                    '        <input type="text" id="inp-empresa" required class="tf-input" value="' + esc(state.empresa) + '" placeholder="Nombre de tu organización">',
-                    '      </div>',
-                    '      <div>',
-                    '        <label for="inp-nombre" class="block text-xs font-extrabold text-[#111827] mb-1">Nombre, apellido y área *</label>',
-                    '        <input type="text" id="inp-nombre" required class="tf-input" value="' + esc(state.nombre) + '" placeholder="Ej.: Martín Gómez · Compras">',
-                    '      </div>',
-                    '    </div>',
-                    '    <div class="grid sm:grid-cols-2 gap-3">',
-                    '      <div>',
-                    '        <label for="inp-email" class="block text-xs font-extrabold text-[#111827] mb-1">Correo corporativo * <span class="font-normal text-[#676b67]">(varios con coma)</span></label>',
-                    '        <input type="text" inputmode="email" autocomplete="email" id="inp-email" required class="tf-input" value="' + esc(state.email) + '" placeholder="nombre@empresa.com.ar, otro@empresa.com.ar">',
-                    '      </div>',
-                    '      <div>',
-                    '        <label for="inp-tel" class="block text-xs font-extrabold text-[#111827] mb-1">Teléfono directo *</label>',
-                    '        <input type="tel" id="inp-tel" required class="tf-input" value="' + esc(state.telefono) + '" placeholder="Ej.: 011 4000-0000">',
-                    '      </div>',
-                    '    </div>',
                     '    <div>',
-                    '      <label for="inp-obs" class="block text-xs font-extrabold text-[#111827] mb-1">Comentarios o disponibilidad para visita técnica (opcional)</label>',
-                    '      <input type="text" id="inp-obs" class="tf-input" value="' + esc(state.comentarios) + '" placeholder="Ej.: horario sugerido para visita, requisito de auditoría o fecha de inicio">',
+                    '      <label for="inp-detalle-ubicacion" class="block text-xs font-extrabold text-[#111827] mb-1">Barrio, parque industrial, dirección u otras ciudades <span class="font-normal text-[#676b67]">(opcional)</span></label>',
+                    '      <input type="text" id="inp-detalle-ubicacion" class="tf-input" value="' + esc(state.detalleUbicacion) + '" placeholder="Ej.: Parque Industrial Pilar, Microcentro o varias sedes...">',
+                    '    </div>',
+                    '    <div class="grid sm:grid-cols-2 sm:items-end gap-3">',
+                    '      <div>',
+                    '        <label for="inp-empresa" class="block text-xs font-extrabold text-[#111827] mb-1">Empresa, institución o consorcio <span class="font-normal text-[#676b67]">(opcional)</span></label>',
+                    '        <input type="text" id="inp-empresa" class="tf-input" value="' + esc(state.empresa) + '" placeholder="Nombre de tu organización">',
+                    '      </div>',
+                    '      <div>',
+                    '        <label for="inp-obs" class="block text-xs font-extrabold text-[#111827] mb-1">Comentarios o disponibilidad para visita técnica <span class="font-normal text-[#676b67]">(opcional)</span></label>',
+                    '        <input type="text" id="inp-obs" class="tf-input" value="' + esc(state.comentarios) + '" placeholder="Ej.: horario sugerido o fecha de inicio">',
+                    '      </div>',
                     '    </div>',
                     (state.files.length > 0 ? [
                         '    <div class="bg-[#f4f7f5] border border-brand/25 rounded-xl px-3.5 py-2.5 text-xs text-[#133522] flex items-center justify-between gap-2">',
@@ -1363,17 +1242,17 @@
                         '      <span class="text-brand font-extrabold shrink-0">✓ Cargado</span>',
                         '    </div>'
                     ].join('') : ''),
-                    '    <div id="step5-err" class="hidden bg-[#fff7d6] border-2 border-[#ffcc29] text-[#133522] rounded-xl px-4 py-3 text-sm font-extrabold shadow-md"></div>',
-                    '    <div id="step5-progress-box" class="hidden rounded-xl border border-brand/25 bg-[#eef6f1] px-4 py-3 space-y-2" role="status" aria-live="polite">',
+                    '    <div id="step4-err" class="hidden bg-[#fff7d6] border-2 border-[#ffcc29] text-[#133522] rounded-xl px-4 py-3 text-sm font-extrabold shadow-md"></div>',
+                    '    <div id="step4-progress-box" class="hidden rounded-xl border border-brand/25 bg-[#eef6f1] px-4 py-3 space-y-2" role="status" aria-live="polite">',
                     '      <div class="flex items-center justify-between gap-2">',
                     '        <div class="flex items-center gap-2 min-w-0">',
                     '          <svg class="w-4 h-4 text-brand animate-spin shrink-0" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path></svg>',
-                    '          <span id="step5-progress-label" class="text-xs sm:text-sm font-extrabold text-[#133522] truncate">Preparando envío...</span>',
+                    '          <span id="step4-progress-label" class="text-xs sm:text-sm font-extrabold text-[#133522] truncate">Preparando envío...</span>',
                     '        </div>',
-                    '        <span id="step5-progress-pct" class="text-xs font-extrabold text-brand shrink-0">20%</span>',
+                    '        <span id="step4-progress-pct" class="text-xs font-extrabold text-brand shrink-0">20%</span>',
                     '      </div>',
                     '      <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-brand/20">',
-                    '        <div id="step5-progress-fill" class="h-full bg-brand su-progress-bar rounded-full transition-all duration-500" style="width:20%"></div>',
+                    '        <div id="step4-progress-fill" class="h-full bg-brand su-progress-bar rounded-full transition-all duration-500" style="width:20%"></div>',
                     '      </div>',
                     '    </div>',
                     '    <button type="submit" id="btn-submit-final" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm sm:text-base py-3.5 rounded-xl shadow-sm transition cursor-pointer">',
@@ -1390,24 +1269,39 @@
                     '</div>'
                 ].join('');
 
-                function syncContactInputs() {
-                    state.empresa = (document.getElementById('inp-empresa')?.value || '').trim();
-                    state.nombre = (document.getElementById('inp-nombre')?.value || '').trim();
-                    state.email = (document.getElementById('inp-email')?.value || '').trim();
-                    state.telefono = (document.getElementById('inp-tel')?.value || '').trim();
-                    state.comentarios = (document.getElementById('inp-obs')?.value || '').trim();
+                function syncStep4Inputs() {
+                    var det = document.getElementById('inp-detalle-ubicacion');
+                    if (det) state.detalleUbicacion = det.value;
+                    var emp = document.getElementById('inp-empresa');
+                    if (emp) state.empresa = emp.value.trim();
+                    var obs = document.getElementById('inp-obs');
+                    if (obs) state.comentarios = obs.value.trim();
                     var waEl = document.getElementById('btn-wa-handoff');
                     if (waEl) waEl.setAttribute('href', buildWaSummaryUrl());
                 }
 
-                ['inp-empresa', 'inp-nombre', 'inp-email', 'inp-tel', 'inp-obs'].forEach(function (id) {
+                activeSlot.querySelectorAll('.js-toggle-plaza').forEach(function (b) {
+                    b.addEventListener('click', function () {
+                        syncStep4Inputs();
+                        var val = b.getAttribute('data-val');
+                        var pos = state.plazasSeleccionadas.indexOf(val);
+                        if (pos === -1) {
+                            state.plazasSeleccionadas.push(val);
+                        } else {
+                            state.plazasSeleccionadas.splice(pos, 1);
+                        }
+                        render();
+                    });
+                });
+
+                ['inp-detalle-ubicacion', 'inp-empresa', 'inp-obs'].forEach(function (id) {
                     var el = document.getElementById(id);
-                    if (el) el.addEventListener('input', syncContactInputs);
+                    if (el) el.addEventListener('input', syncStep4Inputs);
                 });
 
                 var waBtn = document.getElementById('btn-wa-handoff');
                 waBtn.addEventListener('click', function () {
-                    syncContactInputs();
+                    syncStep4Inputs();
                     waBtn.setAttribute('href', buildWaSummaryUrl());
                     logWhatsAppHandoffToCloud();
                     if (typeof window.gtag === 'function') {
@@ -1417,33 +1311,37 @@
 
                 document.getElementById('tf-final-form').addEventListener('submit', function (e) {
                     e.preventDefault();
-                    syncContactInputs();
+                    syncStep4Inputs();
 
-                    var errBox = document.getElementById('step5-err');
+                    var errBox = document.getElementById('step4-err');
                     errBox.classList.add('hidden');
 
-                    if (!state.empresa || !state.nombre || !state.telefono) {
-                        errBox.textContent = 'Completá organización, nombre y teléfono directo.';
+                    if (!buildLocalidadResumen()) {
+                        errBox.textContent = 'Marcá una o más zonas arriba, o escribí la ubicación abajo.';
+                        errBox.classList.remove('hidden');
+                        document.getElementById('inp-detalle-ubicacion').focus();
+                        return;
+                    }
+
+                    if (!state.nombre || !state.telefono) {
+                        errBox.textContent = 'Falta tu nombre o teléfono en el Paso 1.';
                         errBox.classList.remove('hidden');
                         return;
                     }
 
                     var emailCheck = parseEmailList(state.email);
                     if (!emailCheck.valid) {
-                        errBox.textContent = emailCheck.bad
-                            ? ('Revisá el formato del correo "' + emailCheck.bad + '". Podés ingresar varios separados con coma.')
-                            : 'Ingresá al menos un correo corporativo válido (podés separar varios con coma).';
+                        errBox.textContent = 'Revisá el correo corporativo en el Paso 1.';
                         errBox.classList.remove('hidden');
-                        document.getElementById('inp-email').focus();
                         return;
                     }
                     state.email = emailCheck.normalized;
 
                     var subBtn = document.getElementById('btn-submit-final');
-                    var pBox = document.getElementById('step5-progress-box');
-                    var pLabel = document.getElementById('step5-progress-label');
-                    var pPct = document.getElementById('step5-progress-pct');
-                    var pFill = document.getElementById('step5-progress-fill');
+                    var pBox = document.getElementById('step4-progress-box');
+                    var pLabel = document.getElementById('step4-progress-label');
+                    var pPct = document.getElementById('step4-progress-pct');
+                    var pFill = document.getElementById('step4-progress-fill');
                     var pTimer = null;
                     var stages = state.files.length > 0 ? [
                         { pct: 25, msg: 'Verificando ' + state.files.length + (state.files.length === 1 ? ' archivo...' : ' archivos...') },
@@ -1473,11 +1371,9 @@
                     subBtn.innerHTML = '<span class="inline-flex items-center justify-center gap-2"><svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path></svg><span>Enviando cotización...</span></span>';
 
                     var rubroFinal = isOtro() && state.otroDetalle ? ('Otro: ' + state.otroDetalle) : state.rubro;
-                    var alcanceFinal = state.files.length > 0
-                        ? ('Documentación adjunta (' + state.files.length + ' archivo/s)')
-                        : (isEspecial() ? state.especialidad : state.dotacion);
-                    var horasFinal = isEspecial() ? (state.escalaEspecial || 'A relevar') : state.horas;
-                    var diasFinal = isEspecial() ? '' : state.dias;
+                    var alcanceFinal = buildAlcanceResumen();
+                    var horasFinal = isEspecial() ? (state.escalaEspecial || 'A relevar') : '';
+                    var diasFinal = '';
                     var locFinal = buildLocalidadResumen();
                     var sedesClean = state.sedesExtras.map(function (x) { return x.trim(); }).filter(Boolean).join(' | ');
 
@@ -1525,7 +1421,7 @@
                             tipo_organizacion: state.rubro,
                             otro_rubro_detalle: state.otroDetalle,
                             alcance: alcanceFinal,
-                            cantidad_personas: isEspecial() ? '' : state.dotacion,
+                            cantidad_personas: isEspecial() ? '' : state.alcanceServicio.trim(),
                             especialidad_requerida: isEspecial() ? state.especialidad : '',
                             escala_especial: isEspecial() ? state.escalaEspecial : '',
                             horas_dia: horasFinal,
@@ -1576,11 +1472,11 @@
             var tag = (e.target && e.target.tagName) || '';
             if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || state.subview) return;
             var k = (e.key || '').toUpperCase();
-            if (state.step === 1 && k >= '1' && k <= '7') {
+            if (state.step === 2 && k >= '1' && k <= '7') {
                 var idx = parseInt(k, 10) - 1;
                 if (RUBROS[idx]) {
                     state.rubro = RUBROS[idx].val;
-                    state.step = 2;
+                    state.step = 3;
                     render();
                 }
             }
