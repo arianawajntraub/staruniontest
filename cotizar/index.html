@@ -741,9 +741,9 @@
                 nextPills = ['Plantas industriales', 'Oficinas corporativas', 'Colegios y clubes', 'Consorcios', 'Salud'];
             } else if (state.step === 2) {
                 nextTitle = 'Definí el alcance del servicio';
-                nextPills = ['Jornada completa (8 hs)', 'Jornada reducida (4 hs)', 'Subir pliego PDF/Excel'];
+                nextPills = ['Jornada completa (8 hs)', 'Media jornada (4 hs)', 'Subir pliego PDF/Excel'];
             } else if (state.step === 3) {
-                nextTitle = '¿Dónde queda el lugar?';
+                nextTitle = 'Ubicación';
                 nextPills = ['AMBA', 'Bahía Blanca', 'Neuquén', 'Chubut', 'Otros'];
             }
 
@@ -988,7 +988,7 @@
                     '  <div>',
                     '    <span class="text-xs font-extrabold uppercase tracking-wider text-brand">03 → Dimensión del servicio</span>',
                     '    <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] mt-1 leading-snug">' + (esp ? '¿Qué servicio especial necesitás cotizar?' : 'Definí el alcance del servicio') + '</h2>',
-                    '    <p class="text-xs sm:text-sm text-[#676b67] mt-1">' + (esp ? 'Elegí la especialidad y sumá una referencia o subí tu pliego:' : 'Indicanos cuántas personas necesitás cotizar en jornada completa (8 hs) o jornada reducida (4 hs), o subí tu pliego.') + '</p>',
+                    '    <p class="text-xs sm:text-sm text-[#676b67] mt-1">' + (esp ? 'Elegí la especialidad y sumá una referencia o subí tu pliego:' : 'Contanos cuántas personas necesitás en jornada completa (8 hs) o media jornada (4 hs), subí tu pliego o marcanos si todavía no lo tenés definido.') + '</p>',
                     '  </div>',
                     (otro ? [
                         '  <div>',
@@ -1016,7 +1016,16 @@
                     ].join('') : [
                         '  <div>',
                         '    <label for="inp-alcance-servicio" class="block text-xs font-extrabold text-[#111827] mb-1.5">Cantidad de personas por tipo de jornada</label>',
-                        '    <textarea id="inp-alcance-servicio" rows="3" class="tf-input resize-y" placeholder="Ej.: 3 personas jornada completa (8 hs), 1 persona jornada reducida (4 hs)">' + esc(state.alcanceServicio) + '</textarea>',
+                        '    <textarea id="inp-alcance-servicio" rows="3" class="tf-input resize-y" placeholder="Ej.: 3 personas jornada completa (8 hs), 1 persona media jornada (4 hs)">' + esc(state.alcanceServicio) + '</textarea>',
+                        '  </div>',
+                        '  <div>',
+                        '    <button type="button" id="btn-sin-definir" class="tf-opt-btn' + (state.alcanceServicio === 'Dotación sin definir aún' ? ' is-selected' : '') + '">',
+                        '      <div class="flex items-center gap-3 min-w-0">',
+                        '        <span class="tf-key-badge">?</span>',
+                        '        <span class="text-[13.5px] sm:text-sm font-bold text-[#111827] leading-snug">Todavía no tengo definida la dotación</span>',
+                        '      </div>',
+                        '      <svg class="w-4 h-4 shrink-0 text-gray-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>',
+                        '    </button>',
                         '  </div>'
                     ].join('')),
                     '  <div>',
@@ -1114,6 +1123,26 @@
                     });
                 });
 
+                var sinDefBtn = document.getElementById('btn-sin-definir');
+                if (sinDefBtn) {
+                    sinDefBtn.addEventListener('click', function () {
+                        syncStep3Inputs();
+                        var w = document.getElementById('step3-warn');
+                        if (w) w.classList.add('hidden');
+                        if (otro && !state.otroDetalle.trim()) {
+                            if (w) {
+                                w.textContent = 'Contanos en pocas palabras qué espacio necesitás cubrir.';
+                                w.classList.remove('hidden');
+                            }
+                            document.getElementById('inp-otro-rubro').focus();
+                            return;
+                        }
+                        state.alcanceServicio = 'Dotación sin definir aún';
+                        state.step = 4;
+                        render();
+                    });
+                }
+
                 document.getElementById('btn-toggle-pliego').addEventListener('click', function () {
                     syncStep3Inputs();
                     state.modoPliego = !state.modoPliego;
@@ -1192,7 +1221,7 @@
                         return;
                     }
                     if (!esp && !state.alcanceServicio.trim() && !state.files.length) {
-                        w.textContent = 'Indicá la cantidad de personas por tipo de jornada (8 hs o 4 hs) o subí tu pliego.';
+                        w.textContent = 'Indicá la cantidad de personas por tipo de jornada (8 hs o 4 hs), subí tu pliego o marcá que todavía no tenés definida la dotación.';
                         w.classList.remove('hidden');
                         document.getElementById('inp-alcance-servicio').focus();
                         return;
@@ -1221,7 +1250,7 @@
                     '  <div class="flex flex-wrap items-start justify-between gap-2">',
                     '    <div>',
                     '      <span class="text-xs font-extrabold uppercase tracking-wider text-brand">04 → Ubicación y envío</span>',
-                    '      <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] mt-1 leading-snug">¿Dónde queda el lugar?</h2>',
+                    '      <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] mt-1 leading-snug">Ubicación</h2>',
                     '      <p class="text-xs sm:text-sm text-[#676b67] mt-1">Podés marcar una o más zonas y sumar detalles opcionales abajo:</p>',
                     '    </div>',
                     (cantZonas > 0 ? '<span class="text-[11px] font-extrabold text-brand bg-[#eef6f1] px-2.5 py-1 rounded-full shrink-0">' + cantZonas + (cantZonas === 1 ? ' zona marcada' : ' zonas marcadas') + '</span>' : ''),
