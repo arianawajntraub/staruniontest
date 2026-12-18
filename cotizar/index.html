@@ -250,10 +250,10 @@
             <!-- RESPALDO OPERATIVO CONTEXTUAL -->
             <div class="pt-3 text-center text-[11.5px] text-[#676b67] leading-relaxed">
                 Respaldo propio:
-                <a href="../la-empresa/index.html" class="text-brand font-semibold underline decoration-brand/35 hover:decoration-brand">base de 3.000 m² en CABA</a> ·
-                <a href="../certificacion-iso/index.html" class="text-brand font-semibold underline decoration-brand/35 hover:decoration-brand">Sistema de Gestión ISO 9001:2015</a> ·
-                <a href="../cobertura-y-operaciones-multi-sede/index.html" class="text-brand font-semibold underline decoration-brand/35 hover:decoration-brand">cobertura en todo el país</a> ·
-                <a href="../licitaciones-y-pliegos/index.html" class="text-brand font-semibold underline decoration-brand/35 hover:decoration-brand">recepción directa de pliegos</a>.
+                <a href="../la-empresa/index.html" target="_blank" rel="noopener noreferrer" class="text-brand font-semibold underline decoration-brand/35 hover:decoration-brand">base de 3.000 m² en CABA ↗</a> ·
+                <a href="../certificacion-iso/index.html" target="_blank" rel="noopener noreferrer" class="text-brand font-semibold underline decoration-brand/35 hover:decoration-brand">Sistema de Gestión ISO 9001:2015 ↗</a> ·
+                <a href="../cobertura-y-operaciones-multi-sede/index.html" target="_blank" rel="noopener noreferrer" class="text-brand font-semibold underline decoration-brand/35 hover:decoration-brand">cobertura en todo el país ↗</a> ·
+                <a href="../licitaciones-y-pliegos/index.html" target="_blank" rel="noopener noreferrer" class="text-brand font-semibold underline decoration-brand/35 hover:decoration-brand">recepción directa de pliegos ↗</a>.
             </div>
         </div>
     </main>
@@ -725,7 +725,7 @@
             if (state.step === 4) {
                 nextSlot.innerHTML = [
                     '<div class="tf-dim-next bg-white rounded-2xl border border-gray-200 px-5 py-3.5 flex items-center justify-between gap-3 text-xs">',
-                    '  <span class="font-bold text-[#111827]">Confirmación en pantalla · Respuesta directa al correo corporativo</span>',
+                    '  <span class="font-bold text-[#111827]">Confirmación en pantalla · Respuesta directa al medio de contacto que elegiste</span>',
                     '  <span class="font-extrabold text-brand">ISO 9001:2015</span>',
                     '</div>'
                 ].join('');
@@ -816,19 +816,33 @@
                     : ('Gracias, ' + esc(cleanNombre) + '. Recibimos tu pedido de cotización.');
 
                 var alcanceResumen = buildAlcanceResumen();
+                var confirmMsg = (state.email && state.telefono)
+                    ? ('Dirección Comercial ya recibió tu solicitud y responderá en forma directa a <strong class="text-[#111827]">' + esc(state.email) + '</strong> o al <strong class="text-[#111827]">' + esc(state.telefono) + '</strong>.')
+                    : (state.email
+                        ? ('Dirección Comercial ya recibió tu solicitud y responderá en forma directa a <strong class="text-[#111827]">' + esc(state.email) + '</strong>.')
+                        : ('Dirección Comercial ya recibió tu solicitud y se comunicará al <strong class="text-[#111827]">' + esc(state.telefono) + '</strong>. No hace falta que hagas nada más.'));
 
                 activeSlot.innerHTML = [
                     '<div class="tf-active-card bg-white rounded-2xl sm:rounded-3xl shadow-[0_20px_50px_-15px_rgba(3,88,45,0.14)] border border-gray-200 border-t-4 border-t-brand p-6 sm:p-9 space-y-5">',
                     '  <div class="inline-flex items-center gap-2 bg-[#eef6f1] text-brand text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">',
-                    '    <span>✓ Pedido de cotización recibido</span>',
+                    '    <span>✓ Pedido enviado y registrado</span>',
                     '  </div>',
                     '  <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] leading-snug">' + headline + '</h2>',
-                    '  <p class="text-sm text-[#4b5563] leading-relaxed">Dirección Comercial responderá en forma directa a <strong class="text-[#111827]">' + esc(state.email) + '</strong> o al <strong class="text-[#111827]">' + esc(state.telefono) + '</strong>.</p>',
+                    '  <p class="text-sm text-[#4b5563] leading-relaxed">' + confirmMsg + '</p>',
                     '  <div class="bg-gray-50 rounded-2xl border border-gray-200 p-4 grid sm:grid-cols-2 gap-3 text-xs">',
                     '    <div><span class="text-[#676b67] block">Rubro o servicio</span><strong class="text-[#111827]">' + esc(isOtro() && state.otroDetalle ? state.otroDetalle : state.rubro) + '</strong></div>',
                     '    <div><span class="text-[#676b67] block">Alcance y horario</span><strong class="text-[#111827]">' + esc(alcanceResumen) + '</strong></div>',
                     '    <div class="sm:col-span-2"><span class="text-[#676b67] block">Zonas / sedes operativas</span><strong class="text-[#111827]">' + esc(buildLocalidadResumen()) + (state.sedesExtras.filter(Boolean).length ? ' · + ' + esc(state.sedesExtras.filter(Boolean).join(', ')) : '') + '</strong></div>',
                     '  </div>',
+                    (!state.email ? [
+                        '  <div class="bg-[#f8faf9] border border-gray-200 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">',
+                        '    <div class="text-xs text-[#374151] leading-relaxed">',
+                        '      <strong class="block text-[#111827]">¿Querés guardarte una copia del resumen en tu WhatsApp? <span class="font-normal text-[#676b67]">(opcional)</span></strong>',
+                        '      <span>Como no dejaste correo electrónico, podés enviarte el resumen completo a nuestro chat para tenerlo a mano.</span>',
+                        '    </div>',
+                        '    <a href="' + esc(buildWaSummaryUrl()) + '" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 bg-white border border-brand/40 hover:border-brand text-brand font-extrabold text-xs px-4 py-2.5 rounded-xl transition">Guardarme copia en WhatsApp ↗</a>',
+                        '  </div>'
+                    ].join('') : ''),
                     (state.previewUrl ? [
                         '  <div class="bg-[#f4f7f5] border border-brand/25 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">',
                         '    <span class="text-[#133522] font-semibold">' + (state.entorno === 'staging' ? 'Modo prueba activo (sin disparar correos a contacto@starunion.com.ar):' : 'Comprobante estructurado de tu pedido:') + '</span>',
@@ -860,13 +874,13 @@
                     '        <input type="text" id="inp-nombre" required class="tf-input" value="' + esc(state.nombre) + '" placeholder="Ej.: Martín Gómez">',
                     '      </div>',
                     '      <div>',
-                    '        <label for="inp-tel" class="block text-xs font-extrabold text-[#111827] mb-1">Teléfono directo *</label>',
-                    '        <input type="tel" id="inp-tel" required class="tf-input" value="' + esc(state.telefono) + '" placeholder="Ej.: 011 4000-0000">',
+                    '        <label for="inp-tel" class="block text-xs font-extrabold text-[#111827] mb-1">Teléfono directo</label>',
+                    '        <input type="tel" id="inp-tel" class="tf-input" value="' + esc(state.telefono) + '" placeholder="Ej.: 011 4000-0000">',
                     '      </div>',
                     '    </div>',
                     '    <div>',
-                    '      <label for="inp-email" class="block text-xs font-extrabold text-[#111827] mb-1">Correo corporativo * <span class="font-normal text-[#676b67]">(varios con coma)</span></label>',
-                    '      <input type="text" inputmode="email" autocomplete="email" id="inp-email" required class="tf-input" value="' + esc(state.email) + '" placeholder="nombre@empresa.com.ar, otro@empresa.com.ar">',
+                    '      <label for="inp-email" class="block text-xs font-extrabold text-[#111827] mb-1">Correo corporativo <span class="font-normal text-[#676b67]">(varios con coma)</span></label>',
+                    '      <input type="text" inputmode="email" autocomplete="email" id="inp-email" class="tf-input" value="' + esc(state.email) + '" placeholder="nombre@empresa.com.ar, otro@empresa.com.ar">',
                     '    </div>',
                     '    <div id="step1-warn" class="hidden bg-[#fff7d6] border-2 border-[#ffcc29] text-[#133522] shadow-md rounded-xl px-3.5 py-2.5 text-xs font-extrabold"></div>',
                     '    <button type="button" id="btn-step1-next" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm py-3.5 rounded-xl transition cursor-pointer">Continuar →</button>',
@@ -896,22 +910,32 @@
                     syncStep1();
                     var warnEl = document.getElementById('step1-warn');
                     warnEl.classList.add('hidden');
-                    if (!state.nombre || !state.telefono) {
-                        warnEl.textContent = 'Completá nombre y apellido y teléfono directo.';
+                    if (!state.nombre) {
+                        warnEl.textContent = 'Completá tu nombre y apellido.';
                         warnEl.classList.remove('hidden');
-                        document.getElementById(!state.nombre ? 'inp-nombre' : 'inp-tel').focus();
+                        document.getElementById('inp-nombre').focus();
                         return;
                     }
-                    var emailCheck = parseEmailList(state.email);
-                    if (!emailCheck.valid) {
-                        warnEl.textContent = emailCheck.bad
-                            ? ('Revisá el formato del correo "' + emailCheck.bad + '". Podés ingresar varios separados con coma.')
-                            : 'Ingresá al menos un correo corporativo válido (podés separar varios con coma).';
+                    if (!state.telefono && !state.email) {
+                        warnEl.textContent = 'Ingresá al menos un teléfono o un correo corporativo para poder contactarte.';
                         warnEl.classList.remove('hidden');
-                        document.getElementById('inp-email').focus();
+                        document.getElementById('inp-tel').focus();
                         return;
                     }
-                    state.email = emailCheck.normalized;
+                    if (state.email) {
+                        var emailCheck = parseEmailList(state.email);
+                        if (!emailCheck.valid) {
+                            warnEl.textContent = emailCheck.bad
+                                ? ('Revisá el formato del correo "' + emailCheck.bad + '". Podés ingresar varios separados con coma.')
+                                : 'Ingresá un correo corporativo válido (podés separar varios con coma).';
+                            warnEl.classList.remove('hidden');
+                            document.getElementById('inp-email').focus();
+                            return;
+                        }
+                        state.email = emailCheck.normalized;
+                    } else {
+                        state.email = '';
+                    }
                     state.step = 2;
                     render();
                 });
@@ -1323,19 +1347,27 @@
                         return;
                     }
 
-                    if (!state.nombre || !state.telefono) {
-                        errBox.textContent = 'Falta tu nombre o teléfono en el Paso 1.';
+                    if (!state.nombre) {
+                        errBox.textContent = 'Falta tu nombre y apellido en el Paso 1.';
                         errBox.classList.remove('hidden');
                         return;
                     }
-
-                    var emailCheck = parseEmailList(state.email);
-                    if (!emailCheck.valid) {
-                        errBox.textContent = 'Revisá el correo corporativo en el Paso 1.';
+                    if (!state.telefono && !state.email) {
+                        errBox.textContent = 'Ingresá al menos un teléfono o correo en el Paso 1.';
                         errBox.classList.remove('hidden');
                         return;
                     }
-                    state.email = emailCheck.normalized;
+                    if (state.email) {
+                        var emailCheck = parseEmailList(state.email);
+                        if (!emailCheck.valid) {
+                            errBox.textContent = 'Revisá el correo corporativo en el Paso 1.';
+                            errBox.classList.remove('hidden');
+                            return;
+                        }
+                        state.email = emailCheck.normalized;
+                    } else {
+                        state.email = '';
+                    }
 
                     var subBtn = document.getElementById('btn-submit-final');
                     var pBox = document.getElementById('step4-progress-box');

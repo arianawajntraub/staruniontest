@@ -417,17 +417,17 @@ def render_all():
             )
             prev_label = out_label
 
-        # Add official royalty-free music + closing voice signature (~31.0s)
+        # Add official royalty-free music + opening voice signature (0.25s)
         music_idx = len(clip_paths)
         vo_idx = len(clip_paths) + 1
         total_dur = round(len(clip_paths) * clip_dur - (len(clip_paths) - 1) * fade_dur, 3)
-        vo_delay_ms = int(round((total_dur - 3.6) * 1000))  # voice (~2.6s) ends ~1s before video end
+        vo_delay_ms = 250
         vo_start_s = vo_delay_ms / 1000.0
 
         audio_filter = (
             f"[{music_idx}:a]atrim=0:{total_dur},asetpts=PTS-STARTPTS,"
-            f"afade=t=in:st=0:d=0.8,afade=t=out:st={total_dur - 2.0:.3f}:d=2.0,"
-            f"volume='if(between(t,{vo_start_s - 0.25:.3f},{vo_start_s + 2.8:.3f}),0.42,1.0)':eval=frame[m];"
+            f"afade=t=in:st=0:d=0.4,afade=t=out:st={total_dur - 2.0:.3f}:d=2.0,"
+            f"volume='if(between(t,{max(0.0, vo_start_s - 0.20):.3f},{vo_start_s + 2.80:.3f}),0.42,1.0)':eval=frame[m];"
             f"[{vo_idx}:a]adelay={vo_delay_ms}|{vo_delay_ms},volume=1.35,apad=whole_dur={total_dur}[vo];"
             f"[m][vo]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
             f"loudnorm=I=-15.5:TP=-1.5:LRA=9,"

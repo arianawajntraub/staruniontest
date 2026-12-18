@@ -270,12 +270,12 @@
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label for="rfp-email" class="block text-xs font-bold text-[#111827] mb-1">Correo corporativo * <span class="font-normal text-[#676b67]">(varios con coma)</span></label>
-                                        <input type="text" inputmode="email" autocomplete="email" id="rfp-email" name="email" required placeholder="compras@empresa.com.ar, otro@empresa.com.ar" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-[#111827] outline-none transition">
+                                        <label for="rfp-email" class="block text-xs font-bold text-[#111827] mb-1">Correo corporativo <span class="font-normal text-[#676b67]">(varios con coma)</span></label>
+                                        <input type="text" inputmode="email" autocomplete="email" id="rfp-email" name="email" placeholder="compras@empresa.com.ar, otro@empresa.com.ar" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-[#111827] outline-none transition">
                                     </div>
                                     <div>
-                                        <label for="rfp-tel" class="block text-xs font-bold text-[#111827] mb-1">Teléfono directo *</label>
-                                        <input type="tel" id="rfp-tel" name="telefono" required placeholder="Ej.: 011 4000-0000" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-[#111827] outline-none transition">
+                                        <label for="rfp-tel" class="block text-xs font-bold text-[#111827] mb-1">Teléfono directo</label>
+                                        <input type="tel" id="rfp-tel" name="telefono" placeholder="Ej.: 011 4000-0000" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-[#111827] outline-none transition">
                                     </div>
                                 </div>
 
@@ -614,8 +614,13 @@
                     }
                     if (!empresa) markBad('rfp-empresa', 'Organización');
                     if (!nombre) markBad('rfp-nombre', 'Contacto y área');
-                    if (!allEmailsOk) markBad('rfp-email', emailRaw ? 'Correo válido (uno o varios con coma)' : 'Correo corporativo');
-                    if (!telRaw) markBad('rfp-tel', 'Teléfono directo');
+                    if (!emailRaw && !telRaw) {
+                        markBad('rfp-email', 'al menos un correo corporativo o teléfono directo');
+                        var telBox = document.getElementById('rfp-tel');
+                        if (telBox) telBox.classList.add('border-[#133522]', 'border-2', 'bg-[#fff7d6]');
+                    } else if (emailRaw && !allEmailsOk) {
+                        markBad('rfp-email', 'Correo válido (uno o varios con coma)');
+                    }
 
                     if (missing.length > 0) {
                         submitBtn.disabled = false;
@@ -652,11 +657,17 @@
                             ? '<div class="bg-[#f4f7f5] border border-brand/20 rounded-xl p-3 text-xs text-[#133522]"><strong class="block mb-1">Archivos recibidos (' + uploadedNames.length + '):</strong><ul class="space-y-0.5">' + uploadedNames.map(function (n) { return '<li>✓ ' + String(n).replace(/</g, '&lt;') + '</li>'; }).join('') + '</ul></div>'
                             : '';
 
+                        var rfpReplyMsg = (email && telRaw)
+                            ? ('Dirección Comercial recibió la documentación adjunta y responderá en forma directa a <strong>' + email.replace(/</g, '&lt;') + '</strong> o al <strong>' + telRaw.replace(/</g, '&lt;') + '</strong> para confirmar recepción y coordinar el relevamiento técnico.')
+                            : (email
+                                ? ('Dirección Comercial recibió la documentación adjunta y responderá en forma directa a <strong>' + email.replace(/</g, '&lt;') + '</strong> para confirmar recepción y coordinar el relevamiento técnico.')
+                                : ('Dirección Comercial recibió la documentación adjunta y se comunicará al <strong>' + telRaw.replace(/</g, '&lt;') + '</strong> para confirmar recepción y coordinar el relevamiento técnico. No hace falta que hagas nada más.'));
+
                         form.innerHTML = [
                             '<div class="bg-white border border-gray-200 border-t-4 border-t-brand rounded-2xl p-6 space-y-3 shadow-sm">',
                             '  <span class="inline-block bg-[#eef6f1] text-brand text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">✓ Documentación recibida</span>',
                             '  <h3 class="text-lg sm:text-xl font-extrabold text-[#111827]">' + heading + '</h3>',
-                            '  <p class="text-sm text-[#374151] leading-relaxed">Dirección Comercial recibió la documentación adjunta y responderá en forma directa a <strong>' + email.replace(/</g, '&lt;') + '</strong> para confirmar recepción y coordinar el relevamiento técnico.</p>',
+                            '  <p class="text-sm text-[#374151] leading-relaxed">' + rfpReplyMsg + '</p>',
                             filesSummary,
                             '  <div class="pt-3 border-t border-gray-200 flex flex-wrap justify-between gap-2 text-xs text-[#4b5563]">',
                             '    <span>Atención directa: <strong class="text-brand">0810-333-UNION (8646)</strong></span>',

@@ -88,6 +88,7 @@ function doPost(e) {
         : '';
       const bannerPruebaTxt = esPrueba ? '⚠️ [CORREO DE PRUEBA / TEST — SITIO WEB NUEVO STAR UNION]\n\n' : '';
 
+      const waClienteUrl = construirUrlWhatsAppCliente(data, rubroTxt, alcanceTxt, localidadTexto);
       const bodyTxt = bannerPruebaTxt +
         'Fecha y hora: ' + fechaAr + '\nCanal: ' + canalLabel + '\nEmpresa: ' + (data.empresa || '-') +
         '\nContacto: ' + (data.nombre || '-') + '\nCorreo: ' + (data.email || '-') + '\nTeléfono: ' + (data.telefono || '-') +
@@ -95,7 +96,13 @@ function doPost(e) {
         '\nJornada y días: ' + (jornadaTexto || '-') + '\nLocalidad / Sedes: ' + (localidadTexto || '-') +
         (linksPliegos ? ('\nPliegos en Drive:\n' + linksPliegos) : '') +
         (data.comentarios ? ('\nComentarios: ' + data.comentarios) : '') +
+        (waClienteUrl ? ('\nWhatsApp rápido al cliente: ' + waClienteUrl) : '') +
         '\nOrigen: ' + origenParts + '\n\nPlanilla de seguimiento: ' + sheetUrl;
+
+      const tieneMailCliente = data.email && String(data.email).indexOf('@') !== -1;
+      const avisoRespuestaHtml = tieneMailCliente
+        ? ('<p style="color:#676b67;font-size:12px;margin-top:10px;">Al tocar <strong>Responder</strong> en este correo, tu respuesta sale directo a <strong>' + esc(data.email) + '</strong>.</p>')
+        : ('<p style="color:#676b67;font-size:12px;margin-top:10px;">El contacto dejó solo teléfono: podés llamarlo o tocar el botón de WhatsApp arriba para enviarle el acuse en 1 clic.</p>');
 
       const bodyHtml = '<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><div style="font-family:\'Open Sans\',-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif;max-width:640px;color:#111827;line-height:1.5;">' + bannerPruebaHtml +
         '<div style="background:#03582d;color:#ffffff;padding:16px 20px;border-radius:12px 12px 0 0;">' +
@@ -110,8 +117,9 @@ function doPost(e) {
         filaHtml('Origen', origenParts) + '</table>' +
         (driveFiles.length ? '<div style="margin-top:14px;padding:12px;background:#f4f7f5;border-radius:8px;font-size:13px;"><strong>📎 Pliegos guardados en Google Drive:</strong><br>' + driveFiles.map(function (f) { return '• <a href="' + f.url + '" style="color:#03582d;font-weight:bold;">' + esc(f.name) + '</a>'; }).join('<br>') + '</div>' : '') +
         '<div style="margin-top:18px;padding-top:14px;border-top:1px solid #e5e7eb;font-size:13px;">' +
-        '<a href="' + sheetUrl + '" style="display:inline-block;background:#03582d;color:#ffffff;text-decoration:none;font-weight:bold;padding:10px 16px;border-radius:8px;">Abrir planilla de consultas (cambiar estado) →</a>' +
-        '<p style="color:#676b67;font-size:12px;margin-top:10px;">Al tocar <strong>Responder</strong> en este correo, tu respuesta sale directo a <strong>' + esc(data.email || 'el cliente') + '</strong>.</p></div></div></div>';
+        '<a href="' + sheetUrl + '" style="display:inline-block;background:#03582d;color:#ffffff;text-decoration:none;font-weight:bold;padding:10px 16px;border-radius:8px;margin-right:8px;margin-bottom:6px;">Abrir planilla de consultas (cambiar estado) →</a>' +
+        (waClienteUrl ? '<a href="' + waClienteUrl + '" style="display:inline-block;background:#16a34a;color:#ffffff;text-decoration:none;font-weight:bold;padding:10px 16px;border-radius:8px;margin-bottom:6px;">Escribirle por WhatsApp (mensaje listo) ↗</a>' : '') +
+        avisoRespuestaHtml + '</div></div></div>';
 
       const mailOpts = { htmlBody: bodyHtml, name: esPrueba ? 'PRUEBA Sitio Nuevo Star Union' : 'Sitio Web Star Union' };
       if (ccAddr) mailOpts.cc = ccAddr;
@@ -238,6 +246,36 @@ function esc(s) {
 
 function jsonOut(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function normalizarTelefonoWhatsAppAr(raw) {
+  let digits = String(raw || '').replace(/\D/g, '');
+  if (digits.length < 8) return '';
+  if (digits.indexOf('00') === 0) digits = digits.slice(2);
+  if (digits.indexOf('549') === 0 && digits.length >= 12) return digits;
+  if (digits.indexOf('54') === 0) {
+    let rest = digits.slice(2);
+    if (rest.indexOf('0') === 0) rest = rest.slice(1);
+    if (rest.indexOf('15') === 0 && rest.length >= 10) rest = '11' + rest.slice(2);
+    return rest.indexOf('9') === 0 ? ('54' + rest) : ('549' + rest);
+  }
+  if (digits.indexOf('0') === 0) digits = digits.slice(1);
+  if (digits.indexOf('15') === 0 && digits.length === 10) digits = '11' + digits.slice(2);
+  if (digits.length === 10) return '549' + digits;
+  return digits.length >= 11 ? digits : ('549' + digits);
+}
+
+function construirUrlWhatsAppCliente(data, rubroTxt, alcanceTxt, localidadTexto) {
+  const num = normalizarTelefonoWhatsAppAr(data && data.telefono);
+  if (!num) return '';
+  const nombre = String((data && data.nombre) || '').trim();
+  const saludo = nombre ? ('Hola ' + nombre + ',') : 'Hola,';
+  const locPart = (localidadTexto && localidadTexto !== '-') ? (' en ' + localidadTexto) : '';
+  const alcPart = (alcanceTxt && alcanceTxt !== '-') ? (' (' + alcanceTxt + ')') : '';
+  const msg = saludo + ' te escribimos de Star Union S.R.L. Recibimos tu solicitud de cotización por ' +
+    (rubroTxt || 'servicio corporativo') + alcPart + locPart +
+    '. Ya estamos revisando el detalle para responderte.';
+  return 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
 }
 
 function activarPermisos() {

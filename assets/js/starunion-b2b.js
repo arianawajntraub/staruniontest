@@ -1369,5 +1369,38 @@
         modal.style.display = 'flex';
       });
     });
+
+    // Tracking GA4 para video institucional MP4 propio (play, 50% y completo — 1 vez por carga)
+    document.querySelectorAll('video[data-ga-video]').forEach(function (videoEl) {
+      var videoId = videoEl.getAttribute('data-ga-video') || 'video_institucional_35s';
+      var firedPlay = false;
+      var fired50 = false;
+      var firedEnd = false;
+      function sendVideoEv(evName) {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', evName, {
+            video_id: videoId,
+            page_path: window.location.pathname
+          });
+        }
+      }
+      videoEl.addEventListener('play', function () {
+        if (firedPlay) return;
+        firedPlay = true;
+        sendVideoEv('video_institucional_play');
+      });
+      videoEl.addEventListener('timeupdate', function () {
+        if (fired50 || !videoEl.duration || isNaN(videoEl.duration)) return;
+        if ((videoEl.currentTime / videoEl.duration) >= 0.5) {
+          fired50 = true;
+          sendVideoEv('video_institucional_50pct');
+        }
+      });
+      videoEl.addEventListener('ended', function () {
+        if (firedEnd) return;
+        firedEnd = true;
+        sendVideoEv('video_institucional_complete');
+      });
+    });
   });
 })();

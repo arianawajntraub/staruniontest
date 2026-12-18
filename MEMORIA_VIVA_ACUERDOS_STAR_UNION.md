@@ -427,3 +427,30 @@ Prohibido usar un único tono plano para todo Star Union. El sistema distingue o
   4. **Paso 4 · Ubicación y envío:** pastillas multi-selección **`AMBA`, `Bahía Blanca`, `Neuquén`, `Chubut`, `Otros`** + detalle libre opcional, empresa opcional y comentarios opcionales.
 - **Licitaciones y pliegos (`/licitaciones-y-pliegos/`):** eliminados los campos redundantes `Localidad o sedes a relevar` y `Fecha de visita o cierre` para agilizar la carga directa del pliego.
 - **Pendiente de confirmación escrita de Mauro (antes de editar):** 1) accesos a `HostGator` / `cPanel` y ruteo de mails en producción; 2) definiciones SÍ/NO sobre `ARAA` y trabajos en altura, nómina (`+450` vs `+400`), `96/100` y `0810` en portada, reloj biométrico `15 min`, promesa ante ausencias/averías, taller `2010`, `24 hs`, `ANMAT`, `4 colores`/`doble balde`, `MIP`/espacios verdes, logos de clientes y `Final de obra`; 3) validación rápida de las `18` FAQs GEO (alojadas hoy únicamente como borrador en `llamada-mauro/index.html` y Drive `Tablero_Llamada_Mauro_2026.html`, todavía sin inyectar en las landings verticales).
+
+---
+
+## 24. AGENDA DE MEDICIÓN GA4 / ADS PARA MARIEL, CLARITY EN PRODUCCIÓN Y REGLAS DE CONTACTO WEB (18-DIC-2026)
+
+1. **Formulario `/cotizar/` y `/licitaciones-y-pliegos/` — Teléfono o correo (al menos uno obligatorio):**
+   - Solo `Nombre y apellido *` (y `Organización *` / `Contacto y área *` en pliegos) llevan asterisco obligatorio; `Teléfono directo` y `Correo corporativo` quedan opcionales individualmente, pero el sistema frena con aviso claro si intentan avanzar sin completar **al menos uno**.
+   - En `/cotizar/`, los `4` links informativos al pie (`base de 3.000 m²`, `ISO 9001:2015`, `cobertura en todo el país`, `recepción directa de pliegos`) abren en pestaña nueva (`target="_blank"`) para no perder lo cargado.
+   - Si no dejó correo electrónico, la confirmación en pantalla confirma de forma inequívoca que el pedido **ya fue enviado y registrado** y ofrece debajo un bloque secundario opcional **`Guardarme copia en WhatsApp ↗`** con el resumen pre-armado; y el mail interno de `scripts/puente_google_sheet_nivel1.gs` incluye botón verde **`Escribirle por WhatsApp (mensaje listo) ↗`** (*recordatorio pendiente: republicar nueva versión en Google Apps Script para activarlo*).
+2. **Video institucional `35 s` (`VIDEO_INSTITUCIONAL_HORIZONTAL_WEB_YOUTUBE_35SEG.mp4`):**
+   - Mantiene `controls` sin `autoplay` (arranca con sonido al tocar Play) y lleva la locución firma (`vo_firma_corta.mp3`) al **inicio (`0,25 s`)**.
+   - Trackeo GA4 propio en `assets/js/starunion-b2b.js` sobre `<video data-ga-video="video_institucional_35s">`: `video_institucional_play`, `video_institucional_50pct` y `video_institucional_complete` (1 vez por carga de página).
+3. **Listado exacto de medición GA4 (`G-YDDJQHK8VC`) + Google Ads (`447-724-2318`) para pasar a Mariel y ejecutar al pasar a `www.starunion.com.ar`:**
+   - **Eventos ya implementados y limpios en el código del sitio nuevo (separan empresas B2B de CVs):**
+     - `lead_b2b_calificado_starunion` (envío real de `/cotizar/` y `/licitaciones-y-pliegos/`)
+     - `envio_pliego_licitacion_b2b` (envío de pliegos en `/licitaciones-y-pliegos/`)
+     - `contacto_wa_empresa_b2b` (clic en *"Soy empresa"* dentro del modal de WhatsApp)
+     - `cotizador_derivacion_wa_b2b` (derivación a WhatsApp con resumen desde el cotizador)
+     - `salida_rrhh_form` (clics hacia postulaciones/empleo — **excluido** de conversiones comerciales)
+     - `click_iso_certipedia` (clics hacia `/iso9001` / TÜV Certipedia)
+     - `video_institucional_play`, `video_institucional_50pct`, `video_institucional_complete`
+   - **Acciones obligatorias el día del pase a producción (`www.starunion.com.ar`):**
+     1. En GA4 (`356146296`), marcar `lead_b2b_calificado_starunion` y `contacto_wa_empresa_b2b` como **Eventos Clave**.
+     2. Importar ambos eventos clave a Google Ads (`447-724-2318`) configurados con recuento **`Una por clic` (`ONE_PER_CLICK`)**.
+     3. Desactivar/pausar como conversiones principales las viejas `contacto_wa` y `contacto_web` (`MANY_PER_CLICK`, que hoy mezclan clics de empleo desde `/interesados.php`).
+4. **Microsoft Clarity (agendado para pase a producción):**
+   - No instalarlo en staging para no ensuciar mapas de calor ni grabaciones con pruebas internas. El día que se publique `www.starunion.com.ar`, crear proyecto en `clarity.microsoft.com` y sumar el script liviano en todas las páginas públicas.
