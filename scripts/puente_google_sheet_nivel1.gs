@@ -174,7 +174,7 @@ function doPost(e) {
           bannerClientePrueba +
           '<div style="background:#03582d;color:#ffffff;padding:18px 22px;border-radius:12px 12px 0 0;">' +
           '<div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;opacity:0.9;">Star Union S.R.L. · Confirmación de solicitud</div>' +
-          '<div style="font-size:19px;font-weight:bold;margin-top:4px;">Recibimos tu pedido de cotización</div>' +
+          '<div style="font-size:19px;font-weight:bold;margin-top:4px;">Recibimos tu solicitud de cotización</div>' +
           '</div>' +
           '<div style="border:1px solid #e5e7eb;border-top:none;padding:22px;border-radius:0 0 12px 12px;background:#ffffff;">' +
           '<p style="margin:0 0 14px 0;font-size:14px;">¡Hola <strong>' + esc(data.nombre || '') + '</strong>! Confirmamos la recepción de tu solicitud para <strong>' + esc(data.empresa || 'tu organización') + '</strong>. Nuestro equipo comercial revisará el alcance y responderá a la brevedad.</p>' +
