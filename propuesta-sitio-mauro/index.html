@@ -238,123 +238,153 @@
                     </div>
                 </div>
                 <p class="js-edit text-xs sm:text-[13.5px] text-[#4b5563] leading-relaxed">
-                    Estas preguntas sirven para posicionar en Google y aparecer en respuestas de buscadores con IA. Podés tocar <strong>Aprobar todas las FAQs (OK todas)</strong> arriba o marcar servicio por servicio:
+                    Acá tenés cada pregunta con su respuesta propuesta (armada solo con información real del sitio). Si te cierran así, podés tocar <strong>Aprobar todas las FAQs (OK todas)</strong> o marcar servicio por servicio si querés cambiar o sacar algo:
                 </p>
 
-                <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-[13px] text-[#374151]">
+                <div class="space-y-4 text-xs sm:text-[13px] text-[#374151]">
                     <!-- F1 -->
-                    <div class="avoid-break bg-gray-50 rounded-xl p-4 border border-gray-200 flex flex-col justify-between gap-3">
-                        <div class="space-y-1.5">
-                            <div class="font-extrabold text-[#133522]">1. Plantas industriales y logística</div>
-                            <ul class="list-disc pl-4 space-y-1 text-[#4b5563]">
-                                <li class="js-edit">¿Cómo operan en naves logísticas y plantas con tránsito continuo de autoelevadores sin frenar turnos?</li>
-                                <li class="js-edit">¿Qué pasa si se avería una maquinaria industrial o barredora industrial asignada a nuestra planta?</li>
-                                <li class="js-edit">¿Qué documentación de Higiene y Seguridad e ingreso a planta entregan antes del arranque?</li>
-                            </ul>
+                    <div class="avoid-break bg-gray-50 rounded-2xl p-4 sm:p-5 border border-gray-200 space-y-3">
+                        <div class="font-extrabold text-sm text-[#133522]">1. Plantas industriales y logística</div>
+                        <div class="space-y-2.5">
+                            <div class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-1">
+                                <p class="js-edit font-bold text-[#111827]">¿Cómo operan en naves logísticas y plantas con tránsito continuo sin frenar turnos?</p>
+                                <p class="js-edit text-[#4b5563] leading-relaxed">Nos acoplamos a tus ventanas de parada y turnos rotativos (jornada completa de 8 hs, media jornada de 4 hs o esquemas 24 hs), coordinando pasillos, dársenas y zonas productivas junto a supervisión activa para no frenar el ritmo de despacho ni montaje.</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-1">
+                                <p class="js-edit font-bold text-[#111827]">¿Qué pasa si se avería una maquinaria industrial asignada a nuestra planta?</p>
+                                <p class="js-edit text-[#4b5563] leading-relaxed">Contamos con parque de maquinaria industrial propia y taller electromecánico propio en nuestra base operativa de CABA (activo desde 2010), con mantenimiento preventivo y correctivo interno para sostener la continuidad operativa del servicio.</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-1">
+                                <p class="js-edit font-bold text-[#111827]">¿Qué documentación de Higiene y Seguridad e ingreso a planta entregan antes del arranque?</p>
+                                <p class="js-edit text-[#4b5563] leading-relaxed">Entregamos la documentación de personal 100% en nómina directa bajo relación de dependencia de Star Union S.R.L., programas y lineamientos de Higiene y Seguridad Laboral, y habilitaciones, fichas técnicas y hojas de seguridad de los productos utilizados.</p>
+                            </div>
                         </div>
-                        <div class="no-print pt-2 border-t border-gray-200 space-y-2">
-                            <div class="flex flex-wrap gap-1.5">
+                        <div class="no-print pt-2 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center gap-2">
+                            <div class="flex flex-wrap gap-1.5 shrink-0">
                                 <button type="button" class="ans-btn text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" data-qid="F1" data-val="SÍ" aria-pressed="false">SÍ</button>
                                 <button type="button" class="ans-btn text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" data-qid="F1" data-val="Con cambios" aria-pressed="false">Con cambios</button>
                                 <button type="button" class="ans-btn text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" data-qid="F1" data-val="NO" aria-pressed="false">NO</button>
                             </div>
-                            <input type="text" data-note-id="F1" class="w-full bg-white border border-gray-200 focus:border-brand rounded-lg px-2.5 py-1.5 text-[11.5px] text-[#111827] outline-none" placeholder="Aclaración o pregunta a sacar (opcional)">
+                            <input type="text" data-note-id="F1" class="w-full bg-white border border-gray-200 focus:border-brand rounded-lg px-2.5 py-1.5 text-[11.5px] text-[#111827] outline-none" placeholder="Aclaración o ajuste en alguna respuesta (opcional)">
                         </div>
                     </div>
 
                     <!-- F2 -->
-                    <div class="avoid-break bg-gray-50 rounded-xl p-4 border border-gray-200 flex flex-col justify-between gap-3">
-                        <div class="space-y-1.5">
-                            <div class="font-extrabold text-[#133522]">2. Edificios de oficinas</div>
-                            <ul class="list-disc pl-4 space-y-1 text-[#4b5563]">
-                                <li class="js-edit">¿En qué franjas horarias realizan la limpieza de edificios corporativos y casas centrales?</li>
-                                <li class="js-edit">¿Cómo funciona el mantenimiento de repaso de toilettes y salas de directorio durante el horario de oficina?</li>
-                                <li class="js-edit">¿Podemos unificar en un solo contrato la sede central y las sucursales o depósitos de la empresa?</li>
-                            </ul>
+                    <div class="avoid-break bg-gray-50 rounded-2xl p-4 sm:p-5 border border-gray-200 space-y-3">
+                        <div class="font-extrabold text-sm text-[#133522]">2. Edificios de oficinas</div>
+                        <div class="space-y-2.5">
+                            <div class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-1">
+                                <p class="js-edit font-bold text-[#111827]">¿En qué franjas horarias realizan la limpieza de edificios corporativos y casas centrales?</p>
+                                <p class="js-edit text-[#4b5563] leading-relaxed">Trabajamos en rutinas contraturno o guardias diurnas silenciosas, con esquemas de jornada completa (8 hs) o media jornada (4 hs) adaptados a los horarios de tu edificio.</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-1">
+                                <p class="js-edit font-bold text-[#111827]">¿Cómo funciona el mantenimiento de repaso de sanitarios y salas de directorio durante el horario de oficina?</p>
+                                <p class="js-edit text-[#4b5563] leading-relaxed">Asignamos cobertura diurna de repaso en núcleos sanitarios, comedores, office y salas de directorio durante la jornada laboral, con supervisión operativa constante y reposición ordenada de insumos.</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-1">
+                                <p class="js-edit font-bold text-[#111827]">¿Podemos unificar en un solo contrato la sede central y las sucursales o depósitos de la empresa?</p>
+                                <p class="js-edit text-[#4b5563] leading-relaxed">Sí. Operamos en todo el país y administramos abonos unificados para empresas multi-sede, centralizando la coordinación comercial y operativa bajo un mismo Sistema de Gestión ISO 9001:2015.</p>
+                            </div>
                         </div>
-                        <div class="no-print pt-2 border-t border-gray-200 space-y-2">
-                            <div class="flex flex-wrap gap-1.5">
+                        <div class="no-print pt-2 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center gap-2">
+                            <div class="flex flex-wrap gap-1.5 shrink-0">
                                 <button type="button" class="ans-btn text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" data-qid="F2" data-val="SÍ" aria-pressed="false">SÍ</button>
                                 <button type="button" class="ans-btn text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" data-qid="F2" data-val="Con cambios" aria-pressed="false">Con cambios</button>
                                 <button type="button" class="ans-btn text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" data-qid="F2" data-val="NO" aria-pressed="false">NO</button>
                             </div>
-                            <input type="text" data-note-id="F2" class="w-full bg-white border border-gray-200 focus:border-brand rounded-lg px-2.5 py-1.5 text-[11.5px] text-[#111827] outline-none" placeholder="Aclaración o pregunta a sacar (opcional)">
+                            <input type="text" data-note-id="F2" class="w-full bg-white border border-gray-200 focus:border-brand rounded-lg px-2.5 py-1.5 text-[11.5px] text-[#111827] outline-none" placeholder="Aclaración o ajuste en alguna respuesta (opcional)">
                         </div>
                     </div>
 
                     <!-- F3 -->
-                    <div class="avoid-break bg-gray-50 rounded-xl p-4 border border-gray-200 flex flex-col justify-between gap-3">
-                        <div class="space-y-1.5">
-                            <div class="font-extrabold text-[#133522]">3. Universidades, colegios y clubes</div>
-                            <ul class="list-disc pl-4 space-y-1 text-[#4b5563]">
-                                <li class="js-edit">¿Cómo organizan el refuerzo operativo en los cambios de turno de aulas, vestuarios y comedores?</li>
-                                <li class="js-edit">¿Realizan puesta a punto intensiva de verano y receso escolar antes del inicio del ciclo lectivo?</li>
-                            </ul>
+                    <div class="avoid-break bg-gray-50 rounded-2xl p-4 sm:p-5 border border-gray-200 space-y-3">
+                        <div class="font-extrabold text-sm text-[#133522]">3. Universidades, colegios y clubes</div>
+                        <div class="space-y-2.5">
+                            <div class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-1">
+                                <p class="js-edit font-bold text-[#111827]">¿Cómo organizan el refuerzo operativo en los cambios de turno de aulas, vestuarios y comedores?</p>
+                                <p class="js-edit text-[#4b5563] leading-relaxed">Planificamos rutinas específicas entre turnos, recreos y horarios de comedor o actividad deportiva para aulas, sanitarios, vestuarios y gimnasios, con personal propio capacitado y supervisado.</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-1">
+                                <p class="js-edit font-bold text-[#111827]">¿Realizan puesta a punto intensiva de verano y receso escolar antes del inicio del ciclo lectivo?</p>
+                                <p class="js-edit text-[#4b5563] leading-relaxed">Sí. Además del abono diario, programamos puestas a punto integrales en recesos escolares y de verano, complementadas con nuestras divisiones de trabajos en altura y mantenimiento de parques y campos deportivos.</p>
+                            </div>
                         </div>
-                        <div class="no-print pt-2 border-t border-gray-200 space-y-2">
-                            <div class="flex flex-wrap gap-1.5">
+                        <div class="no-print pt-2 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center gap-2">
+                            <div class="flex flex-wrap gap-1.5 shrink-0">
                                 <button type="button" class="ans-btn text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" data-qid="F3" data-val="SÍ" aria-pressed="false">SÍ</button>
                                 <button type="button" class="ans-btn text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" data-qid="F3" data-val="Con cambios" aria-pressed="false">Con cambios</button>
                                 <button type="button" class="ans-btn text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" data-qid="F3" data-val="NO" aria-pressed="false">NO</button>
                             </div>
-                            <input type="text" data-note-id="F3" class="w-full bg-white border border-gray-200 focus:border-brand rounded-lg px-2.5 py-1.5 text-[11.5px] text-[#111827] outline-none" placeholder="Aclaración o pregunta a sacar (opcional)">
+                            <input type="text" data-note-id="F3" class="w-full bg-white border border-gray-200 focus:border-brand rounded-lg px-2.5 py-1.5 text-[11.5px] text-[#111827] outline-none" placeholder="Aclaración o ajuste en alguna respuesta (opcional)">
                         </div>
                     </div>
 
                     <!-- F4 -->
-                    <div class="avoid-break bg-gray-50 rounded-xl p-4 border border-gray-200 flex flex-col justify-between gap-3">
-                        <div class="space-y-1.5">
-                            <div class="font-extrabold text-[#133522]">4. Consorcios y torres</div>
-                            <ul class="list-disc pl-4 space-y-1 text-[#4b5563]">
-                                <li class="js-edit">¿Cómo cubren las ausencias o licencias para que el edificio nunca quede sin personal de limpieza?</li>
-                                <li class="js-edit">¿Qué documentación mensual recibe la administración para auditar el cumplimiento del Art. 30 LCT?</li>
-                            </ul>
+                    <div class="avoid-break bg-gray-50 rounded-2xl p-4 sm:p-5 border border-gray-200 space-y-3">
+                        <div class="font-extrabold text-sm text-[#133522]">4. Consorcios y torres</div>
+                        <div class="space-y-2.5">
+                            <div class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-1">
+                                <p class="js-edit font-bold text-[#111827]">¿Cómo cubren las ausencias o licencias para que el edificio nunca quede sin personal de limpieza?</p>
+                                <p class="js-edit text-[#4b5563] leading-relaxed">Controlamos el presentismo con reloj biométrico (alerta a los 15 minutos) y organizamos los relevos por vacaciones, licencias o ausencias con personal propio en relación de dependencia entrenado en nuestra base operativa.</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-1">
+                                <p class="js-edit font-bold text-[#111827]">¿Qué documentación mensual recibe la administración para auditar el cumplimiento del Art. 30 LCT?</p>
+                                <p class="js-edit text-[#4b5563] leading-relaxed">Todo el equipo trabaja bajo nómina directa de Star Union S.R.L., con sueldos, aportes, seguros de ley y documentación de respaldo a disposición de la administración para acreditar el cumplimiento frente al Art. 30 LCT.</p>
+                            </div>
                         </div>
-                        <div class="no-print pt-2 border-t border-gray-200 space-y-2">
-                            <div class="flex flex-wrap gap-1.5">
+                        <div class="no-print pt-2 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center gap-2">
+                            <div class="flex flex-wrap gap-1.5 shrink-0">
                                 <button type="button" class="ans-btn text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" data-qid="F4" data-val="SÍ" aria-pressed="false">SÍ</button>
                                 <button type="button" class="ans-btn text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" data-qid="F4" data-val="Con cambios" aria-pressed="false">Con cambios</button>
                                 <button type="button" class="ans-btn text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" data-qid="F4" data-val="NO" aria-pressed="false">NO</button>
                             </div>
-                            <input type="text" data-note-id="F4" class="w-full bg-white border border-gray-200 focus:border-brand rounded-lg px-2.5 py-1.5 text-[11.5px] text-[#111827] outline-none" placeholder="Aclaración o pregunta a sacar (opcional)">
+                            <input type="text" data-note-id="F4" class="w-full bg-white border border-gray-200 focus:border-brand rounded-lg px-2.5 py-1.5 text-[11.5px] text-[#111827] outline-none" placeholder="Aclaración o ajuste en alguna respuesta (opcional)">
                         </div>
                     </div>
 
                     <!-- F5 -->
-                    <div class="avoid-break bg-gray-50 rounded-xl p-4 border border-gray-200 flex flex-col justify-between gap-3">
-                        <div class="space-y-1.5">
-                            <div class="font-extrabold text-[#133522]">5. Clínicas, hospitales y laboratorios</div>
-                            <ul class="list-disc pl-4 space-y-1 text-[#4b5563]">
-                                <li class="js-edit">¿Cómo evitan la contaminación cruzada entre áreas críticas, consultorios y zonas comunes?</li>
-                                <li class="js-edit">¿Qué trazabilidad e insumos hospitalarios con hojas de seguridad aplican en cada turno?</li>
-                            </ul>
+                    <div class="avoid-break bg-gray-50 rounded-2xl p-4 sm:p-5 border border-gray-200 space-y-3">
+                        <div class="font-extrabold text-sm text-[#133522]">5. Clínicas, hospitales y laboratorios</div>
+                        <div class="space-y-2.5">
+                            <div class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-1">
+                                <p class="js-edit font-bold text-[#111827]">¿Cómo evitan la contaminación cruzada entre áreas críticas, consultorios y zonas comunes?</p>
+                                <p class="js-edit text-[#4b5563] leading-relaxed">Aplicamos protocolos diferenciados por sector, segregando equipamiento, paños y mopas entre áreas críticas, consultorios y zonas comunes, bajo procedimientos estandarizados de nuestro Sistema de Gestión ISO 9001:2015.</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-1">
+                                <p class="js-edit font-bold text-[#111827]">¿Qué trazabilidad e insumos hospitalarios con hojas de seguridad aplican en cada turno?</p>
+                                <p class="js-edit text-[#4b5563] leading-relaxed">Operamos con insumos profesionales respaldados por sus habilitaciones, fichas técnicas y hojas de seguridad, y trabajamos con procedimientos documentados y supervisión activa las 24 horas en turnos sanitarios.</p>
+                            </div>
                         </div>
-                        <div class="no-print pt-2 border-t border-gray-200 space-y-2">
-                            <div class="flex flex-wrap gap-1.5">
+                        <div class="no-print pt-2 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center gap-2">
+                            <div class="flex flex-wrap gap-1.5 shrink-0">
                                 <button type="button" class="ans-btn text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" data-qid="F5" data-val="SÍ" aria-pressed="false">SÍ</button>
                                 <button type="button" class="ans-btn text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" data-qid="F5" data-val="Con cambios" aria-pressed="false">Con cambios</button>
                                 <button type="button" class="ans-btn text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" data-qid="F5" data-val="NO" aria-pressed="false">NO</button>
                             </div>
-                            <input type="text" data-note-id="F5" class="w-full bg-white border border-gray-200 focus:border-brand rounded-lg px-2.5 py-1.5 text-[11.5px] text-[#111827] outline-none" placeholder="Aclaración o pregunta a sacar (opcional)">
+                            <input type="text" data-note-id="F5" class="w-full bg-white border border-gray-200 focus:border-brand rounded-lg px-2.5 py-1.5 text-[11.5px] text-[#111827] outline-none" placeholder="Aclaración o ajuste en alguna respuesta (opcional)">
                         </div>
                     </div>
 
                     <!-- F6 -->
-                    <div class="avoid-break bg-gray-50 rounded-xl p-4 border border-gray-200 flex flex-col justify-between gap-3">
-                        <div class="space-y-1.5">
-                            <div class="font-extrabold text-[#133522]">6. Certificación ISO 9001:2015</div>
-                            <ul class="list-disc pl-4 space-y-1 text-[#4b5563]">
-                                <li class="js-edit">¿Qué alcance exacto tiene la certificación ISO 9001:2015 de Star Union?</li>
-                                <li class="js-edit">¿Cómo puede el área de Compras o Auditoría verificar la validez del certificado en línea?</li>
-                            </ul>
+                    <div class="avoid-break bg-gray-50 rounded-2xl p-4 sm:p-5 border border-gray-200 space-y-3">
+                        <div class="font-extrabold text-sm text-[#133522]">6. Certificación ISO 9001:2015</div>
+                        <div class="space-y-2.5">
+                            <div class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-1">
+                                <p class="js-edit font-bold text-[#111827]">¿Qué alcance exacto tiene la certificación ISO 9001:2015 de Star Union?</p>
+                                <p class="js-edit text-[#4b5563] leading-relaxed">Cubre la comercialización y prestación de servicios de limpieza integral en organizaciones proveedoras de servicios, consorcios, instituciones sanitarias, educativas y deportivas, y en zonas productivas y no productivas en plantas industriales (certificada por TÜV Rheinland).</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-1">
+                                <p class="js-edit font-bold text-[#111827]">¿Cómo puede el área de Compras o Auditoría verificar la validez del certificado en línea?</p>
+                                <p class="js-edit text-[#4b5563] leading-relaxed">Ingresando directamente a www.starunion.com.ar/iso9001, donde se accede al registro oficial vigente en TÜV Rheinland Certipedia y a la descarga del certificado.</p>
+                            </div>
                         </div>
-                        <div class="no-print pt-2 border-t border-gray-200 space-y-2">
-                            <div class="flex flex-wrap gap-1.5">
+                        <div class="no-print pt-2 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center gap-2">
+                            <div class="flex flex-wrap gap-1.5 shrink-0">
                                 <button type="button" class="ans-btn text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" data-qid="F6" data-val="SÍ" aria-pressed="false">SÍ</button>
                                 <button type="button" class="ans-btn text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" data-qid="F6" data-val="Con cambios" aria-pressed="false">Con cambios</button>
                                 <button type="button" class="ans-btn text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" data-qid="F6" data-val="NO" aria-pressed="false">NO</button>
                             </div>
-                            <input type="text" data-note-id="F6" class="w-full bg-white border border-gray-200 focus:border-brand rounded-lg px-2.5 py-1.5 text-[11.5px] text-[#111827] outline-none" placeholder="Aclaración o pregunta a sacar (opcional)">
+                            <input type="text" data-note-id="F6" class="w-full bg-white border border-gray-200 focus:border-brand rounded-lg px-2.5 py-1.5 text-[11.5px] text-[#111827] outline-none" placeholder="Aclaración o ajuste en alguna respuesta (opcional)">
                         </div>
                     </div>
                 </div>
@@ -646,7 +676,7 @@
             // MODO EDICIÓN PRIVADO (?edit=1)
             var params = new URLSearchParams(window.location.search);
             var isEdit = params.get('edit') === '1';
-            var STORAGE_KEY = 'su_propuesta_mauro_edits_v10';
+            var STORAGE_KEY = 'su_propuesta_mauro_edits_v11';
             var root = document.getElementById('editable-doc-root');
             var nodes = root ? root.querySelectorAll('.js-edit') : [];
             var defaults = [];
