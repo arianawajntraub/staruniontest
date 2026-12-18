@@ -7,12 +7,15 @@
 const CONFIG = {
   MODO_PRUEBA: true, // Cambiar a false al pasar a www.starunion.com.ar
   SHEET_NAME: '1. Pedidos entrantes',
+  MAURO_SHEET_NAME: '2. Respuestas Mauro Sitio',
   DRIVE_FOLDER_ID: '1Ej5GKIBQZs2HExQgUopGc3OU95uwibNH',
   MAIL_PRUEBA_TO: 'mrepetto@starunion.com.ar',
   MAIL_PRUEBA_CC: 'ariana@starunion.com.ar',
   MAIL_PRODUCCION_TO: 'contacto@starunion.com.ar',
   MAIL_PRODUCCION_CC: '',
-  MAIL_CLIENTE_REPLY_TO: 'comercial@starunion.com.ar'
+  MAIL_CLIENTE_REPLY_TO: 'comercial@starunion.com.ar',
+  MAIL_RESPUESTAS_MAURO_TO: 'ariana@starunionservicios.com.ar',
+  MAIL_RESPUESTAS_MAURO_CC: 'ariana@starunion.com.ar'
 };
 
 function doGet() {
@@ -20,7 +23,8 @@ function doGet() {
     ok: true,
     service: 'star-union-nivel1-google-sheet',
     modo_prueba: CONFIG.MODO_PRUEBA,
-    auto_respuesta_cliente: true
+    auto_respuesta_cliente: true,
+    respuestas_mauro: true
   })).setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -31,6 +35,9 @@ function doPost(e) {
     if (data.website_hp || data.website_url) return jsonOut({ ok: true, filtered: true });
     if (data.action === 'preupload') {
       return jsonOut({ ok: true, files: guardarArchivosEnDrive(data.archivos || [], data.empresa || 'Pliego') });
+    }
+    if (data.action === 'respuestas_mauro_sitio') {
+      return guardarRespuestasMauroSitio(data);
     }
 
     const ss = SpreadsheetApp.openById('1cw_tDx8zbKNCV5ufPrYcMi_UO19KfFnAri6h65WRAxk');
@@ -276,6 +283,97 @@ function construirUrlWhatsAppCliente(data, rubroTxt, alcanceTxt, localidadTexto)
     (rubroTxt || 'servicio corporativo') + alcPart + locPart +
     '. Ya estamos revisando el detalle para responderte.';
   return 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+}
+
+function guardarRespuestasMauroSitio(data) {
+  const ss = SpreadsheetApp.openById('1cw_tDx8zbKNCV5ufPrYcMi_UO19KfFnAri6h65WRAxk');
+  let sheet = ss.getSheetByName(CONFIG.MAURO_SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(CONFIG.MAURO_SHEET_NAME);
+  }
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      'Fecha y hora',
+      'P1 · Cotizador y Video 35 s',
+      'P2 · Nómina',
+      'P3 · ARAA',
+      'P4 · /certificacion-iso/',
+      'P5 · 0810',
+      'P6 · Datos técnicos',
+      'F1 · Industria',
+      'F2 · Oficinas',
+      'F3 · Universidades/Clubes',
+      'F4 · Consorcios',
+      'F5 · Salud',
+      'F6 · ISO 9001',
+      'Resumen completo'
+    ]);
+    sheet.setFrozenRows(1);
+    const hdr = sheet.getRange(1, 1, 1, 14);
+    hdr.setFontWeight('bold').setBackground('#03582d').setFontColor('#ffffff');
+  }
+
+  const fechaAr = Utilities.formatDate(new Date(), 'America/Argentina/Buenos_Aires', 'dd/MM/yyyy HH:mm');
+  const choices = (data && data.choices && typeof data.choices === 'object') ? data.choices : {};
+  const notes = (data && data.notes && typeof data.notes === 'object') ? data.notes : {};
+  const resumen = String((data && data.resumen_texto) || '').trim();
+
+  function fmtCell(id) {
+    const val = String(choices[id] || '').trim();
+    const note = String(notes[id] || '').trim();
+    if (!val && !note) return 'Sin responder';
+    if (val && note) return val + ' | Nota: ' + note;
+    return val || ('Nota: ' + note);
+  }
+
+  sheet.appendRow([
+    fechaAr,
+    fmtCell('P1'), fmtCell('P2'), fmtCell('P3'), fmtCell('P4'), fmtCell('P5'), fmtCell('P6'),
+    fmtCell('F1'), fmtCell('F2'), fmtCell('F3'), fmtCell('F4'), fmtCell('F5'), fmtCell('F6'),
+    resumen || '-'
+  ]);
+
+  const tabUrl = ss.getUrl() + '#gid=' + sheet.getSheetId();
+  const LABELS = [
+    ['P1 · Cotizador (/cotizar/) y video 35 s', fmtCell('P1')],
+    ['P2 · Personal en nómina', fmtCell('P2')],
+    ['P3 · Sigla ARAA (altura)', fmtCell('P3')],
+    ['P4 · Página /certificacion-iso/', fmtCell('P4')],
+    ['P5 · Línea 0810-333-UNION', fmtCell('P5')],
+    ['P6 · Datos técnicos reales', fmtCell('P6')],
+    ['F1 · Plantas industriales y logística', fmtCell('F1')],
+    ['F2 · Edificios de oficinas', fmtCell('F2')],
+    ['F3 · Universidades, colegios y clubes', fmtCell('F3')],
+    ['F4 · Consorcios y torres', fmtCell('F4')],
+    ['F5 · Clínicas, hospitales y laboratorios', fmtCell('F5')],
+    ['F6 · Certificación ISO 9001:2015', fmtCell('F6')]
+  ];
+
+  const rowsHtml = LABELS.map(function (pair) {
+    return filaHtml(pair[0], pair[1]);
+  }).join('');
+
+  const bodyTxt = 'Respuestas de Mauro — Cierre Sitio Web Star Union (' + fechaAr + ')\n\n' +
+    (resumen || LABELS.map(function (p) { return '- ' + p[0] + ': ' + p[1]; }).join('\n')) +
+    '\n\nPlanilla (solapa ' + CONFIG.MAURO_SHEET_NAME + '): ' + tabUrl;
+
+  const bodyHtml = '<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">' +
+    '<div style="font-family:\'Open Sans\',-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif;max-width:640px;color:#111827;line-height:1.5;">' +
+    '<div style="background:#03582d;color:#ffffff;padding:16px 20px;border-radius:12px 12px 0 0;">' +
+    '<div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;opacity:0.9;">Star Union S.R.L. · Cierre Sitio Web</div>' +
+    '<div style="font-size:19px;font-weight:bold;margin-top:4px;">Respuestas de Mauro guardadas (' + esc(fechaAr) + ')</div></div>' +
+    '<div style="border:1px solid #e5e7eb;border-top:none;padding:20px;border-radius:0 0 12px 12px;background:#ffffff;">' +
+    '<table style="width:100%;border-collapse:collapse;font-size:13.5px;">' + rowsHtml + '</table>' +
+    (resumen ? ('<div style="margin-top:14px;padding:12px;background:#f4f7f5;border-radius:8px;font-size:12.5px;white-space:pre-wrap;">' + esc(resumen) + '</div>') : '') +
+    '<div style="margin-top:18px;padding-top:14px;border-top:1px solid #e5e7eb;">' +
+    '<a href="' + tabUrl + '" style="display:inline-block;background:#03582d;color:#ffffff;text-decoration:none;font-weight:bold;padding:10px 16px;border-radius:8px;font-size:13px;">Abrir planilla (solapa 2. Respuestas Mauro Sitio) →</a>' +
+    '</div></div></div>';
+
+  const mailOpts = { htmlBody: bodyHtml, name: 'Cierre Sitio Web Star Union' };
+  if (CONFIG.MAIL_RESPUESTAS_MAURO_CC) mailOpts.cc = CONFIG.MAIL_RESPUESTAS_MAURO_CC;
+  MailApp.sendEmail(CONFIG.MAIL_RESPUESTAS_MAURO_TO, '[RESPUESTAS MAURO · CIERRE SITIO WEB STAR UNION]', bodyTxt, mailOpts);
+
+  return jsonOut({ ok: true, saved_mauro: true, sheet: CONFIG.MAURO_SHEET_NAME, mail_sent: true });
 }
 
 function activarPermisos() {

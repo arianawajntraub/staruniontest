@@ -92,7 +92,7 @@
                         Revisión final del cotizador, definiciones clave y preguntas por servicio
                     </h1>
                     <p class="js-edit text-xs sm:text-sm text-[#4b5563]">
-                        Marcá tus respuestas directo acá abajo y al final tocá <strong>Enviar por WhatsApp a Ariana</strong> (o por mail). Tus selecciones se guardan solas mientras probás el sitio.
+                        Marcá tus respuestas directo acá abajo y tocá <strong>Enviar respuestas a Ariana</strong>. Quedan guardadas automáticamente y le llegan en el acto.
                     </p>
                 </div>
                 <img src="../assets/img/logo-star-union.png?v=20261028" alt="Star Union S.R.L." class="h-10 sm:h-11 w-auto object-contain shrink-0 self-start sm:self-center">
@@ -407,15 +407,20 @@
                     <pre id="summary-preview-text" class="mt-3 whitespace-pre-wrap font-sans text-xs text-[#374151] leading-relaxed bg-gray-50 p-3 rounded-lg border border-gray-200"></pre>
                 </details>
 
+                <div id="cloud-send-status" class="hidden rounded-xl px-4 py-3 text-xs sm:text-sm font-extrabold" role="status" aria-live="polite"></div>
+
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <a id="btn-send-wa-card" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center bg-brand hover:bg-brand-dark text-white font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition">
-                        Enviar por WhatsApp a Ariana ↗
+                    <button type="button" id="btn-submit-cloud-card" class="w-full sm:w-auto text-center bg-brand hover:bg-brand-dark text-white font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition cursor-pointer">
+                        Enviar respuestas a Ariana
+                    </button>
+                    <a id="btn-send-wa-card" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center bg-white hover:bg-gray-50 text-[#133522] border border-gray-300 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition">
+                        WhatsApp ↗
                     </a>
                     <button type="button" id="btn-copy-summary-card" class="w-full sm:w-auto bg-white hover:bg-gray-50 text-[#111827] border border-gray-300 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition cursor-pointer">
-                        Copiar respuestas
+                        Copiar
                     </button>
                     <a id="btn-send-mail-card" href="#" class="w-full sm:w-auto text-center bg-white hover:bg-gray-50 text-[#133522] border border-gray-300 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition">
-                        Enviar por mail ↗
+                        Mail ↗
                     </a>
                     <button type="button" id="btn-clear-answers" class="sm:ml-auto text-xs font-bold text-[#676b67] hover:text-red-700 underline cursor-pointer px-2 py-1">
                         Limpiar respuestas
@@ -482,22 +487,26 @@
             <span id="sticky-counter" class="text-[11.5px] sm:text-xs font-extrabold text-[#133522]">
                 Respondidas: 0 / 6 clave · 0 / 6 servicios
             </span>
-            <div class="flex flex-wrap items-center gap-2 ml-auto">
-                <button type="button" id="btn-copy-summary-bar" class="bg-gray-100 hover:bg-gray-200 text-[#111827] font-bold text-xs px-3 py-2 rounded-lg transition cursor-pointer">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 ml-auto">
+                <button type="button" id="btn-copy-summary-bar" class="bg-gray-100 hover:bg-gray-200 text-[#111827] font-bold text-xs px-2.5 sm:px-3 py-2 rounded-lg transition cursor-pointer">
                     Copiar
                 </button>
-                <a id="btn-send-mail-bar" href="#" class="bg-white hover:bg-gray-50 border border-gray-300 text-[#133522] font-bold text-xs px-3 py-2 rounded-lg transition">
+                <a id="btn-send-wa-bar" href="#" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-gray-50 border border-gray-300 text-[#133522] font-bold text-xs px-2.5 sm:px-3 py-2 rounded-lg transition">
+                    WhatsApp ↗
+                </a>
+                <a id="btn-send-mail-bar" href="#" class="bg-white hover:bg-gray-50 border border-gray-300 text-[#133522] font-bold text-xs px-2.5 sm:px-3 py-2 rounded-lg transition">
                     Mail ↗
                 </a>
-                <a id="btn-send-wa-bar" href="#" target="_blank" rel="noopener noreferrer" class="bg-brand hover:bg-brand-dark text-white font-extrabold text-xs sm:text-sm px-4 py-2 rounded-lg shadow-sm transition">
-                    Enviar por WhatsApp a Ariana ↗
-                </a>
+                <button type="button" id="btn-submit-cloud-bar" class="bg-brand hover:bg-brand-dark text-white font-extrabold text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-lg shadow-sm transition cursor-pointer">
+                    Enviar respuestas a Ariana
+                </button>
             </div>
         </div>
     </div>
 
     <script>
         (function () {
+            var SHEET_BRIDGE_URL = 'https://script.google.com/macros/s/AKfycbwnBTLtcf1mTQbfpLOmP2IcxTx4E3AJB7RGtimwDLHj7KCKYB8jF2g6hg6ajfHWVYqUPA/exec';
             var KEY_LABELS = {
                 P1: 'Cotizador (/cotizar/) y video 35 s',
                 P2: 'Personal en nómina',
@@ -577,6 +586,11 @@
                 var c2 = document.getElementById('sticky-counter');
                 if (c1) c1.textContent = counterTxt;
                 if (c2) c2.textContent = counterTxt;
+
+                var stBox = document.getElementById('cloud-send-status');
+                if (stBox && (kCount + fCount) > 0 && stBox.textContent.indexOf('Marcá al menos una respuesta') !== -1) {
+                    stBox.className = 'hidden rounded-xl px-4 py-3 text-xs sm:text-sm font-extrabold';
+                }
 
                 var fullTxt = buildSummaryText();
                 var prevEl = document.getElementById('summary-preview-text');
@@ -659,8 +673,93 @@
                     }
                 });
             }
-            bindCopyButton('btn-copy-summary-card', 'Copiar respuestas');
+            bindCopyButton('btn-copy-summary-card', 'Copiar');
             bindCopyButton('btn-copy-summary-bar', 'Copiar');
+
+            function setCloudStatus(tone, msg) {
+                var box = document.getElementById('cloud-send-status');
+                if (!box) return;
+                if (tone === 'ok') {
+                    box.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-extrabold bg-[#eef6f1] border-2 border-brand text-[#133522]';
+                } else if (tone === 'warn') {
+                    box.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-extrabold bg-[#fff7d6] border-2 border-[#ffcc29] text-[#133522] shadow-sm';
+                } else {
+                    box.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-bold bg-white border border-brand/30 text-[#133522]';
+                }
+                box.textContent = msg;
+            }
+
+            function enviarRespuestasDirecto() {
+                var kCount = Object.keys(KEY_LABELS).filter(function (k) { return !!answersState.choices[k]; }).length;
+                var fCount = Object.keys(FAQ_LABELS).filter(function (k) { return !!answersState.choices[k]; }).length;
+                var blockEl = document.getElementById('bloque-enviar-respuestas');
+
+                if (kCount === 0 && fCount === 0) {
+                    setCloudStatus('warn', 'Marcá al menos una respuesta arriba antes de enviar.');
+                    var sec2 = document.querySelector('h2.js-edit');
+                    var firstQ = document.querySelector('.ans-btn[data-qid="P1"]');
+                    if (firstQ) firstQ.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    else if (sec2) sec2.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+
+                var btnCard = document.getElementById('btn-submit-cloud-card');
+                var btnBar = document.getElementById('btn-submit-cloud-bar');
+                [btnCard, btnBar].forEach(function (b) {
+                    if (b) {
+                        b.disabled = true;
+                        b.textContent = 'Enviando...';
+                    }
+                });
+                setCloudStatus('info', 'Guardando y enviando tus respuestas a Ariana...');
+                if (blockEl) blockEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                fetch(SHEET_BRIDGE_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'respuestas_mauro_sitio',
+                        choices: answersState.choices,
+                        notes: answersState.notes,
+                        resumen_texto: buildSummaryText()
+                    })
+                }).then(function (r) {
+                    return r.text().then(function (t) {
+                        try { return JSON.parse(t); } catch (e) { return null; }
+                    });
+                }).then(function (j) {
+                    if (j && j.ok && j.saved_mauro === true) {
+                        setCloudStatus('ok', '✓ ¡Listo, Mauro! Tus respuestas ya quedaron guardadas y enviadas a Ariana. No hace falta que hagas nada más.');
+                        [btnCard, btnBar].forEach(function (b) {
+                            if (b) {
+                                b.disabled = false;
+                                b.textContent = '✓ Respuestas enviadas (volver a enviar si cambiás algo)';
+                            }
+                        });
+                    } else {
+                        setCloudStatus('warn', 'No pudimos confirmar el guardado automático todavía. Podés usar los botones WhatsApp ↗ o Copiar de al lado para mandárselo en 1 clic.');
+                        [btnCard, btnBar].forEach(function (b) {
+                            if (b) {
+                                b.disabled = false;
+                                b.textContent = 'Enviar respuestas a Ariana';
+                            }
+                        });
+                    }
+                }).catch(function () {
+                    setCloudStatus('warn', 'Hubo un problema de conexión al enviar automático. Podés tocar WhatsApp ↗ o Copiar acá al lado para enviarlo en 1 clic.');
+                    [btnCard, btnBar].forEach(function (b) {
+                        if (b) {
+                            b.disabled = false;
+                            b.textContent = 'Enviar respuestas a Ariana';
+                        }
+                    });
+                });
+            }
+
+            ['btn-submit-cloud-card', 'btn-submit-cloud-bar'].forEach(function (id) {
+                var b = document.getElementById(id);
+                if (b) b.addEventListener('click', enviarRespuestasDirecto);
+            });
 
             var clearBtn = document.getElementById('btn-clear-answers');
             if (clearBtn) {
@@ -668,6 +767,12 @@
                     answersState = { choices: {}, notes: {} };
                     saveAnswers();
                     refreshUI();
+                    var st = document.getElementById('cloud-send-status');
+                    if (st) st.className = 'hidden rounded-xl px-4 py-3 text-xs sm:text-sm font-extrabold';
+                    ['btn-submit-cloud-card', 'btn-submit-cloud-bar'].forEach(function (id) {
+                        var b = document.getElementById(id);
+                        if (b) b.textContent = 'Enviar respuestas a Ariana';
+                    });
                 });
             }
 
@@ -676,7 +781,7 @@
             // MODO EDICIÓN PRIVADO (?edit=1)
             var params = new URLSearchParams(window.location.search);
             var isEdit = params.get('edit') === '1';
-            var STORAGE_KEY = 'su_propuesta_mauro_edits_v11';
+            var STORAGE_KEY = 'su_propuesta_mauro_edits_v12';
             var root = document.getElementById('editable-doc-root');
             var nodes = root ? root.querySelectorAll('.js-edit') : [];
             var defaults = [];
