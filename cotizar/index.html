@@ -852,17 +852,8 @@
                     '    <a href="' + esc(exitLink.getAttribute('href') || '../index.html') + '" class="w-full sm:w-auto text-center bg-brand hover:bg-brand-dark text-white font-extrabold text-sm px-6 py-3 rounded-xl transition">Volver al sitio</a>',
                     '    <span class="text-xs text-[#676b67]">Correo comercial: <strong class="text-brand">contacto@starunion.com.ar</strong></span>',
                     '  </div>',
-                    (state.rubro ? '  <button type="button" id="btn-step2-keep" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm py-3.5 rounded-xl transition cursor-pointer">Continuar con este sector →</button>' : ''),
                     '</div>'
                 ].join('');
-
-                var keepBtn = document.getElementById('btn-step2-keep');
-                if (keepBtn) {
-                    keepBtn.addEventListener('click', function () {
-                        state.step = 3;
-                        render();
-                    });
-                }
                 return;
             }
 
@@ -906,17 +897,8 @@
                     '      <button type="button" id="btn-go-part" class="text-[#676b67] hover:text-[#111827] underline cursor-pointer">Vivienda particular</button>',
                     '    </div>',
                     '  </div>',
-                    (state.rubro ? '  <button type="button" id="btn-step2-keep" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm py-3.5 rounded-xl transition cursor-pointer">Continuar con este sector →</button>' : ''),
                     '</div>'
                 ].join('');
-
-                var keepBtn = document.getElementById('btn-step2-keep');
-                if (keepBtn) {
-                    keepBtn.addEventListener('click', function () {
-                        state.step = 3;
-                        render();
-                    });
-                }
 
                 function syncStep1() {
                     state.nombre = (document.getElementById('inp-nombre')?.value || '').trim();
