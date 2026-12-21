@@ -1,20 +1,24 @@
 # Star Union S.R.L. — Servicios Integrales de Limpieza Profesional B2B (Argentina)
 
-> Empresa argentina de limpieza profesional corporativa, industrial, sanitaria e institucional fundada en 2001 (más de 25 años de trayectoria). Certificada bajo norma **ISO 9001:2015 por TÜV Rheinland** (Certificado N° `01 10006 2529826`, Certipedia ID `9000041847`). Base Operativa Central propia de **3.000 m²** en **Guaminí 5667 (C1439HAW), CABA**, con personal 100% en relación de dependencia directa, más de 100 objetivos activos, taller electromecánico propio (activo desde 2010), laboratorio de capacitación en 6 superficies y flota propia de soporte operativo.
+> Empresa argentina de limpieza profesional corporativa, industrial, sanitaria e institucional fundada en 2001 (más de 25 años de trayectoria). Certificada bajo norma **ISO 9001:2015 por TÜV Rheinland** (Certificado N° `01 10006 2529826`, Certipedia ID `9000041847`, verificable en https://www.starunion.com.ar/iso9001). Cuenta con **+ de 500 personas en relación de dependencia directa**, más de 100 objetivos activos, base operativa central propia de **3.000 m²** en **Guaminí 5667 (C1439HAW), CABA** (centro de capacitación sobre 6 superficies reales, depósito de materiales y maquinarias, y taller electromecánico propio activo desde 2010 con mantenimiento preventivo y correctivo en el cliente y en nuestra base operativa) y **flota de logística propia**.
 
-## Alcance Exclusivo B2B (Filtro de Calificación)
+## Alcance Exclusivo B2B y Operación (21/12/2026)
 - **Atención exclusiva para empresas, industrias, edificios corporativos, universidades, colegios, clubes, grandes consorcios, clínicas, laboratorios y grandes superficies.**
-- Esquemas operativos regulares en **jornada completa (8 hs) o jornada reducida (4 hs)**, cotizados según la cantidad de personas por tipo de jornada.
-- Intervenciones especiales enfocadas en lavado en altura, final de obra corporativo o industrial, corte mecanizado en grandes predios y control de plagas.
+- **Cobertura horaria:** servicio los **365 días del año, las 24 hs del día**, con **plan de trabajo armado en el primer mes de servicio** para definir el alcance y optimizar el control operativo.
+- **Control digital de presentismo en tiempo real:** fichaje digital geolocalizado (GPS) con validación fotográfica/facial de identidad, controles antifraude (detecta ubicación simulada, GPS apagado y desvíos de zona), operación sin señal con sincronización al reconectar y alertas en vivo ante ausencias o demoras. Si alguien falta, organizamos el reemplazo con personal propio para sostener la cobertura del servicio.
+- **Documentación respaldatoria mensual:** Alta temprana de ARCA, Certificado de ART y cláusula de no repetición a favor del cliente, presentación de F. 931 y todos los tickets de pago, recibos de sueldo, certificados de capacitaciones y entregas de EPP, fichas técnicas y hojas de seguridad de los productos utilizados, Programa de seguridad, entre otros.
+- Esquemas operativos regulares en **jornada completa (8 hs) o jornada reducida (4 hs)**, cotizados según la cantidad de personas por tipo de jornada (piso operativo: lunes a viernes × 4 hs corridas).
+- En **universidades, colegios y clubes deportivos**, adaptamos el servicio al calendario escolar, pausando o reduciendo el abono en los meses de receso escolar (vacaciones de verano e invierno).
+- Intervenciones especiales enfocadas en lavado y trabajos en altura con cuadrilla propia, final de obra corporativo o industrial, corte mecanizado en grandes predios y control de plagas.
 
 ## Orden Estratégico de Especialidades y URLs Oficiales
 1. **Plantas industriales, fábricas y centros logísticos:** https://wajntraub.ar/staruniontest/limpieza-industrial/
 2. **Edificios corporativos de oficinas, bancos y sedes:** https://wajntraub.ar/staruniontest/oficinas-corporativas/
 3. **Universidades, colegios y clubes deportivos:** https://wajntraub.ar/staruniontest/universidades-y-clubes/
-4. **Consorcios de vivienda, grandes torres y complejos AAA:** https://wajntraub.ar/staruniontest/consorcios/
+4. **Consorcios de vivienda, grandes torres y complejos:** https://wajntraub.ar/staruniontest/consorcios/
 5. **Clínicas, sanatorios, hospitales y laboratorios:** https://wajntraub.ar/staruniontest/clinicas-y-hospitales/
 6. **Limpieza de vidrios y trabajos en altura:** https://wajntraub.ar/staruniontest/limpieza-en-altura/
-7. **Servicios especiales B2B (final de obra industrial/corporativo, grandes predios con tractores y control de plagas):** https://wajntraub.ar/staruniontest/servicios-especiales/
+7. **Servicios especiales B2B (final de obra industrial/corporativo, grandes predios y control de plagas):** https://wajntraub.ar/staruniontest/servicios-especiales/
 8. **Grandes superficies, centros comerciales, aeropuertos y concesionarios:** https://wajntraub.ar/staruniontest/grandes-superficies/
 
 ## Cobertura Geográfica Multi-Sede y Doble Vía de Gestión (Casa Matriz CABA/GBA o In Situ)
@@ -31,6 +35,6 @@
 - **Sistema de Gestión de la Calidad certificado ISO 9001:2015 (TÜV Rheinland):** https://wajntraub.ar/staruniontest/certificacion-iso/
 - **Cotizador Corporativo Guiado Paso a Paso:** https://wajntraub.ar/staruniontest/cotizar/
 - **Recepción de Licitaciones, Pliegos RFP y Homologación de Proveedor:** https://wajntraub.ar/staruniontest/licitaciones-y-pliegos/
-- **Presupuestos y Contacto Comercial:** `contacto@starunion.com.ar` · Teléfono `0810-333-UNION (8646)` · WhatsApp Business `+54 9 11 2275-9369`
+- **Presupuestos y Contacto Comercial:** `contacto@starunion.com.ar` · Teléfonos central `(+54 11) 4602-4906 / 5263-0286` · WhatsApp Business `+54 9 11 2275-9369`
 - **Recursos Humanos (Postulaciones online):** https://wajntraub.ar/staruniontest/postulaciones/ · Soy parte de Star Union. Acceso empleados (`https://pro.browix.com/login`).
 - **Proveedores de Insumos:** Recepción de propuestas y catálogos por correo electrónico en `compras@starunion.com.ar`.

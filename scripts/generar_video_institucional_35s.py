@@ -48,7 +48,7 @@ SCENES = [
         "focus": (0.50, 0.38),
         "eyebrow": "LIMPIEZA PROFESIONAL B2B · DESDE 2001",
         "title": "Más de 25 años de respaldo operativo para empresas e instituciones.",
-        "body": "Personal 100% registrado y capacitado en nómina directa, con cobertura en todo el país y abonos multi-sede.",
+        "body": "+ de 500 personas en relación de dependencia directa, con cobertura en todo el país y abonos multi-sede.",
         "extra": None,
     },
     {
@@ -58,7 +58,7 @@ SCENES = [
         "extra_zoom": 1.0,
         "eyebrow": "INFRAESTRUCTURA PROPIA EN CABA",
         "title": "Base operativa propia de 3.000 m² para dar soporte a cada servicio.",
-        "body": "Depósito central de maquinaria e insumos, centro de capacitación propio y logística directa.",
+        "body": "Depósito central de maquinaria e insumos, centro de capacitación propio y flota de logística propia.",
         "extra": None,
     },
     {
@@ -68,7 +68,7 @@ SCENES = [
         "extra_zoom": 1.24,
         "eyebrow": "SERVICIO TÉCNICO INTERNO",
         "title": "Taller electromecánico propio y parque de maquinaria industrial.",
-        "body": "Mantenimiento preventivo y correctivo en casa para sostener la continuidad operativa de cada contrato.",
+        "body": "Mantenimiento preventivo y correctivo en el cliente y en nuestra base operativa para sostener cada contrato.",
         "extra": None,
     },
     {
@@ -78,7 +78,7 @@ SCENES = [
         "extra_zoom": 1.0,
         "eyebrow": "PLANTAS INDUSTRIALES Y LOGÍSTICA",
         "title": "Limpieza mecanizada para plantas, depósitos y grandes superficies.",
-        "body": "Esquemas en jornada completa, reducida o turnos rotativos las 24 horas adaptados a cada operación.",
+        "body": "Servicio los 365 días del año, las 24 hs, con plan de trabajo armado en el primer mes.",
         "extra": None,
     },
     {
@@ -124,7 +124,8 @@ def run_lint_gate():
         "www.starunion.com.ar/iso9001",
         "www.starunion.com.ar",
         "contacto@starunion.com.ar",
-        "0810-333-UNION (8646)",
+        "WhatsApp: +54 9 11 2275-9369",
+        "Tel: (+54 11) 4602-4906 / 5263-0286",
     ])
     payload = "\n".join(all_lines)
     errs = lint_copys.lint_video_text(payload, "VIDEO_INSTITUCIONAL_GUION")
@@ -218,9 +219,9 @@ def render_left_panel(scene: dict, width: int = LEFT_W, show_divider: bool = Tru
     f_qr_url = ImageFont.truetype(FONT_EXB, 26)
     f_foot = ImageFont.truetype(FONT_SEMI, 21)
 
-    margin_x = 88
-    text_col_right = 960 if scene["extra"] == "cta" else width
-    max_w = text_col_right - margin_x - 56
+    margin_x = 96
+    text_col_right = 948 if scene["extra"] == "cta" else width
+    max_w = text_col_right - margin_x - 64
 
     # Eyebrow pill / accent rule
     y = 260 if scene["extra"] is None else 230
@@ -263,8 +264,8 @@ def render_left_panel(scene: dict, width: int = LEFT_W, show_divider: bool = Tru
     # Scene 7: Clean contact block + Cleany bottom-right inside left column (van card 100% uncovered on right)
     if scene["extra"] == "cta":
         box_y = y + 26
-        box_w = 556
-        box_h = 226
+        box_w = 576
+        box_h = 264
         draw.rounded_rectangle(
             [margin_x, box_y, margin_x + box_w, box_y + box_h],
             radius=22,
@@ -272,25 +273,26 @@ def render_left_panel(scene: dict, width: int = LEFT_W, show_divider: bool = Tru
             outline=(255, 204, 41, 200),
             width=2,
         )
-        draw.text((margin_x + 30, box_y + 28), "www.starunion.com.ar", font=f_cta_big, fill=(255, 204, 41, 255))
-        draw.text((margin_x + 30, box_y + 84), "contacto@starunion.com.ar", font=f_cta_sub, fill=(255, 255, 255, 255))
-        draw.text((margin_x + 30, box_y + 132), "0810-333-UNION (8646)", font=f_cta_sub, fill=(232, 244, 236, 255))
-        draw.text((margin_x + 30, box_y + 178), "Pliegos, licitaciones y visitas técnicas en todo el país", font=ImageFont.truetype(FONT_REG, 18), fill=(203, 225, 211, 255))
+        draw.text((margin_x + 30, box_y + 26), "www.starunion.com.ar", font=f_cta_big, fill=(255, 204, 41, 255))
+        draw.text((margin_x + 30, box_y + 78), "contacto@starunion.com.ar", font=f_cta_sub, fill=(255, 255, 255, 255))
+        draw.text((margin_x + 30, box_y + 124), "WhatsApp: +54 9 11 2275-9369", font=ImageFont.truetype(FONT_SEMI, 25), fill=(232, 244, 236, 255))
+        draw.text((margin_x + 30, box_y + 168), "Tel: (+54 11) 4602-4906 / 5263-0286", font=ImageFont.truetype(FONT_SEMI, 23), fill=(232, 244, 236, 255))
+        draw.text((margin_x + 30, box_y + 214), "Pliegos, licitaciones y visitas técnicas en todo el país", font=ImageFont.truetype(FONT_REG, 18), fill=(203, 225, 211, 255))
 
         cleany = Image.open(CLEANY_PNG).convert("RGBA")
         bbox = cleany.getbbox()
         if bbox:
             cleany = cleany.crop(bbox)
-        c_h = 310
+        c_h = 290
         c_w = int(round(cleany.width * (c_h / cleany.height)))
         cleany_rs = cleany.resize((c_w, c_h), Image.Resampling.LANCZOS)
-        cx = margin_x + box_w + 24
-        cy = H - c_h - 62
+        cx = margin_x + box_w + 26
+        cy = H - c_h - 72
         panel.alpha_composite(cleany_rs, (cx, cy))
 
     # Subtle institutional footer line inside left panel
     draw.text(
-        (margin_x, H - 64),
+        (margin_x, H - 76),
         "Star Union S.R.L. · Sabemos de limpieza",
         font=f_foot,
         fill=(186, 216, 197, 255),

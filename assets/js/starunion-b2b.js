@@ -502,7 +502,7 @@
           '  <h3 id="su-wiz-title" style="font-size:19px;font-weight:800;color:#000;margin:0 0 8px;line-height:1.3;">' + doneHeading + '</h3>',
           '  <p style="font-size:13.5px;color:#374151;margin:0 0 14px;line-height:1.55;">Dirección Comercial evaluará el esquema solicitado y responderá en forma directa a <strong>' + escHtml(state.email) + '</strong> o al <strong>' + escHtml(state.telefono) + '</strong>.</p>',
           '  <div style="padding-top:12px;border-top:1px solid #e5e7eb;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:#4b5563;">',
-          '    <span>Línea directa: <strong style="color:#03582d;">0810-333-UNION (8646)</strong></span>',
+          '    <span>Línea directa: <strong style="color:#03582d;">(+54 11) 4602-4906 / 5263-0286</strong></span>',
           '    <span>Base Central CABA (3.000 m²) · ISO 9001:2015</span>',
           '  </div>',
           '  <button type="button" id="su-wiz-done-close" style="margin-top:16px;width:100%;background:#03582d;color:#fff;border:none;border-radius:10px;padding:12px;font-size:13.5px;font-weight:800;cursor:pointer;">Volver al sitio</button>',
@@ -1189,7 +1189,7 @@
               '</p>',
               previewBtn,
               '<div class="pt-2 border-t border-gray-200 text-xs text-[#676b67] flex flex-wrap items-center justify-between gap-2">',
-                '<span>Atención telefónica directa: <strong class="text-brand">0810-333-UNION (8646)</strong></span>',
+                '<span>Atención telefónica directa: <strong class="text-brand">(+54 11) 4602-4906 / 5263-0286</strong></span>',
                 '<span>Base Central Guaminí 5657, CABA · ISO 9001:2015</span>',
               '</div>'
             ].join('');
@@ -1201,7 +1201,7 @@
               submitBtn.textContent = origBtnText;
             }
             if (warningBox) {
-              warningBox.textContent = 'No pudimos registrar el envío en este instante. Por favor intentá otra vez o comunicate directo al 0810-333-UNION (8646) o a contacto@starunion.com.ar.';
+              warningBox.textContent = 'No pudimos registrar el envío en este instante. Por favor intentá otra vez o comunicate directo al (+54 11) 4602-4906 / 5263-0286 o a contacto@starunion.com.ar.';
               warningBox.classList.remove('hidden');
               warningBox.style.display = 'block';
             }

@@ -455,3 +455,30 @@ Prohibido usar un único tono plano para todo Star Union. El sistema distingue o
      3. Desactivar/pausar como conversiones principales las viejas `contacto_wa` y `contacto_web` (`MANY_PER_CLICK`, que hoy mezclan clics de empleo desde `/interesados.php`).
 4. **Microsoft Clarity (agendado para pase a producción):**
    - No instalarlo en staging para no ensuciar mapas de calor ni grabaciones con pruebas internas. El día que se publique `www.starunion.com.ar`, crear proyecto en `clarity.microsoft.com` y sumar el script liviano en todas las páginas públicas.
+
+
+---
+
+## 25. BIBLIA OFICIAL DE VERDAD DE MARCA Y DEFINICIONES DE MAURO (`21-DIC-2026`)
+
+- **Fuente única de verdad creada:** [`BIBLIA_OFICIAL_MARCA_STAR_UNION.md`](./BIBLIA_OFICIAL_MARCA_STAR_UNION.md) (copia gemela + versión imprimible `BIBLIA_OFICIAL_MARCA_STAR_UNION.html` en `su para AG/`).
+- **Respuestas oficiales recibidas de Mauro (`21/12/2026 14:58`, solapa `2. Respuestas Mauro Sitio` de la planilla Nivel 1):**
+  1. **P1 · Video `35 s`:** corregir recorte del texto al maximizar. Cotizador sin observaciones.
+  2. **P2 · Dotación oficial:** **`+ de 500 personas en relación de dependencia directa`** (reemplaza `+430` y `+450`).
+  3. **P3 · Sigla `ARAA` (altura):** **sacarla** de todo el sitio y piezas.
+  4. **P4 · `/certificacion-iso/` (`96/100` y clientes):** **mantener**.
+  5. **P5 · Línea `0810-333-UNION (8646)`:** **sacar** de toda pieza nueva, web, PDF, firma, mailing, redes y anuncios. Quedan WhatsApp Business `+54 9 11 2275-9369` y teléfonos fijos de central `(+54 11) 4602-4906 / 5263-0286`.
+  6. **P6 · Datos técnicos reales:** **sacar `reloj biométrico` / huella dactilar / alerta `15 min`** y reemplazar por **control digital de presentismo geolocalizado (GPS) con validación fotográfica/facial de identidad** (funcionalidades verificadas desde `browix.com`, **100% marca blanca, sin nombrar al proveedor en copy comercial externo**). Sumar **`Flota de logística propia`**.
+  7. **F1 · Plantas industriales y logística:**
+     - Servicio los **`365 días del año, las 24 hs del día`** + **plan de trabajo armado en el primer mes de servicio** para definir el alcance y optimizar el control operativo.
+     - Maquinaria profesional de limpieza con **mantenimiento preventivo y correctivo en el cliente y en nuestra base operativa**.
+     - Documentación respaldatoria mensual: **Alta temprana de ARCA, Certificado de ART y cláusula de no repetición a favor del cliente, presentación de F. 931 y todos los tickets de pago, recibos de sueldo, certificados de capacitaciones y entregas de EPP, fichas técnicas y hojas de seguridad de los productos utilizados, Programa de seguridad, entre otros**.
+  8. **F2 · Edificios de oficinas:** marcó `Con cambios` con nota vacía (**único pendiente abierto** de confirmación).
+  9. **F3 · Universidades, colegios y clubes:** sumar FAQ de recesos de vacaciones — adaptación al calendario escolar, **pausando o reduciendo el abono en vacaciones de verano e invierno**.
+  10. **F4 · Consorcios y torres:** `1)` registración digital de fichaje GPS + facial (sin nombrar proveedor), `2)` misma documentación mensual del punto `3` de Plantas industriales.
+  11. **F5 · Clínicas, hospitales y laboratorios:** **aprobada (`SÍ`)**.
+  12. **F6 · Certificación ISO 9001:2015:** **aprobada (`SÍ`)**.
+- **Resolución de contradicción documental (`regla de dos carriles`):**
+  - En **sitio web (FAQs y páginas), propuestas, licitaciones, brochures técnicos y cartas de Mauro**, rige la lista mensual aprobada por Mauro (`ARCA`, `ART` y cláusula de no repetición, `F. 931` y tickets de pago, recibos de sueldo, capacitaciones y `EPP`, fichas técnicas y hojas de seguridad, Programa de seguridad). Prohibido escribir `AFIP`.
+  - En **redes sociales públicas (`IG`, `FB`, `LinkedIn`, `Shorts`)**, siguen prohibidos `F.931`, `ART al día`, `carpeta laboral`, `cláusula de no repetición`, `control de contratistas`, `SRT` y `psicofísico`.
+- **Sincronización realizada (`21/12/2026`):** `BIBLIA_OFICIAL_MARCA_STAR_UNION.md` (repo + Drive), `BIBLIA_OFICIAL_MARCA_STAR_UNION.html` (Drive), `BRAND_AND_CONNECTORS.lock.json` v`3.0.0` (repo + Drive), `GEMINI.md` (repo + Drive), `SKILL.md`, `llms.txt` / `LLM.txt` y memoria de Aprobalo Cloud (`D1`).
