@@ -64,8 +64,8 @@ SCENES = [
     {
         "id": 3,
         "photo": ROOT / "assets" / "img" / "perfit-curadas" / "perfit-taller-propio.jpg",
-        "focus": (0.45, 0.12),
-        "extra_zoom": 1.24,
+        "focus": (0.0, 0.22),
+        "extra_zoom": 1.0,
         "eyebrow": "SERVICIO TÉCNICO INTERNO",
         "title": "Taller electromecánico propio y parque de maquinaria industrial.",
         "body": "Mantenimiento preventivo y correctivo en el cliente y en nuestra base operativa para sostener cada contrato.",
