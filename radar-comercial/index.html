@@ -248,7 +248,7 @@
             2. Invitación a Relevamiento Técnico Sin Cargo
           </button>
           <button onclick="setScriptMode('altura')" id="btn-script-altura" class="script-btn bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold px-3.5 py-2 rounded-lg transition">
-            3. Vidrios en Altura (Norma ARAA) & Grandes Superficies
+            3. Trabajos en Altura & Grandes Superficies
           </button>
         </div>
       </div>
@@ -355,17 +355,17 @@
       if (currentScriptMode === 'iso') {
         return {
           subject: `Star Union (ISO 9001:2015 TÜV Rheinland) · Propuesta técnica y Dossier Corporativo${companyRef}`,
-          body: `${greeting}\n\nTe escribo personalmente porque vi que estuviste revisando nuestra comunicación sobre la certificación ISO 9001:2015 (auditada por TÜV Rheinland) en Star Union\n\nDesde nuestra Base Operativa propia de 800 m² en Guaminí 5657 (CABA) —con taller electromecánico propio, centro de capacitación con 6 superficies de prueba, flota de utilitarios y control biométrico con alerta a los 15 minutos— acompañamos a industrias, clínicas, consorcios, bancos y grandes superficies con reemplazo garantizado en menos de 2 horas.\n\nTe comparto nuestro Dossier Ejecutivo Interactivo para que puedas recorrer nuestra infraestructura y protocolos:\nhttps://www.starunion.com.ar/dossier/\n\n¿Tenés 10 minutos esta semana para tomar un café o coordinar un relevamiento técnico sin cargo en sus instalaciones?\n\nUn cordial saludo,\n\nMauro Repetto\nGerente Comercial | Star Union\nGuaminí 5657, CABA | 0810-333-8646\nmrepetto@starunion.com.ar | www.starunion.com.ar`
+          body: `${greeting}\n\nTe escribo personalmente porque vi que estuviste revisando nuestra comunicación sobre la certificación ISO 9001:2015 (auditada por TÜV Rheinland) en Star Union\n\nDesde nuestra Base Operativa propia de 3.000 m² en Guaminí 5667 (CABA) —con taller electromecánico propio, centro de capacitación con 6 superficies de prueba, flota de utilitarios y control digital de presentismo geolocalizado (GPS) con validación facial— acompañamos a industrias, clínicas, consorcios, bancos y grandes superficies con reemplazos organizados con personal propio.\n\nTe comparto nuestro Dossier Ejecutivo Interactivo para que puedas recorrer nuestra infraestructura y protocolos:\nhttps://www.starunion.com.ar/dossier/\n\n¿Tenés 10 minutos esta semana para tomar un café o coordinar un relevamiento técnico sin cargo en sus instalaciones?\n\nUn cordial saludo,\n\nMauro Repetto\nGerente Comercial | Star Union\nGuaminí 5667, CABA\ncontacto@starunion.com.ar | www.starunion.com.ar`
         };
       } else if (currentScriptMode === 'relevamiento') {
         return {
           subject: `Relevamiento técnico sin cargo${companyRef} · Star Union (ISO 9001:2015)`,
-          body: `${greeting}\n\nSoy Mauro Repetto, Gerente Comercial de Star Union Vi tu interés en nuestros servicios de limpieza corporativa e institucional certificada bajo Norma ISO 9001:2015 por TÜV Rheinland.\n\nMe gustaría ofrecerte un relevamiento técnico sin cargo en sus instalaciones para evaluar dotación óptima, maquinaria específica (fregadoras hombre a bordo/caminando, rotativas o hidroelevadores) y esquema de supervisión con control biométrico en tiempo real.\n\nAcá podés consultar nuestras fichas técnicas por rubro:\nhttps://www.starunion.com.ar/brochures/\n\n¿Qué día te queda cómodo que conversemos 10 minutos?\n\nUn cordial saludo,\n\nMauro Repetto\nGerente Comercial | Star Union\n0810-333-8646 | mrepetto@starunion.com.ar`
+          body: `${greeting}\n\nSoy Mauro Repetto, Gerente Comercial de Star Union Vi tu interés en nuestros servicios de limpieza corporativa e institucional certificada bajo Norma ISO 9001:2015 por TÜV Rheinland.\n\nMe gustaría ofrecerte un relevamiento técnico sin cargo en sus instalaciones para evaluar dotación óptima, maquinaria específica (fregadoras hombre a bordo/caminando, rotativas o hidroelevadores) y esquema de supervisión con control digital de presentismo geolocalizado (GPS) con validación facial.\n\nAcá podés consultar nuestras fichas técnicas por rubro:\nhttps://www.starunion.com.ar/brochures/\n\n¿Qué día te queda cómodo que conversemos 10 minutos?\n\nUn cordial saludo,\n\nMauro Repetto\nGerente Comercial | Star Union\ncontacto@starunion.com.ar | www.starunion.com.ar`
         };
       } else {
         return {
-          subject: `Limpieza de Vidrios en Altura (Norma ARAA) y Grandes Superficies${companyRef} · Star Union`,
-          body: `${greeting}\n\nTe contacto desde Star Union Además de nuestro servicio integral certificado ISO 9001:2015, contamos con división propia de Limpieza de Vidrios en Altura bajo Normas ARAA (silletas, balancines, hidroelevadores y lavado con agua pura de ósmosis inversa) y mantenimiento de grandes superficies con maquinaria pesada propia.\n\nPodés ver el detalle técnico acá:\nhttps://www.starunion.com.ar/brochures/pdf/brochure-vidrios-en-altura.pdf\n\nQuedo a tu disposición si están evaluando proveedores para una licitación o servicio puntual.\n\nSaludos cordiales,\n\nMauro Repetto\nGerente Comercial | Star Union\nGuaminí 5657, CABA | 0810-333-8646`
+          subject: `Limpieza de Vidrios en Altura y Grandes Superficies${companyRef} · Star Union`,
+          body: `${greeting}\n\nTe contacto desde Star Union Además de nuestro servicio integral certificado ISO 9001:2015, contamos con división propia de Limpieza de Vidrios en Altura con cuadrilla propia y protocolos de seguridad en altura y mantenimiento de grandes superficies con maquinaria pesada propia.\n\nPodés ver el detalle técnico acá:\nhttps://www.starunion.com.ar/brochures/pdf/brochure-vidrios-en-altura.pdf\n\nQuedo a tu disposición si están evaluando proveedores para una licitación o servicio puntual.\n\nSaludos cordiales,\n\nMauro Repetto\nGerente Comercial | Star Union\nGuaminí 5667, CABA\ncontacto@starunion.com.ar | www.starunion.com.ar`
         };
       }
     }

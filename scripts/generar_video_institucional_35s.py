@@ -124,8 +124,8 @@ def run_lint_gate():
         "www.starunion.com.ar/iso9001",
         "www.starunion.com.ar",
         "contacto@starunion.com.ar",
-        "WhatsApp: +54 9 11 2275-9369",
-        "Tel: (+54 11) 4602-4906 / 5263-0286",
+        "Cotizador online B2B y carga de pliegos",
+        "Visitas técnicas y cobertura en todo el país",
     ])
     payload = "\n".join(all_lines)
     errs = lint_copys.lint_video_text(payload, "VIDEO_INSTITUCIONAL_GUION")
@@ -263,9 +263,9 @@ def render_left_panel(scene: dict, width: int = LEFT_W, show_divider: bool = Tru
 
     # Scene 7: Clean contact block + Cleany bottom-right inside left column (van card 100% uncovered on right)
     if scene["extra"] == "cta":
-        box_y = y + 26
+        box_y = y + 36
         box_w = 576
-        box_h = 264
+        box_h = 216
         draw.rounded_rectangle(
             [margin_x, box_y, margin_x + box_w, box_y + box_h],
             radius=22,
@@ -273,11 +273,10 @@ def render_left_panel(scene: dict, width: int = LEFT_W, show_divider: bool = Tru
             outline=(255, 204, 41, 200),
             width=2,
         )
-        draw.text((margin_x + 30, box_y + 26), "www.starunion.com.ar", font=f_cta_big, fill=(255, 204, 41, 255))
-        draw.text((margin_x + 30, box_y + 78), "contacto@starunion.com.ar", font=f_cta_sub, fill=(255, 255, 255, 255))
-        draw.text((margin_x + 30, box_y + 124), "WhatsApp: +54 9 11 2275-9369", font=ImageFont.truetype(FONT_SEMI, 25), fill=(232, 244, 236, 255))
-        draw.text((margin_x + 30, box_y + 168), "Tel: (+54 11) 4602-4906 / 5263-0286", font=ImageFont.truetype(FONT_SEMI, 23), fill=(232, 244, 236, 255))
-        draw.text((margin_x + 30, box_y + 214), "Pliegos, licitaciones y visitas técnicas en todo el país", font=ImageFont.truetype(FONT_REG, 18), fill=(203, 225, 211, 255))
+        draw.text((margin_x + 30, box_y + 28), "www.starunion.com.ar", font=f_cta_big, fill=(255, 204, 41, 255))
+        draw.text((margin_x + 30, box_y + 82), "contacto@starunion.com.ar", font=f_cta_sub, fill=(255, 255, 255, 255))
+        draw.text((margin_x + 30, box_y + 132), "Cotizador online B2B y carga de pliegos", font=ImageFont.truetype(FONT_SEMI, 23), fill=(232, 244, 236, 255))
+        draw.text((margin_x + 30, box_y + 168), "Visitas técnicas y cobertura en todo el país", font=ImageFont.truetype(FONT_REG, 18), fill=(203, 225, 211, 255))
 
         cleany = Image.open(CLEANY_PNG).convert("RGBA")
         bbox = cleany.getbbox()

@@ -29,13 +29,13 @@ RE_FORBIDDEN = re.compile(
     r'juan\s+a\.?\s*repetto|juan\s+repetto|mauro\s+y\s+juan|juan\s+y\s+mauro|'
     r'relevamiento[^.\n]*mensaje\s+directo|mensaje\s+directo[^.\n]*relevamiento|'
     r'800\s*m(?:2|²)|arciel|ford\s+transit|mip|manejo\s+integrado\s+de\s+plagas|'
-    r'0810[- ]?333[- ]?(?:union|8646)|08103338646|\bara{2}\b|reloj\s+biom[eé]trico|huella\s+dactilar|iso\s*22000|'
+    r'0810[- ]?333[- ]?(?:union|8646)|08103338646|4602[- ]?4906|5263[- ]?0286|\bara{2}\b|reloj\s+biom[eé]trico|huella\s+dactilar|iso\s*22000|'
     r'salud\s+y\s+grandes\s+torres)\b',
     re.IGNORECASE
 )
 RE_GUAMINI_2001 = re.compile(r'guamin[ií]\s+desde\s+(el\s+)?2001|desde\s+(el\s+)?2001\s+en\s+guamin[ií]', re.IGNORECASE)
 RE_VIDEO_FORBIDDEN = re.compile(
-    r'(\bguamin[ií]\b|01\s*10006\s*2529826|\b9000041847\b|(?<!\d)[1-9]/[1-9](?!\d)|\+?\s*450\s+empleados?\b|m[aá]s\s+de\s+450\b|0810[- ]?333|\bARAA\b|reloj\s+biom[eé]trico)',
+    r'(\bguamin[ií]\b|01\s*10006\s*2529826|\b9000041847\b|(?<!\d)[1-9]/[1-9](?!\d)|\+?\s*450\s+empleados?\b|m[aá]s\s+de\s+450\b|0810[- ]?333|4602[- ]?4906|5263[- ]?0286|\bARAA\b|reloj\s+biom[eé]trico)',
     re.IGNORECASE
 )
 

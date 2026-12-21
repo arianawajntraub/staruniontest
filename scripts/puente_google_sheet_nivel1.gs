@@ -174,7 +174,7 @@ function doPost(e) {
           '\nSi querés sumar información, planos o documentación adicional, podés responder directamente a este correo (llega directo a ' + CONFIG.MAIL_CLIENTE_REPLY_TO + ').\n\n' +
           'Star Union S.R.L. · Limpieza profesional corporativa e industrial\n' +
           'Certificación ISO 9001:2015 TÜV Rheinland · Base operativa CABA (3.000 m²)\n' +
-          'Atención empresas: 0810-333-UNION (8646) · www.starunion.com.ar';
+          'contacto@starunion.com.ar · www.starunion.com.ar';
 
         const clienteHtml =
           '<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><div style="font-family:\'Open Sans\',-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif;max-width:620px;color:#111827;line-height:1.55;">' +
@@ -200,7 +200,7 @@ function doPost(e) {
           '<p style="margin:0 0 16px 0;font-size:13px;color:#374151;">Si necesitás sumar un dato o enviar documentación complementaria, <strong>respondé directamente a este correo</strong> y le llegará al equipo en <strong>' + CONFIG.MAIL_CLIENTE_REPLY_TO + '</strong>.</p>' +
           '<div style="padding-top:14px;border-top:1px solid #e5e7eb;font-size:12px;color:#676b67;">' +
           '<strong style="color:#133522;">Star Union S.R.L.</strong> · Sistema de Gestión Certificado ISO 9001:2015 (TÜV Rheinland)<br>' +
-          'Base operativa CABA (3.000 m²) · Atención empresas: <strong>0810-333-UNION (8646)</strong> · www.starunion.com.ar' +
+          'Base operativa CABA (3.000 m²) · <strong>contacto@starunion.com.ar</strong> · www.starunion.com.ar' +
           '</div></div></div>';
 
         try {

@@ -41,8 +41,8 @@
 ### Canales activos
 - **Sitio web:** `www.starunion.com.ar` (staging actual: `https://wajntraub.ar/staruniontest/`), con cotizador en `/cotizar/` y carga de pliegos en `/licitaciones-y-pliegos/`.
 - **Correo comercial único:** `contacto@starunion.com.ar`
-- **WhatsApp Business comercial:** `+54 9 11 2275-9369`
-- **Teléfonos fijos de central:** `(+54 11) 4602-4906 / 5263-0286`
+- **WhatsApp Business comercial:** botón / burbuja flotante (`+54 9 11 2275-9369` solo en el enlace técnico `api.whatsapp.com/send?phone=5491122759369`, **NO escribir el número en texto visible** en web, placas, videos ni mailings — regla Ariana `21/12/2026`).
+- **Teléfonos fijos:** **NO se publica ningún teléfono fijo** (no hay línea fija comercial pública vigente; quedan prohibidos `(+54 11) 4602-4906`, `5263-0286` y `0810-333-UNION (8646)` — regla Ariana `21/12/2026`).
 - **Recursos humanos (postulaciones):** `/postulaciones/` (aislado del flujo comercial).
 - **Acceso empleados (solo enlace utilitario):** **`Soy parte de Star Union. Acceso empleados`** (sin nombrar al proveedor en textos comerciales).
 - **Proveedores de insumos:** `compras@starunion.com.ar`
@@ -50,8 +50,11 @@
 - **Mailing mensual:** Perfit (enlace de campañas y reenvío `+5` días hacia las landings limpias del sitio).
 - **Comunicación interna:** canal exclusivo para el equipo (placas fijas, videos verticales `9:16` y textos breves).
 
-### Canal dado de baja (`21/12/2026`)
+### Canales y teléfonos dados de baja (`21/12/2026`)
 - **`0810-333-UNION (8646)`:** **sacar de toda pieza nueva, sitio web, PDF, firma, mailing, redes y anuncios** (decisión directa de Mauro `21/12/2026`).
+- **`(+54 11) 4602-4906 / 5263-0286`:** **no usar** (cargados en borradores sin fuente verificada de Star Union; decisión de Ariana `21/12/2026`: sin teléfono fijo público).
+- **Número de WhatsApp escrito en texto (`+54 9 11 2275-9369`):** no imprimir en encabezados, tarjetas, pies, videos ni mailings; queda únicamente dentro del enlace de la burbuja flotante comercial.
+- **Fotos reales de camionetas:** no retocar el ploteo físico del `0810` (apenas se ve, decisión de Ariana `21/12/2026`).
 
 ---
 
@@ -117,7 +120,7 @@
 
 | Categoría | Términos o datos prohibidos | Reemplazo oficial |
 | :--- | :--- | :--- |
-| **Canales y siglas dados de baja (`21/12/2026`)** | `0810-333-UNION`, `0810-333-8646`, `ARAA`, `+54 9 11 6801-9958` | Teléfonos fijos `(+54 11) 4602-4906 / 5263-0286`, WhatsApp `+54 9 11 2275-9369`, cuadrilla propia de altura. |
+| **Canales y siglas dados de baja (`21/12/2026`)** | `0810-333-UNION`, `0810-333-8646`, `4602-4906`, `5263-0286`, `ARAA`, `+54 9 11 6801-9958`, WhatsApp escrito en texto visible | `contacto@starunion.com.ar`, cotizador online en `www.starunion.com.ar` y burbuja flotante de WhatsApp Comercial (sin imprimir el número). Cuadrilla propia de altura. |
 | **Control horario antiguo y proveedor** | `reloj biométrico`, `huella dactilar`, `alerta a los 15 minutos`, `terminal biométrico`, marca `Browix` en copy comercial externo | `fichaje digital geolocalizado (GPS) con validación facial` + `alertas de presentismo en tiempo real`. |
 | **Normas y datos falsos / viejos** | `ISO 22000`, `+430`, `+450` (en piezas nuevas), `800 m²`, `AFIP`, `CPQ 6999`, `ANMAT`, `biodegradables`, `MSDS`, `código de 4 colores` | `ISO 9001:2015`, `+ de 500 personas en relación de dependencia directa`, `3.000 m²`, `ARCA`, habilitaciones / fichas técnicas / hojas de seguridad. |
 | **Personas, direcciones y marcas sin respaldo** | `Juan Repetto`, `Juan A. Repetto`, `Mauro y Juan`, `socios gerentes`, `Pergamino`, `C1440`, `"capacitado en Guaminí 5657"`, `cabriadas`, `lucernarios`, `bandejas portacables`, `hormigón alisado`, `Convertamatic 20B`, `Ford Transit`, marcas de autoelevadores | `Mauro Repetto`, `Guaminí 5667 (C1439HAW), CABA`, `"formado en el centro de capacitación de nuestra base operativa"`, `maquinaria industrial propia`, `flota de logística propia`. |
