@@ -3,17 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cotizar servicio de limpieza corporativa | Star Union S.R.L.</title>
-    <meta name="description" content="Cotizá online el servicio de limpieza profesional para tu planta industrial, edificio corporativo, institución educativa, clínica o consorcio, o subí tu pliego de licitación.">
+    <title>Cotizar limpieza corporativa | Star Union</title>
+    <meta name="description" content="Cotizá online la limpieza profesional para tu planta, oficina, colegio, clínica o consorcio en todo el país, o subí tu pliego de licitación en 4 pasos.">
     <link rel="canonical" href="https://wajntraub.ar/staruniontest/cotizar/" />
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Star Union S.R.L. | Sabemos de Limpieza">
+    <meta property="og:site_name" content="Star Union | Sabemos de limpieza">
     <meta property="og:locale" content="es_AR">
-    <meta property="og:title" content="Cotizar servicio de limpieza corporativa | Star Union S.R.L.">
-    <meta property="og:description" content="Armá tu solicitud de cotización para una o varias sedes en menos de un minuto o adjuntá tu pliego técnico.">
+    <meta property="og:title" content="Cotizar limpieza corporativa | Star Union">
+    <meta property="og:description" content="Armá tu solicitud de cotización para una o varias sedes en todo el país o adjuntá tu pliego técnico.">
     <meta property="og:url" content="https://wajntraub.ar/staruniontest/cotizar/">
-    <meta property="og:image" content="https://wajntraub.ar/staruniontest/logo-horizontal-1200x300.png">
-    <link rel="llms-txt" href="../llms.txt" title="GEO & AI Context Profile - Star Union S.R.L.">
+    <meta property="og:image" content="https://wajntraub.ar/staruniontest/assets/img/base-guamini-hero-framed.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../assets/img/logo-star-union.png">
+    <link rel="alternate" type="text/plain" title="LLMs Context" href="../llms.txt">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-YDDJQHK8VC"></script>
     <script>
@@ -270,7 +272,7 @@
         <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
             <span>Star Union S.R.L. · Atención comercial empresas: <a href="mailto:contacto@starunion.com.ar" class="font-bold text-[#133522] hover:text-brand">contacto@starunion.com.ar</a></span>
             <div class="flex flex-wrap items-center justify-center gap-3">
-                <a href="../postulaciones/index.html" class="hover:text-brand underline">Postulaciones laborales (RRHH) →</a>
+                <a href="../postulaciones/index.html" onclick="if(typeof gtag==='function'){gtag('event','salida_rrhh_form',{ubicacion:'cotizar_footer'});}" class="hover:text-brand underline">Postulaciones laborales (RRHH) →</a>
                 <span>·</span>
                 <a href="https://pro.browix.com/login" target="_blank" rel="noopener noreferrer" class="hover:text-brand underline">Soy parte de Star Union. Acceso empleados ↗</a>
                 <span>·</span>
@@ -283,7 +285,6 @@
     (function () {
         var SHEET_BRIDGE_URL = 'https://script.google.com/macros/s/AKfycbwnBTLtcf1mTQbfpLOmP2IcxTx4E3AJB7RGtimwDLHj7KCKYB8jF2g6hg6ajfHWVYqUPA/exec';
         var WA_PHONE = '5491122759369';
-        var RRHH_FORM = 'https://docs.google.com/forms/d/1DNqTP8ulFgupMDxXNAVVS9XWzghCX99wbGdbEYLCEVk/viewform';
 
         var RUBROS = [
             { key: '1', slug: 'industrial', val: 'Plantas industriales, fábricas y centros logísticos', short: 'Plantas industriales, fábricas y logística' },
@@ -851,8 +852,17 @@
                     '    <a href="' + esc(exitLink.getAttribute('href') || '../index.html') + '" class="w-full sm:w-auto text-center bg-brand hover:bg-brand-dark text-white font-extrabold text-sm px-6 py-3 rounded-xl transition">Volver al sitio</a>',
                     '    <span class="text-xs text-[#676b67]">Correo comercial: <strong class="text-brand">contacto@starunion.com.ar</strong></span>',
                     '  </div>',
+                    (state.rubro ? '  <button type="button" id="btn-step2-keep" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm py-3.5 rounded-xl transition cursor-pointer">Continuar con este sector →</button>' : ''),
                     '</div>'
                 ].join('');
+
+                var keepBtn = document.getElementById('btn-step2-keep');
+                if (keepBtn) {
+                    keepBtn.addEventListener('click', function () {
+                        state.step = 3;
+                        render();
+                    });
+                }
                 return;
             }
 
@@ -865,6 +875,12 @@
                     '    <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] mt-1 leading-snug">¿Cómo te contactamos para enviarte la cotización?</h2>',
                     '    <p class="text-xs sm:text-sm text-[#676b67] mt-1">Dirección Comercial responde en forma directa a tu correo corporativo o teléfono.</p>',
                     '  </div>',
+                    (state.rubro ? [
+                        '  <div class="bg-[#eef6f1] border border-brand/25 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">',
+                        '    <span class="text-[#133522] font-bold leading-snug">Sector elegido: <span class="text-brand">' + esc(state.rubro) + '</span></span>',
+                        '    <button type="button" id="btn-change-rubro-s1" class="shrink-0 text-brand font-extrabold underline cursor-pointer">Cambiar</button>',
+                        '  </div>'
+                    ].join('') : ''),
                     '  <div class="space-y-3">',
                     '    <div class="grid sm:grid-cols-2 sm:items-end gap-3">',
                     '      <div>',
@@ -885,13 +901,22 @@
                     '  </div>',
                     '  <div class="pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#676b67]">',
                     '    <div class="flex flex-wrap items-center gap-3">',
-                    '      <a href="../postulaciones/index.html" target="_blank" rel="noopener noreferrer" class="font-bold text-[#4b5563] hover:text-brand underline">Busco empleo (RRHH) ↗</a>',
+                    '      <a href="../postulaciones/index.html" target="_blank" rel="noopener noreferrer" onclick="if(typeof gtag===\'function\'){gtag(\'event\',\'salida_rrhh_form\',{ubicacion:\'cotizar_paso1\'});}" class="font-bold text-[#4b5563] hover:text-brand underline">Busco empleo (RRHH) ↗</a>',
                     '      <button type="button" id="btn-go-compras" class="font-bold text-[#4b5563] hover:text-brand underline cursor-pointer">Soy proveedor</button>',
                     '      <button type="button" id="btn-go-part" class="text-[#676b67] hover:text-[#111827] underline cursor-pointer">Vivienda particular</button>',
                     '    </div>',
                     '  </div>',
+                    (state.rubro ? '  <button type="button" id="btn-step2-keep" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm py-3.5 rounded-xl transition cursor-pointer">Continuar con este sector →</button>' : ''),
                     '</div>'
                 ].join('');
+
+                var keepBtn = document.getElementById('btn-step2-keep');
+                if (keepBtn) {
+                    keepBtn.addEventListener('click', function () {
+                        state.step = 3;
+                        render();
+                    });
+                }
 
                 function syncStep1() {
                     state.nombre = (document.getElementById('inp-nombre')?.value || '').trim();
@@ -934,9 +959,18 @@
                     } else {
                         state.email = '';
                     }
-                    state.step = 2;
+                    state.step = state.rubro ? 3 : 2;
                     render();
                 });
+
+                var chRubroBtn = document.getElementById('btn-change-rubro-s1');
+                if (chRubroBtn) {
+                    chRubroBtn.addEventListener('click', function () {
+                        syncStep1();
+                        state.step = 2;
+                        render();
+                    });
+                }
 
                 document.getElementById('btn-go-compras').addEventListener('click', function () {
                     syncStep1();
@@ -972,8 +1006,17 @@
                             '</button>';
                     }).join(''),
                     '  </div>',
+                    (state.rubro ? '  <button type="button" id="btn-step2-keep" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm py-3.5 rounded-xl transition cursor-pointer">Continuar con este sector →</button>' : ''),
                     '</div>'
                 ].join('');
+
+                var keepBtn = document.getElementById('btn-step2-keep');
+                if (keepBtn) {
+                    keepBtn.addEventListener('click', function () {
+                        state.step = 3;
+                        render();
+                    });
+                }
 
                 activeSlot.querySelectorAll('.js-pick-rubro').forEach(function (btn) {
                     btn.addEventListener('click', function () {
@@ -1012,7 +1055,7 @@
                                 '  <span class="tf-key-badge">' + esc(o.key) + '</span>' +
                                 '  <span class="text-[13.5px] sm:text-sm font-bold text-[#111827] leading-snug">' + esc(o.val) + '</span>' +
                                 '</div>' +
-                                '<svg class="w-4 h-4 shrink-0 text-gray-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>' +
+                                '<span class="w-4 h-4 rounded-full border-2 shrink-0 ' + (sel ? 'border-brand bg-brand' : 'border-gray-300 bg-white') + '" aria-hidden="true"></span>' +
                                 '</button>';
                         }).join(''),
                         '  </div>',
@@ -1092,7 +1135,7 @@
                             '<span class="truncate text-brand">' + esc(f.name) + ' (' + formatBytes(f.size) + ')</span>' +
                             '<div class="flex items-center gap-2 shrink-0">' +
                             '  <span class="js-file-cloud-status text-[11px] text-[#133522]" data-fkey="' + esc(k) + '">' + stHtml + '</span>' +
-                            '  <button type="button" data-idx="' + idx + '" class="js-remove-cotizar-file text-[11px] font-extrabold text-[#133522] hover:text-red-700 bg-gray-50 border border-gray-200 hover:border-red-300 px-2 py-0.5 rounded-md cursor-pointer transition">✕ Quitar</button>' +
+                            '  <button type="button" data-idx="' + idx + '" class="js-remove-cotizar-file text-[11px] font-extrabold text-[#133522] hover:text-[#111827] bg-gray-50 border border-gray-200 hover:border-gray-400 px-2 py-0.5 rounded-md cursor-pointer transition">✕ Quitar</button>' +
                             '</div>' +
                             '</div>';
                     }).join('');
@@ -1357,6 +1400,7 @@
                     logWhatsAppHandoffToCloud();
                     if (typeof window.gtag === 'function') {
                         window.gtag('event', 'cotizador_derivacion_wa_b2b', { rubro: state.rubro });
+                        window.gtag('event', 'contacto_wa_empresa_b2b', { event_category: 'Cotizador_WA', b2b_vertical: state.rubro });
                     }
                 });
 
@@ -1455,7 +1499,9 @@
                         if (typeof window.gtag === 'function') {
                             window.gtag('event', 'lead_b2b_calificado_starunion', {
                                 event_category: 'Cotizador_Guiado',
-                                b2b_vertical: rubroFinal
+                                b2b_vertical: rubroFinal,
+                                b2b_location: locFinal,
+                                b2b_has_rfp: state.files.length > 0 ? 'si' : 'no'
                             });
                         }
 

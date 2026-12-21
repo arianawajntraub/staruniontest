@@ -18,9 +18,9 @@
           y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       })(window, document, "clarity", "script", "zwqttk7mln");
     </script>
-    <title>Empresa de limpieza industrial, portuaria y corporativa en Puerto Madryn | Star Union S.R.L.</title>
+    <title>Limpieza en Puerto Madryn | Star Union</title>
     <link rel="alternate" type="text/plain" title="LLMs Context" href="../llms.txt">
-    <meta name="description" content="Servicio de limpieza industrial, pesquera, portuaria y corporativa en Puerto Madryn con personal propio, cumplimiento SENASA / Art. 30 LCT y certificación ISO 9001:2015.">
+    <meta name="description" content="Limpieza industrial, portuaria y corporativa en Puerto Madryn con personal propio, supervisión constante y certificación ISO 9001:2015.">
     <link rel="canonical" href="https://wajntraub.ar/staruniontest/puerto-madryn/">
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- TIPOGRAFÍA OFICIAL STAR UNION: OPEN SANS -->
@@ -71,18 +71,24 @@
     "email": "contacto@starunion.com.ar",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Guaminí 5657",
+      "streetAddress": "Guaminí 5667",
       "addressLocality": "CABA",
       "postalCode": "C1439HAW",
       "addressCountry": "AR"
     },
-    "hasCredential": {
-      "@type": "EducationalOccupationalCredential",
-      "name": "ISO 9001:2015 TÜV Rheinland Cert. N° 01 10006 2529826 (ID 9000041847)",
+    "hasCertification": {
+      "@type": "Certification",
+      "name": "ISO 9001:2015",
+      "issuedBy": {
+        "@type": "Organization",
+        "name": "TÜV Rheinland"
+      },
+      "credentialId": "01 10006 2529826",
       "url": "https://www.starunion.com.ar/iso9001"
     }
   },
   "areaServed": [
+    "Argentina",
     "CABA",
     "Gran Buenos Aires (AMBA)",
     "Bahía Blanca",
@@ -95,11 +101,14 @@
 }
     </script>
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Star Union S.R.L.">
-  <meta property="og:title" content="Empresa de limpieza industrial, portuaria y corporativa en Puerto Madryn | Star Union S.R.L.">
-  <meta property="og:description" content="Servicio de limpieza industrial, pesquera, portuaria y corporativa en Puerto Madryn con personal propio, cumplimiento SENASA / Art. 30 LCT y certificación ISO 9001:2015.">
+  <meta property="og:site_name" content="Star Union">
+  <meta property="og:title" content="Limpieza en Puerto Madryn | Star Union">
+  <meta property="og:description" content="Limpieza industrial, portuaria y corporativa en Puerto Madryn con personal propio, supervisión constante y certificación ISO 9001:2015.">
   <meta property="og:url" content="https://wajntraub.ar/staruniontest/puerto-madryn/">
-  <meta property="og:image" content="https://wajntraub.ar/staruniontest/logo-horizontal-1200x300.png">
+  <meta property="og:image" content="https://wajntraub.ar/staruniontest/assets/img/base-guamini-hero-framed.png">
+  <meta property="og:locale" content="es_AR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/img/logo-star-union.png">
 </head>
 <body class="bg-white antialiased selection:bg-brand selection:text-white">
 
@@ -114,7 +123,7 @@
         <div class="max-w-7xl mx-auto flex justify-between items-center gap-4">
             <div class="flex items-center gap-3">
                 <a href="../la-empresa/index.html" class="hover:text-brand transition font-medium">
-                    Base operativa propia en CABA: <strong class="text-[#000000]">3.000 m² · Guaminí 5657</strong>
+                    Base operativa propia: <strong class="text-[#000000]">3.000 m² · Guaminí 5667 (C1439HAW), CABA</strong>
                 </a>
                 <span class="text-gray-300">|</span>
                 <span class="text-[#03582d] font-semibold">Exclusivo empresas, industrias, consorcios e instituciones</span>
@@ -157,7 +166,7 @@
                         </div>
                     </div>
                 </div>
-                <a href="../cobertura-y-operaciones-multi-sede/index.html" class="text-[#000000] hover:text-brand font-semibold transition">Cobertura regional</a>
+                <a href="../cobertura-y-operaciones-multi-sede/index.html" class="text-[#000000] hover:text-brand font-semibold transition">Cobertura nacional</a>
                 <a href="../index.html#casos-de-exito" class="text-[#000000] hover:text-brand font-semibold transition">Clientes</a>
                 <a href="../la-empresa/index.html" class="text-[#000000] hover:text-brand font-semibold transition">La empresa</a>
                 <a href="../certificacion-iso/index.html" class="text-[#000000] hover:text-brand font-semibold transition">Certificación ISO 9001:2015</a>
@@ -167,8 +176,9 @@
                 <a href="#formulario-cotizacion" data-open-cotizador="1" class="bg-brand hover:bg-brand-dark text-white text-xs sm:text-sm font-bold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg shadow-sm transition whitespace-nowrap">
                     Cotizá hoy
                 </a>
-                <button type="button" onclick="var d=document.getElementById('mobile-nav-drawer');if(d){d.classList.toggle('hidden');}" aria-label="Abrir menú de navegación" class="xl:hidden inline-flex items-center justify-center p-2 rounded-lg border border-gray-200 text-[#000000] hover:border-brand hover:text-brand transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <button type="button" id="mobile-nav-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Abrir menú de navegación" class="xl:hidden inline-flex items-center justify-center p-2 rounded-lg border border-gray-200 text-[#000000] hover:border-brand hover:text-brand transition cursor-pointer">
+                    <svg data-icon="open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <svg data-icon="close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
         </div>
@@ -179,7 +189,8 @@
                     <a href="../index.html" class="px-3.5 py-2 rounded-lg bg-gray-50 hover:bg-brand/10 text-sm font-bold text-[#000000] hover:text-brand transition">Inicio</a>
                     <a href="../la-empresa/index.html" class="px-3.5 py-2 rounded-lg bg-gray-50 hover:bg-brand/10 text-sm font-bold text-[#000000] hover:text-brand transition">La empresa</a>
                     <a href="../certificacion-iso/index.html" class="px-3.5 py-2 rounded-lg bg-gray-50 hover:bg-brand/10 text-sm font-bold text-[#000000] hover:text-brand transition">Certificación ISO 9001:2015</a>
-                    <a href="../cobertura-y-operaciones-multi-sede/index.html" class="px-3.5 py-2 rounded-lg bg-gray-50 hover:bg-brand/10 text-sm font-bold text-[#000000] hover:text-brand transition">Cobertura regional</a>
+                    <a href="../cobertura-y-operaciones-multi-sede/index.html" class="px-3.5 py-2 rounded-lg bg-gray-50 hover:bg-brand/10 text-sm font-bold text-[#000000] hover:text-brand transition">Cobertura nacional</a>
+                    <a href="../index.html#casos-de-exito" class="px-3.5 py-2 rounded-lg bg-gray-50 hover:bg-brand/10 text-sm font-bold text-[#000000] hover:text-brand transition">Clientes</a>
                 </div>
                 <div>
                     <div class="text-xs font-extrabold uppercase tracking-wider text-brand mb-2.5">Dónde limpiamos</div>
@@ -231,24 +242,24 @@
                             Servicio de limpieza industrial, pesquera y corporativa en Puerto Madryn.
                         </h1>
                         <p class="text-base sm:text-lg text-[#676b67] leading-relaxed mb-7">
-                            El polo del aluminio, el Parque Industrial Pesado, las plantas pesqueras bajo normativa SENASA y la terminal portuaria demandan personal estable y cumplimiento laboral estricto. Desplegamos <strong>servicios de limpieza industrial y corporativa en Puerto Madryn</strong> para naves metalmecánicas, centros logísticos, <a href="../clinicas-y-hospitales/index.html" class="text-[#03582d] font-semibold underline decoration-[#03582d]/40 underline-offset-4 hover:decoration-[#03582d] transition">clínicas</a>, bancos y paseos comerciales, apalancados en nuestra estructura regional junto a <a href="../trelew/index.html" class="text-[#03582d] font-semibold underline decoration-[#03582d]/40 underline-offset-4 hover:decoration-[#03582d] transition">Trelew</a>, la ingeniería de nuestra <a href="../la-empresa/index.html" class="text-[#03582d] font-semibold underline decoration-[#03582d]/40 underline-offset-4 hover:decoration-[#03582d] transition">base central de 3.000 m²</a> y acuerdos <a href="../cobertura-y-operaciones-multi-sede/index.html" class="text-[#03582d] font-semibold underline decoration-[#03582d]/40 underline-offset-4 hover:decoration-[#03582d] transition">multi-sede para casas centrales</a>.
+                            El polo del aluminio, el Parque Industrial Pesado, las plantas pesqueras bajo estándares de higiene técnica e ISO 9001:2015 y la terminal portuaria demandan personal estable y cumplimiento laboral estricto. Desplegamos <strong>servicios de limpieza industrial y corporativa en Puerto Madryn</strong> para naves metalmecánicas, centros logísticos, clínicas, bancos y paseos comerciales, apalancados en nuestra estructura regional junto a Trelew, la ingeniería de nuestra base central de 3.000 m² y acuerdos multi-sede para casas centrales.
                         </p>
 
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
                             <div class="bg-gray-50 rounded-xl p-3.5 border border-gray-200/80">
-                                <div class="text-xl font-extrabold text-brand">In Situ / HQ</div>
+                                <div class="text-base sm:text-base sm:text-lg font-extrabold text-brand leading-tight leading-tight">In Situ / HQ</div>
                                 <div class="text-xs font-medium text-[#676b67]">Gestión Dual</div>
                             </div>
                             <div class="bg-gray-50 rounded-xl p-3.5 border border-gray-200/80">
-                                <div class="text-lg font-extrabold text-brand leading-tight">GPS + Facial</div>
+                                <div class="text-base sm:text-lg font-extrabold text-brand leading-tight leading-tight">GPS + Facial</div>
                                 <div class="text-xs font-medium text-[#676b67]">Fichaje digital</div>
                             </div>
                             <div class="bg-gray-50 rounded-xl p-3.5 border border-gray-200/80">
-                                <div class="text-xl font-extrabold text-brand">ISO 9001:2015</div>
+                                <div class="text-base sm:text-base sm:text-lg font-extrabold text-brand leading-tight leading-tight">ISO 9001:2015</div>
                                 <div class="text-xs font-medium text-[#676b67]">TÜV Rheinland</div>
                             </div>
                             <div class="bg-gray-50 rounded-xl p-3.5 border border-gray-200/80">
-                                <div class="text-xl font-extrabold text-brand">Art. 30 LCT</div>
+                                <div class="text-base sm:text-base sm:text-lg font-extrabold text-brand leading-tight leading-tight">Art. 30 LCT</div>
                                 <div class="text-xs font-medium text-[#676b67]">Nómina Directa</div>
                             </div>
                         </div>
@@ -271,15 +282,15 @@
                             </div>
                         </div>
                         <div class="grid grid-cols-2 gap-3">
-                            <img src="../assets/img/perfit-curadas/perfit-planta-industrial.jpg" alt="Infraestructura operativa Star Union" class="w-full h-32 object-cover object-center rounded-xl border border-gray-200">
-                            <a href="https://www.starunion.com.ar/iso9001?utm_source=starunion_web&utm_medium=hero_iso_box&utm_campaign=puerto-madryn" target="_blank" rel="noopener noreferrer" onclick="if(typeof gtag==='function'){gtag('event','click_iso_certipedia',{source_page:'puerto-madryn'});}" class="group bg-gray-50 hover:bg-brand/[0.04] rounded-xl p-3 border border-gray-200 hover:border-brand transition flex flex-col justify-between gap-1.5 shadow-sm hover:shadow">
+                            <img src="../assets/img/perfit-curadas/perfit-planta-industrial.jpg" alt="Infraestructura operativa Star Union" class="w-full h-36 object-cover object-[center_22%] object-center rounded-xl border border-gray-200">
+                            <a href="https://www.starunion.com.ar/iso9001?utm_source=starunion_web&utm_medium=hero_iso_box&utm_campaign=puerto-madryn" target="_blank" rel="noopener noreferrer" class="group bg-gray-50 hover:bg-brand/[0.04] rounded-xl p-3 border border-gray-200 hover:border-brand transition flex flex-col justify-between gap-1.5 shadow-sm hover:shadow">
                                 <div class="flex items-center justify-between gap-2">
                                     <img src="../assets/img/tuv-iso-9001-qr-starunion.png?v=20261221" alt="TÜV Rheinland ISO 9001:2015 ID 9000041847" class="h-12 w-auto object-contain bg-white p-1 rounded border border-gray-100">
                                     <img src="../assets/img/cleany-hd.png" alt="Cleany Star Union" class="h-12 w-auto object-contain">
                                 </div>
                                 <span class="text-xs font-bold text-brand group-hover:underline flex items-center justify-between">
                                     <span>Validar ISO 9001:2015 (TÜV)</span>
-                                    <span></span>
+                                    <span class="text-brand font-bold text-xs shrink-0">↗</span>
                                 </span>
                             </a>
                         </div>
@@ -346,7 +357,7 @@
                     <div class="bg-white rounded-2xl p-7 border border-gray-200/80 border-t-4 border-t-brand shadow-sm hover:shadow-md transition">
                         <div class="w-9 h-9 rounded-lg bg-brand/10 text-brand font-extrabold text-sm flex items-center justify-center mb-4">04</div>
                         <h3 class="text-lg font-extrabold text-[#000000] mb-2">Sinergia operativa directa en el corredor Trelew–Madryn</h3>
-                        <p class="text-sm text-[#676b67] leading-relaxed">Estructura regional activa en Chubut que asegura supervisión cercana, cobertura organizada de ausencias y rápida respuesta operativa.</p>
+                        <p class="text-sm text-[#676b67] leading-relaxed">Estructura regional activa en Chubut que asegura supervisión cercana, cobertura organizada de ausencias y coordinación operativa cercana.</p>
                     </div>
                     <div class="bg-white rounded-2xl p-7 border border-gray-200/80 border-t-4 border-t-brand shadow-sm hover:shadow-md transition">
                         <div class="w-9 h-9 rounded-lg bg-brand/10 text-brand font-extrabold text-sm flex items-center justify-center mb-4">05</div>
@@ -381,7 +392,7 @@
                         <div class="bg-gray-50 rounded-2xl p-6 border border-gray-200 space-y-3 text-sm">
                             <div><strong class="text-[#000000]">Base operativa central:</strong> Guaminí 5667 (C1439HAW), CABA (3.000 m²)</div>
                             <div><strong class="text-[#000000]">Correo de contacto:</strong> <a href="mailto:contacto@starunion.com.ar" class="text-brand font-bold hover:underline">contacto@starunion.com.ar</a></div>
-                            <div><strong class="text-[#000000]">Cobertura regional y multi-sede:</strong> AMBA (CABA y GBA), Bahía Blanca, Neuquén / Vaca Muerta, Trelew y Puerto Madryn.</div>
+                            <div><strong class="text-[#000000]">Cobertura en todo el país:</strong> contratos multi-sede y despliegues a medida (AMBA, Bahía Blanca, Neuquén / Vaca Muerta, Trelew, Puerto Madryn y otras plazas).</div>
                         </div>
                                                 <div class="mt-6 bg-gray-50 p-4 rounded-xl border border-gray-200 flex items-center justify-between gap-3">
                             <div>
@@ -440,9 +451,7 @@
                 </div>
             </div>
         </section>
-    </main>
-
-    <!-- FRANJA INFERIOR AISLADA DE RECURSOS HUMANOS Y PROVEEDORES (SIEMPRE AL PIE, FUERA DEL RECORRIDO COMERCIAL) -->
+        <!-- FRANJA INFERIOR AISLADA DE RECURSOS HUMANOS Y PROVEEDORES (SIEMPRE AL PIE, FUERA DEL RECORRIDO COMERCIAL) -->
     <section id="postularse" class="bg-gray-100/80 border-t border-gray-200 py-7">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs text-[#676b67]">
             <div>
@@ -461,6 +470,8 @@
         </div>
     </section>
 
+    </main>
+
     <!-- FOOTER OFICIAL UNIFICADO (#133522 CON LOGO BLANCO REAL) -->
     <footer class="bg-[#133522] text-white pt-14 pb-10 border-t-4 border-[#024121] text-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -470,7 +481,7 @@
                         <img src="../assets/img/logo-footer-blanco.png?v=20261217" alt="Star Union S.R.L." class="h-12 w-auto object-contain">
                     </a>
                     <p class="text-white/80 text-xs leading-relaxed max-w-md">
-                        <strong class="text-white">Star Union S.R.L.</strong> · Empresa de limpieza profesional corporativa, industrial e institucional certificada bajo norma <a href="https://www.starunion.com.ar/iso9001?utm_source=starunion_web&utm_medium=footer_iso_link&utm_campaign=verificacion_tuv" target="_blank" rel="noopener noreferrer" onclick="if(typeof gtag==='function'){gtag('event','click_iso_certipedia',{source_page:'footer'});}" class="text-white font-bold underline decoration-white/60 hover:decoration-white transition">ISO 9001:2015 por TÜV Rheinland (ID 9000041847)</a>.
+                        <strong class="text-white">Star Union S.R.L.</strong> · Empresa de limpieza profesional corporativa, industrial e institucional certificada bajo norma <a href="https://www.starunion.com.ar/iso9001?utm_source=starunion_web&utm_medium=footer_iso_link&utm_campaign=verificacion_tuv" target="_blank" rel="noopener noreferrer" class="text-white font-bold underline decoration-white/60 hover:decoration-white transition">ISO 9001:2015 por TÜV Rheinland (ID 9000041847)</a>.
                     </p>
                     <div class="bg-[#0e2719] p-4 rounded-xl border border-white/10 text-xs space-y-1.5">
                         <div><strong class="text-white/95 uppercase font-semibold">Base operativa propia:</strong> <a href="../la-empresa/index.html" class="hover:underline text-white/90 hover:text-white">Guaminí 5667 (C1439HAW), CABA (3.000 m²)</a></div>
@@ -501,7 +512,7 @@
                         </h4>
                         <ul class="space-y-2 text-xs text-white/85 mb-6">
                             <li><a href="../la-empresa/index.html" class="hover:text-white transition duration-150">Base operativa calle Guaminí (3.000 m²)</a></li>
-                            <li><a href="../cobertura-y-operaciones-multi-sede/index.html" class="hover:text-white transition duration-150">Cobertura regional y operaciones multi-sede</a></li>
+                            <li><a href="../cobertura-y-operaciones-multi-sede/index.html" class="hover:text-white transition duration-150">Cobertura en todo el país y multi-sede</a></li>
                             <li><a href="../certificacion-iso/index.html" class="hover:text-white transition duration-150">Certificación ISO 9001:2015 TÜV Rheinland</a></li>
                             <li><a href="https://www.starunion.com.ar/iso9001" target="_blank" rel="noopener noreferrer" class="hover:text-white transition duration-150">Validar certificado en TÜV Certipedia</a></li>
                             <li><a href="../licitaciones-y-pliegos/index.html" class="hover:text-white transition duration-150">Licitaciones y envío de pliegos (RFP)</a></li>
@@ -515,7 +526,7 @@
             </div>
 
             <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-white/60 gap-4">
-                <p>© 2001–2026 Star Union S.R.L. · Todos los derechos reservados · Operaciones en AMBA (CABA y GBA), Bahía Blanca, Neuquén / Vaca Muerta, Trelew y Puerto Madryn.</p>
+                <p>© 2001–2026 Star Union S.R.L. · Todos los derechos reservados · Cobertura en todo el país y contratos multi-sede.</p>
                 <div class="flex gap-4">
                     <a href="https://ar.linkedin.com/company/starunion" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">LinkedIn</a>
                     <a href="https://www.instagram.com/starunionservicios/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Instagram</a>
@@ -523,6 +534,6 @@
             </div>
         </div>
     </footer>
-    <script src="../assets/js/starunion-b2b.js?v=20261217"></script>
+    <script src="../assets/js/starunion-b2b.js?v=20261221"></script>
 </body>
 </html>

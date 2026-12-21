@@ -324,613 +324,65 @@
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'lead_b2b_calificado_starunion', {
         event_category: 'B2B_Form',
-        b2b_vertical: payload.tipo_organizacion
+        b2b_vertical: payload.tipo_organizacion,
+        b2b_specialty: payload.especialidad_requerida || 'abono_regular',
+        b2b_headcount: payload.cantidad_personas || 'especial',
+        b2b_hours: payload.cantidad_horas || payload.escala_especial || '',
+        b2b_location: payload.ubicacion || '',
+        b2b_multisede: isMultiSede ? 'si' : 'no'
       });
     }
   }
 
-  // =========================================================================
-  // COTIZADOR CONVERSACIONAL PASO A PASO (ESTILO FORMSPREE / TYPEFORM / NEIL PATEL)
-  // =========================================================================
-  function initStepWizard() {
-    if (document.getElementById('su-wizard-backdrop')) return;
+  // Controlador único del menú móvil (hamburguesa <-> cruz, teclado Escape, clic fuera y clic en enlaces)
+  function initMobileNavDrawer() {
+    var btn = document.getElementById('mobile-nav-toggle');
+    var drawer = document.getElementById('mobile-nav-drawer');
+    if (!btn || !drawer) return;
 
-    var state = {
-      step: 1,
-      rubro: '',
-      otroDetalle: '',
-      personas: 'A definir en relevamiento técnico',
-      horas: 'Jornada completa (8 hs diarias)',
-      dias: 'Lunes a viernes',
-      especialidad: '1. Lavado de naves, vidrios o cartelería en altura',
-      escalaEspecial: '',
-      ubicacion: '',
-      sedesExtras: [],
-      empresa: '',
-      nombre: '',
-      email: '',
-      telefono: '',
-      observaciones: '',
-      subview: '' // 'particular' | 'compras' | 'done'
-    };
+    var openIcon = btn.querySelector('[data-icon="open"]');
+    var closeIcon = btn.querySelector('[data-icon="close"]');
 
-    var backdrop = document.createElement('div');
-    backdrop.id = 'su-wizard-backdrop';
-    backdrop.innerHTML = [
-      '<div id="su-wizard-card" role="dialog" aria-modal="true" aria-labelledby="su-wiz-title">',
-      '  <div style="padding:14px 20px 12px;border-bottom:1px solid #f3f4f6;background:#ffffff;">',
-      '    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">',
-      '      <div style="display:flex;align-items:center;gap:8px;">',
-      '        <button type="button" id="su-wiz-back" style="display:none;white-space:nowrap;flex-shrink:0;background:#f3f4f6;border:none;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#111827;cursor:pointer;font-family:\'Open Sans\',sans-serif;">← Anterior</button>',
-      '        <span id="su-wiz-step-label" style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#03582d;">Paso 1 de 3 · Cotización corporativa</span>',
-      '      </div>',
-      '      <button type="button" id="su-wiz-close" aria-label="Cerrar cotizador" style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;width:34px;height:34px;font-size:16px;font-weight:700;color:#4b5563;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">✕</button>',
-      '    </div>',
-      '    <div style="height:4px;width:100%;background:#e5e7eb;border-radius:999px;overflow:hidden;">',
-      '      <div id="su-wiz-bar" style="height:100%;width:33%;background:#03582d;border-radius:999px;transition:width 0.25s ease;"></div>',
-      '    </div>',
-      '  </div>',
-      '  <div class="su-wiz-body" id="su-wiz-body"></div>',
-      '</div>'
-    ].join('');
-    document.body.appendChild(backdrop);
-
-    var bodyEl = document.getElementById('su-wiz-body');
-    var backBtn = document.getElementById('su-wiz-back');
-    var closeBtn = document.getElementById('su-wiz-close');
-    var stepLabel = document.getElementById('su-wiz-step-label');
-    var barEl = document.getElementById('su-wiz-bar');
-
-    function closeWizard() {
-      backdrop.classList.remove('is-open');
-      document.body.classList.remove('su-overlay-active');
+    function setOpen(isOpen) {
+      drawer.classList.toggle('hidden', !isOpen);
+      if (openIcon) openIcon.classList.toggle('hidden', isOpen);
+      if (closeIcon) closeIcon.classList.toggle('hidden', !isOpen);
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      btn.setAttribute('aria-label', isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
     }
 
-    function openWizard(opts) {
-      opts = opts || {};
-      var defaults = detectPageDefaults();
-      state.subview = '';
-      if (opts.localidad || defaults.localidad) {
-        state.ubicacion = opts.localidad || state.ubicacion || defaults.localidad;
-      }
-      var chosenRubro = opts.rubro || defaults.rubro || '';
-      if (defaults.especialidad && !opts.rubro) {
-        state.especialidad = defaults.especialidad;
-      }
-      if (defaults.otroDetalle && !opts.rubro) {
-        state.otroDetalle = defaults.otroDetalle;
-      }
-      if (chosenRubro) {
-        state.rubro = chosenRubro;
-        state.step = 2;
-      } else {
-        state.step = 1;
-      }
-      var mobileDrawer = document.getElementById('mobile-nav-drawer');
-      if (mobileDrawer && !mobileDrawer.classList.contains('hidden')) {
-        mobileDrawer.classList.add('hidden');
-      }
-      document.body.classList.add('su-overlay-active');
-      backdrop.classList.add('is-open');
-      renderWizard();
-    }
-
-    window.openStarUnionCotizador = openWizard;
-
-    closeBtn.addEventListener('click', closeWizard);
-    backdrop.addEventListener('click', function (e) {
-      if (e.target === backdrop) closeWizard();
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(drawer.classList.contains('hidden'));
     });
+
+    drawer.querySelectorAll('a, button').forEach(function (el) {
+      el.addEventListener('click', function () {
+        setOpen(false);
+      });
+    });
+
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && backdrop.classList.contains('is-open')) closeWizard();
-    });
-
-    backBtn.addEventListener('click', function () {
-      if (state.subview) {
-        state.subview = '';
-        renderWizard();
-        return;
-      }
-      if (state.step > 1) {
-        state.step -= 1;
-        renderWizard();
+      if (e.key === 'Escape' && !drawer.classList.contains('hidden')) {
+        setOpen(false);
+        btn.focus();
       }
     });
 
-    var RUBROS = [
-      { val: 'Plantas industriales, fábricas y centros logísticos', label: '1. Plantas industriales, fábricas y logística' },
-      { val: 'Oficinas corporativas', label: '2. Oficinas corporativas' },
-      { val: 'Universidades, colegios y clubes deportivos', label: '3. Universidades, colegios y clubes' },
-      { val: 'Consorcios de vivienda y grandes torres', label: '4. Consorcios y grandes torres' },
-      { val: 'Clínicas, sanatorios, hospitales y laboratorios', label: '5. Clínicas, sanatorios y laboratorios' },
-      { val: 'Servicios especiales (altura, final de obra, predios y plagas)', label: '6. Trabajos en altura, final de obra y predios' },
-      { val: 'Otro espacio empresarial o comercial', label: 'Otro espacio empresarial o comercial' }
-    ];
-
-    function escHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function renderWizard() {
-      if (state.subview === 'compras') {
-        backBtn.style.display = 'inline-flex';
-        stepLabel.textContent = 'Proveedores e insumos';
-        barEl.style.width = '100%';
-        bodyEl.innerHTML = [
-          '<h3 id="su-wiz-title" style="font-size:19px;font-weight:800;color:#000;margin:0 0 8px;line-height:1.25;">Recepción de propuestas de proveedores</h3>',
-          '<p style="font-size:13.5px;color:#4b5563;margin:0 0 16px;line-height:1.5;">El cotizador web es exclusivo para empresas que contratan servicios de limpieza. Copiá la casilla de Compras para enviarnos tu catálogo o presentación:</p>',
-          '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f9fafb;border:1.5px solid #d1d5db;border-radius:12px;padding:12px 14px;">',
-          '  <span style="font-weight:800;color:#000;font-size:14px;user-select:all;">' + EMAIL_COMPRAS + '</span>',
-          '  <button type="button" id="su-wiz-copy-compras" style="background:#03582d;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;">Copiar correo</button>',
-          '</div>'
-        ].join('');
-        document.getElementById('su-wiz-copy-compras').addEventListener('click', function () {
-          copyPlainText(EMAIL_COMPRAS, this, '✓ Copiado');
-        });
-        return;
+    document.addEventListener('click', function (e) {
+      if (drawer.classList.contains('hidden')) return;
+      var header = btn.closest('header');
+      if (header && !header.contains(e.target)) {
+        setOpen(false);
       }
+    });
 
-      if (state.subview === 'particular') {
-        backBtn.style.display = 'inline-flex';
-        stepLabel.textContent = 'Alcance corporativo';
-        barEl.style.width = '100%';
-        bodyEl.innerHTML = [
-          '<div style="background:#f9fafb;border:1.5px solid #d1d5db;border-radius:14px;padding:18px;">',
-          '  <h3 id="su-wiz-title" style="font-size:18px;font-weight:800;color:#111827;margin:0 0 8px;">Atención exclusiva para empresas, consorcios e instituciones</h3>',
-          '  <p style="font-size:13.5px;color:#4b5563;margin:0;line-height:1.55;">Star Union S.R.L. presta servicios para plantas industriales, oficinas corporativas, instituciones educativas, clínicas, grandes superficies y consorcios.</p>',
-          '</div>'
-        ].join('');
-        return;
-      }
-
-      if (state.subview === 'done') {
-        backBtn.style.display = 'none';
-        stepLabel.textContent = 'Solicitud enviada';
-        barEl.style.width = '100%';
-        var cNom = state.nombre.replace(/[,\s]+$/, '').trim();
-        var cEmp = state.empresa.replace(/[,\s]+$/, '').trim();
-        var doneHeading = (cEmp && cEmp.toLowerCase() !== cNom.toLowerCase())
-          ? ('Gracias, ' + escHtml(cNom) + '. Registramos la solicitud de ' + escHtml(cEmp) + '.')
-          : ('Gracias, ' + escHtml(cNom) + '. Registramos tu solicitud comercial.');
-        bodyEl.innerHTML = [
-          '<div style="padding:4px 0;">',
-          '  <div style="display:inline-block;background:#eef6f1;color:#03582d;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;padding:4px 10px;border-radius:999px;margin-bottom:10px;">✓ Solicitud recibida</div>',
-          '  <h3 id="su-wiz-title" style="font-size:19px;font-weight:800;color:#000;margin:0 0 8px;line-height:1.3;">' + doneHeading + '</h3>',
-          '  <p style="font-size:13.5px;color:#374151;margin:0 0 14px;line-height:1.55;">Dirección Comercial evaluará el esquema solicitado y responderá en forma directa a <strong>' + escHtml(state.email) + '</strong> o al <strong>' + escHtml(state.telefono) + '</strong>.</p>',
-          '  <div style="padding-top:12px;border-top:1px solid #e5e7eb;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:#4b5563;">',
-          '    <span>Correo comercial: <strong style="color:#03582d;">contacto@starunion.com.ar</strong></span>',
-          '    <span>Base Central CABA (3.000 m²) · ISO 9001:2015</span>',
-          '  </div>',
-          '  <button type="button" id="su-wiz-done-close" style="margin-top:16px;width:100%;background:#03582d;color:#fff;border:none;border-radius:10px;padding:12px;font-size:13.5px;font-weight:800;cursor:pointer;">Volver al sitio</button>',
-          '</div>'
-        ].join('');
-        document.getElementById('su-wiz-done-close').addEventListener('click', closeWizard);
-        return;
-      }
-
-      // PASO 1
-      if (state.step === 1) {
-        backBtn.style.display = 'none';
-        stepLabel.textContent = 'Paso 1 de 3 · Rubro o servicio';
-        barEl.style.width = '33%';
-
-        var btnsHtml = RUBROS.map(function (r) {
-          var sel = state.rubro === r.val ? ' is-selected' : '';
-          return '<button type="button" class="su-choice-btn js-wiz-rubro' + sel + '" data-val="' + escHtml(r.val) + '">' +
-            '<span>' + escHtml(r.label) + '</span>' +
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>' +
-          '</button>';
-        }).join('');
-
-        bodyEl.innerHTML = [
-          '<h3 id="su-wiz-title" style="font-size:19px;font-weight:800;color:#000;margin:0 0 4px;line-height:1.25;">¿Qué necesitás cotizar?</h3>',
-          '<p style="font-size:13px;color:#676b67;margin:0 0 14px;line-height:1.45;">Elegí el sector o tipo de servicio para avanzar:</p>',
-          '<div style="display:flex;flex-direction:column;gap:8px;">' + btnsHtml + '</div>',
-          '<div style="margin-top:12px;padding-top:10px;border-top:1px solid #f3f4f6;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;font-size:11.5px;color:#6b7280;">',
-          '  <a href="' + resolveRrhhFormUrl() + '" id="su-wiz-rrhh-link" style="color:#03582d;font-weight:700;text-decoration:underline;">Busco empleo (RRHH) →</a>',
-          '  <button type="button" id="su-wiz-compras-link" style="background:none;border:none;padding:0;color:#374151;font-weight:700;text-decoration:underline;cursor:pointer;font-family:\'Open Sans\',sans-serif;font-size:11.5px;">Soy proveedor</button>',
-          '  <button type="button" id="su-wiz-particular-link" style="background:none;border:none;padding:0;color:#6b7280;text-decoration:underline;cursor:pointer;font-family:\'Open Sans\',sans-serif;font-size:11.5px;">Casa particular</button>',
-          '</div>'
-        ].join('');
-
-        bodyEl.querySelectorAll('.js-wiz-rubro').forEach(function (b) {
-          b.addEventListener('click', function () {
-            state.rubro = b.getAttribute('data-val');
-            state.step = 2;
-            renderWizard();
-          });
-        });
-        document.getElementById('su-wiz-rrhh-link').addEventListener('click', function () {
-          if (typeof window.gtag === 'function') {
-            window.gtag('event', 'salida_rrhh_form', { ubicacion: 'cotizador_paso1' });
-          }
-          closeWizard();
-        });
-        document.getElementById('su-wiz-compras-link').addEventListener('click', function () {
-          state.subview = 'compras';
-          renderWizard();
-        });
-        document.getElementById('su-wiz-particular-link').addEventListener('click', function () {
-          state.subview = 'particular';
-          renderWizard();
-        });
-        return;
-      }
-
-      // PASO 2
-      if (state.step === 2) {
-        backBtn.style.display = 'inline-flex';
-        stepLabel.textContent = 'Paso 2 de 3 · Esquema y ubicación';
-        barEl.style.width = '66%';
-
-        var isEspecial = state.rubro.indexOf('Servicios especiales') !== -1;
-        var isOtro = state.rubro.indexOf('Otro espacio') === 0 || state.rubro.indexOf('Otro rubro') === 0;
-
-        var otroHtml = isOtro ? (
-          '<div style="margin-bottom:12px;">' +
-            '<label style="display:block;font-size:12.5px;font-weight:700;color:#111827;margin-bottom:5px;">Contanos qué espacio necesitás cubrir *</label>' +
-            '<input type="text" id="su-wiz-otro" class="su-wiz-input" value="' + escHtml(state.otroDetalle) + '" placeholder="Ej.: centro comercial, puerto, concesionario, red de sucursales...">' +
-          '</div>'
-        ) : '';
-
-        function buildWizardWaMessage() {
-          var parts = ['Hola Star Union, nos interesa evaluar una propuesta para nuestra organización.'];
-          if (state.empresa && state.empresa.trim()) parts.push('Empresa: ' + state.empresa.trim() + '.');
-          if (state.rubro) {
-            var rLabel = isOtro && state.otroDetalle.trim() ? state.otroDetalle.trim() : state.rubro;
-            parts.push('Sector: ' + rLabel + '.');
-          }
-          if (isEspecial) {
-            if (state.especialidad) parts.push('Intervención: ' + state.especialidad + '.');
-            if (state.escalaEspecial && state.escalaEspecial.trim()) parts.push('Alcance: ' + state.escalaEspecial.trim() + '.');
-          } else {
-            var sch = [];
-            if (state.personas) sch.push(state.personas);
-            if (state.horas) sch.push(state.horas);
-            if (state.dias) sch.push(state.dias);
-            if (sch.length) parts.push('Esquema: ' + sch.join(' · ') + '.');
-          }
-          if (state.ubicacion && state.ubicacion.trim()) {
-            parts.push('Localidad: ' + state.ubicacion.trim() + '.');
-          }
-          return parts.join(' ');
-        }
-
-        var middleHtml = '';
-        if (isEspecial) {
-          var espOpts = [
-            '1. Lavado de naves, vidrios o cartelería en altura',
-            '2. Final de obra industrial, corporativo o comercial de escala',
-            '3. Corte mecanizado con tractores en grandes predios',
-            '4. Fumigación certificada y control de plagas'
-          ];
-          middleHtml = [
-            '<div style="margin-bottom:12px;">',
-            '  <label style="display:block;font-size:12.5px;font-weight:700;color:#111827;margin-bottom:6px;">Intervención en planta, edificio o predio *</label>',
-            '  <div style="display:flex;flex-direction:column;gap:6px;">',
-            espOpts.map(function (op) {
-              var sel = state.especialidad === op ? ' is-selected' : '';
-              return '<button type="button" class="su-choice-btn js-wiz-esp' + sel + '" data-val="' + escHtml(op) + '" style="padding:10px 12px;min-height:42px;font-size:12.5px;"><span>' + escHtml(op) + '</span></button>';
-            }).join(''),
-            '  </div>',
-            '</div>',
-            '<div style="margin-bottom:12px;">',
-            '  <label style="display:block;font-size:12.5px;font-weight:700;color:#111827;margin-bottom:5px;">Superficie aproximada (m² / hectáreas) *</label>',
-            '  <input type="text" id="su-wiz-escala-esp" class="su-wiz-input" value="' + escHtml(state.escalaEspecial) + '" placeholder="Ej.: 3.000 m² de nave, 4 ha de predio o fachada vidriada">',
-            '</div>'
-          ].join('');
-        } else {
-          var pOpts = [
-            { v: '1 a 2 personas operativas', l: '1 a 2 personas' },
-            { v: '3 a 5 personas operativas', l: '3 a 5 personas' },
-            { v: '6 a 10 personas operativas', l: '6 a 10 personas' },
-            { v: 'Más de 10 personas operativas', l: '+10 personas' }
-          ];
-          var hOpts = [
-            { v: '4 hs diarias', l: '4 hs diarias' },
-            { v: '6 hs diarias', l: '6 hs diarias' },
-            { v: '8 hs diarias', l: '8 hs diarias' },
-            { v: 'Turnos rotativos / 24 hs', l: 'Turnos / 24 hs' }
-          ];
-          var dOpts = ['Lunes a viernes', 'Lunes a sábado', 'Lunes a lunes'];
-
-          middleHtml = [
-            '<div style="margin-bottom:12px;">',
-            '  <label style="display:block;font-size:12.5px;font-weight:700;color:#111827;margin-bottom:6px;">Personas operativas estimadas *</label>',
-            '  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;">',
-            pOpts.map(function (o) {
-              var sel = state.personas === o.v ? ' is-selected' : '';
-              return '<button type="button" class="su-pill-opt js-wiz-personas' + sel + '" data-val="' + escHtml(o.v) + '">' + escHtml(o.l) + '</button>';
-            }).join(''),
-            '  </div>',
-            '</div>',
-            '<div style="margin-bottom:12px;">',
-            '  <label style="display:block;font-size:12.5px;font-weight:700;color:#111827;margin-bottom:6px;">Jornada por turno *</label>',
-            '  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;">',
-            hOpts.map(function (o) {
-              var sel = state.horas === o.v ? ' is-selected' : '';
-              return '<button type="button" class="su-pill-opt js-wiz-horas' + sel + '" data-val="' + escHtml(o.v) + '">' + escHtml(o.l) + '</button>';
-            }).join(''),
-            '  </div>',
-            '</div>',
-            '<div style="margin-bottom:12px;">',
-            '  <label style="display:block;font-size:12.5px;font-weight:700;color:#111827;margin-bottom:6px;">Frecuencia semanal *</label>',
-            '  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">',
-            dOpts.map(function (d) {
-              var shortD = d.indexOf('Lunes a lunes') === 0 ? 'Lun a lun' : (d === 'Lunes a sábado' ? 'Lun a sáb' : 'Lun a vie');
-              var sel = state.dias === d ? ' is-selected' : '';
-              return '<button type="button" class="su-pill-opt js-wiz-dias' + sel + '" data-val="' + escHtml(d) + '">' + escHtml(shortD) + '</button>';
-            }).join(''),
-            '  </div>',
-            '</div>'
-          ].join('');
-        }
-
-        var extraSedesHtml = state.sedesExtras.map(function (s, idx) {
-          return '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">' +
-            '<input type="text" class="su-wiz-input js-wiz-sede-loc" data-idx="' + idx + '" value="' + escHtml(s.loc) + '" placeholder="Otra sede (localidad / dirección)" style="flex:1;min-width:130px;padding:8px 10px;font-size:13px;">' +
-            '<input type="text" class="su-wiz-input js-wiz-sede-dot" data-idx="' + idx + '" value="' + escHtml(s.dot) + '" placeholder="Dotación u horario" style="flex:1;min-width:130px;padding:8px 10px;font-size:13px;">' +
-            '<button type="button" class="js-wiz-del-sede" data-idx="' + idx + '" style="background:#f3f4f6;border:none;border-radius:8px;padding:0 10px;cursor:pointer;font-weight:700;color:#4b5563;">✕</button>' +
-          '</div>';
-        }).join('');
-
-        bodyEl.innerHTML = [
-          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f4f7f5;border:1px solid #d1e7da;border-radius:10px;padding:7px 11px;margin-bottom:12px;font-size:12px;">',
-          '  <span style="color:#133522;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Sector: ' + escHtml(state.rubro) + '</span>',
-          '  <button type="button" id="su-wiz-change-rubro" style="background:none;border:none;color:#03582d;font-weight:800;text-decoration:underline;cursor:pointer;white-space:nowrap;font-size:11.5px;">Cambiar</button>',
-          '</div>',
-          otroHtml,
-          middleHtml,
-          '<div id="su-wiz-step2-warn" style="display:none;background:#fff7d6;border:2px solid #ffcc29;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:700;color:#133522;margin-bottom:12px;line-height:1.45;"></div>',
-          '<div style="margin-bottom:14px;">',
-          '  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">',
-          '    <label style="font-size:12.5px;font-weight:700;color:#111827;">Localidad del servicio *</label>',
-          '    <button type="button" id="su-wiz-add-sede" style="background:none;border:none;padding:0;color:#03582d;font-size:12px;font-weight:800;cursor:pointer;text-decoration:underline;white-space:nowrap;">+ Sumar otra sede</button>',
-          '  </div>',
-          '  <input type="text" id="su-wiz-ubicacion" class="su-wiz-input" value="' + escHtml(state.ubicacion) + '" placeholder="Ej.: CABA, GBA, Bahía Blanca, Neuquén, Trelew, Puerto Madryn...">',
-          '  <div id="su-wiz-sedes-wrap">' + extraSedesHtml + '</div>',
-          '</div>',
-          '<button type="button" id="su-wiz-to-step3" style="width:100%;background:#03582d;color:#ffffff;border:none;border-radius:12px;padding:13px 16px;font-size:14px;font-weight:800;cursor:pointer;min-height:48px;font-family:\'Open Sans\',sans-serif;">Continuar al último paso →</button>',
-          '<div style="margin-top:10px;text-align:center;">',
-          '  <a href="#" id="su-wiz-wa-step2" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#03582d;text-decoration:underline;">O enviar estos datos por WhatsApp Comercial ↗</a>',
-          '</div>'
-        ].join('');
-
-        function syncStep2Inputs() {
-          var u = document.getElementById('su-wiz-ubicacion');
-          if (u) state.ubicacion = u.value;
-          var ot = document.getElementById('su-wiz-otro');
-          if (ot) state.otroDetalle = ot.value;
-          var ee = document.getElementById('su-wiz-escala-esp');
-          if (ee) state.escalaEspecial = ee.value;
-          bodyEl.querySelectorAll('.js-wiz-sede-loc').forEach(function (inp) {
-            var idx = parseInt(inp.getAttribute('data-idx'), 10);
-            if (state.sedesExtras[idx]) state.sedesExtras[idx].loc = inp.value;
-          });
-          bodyEl.querySelectorAll('.js-wiz-sede-dot').forEach(function (inp) {
-            var idx = parseInt(inp.getAttribute('data-idx'), 10);
-            if (state.sedesExtras[idx]) state.sedesExtras[idx].dot = inp.value;
-          });
-        }
-
-        var waStep2El = document.getElementById('su-wiz-wa-step2');
-        if (waStep2El) {
-          waStep2El.addEventListener('click', function () {
-            syncStep2Inputs();
-            waStep2El.setAttribute('href', buildWaEndpoint(buildWizardWaMessage()));
-            if (typeof window.gtag === 'function') {
-              window.gtag('event', 'cotizador_derivacion_wa_b2b', { step: 2, rubro: state.rubro });
-            }
-            setTimeout(closeWizard, 120);
-          });
-        }
-
-        document.getElementById('su-wiz-change-rubro').addEventListener('click', function () {
-          syncStep2Inputs();
-          state.step = 1;
-          renderWizard();
-        });
-
-        bodyEl.querySelectorAll('.js-wiz-personas').forEach(function (b) {
-          b.addEventListener('click', function () {
-            syncStep2Inputs();
-            state.personas = b.getAttribute('data-val');
-            renderWizard();
-          });
-        });
-        bodyEl.querySelectorAll('.js-wiz-horas').forEach(function (b) {
-          b.addEventListener('click', function () {
-            syncStep2Inputs();
-            state.horas = b.getAttribute('data-val');
-            renderWizard();
-          });
-        });
-        bodyEl.querySelectorAll('.js-wiz-dias').forEach(function (b) {
-          b.addEventListener('click', function () {
-            syncStep2Inputs();
-            state.dias = b.getAttribute('data-val');
-            renderWizard();
-          });
-        });
-        bodyEl.querySelectorAll('.js-wiz-esp').forEach(function (b) {
-          b.addEventListener('click', function () {
-            syncStep2Inputs();
-            state.especialidad = b.getAttribute('data-val');
-            renderWizard();
-          });
-        });
-
-        document.getElementById('su-wiz-add-sede').addEventListener('click', function () {
-          syncStep2Inputs();
-          if (state.sedesExtras.length < 6) {
-            state.sedesExtras.push({ loc: '', dot: '' });
-            renderWizard();
-          }
-        });
-        bodyEl.querySelectorAll('.js-wiz-del-sede').forEach(function (b) {
-          b.addEventListener('click', function () {
-            syncStep2Inputs();
-            var idx = parseInt(b.getAttribute('data-idx'), 10);
-            state.sedesExtras.splice(idx, 1);
-            renderWizard();
-          });
-        });
-
-        document.getElementById('su-wiz-to-step3').addEventListener('click', function () {
-          syncStep2Inputs();
-          var warn = document.getElementById('su-wiz-step2-warn');
-          if (isOtro && !state.otroDetalle.trim()) {
-            warn.textContent = 'Contanos en pocas palabras qué espacio necesitás cubrir.';
-            warn.style.display = 'block';
-            document.getElementById('su-wiz-otro').focus();
-            return;
-          }
-          if (isEspecial && !state.escalaEspecial.trim()) {
-            warn.textContent = 'Indicá una superficie aproximada o alcance del trabajo.';
-            warn.style.display = 'block';
-            document.getElementById('su-wiz-escala-esp').focus();
-            return;
-          }
-          if (!state.ubicacion.trim()) {
-            warn.textContent = 'Indicá la localidad o dirección donde se prestará el servicio.';
-            warn.style.display = 'block';
-            document.getElementById('su-wiz-ubicacion').focus();
-            return;
-          }
-          state.step = 3;
-          renderWizard();
-        });
-        return;
-      }
-
-      // PASO 3
-      if (state.step === 3) {
-        backBtn.style.display = 'inline-flex';
-        stepLabel.textContent = 'Paso 3 de 3 · Datos de contacto';
-        barEl.style.width = '100%';
-        var rfpUrl = resolveBaseRoot() + 'licitaciones-y-pliegos/index.html';
-
-        bodyEl.innerHTML = [
-          '<h3 id="su-wiz-title" style="font-size:18.5px;font-weight:800;color:#000;margin:0 0 4px;line-height:1.25;">¿A dónde te enviamos la cotización?</h3>',
-          '<p style="font-size:12.5px;color:#676b67;margin:0 0 14px;">Dirección Comercial responde directo a tu correo corporativo o teléfono.</p>',
-          '<form id="su-wiz-final-form" novalidate style="display:flex;flex-direction:column;gap:10px;">',
-          '  <input type="text" name="website_hp" value="" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true">',
-          '  <div>',
-          '    <label style="display:block;font-size:12.5px;font-weight:700;color:#111827;margin-bottom:4px;">Empresa, institución o consorcio *</label>',
-          '    <input type="text" id="su-wiz-empresa" required class="su-wiz-input" value="' + escHtml(state.empresa) + '" placeholder="Nombre de tu organización">',
-          '  </div>',
-          '  <div>',
-          '    <label style="display:block;font-size:12.5px;font-weight:700;color:#111827;margin-bottom:4px;">Nombre, apellido y área *</label>',
-          '    <input type="text" id="su-wiz-nombre" required class="su-wiz-input" value="' + escHtml(state.nombre) + '" placeholder="Ej.: Martín Gómez · Compras / Administración">',
-          '  </div>',
-          '  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">',
-          '    <div>',
-          '      <label style="display:block;font-size:12.5px;font-weight:700;color:#111827;margin-bottom:4px;">Correo corporativo * <span style="font-weight:400;color:#676b67;">(varios con coma)</span></label>',
-          '      <input type="text" inputmode="email" id="su-wiz-email" required class="su-wiz-input" value="' + escHtml(state.email) + '" placeholder="nombre@empresa.com.ar, otro@empresa.com.ar">',
-          '    </div>',
-          '    <div>',
-          '      <label style="display:block;font-size:12.5px;font-weight:700;color:#111827;margin-bottom:4px;">Teléfono o WhatsApp *</label>',
-          '      <input type="tel" id="su-wiz-tel" required class="su-wiz-input" value="' + escHtml(state.telefono) + '" placeholder="Ej.: 011 4000-0000">',
-          '    </div>',
-          '  </div>',
-          '  <div>',
-          '    <label style="display:block;font-size:12.5px;font-weight:700;color:#111827;margin-bottom:4px;">Comentarios o horarios (opcional)</label>',
-          '    <textarea id="su-wiz-obs" rows="2" class="su-wiz-input" style="resize:none;" placeholder="Ej.: visita de relevamiento o requisito puntual">' + escHtml(state.observaciones) + '</textarea>',
-          '    <div style="font-size:11.5px;color:#676b67;margin-top:5px;">¿Invitación a licitar o pliego en PDF? <a href="' + escHtml(rfpUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#03582d;font-weight:700;text-decoration:underline;">Subir pliego / RFP acá ↗</a></div>',
-          '  </div>',
-          '  <div id="su-wiz-step3-err" style="display:none;background:#fff7d6;border:2px solid #ffcc29;color:#133522;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:700;"></div>',
-          '  <button type="submit" id="su-wiz-submit" style="margin-top:4px;width:100%;background:#03582d;color:#ffffff;border:none;border-radius:12px;padding:14px 16px;font-size:14.5px;font-weight:800;cursor:pointer;min-height:50px;font-family:\'Open Sans\',sans-serif;">Enviar solicitud a Comercial</button>',
-          '  <div style="margin-top:4px;text-align:center;">',
-          '    <a href="#" id="su-wiz-wa-step3" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#03582d;text-decoration:underline;">O enviar estos datos por WhatsApp Comercial ↗</a>',
-          '  </div>',
-          '</form>'
-        ].join('');
-
-        var waStep3El = document.getElementById('su-wiz-wa-step3');
-        if (waStep3El) {
-          waStep3El.addEventListener('click', function () {
-            var empVal = (document.getElementById('su-wiz-empresa')?.value || '').trim();
-            var isEsp3 = state.rubro.indexOf('Servicios especiales') !== -1;
-            var msgParts = ['Hola Star Union, nos interesa evaluar una propuesta para nuestra organización.'];
-            if (empVal) msgParts.push('Empresa: ' + empVal + '.');
-            if (state.rubro) msgParts.push('Sector: ' + state.rubro + '.');
-            if (!isEsp3 && state.horas) msgParts.push('Esquema: ' + state.personas + ' · ' + state.horas + ' · ' + state.dias + '.');
-            if (isEsp3 && state.especialidad) msgParts.push('Intervención: ' + state.especialidad + '.');
-            if (state.ubicacion) msgParts.push('Localidad: ' + state.ubicacion + '.');
-            waStep3El.setAttribute('href', buildWaEndpoint(msgParts.join(' ')));
-            if (typeof window.gtag === 'function') {
-              window.gtag('event', 'cotizador_derivacion_wa_b2b', { step: 3, rubro: state.rubro });
-            }
-            setTimeout(closeWizard, 120);
-          });
-        }
-
-        var finalForm = document.getElementById('su-wiz-final-form');
-        finalForm.addEventListener('submit', function (e) {
-          e.preventDefault();
-          state.empresa = document.getElementById('su-wiz-empresa').value.trim();
-          state.nombre = document.getElementById('su-wiz-nombre').value.trim();
-          state.email = document.getElementById('su-wiz-email').value.trim();
-          state.telefono = document.getElementById('su-wiz-tel').value.trim();
-          state.observaciones = document.getElementById('su-wiz-obs').value.trim();
-          var hp = (finalForm.querySelector('[name="website_hp"]')?.value || '').trim();
-
-          var isEsp = state.rubro.indexOf('Servicios especiales') !== -1;
-          var sedesClean = state.sedesExtras
-            .filter(function (s) { return (s.loc && s.loc.trim()) || (s.dot && s.dot.trim()); })
-            .map(function (s) { return s.loc.trim() + (s.dot.trim() ? ' (' + s.dot.trim() + ')' : ''); });
-
-          var payload = {
-            empresa: state.empresa,
-            nombre: state.nombre,
-            email: state.email,
-            telefono: state.telefono,
-            tipo_organizacion: state.rubro,
-            otro_rubro_detalle: state.otroDetalle,
-            especialidad_requerida: isEsp ? state.especialidad : '',
-            escala_especial: isEsp ? state.escalaEspecial : '',
-            cantidad_personas: isEsp ? '' : state.personas,
-            cantidad_horas: isEsp ? '' : state.horas,
-            dias_servicio: isEsp ? '' : state.dias,
-            ubicacion: state.ubicacion,
-            sedes_adicionales: sedesClean.join(' | '),
-            escala: state.observaciones,
-            pagina_origen: window.location.pathname,
-            website_hp: hp
-          };
-
-          var subBtn = document.getElementById('su-wiz-submit');
-          var errBox = document.getElementById('su-wiz-step3-err');
-          subBtn.disabled = true;
-          subBtn.textContent = 'Enviando solicitud...';
-          errBox.style.display = 'none';
-
-          submitPayloadToApi(
-            payload,
-            function () {
-              fireQualifiedLeadEvents(payload, sedesClean.length > 0);
-              state.subview = 'done';
-              renderWizard();
-            },
-            function () {
-              subBtn.disabled = false;
-              subBtn.textContent = 'Enviar solicitud a Comercial';
-              errBox.textContent = 'No pudimos registrar el envío en este instante. Por favor intentá otra vez o escribinos a contacto@starunion.com.ar.';
-              errBox.style.display = 'block';
-            }
-          );
-        });
-      }
-    }
+    setOpen(false);
   }
 
   document.addEventListener('DOMContentLoaded', function () {
     injectGlobalUxStyles();
-    initStepWizard();
+    initMobileNavDrawer();
 
     // Marcar botón flotante de WhatsApp para compactarlo en celular y ocultarlo cuando el cotizador o inputs están activos
     document.querySelectorAll('a.fixed[href*="whatsapp"], a.fixed[href*="wa.me"], a.fixed[href="#atencion-whatsapp"]').forEach(function (el) {
@@ -1190,7 +642,7 @@
               previewBtn,
               '<div class="pt-2 border-t border-gray-200 text-xs text-[#676b67] flex flex-wrap items-center justify-between gap-2">',
                 '<span>Correo comercial: <strong class="text-brand">contacto@starunion.com.ar</strong></span>',
-                '<span>Base Central Guaminí 5657, CABA · ISO 9001:2015</span>',
+                '<span>Base operativa Guaminí 5667 (C1439HAW), CABA · ISO 9001:2015</span>',
               '</div>'
             ].join('');
             form.replaceWith(confirmBox);
@@ -1236,7 +688,7 @@
       modal.innerHTML = [
         "<div role='dialog' aria-modal='true' style='background:#ffffff;max-width:440px;width:100%;border-radius:18px;padding:24px;box-shadow:0 24px 48px rgba(0,0,0,0.24);border-top:4px solid #03582d;font-family:\"Open Sans\",sans-serif;'>",
           "<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;'>",
-            "<span style='font-size:11px;font-weight:800;text-transform:uppercase;color:#03582d;letter-spacing:0.06em;'>Atención directa · Star Union S.R.L.</span>",
+            "<span style='font-size:11px;font-weight:800;text-transform:uppercase;color:#03582d;letter-spacing:0.06em;'>Atención directa · Star Union</span>",
             "<button type='button' id='su-wa-close' aria-label='Cerrar ventana' style='background:none;border:none;font-size:18px;line-height:1;cursor:pointer;color:#6b7280;padding:4px;'>✕</button>",
           "</div>",
 

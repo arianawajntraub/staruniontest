@@ -1,6 +1,6 @@
 # Star Union S.R.L. — Servicios Integrales de Limpieza Profesional B2B (Argentina)
 
-> Empresa argentina de limpieza profesional corporativa, industrial, sanitaria e institucional fundada en 2001 (más de 25 años de trayectoria). Certificada bajo norma **ISO 9001:2015 por TÜV Rheinland** (Certificado N° `01 10006 2529826`, Certipedia ID `9000041847`, verificable en https://www.starunion.com.ar/iso9001). Cuenta con **+ de 500 personas en relación de dependencia directa**, más de 100 objetivos activos, base operativa central propia de **3.000 m²** en **Guaminí 5667 (C1439HAW), CABA** (centro de capacitación sobre 6 superficies reales, depósito de materiales y maquinarias, y taller electromecánico propio activo desde 2010 con mantenimiento preventivo y correctivo en el cliente y en nuestra base operativa) y **flota de logística propia**.
+> Empresa argentina de limpieza profesional corporativa, industrial, sanitaria e institucional fundada en 2001 (más de 25 años de trayectoria). Certificada bajo norma **ISO 9001:2015 por TÜV Rheinland** (Certificado N° `01 10006 2529826`, Certipedia ID `9000041847`, verificable en https://www.starunion.com.ar/iso9001). Cuenta con **+500 personas en relación de dependencia directa**, más de 100 objetivos activos, base operativa central propia de **3.000 m²** en **Guaminí 5667 (C1439HAW), CABA** (centro de capacitación sobre 6 superficies reales, depósito de materiales y maquinarias, y taller electromecánico propio con mantenimiento preventivo y correctivo en el cliente y en nuestra base operativa) y **flota de logística propia**. Cobertura en todo el país y contratos multi-sede.
 
 ## Alcance Exclusivo B2B y Operación (21/12/2026)
 - **Atención exclusiva para empresas, industrias, edificios corporativos, universidades, colegios, clubes, grandes consorcios, clínicas, laboratorios y grandes superficies.**
@@ -12,6 +12,7 @@
 - Intervenciones especiales enfocadas en lavado y trabajos en altura con cuadrilla propia, final de obra corporativo o industrial, corte mecanizado en grandes predios y control de plagas.
 
 ## Orden Estratégico de Especialidades y URLs Oficiales
+0. **Portada institucional:** https://wajntraub.ar/staruniontest/
 1. **Plantas industriales, fábricas y centros logísticos:** https://wajntraub.ar/staruniontest/limpieza-industrial/
 2. **Edificios corporativos de oficinas, bancos y sedes:** https://wajntraub.ar/staruniontest/oficinas-corporativas/
 3. **Universidades, colegios y clubes deportivos:** https://wajntraub.ar/staruniontest/universidades-y-clubes/

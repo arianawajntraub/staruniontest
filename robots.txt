@@ -2,6 +2,15 @@ User-agent: *
 Allow: /
 Disallow: /accesos/
 Disallow: /acuerdos/
+Disallow: /api/
+Disallow: /brochures/
+Disallow: /cobertura-regional-unificada/
+Disallow: /comunicacion-interna/
+Disallow: /dossier/
+Disallow: /fabrica/
+Disallow: /iso/
+Disallow: /llamada-mauro/
+Disallow: /propuesta-sitio-mauro/
 Disallow: /radar-comercial/
 Disallow: /relevamiento-gerencia/
 Disallow: /redes-sociales/
