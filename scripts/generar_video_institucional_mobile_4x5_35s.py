@@ -45,7 +45,7 @@ SCENES = [
     {
         "id": 1,
         "photo": ROOT / "assets" / "img" / "perfit-curadas" / "perfit-uniforme-oficial.jpg",
-        "focus": (0.50, 0.28),
+        "focus": (0.50, 0.65),
         "extra_zoom": 1.0,
         "eyebrow": "LIMPIEZA PROFESIONAL B2B · DESDE 2001",
         "title": "Más de 25 años de respaldo operativo para empresas e instituciones.",
@@ -55,7 +55,7 @@ SCENES = [
     {
         "id": 2,
         "photo": ROOT / "assets" / "img" / "perfit-curadas" / "perfit-base-insumos.jpg",
-        "focus": (0.50, 0.55),
+        "focus": (0.50, 0.96),
         "extra_zoom": 1.0,
         "eyebrow": "INFRAESTRUCTURA PROPIA EN CABA",
         "title": "Base operativa propia de 3.000 m² para dar soporte a cada servicio.",
