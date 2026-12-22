@@ -98,6 +98,6 @@ Copiá y pegá este bloque en un chat nuevo, adjuntando `htaccess_fusionado_prod
 ## 8. Dependencia crítica de infraestructura (no dar de baja sin migrar)
 
 - **Cuenta titular obligatoria:** **`ariana@starunionservicios.com.ar`** (Google Workspace).
-- Todo el motor de formularios del sitio nuevo (`/cotizar/` y `/licitaciones-y-pliegos/`), la escritura en Google Sheet (`1cw_tDx8zbKNCV5ufPrYcMi_UO19KfFnAri6h65WRAxk`), la carga de pliegos en Google Drive y el despacho de correos mediante el alias **`notificaciones@starunionservicios.com.ar`** (con filtro de reenvío automático hacia **`comercial@starunion.com.ar`**) dependen de esa cuenta.
+- Todo el motor de formularios del sitio nuevo (`/cotizar/` y `/licitaciones-y-pliegos/`), la escritura en Google Sheet (`1cw_tDx8zbKNCV5ufPrYcMi_UO19KfFnAri6h65WRAxk`), la carga de pliegos en Google Drive y el despacho de correos mediante el alias **`notificaciones@starunionservicios.com.ar`** (con **`Reply-To` directo a `comercial@starunion.com.ar`, sin filtro de reenvío automático**) dependen de esa cuenta.
 - **Si `ariana@starunionservicios.com.ar` se da de baja o se suspende, todo este circuito deja de funcionar** hasta migrar el Apps Script, la planilla y la carpeta de pliegos a otra cuenta Google titular.
 - **Todo el correo corporativo `@starunion.com.ar` sigue en cPanel sin ninguna alteración.**
