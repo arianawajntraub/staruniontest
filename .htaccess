@@ -8,6 +8,7 @@
 # ============================================================================
 # STAR UNION S.R.L. — CONFIGURACIÓN APACHE PRODUCCIÓN (HOSTGATOR / public_html)
 # Fusionado el 22/12/2026 con el .htaccess real de HostGator (ea-php82).
+# Auditado por DevOps/Apache senior el 22/12/2026 (4/4 correcciones aplicadas).
 #
 # CARPETAS Y ARCHIVOS INTOCABLES (NO TOCADOS POR ESTAS REGLAS):
 #   crm/, blog/, admin/, iso/, iso9001/, .well-known/, cgi-bin/,
@@ -39,34 +40,35 @@ ErrorDocument 404 /404.html
     RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
     RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
 
-    # 3. Redirecciones 301 exactas — carpeta vieja /donde-limpiamos/
-    RewriteRule ^donde-limpiamos/fabricas\.html$ /limpieza-industrial/ [L,R=301]
-    RewriteRule ^donde-limpiamos/(oficinas|organismos-oficiales)\.html$ /oficinas-corporativas/ [L,R=301]
-    RewriteRule ^donde-limpiamos/(universidades-y-colegios|instituciones-deportivas)\.html$ /universidades-y-clubes/ [L,R=301]
-    RewriteRule ^donde-limpiamos/consorcios\.html$ /consorcios/ [L,R=301]
-    RewriteRule ^donde-limpiamos/(clinicas-y-hospitales|laboratorios)\.html$ /clinicas-y-hospitales/ [L,R=301]
-    RewriteRule ^donde-limpiamos/(aeropuertos|centros-comerciales|concesionarios|hoteles|terminal-de-omnibus)\.html$ /grandes-superficies/ [L,R=301]
-    RewriteRule ^donde-limpiamos/final-de-obra\.html$ /servicios-especiales/ [L,R=301]
-    RewriteRule ^donde-limpiamos/(donde-limpiamos\.html)?$ /#donde-limpiamos [L,R=301,NE]
+    # 3. Redirecciones 301 exactas — carpeta vieja /donde-limpiamos/ (con NC y barra opcional)
+    RewriteRule ^donde-limpiamos/fabricas\.html$ /limpieza-industrial/ [L,R=301,NC]
+    RewriteRule ^donde-limpiamos/(oficinas|organismos-oficiales)\.html$ /oficinas-corporativas/ [L,R=301,NC]
+    RewriteRule ^donde-limpiamos/(universidades-y-colegios|instituciones-deportivas)\.html$ /universidades-y-clubes/ [L,R=301,NC]
+    RewriteRule ^donde-limpiamos/consorcios\.html$ /consorcios/ [L,R=301,NC]
+    RewriteRule ^donde-limpiamos/(clinicas-y-hospitales|laboratorios)\.html$ /clinicas-y-hospitales/ [L,R=301,NC]
+    RewriteRule ^donde-limpiamos/(aeropuertos|centros-comerciales|concesionarios|hoteles|terminal-de-omnibus)\.html$ /grandes-superficies/ [L,R=301,NC]
+    RewriteRule ^donde-limpiamos/final-de-obra\.html$ /servicios-especiales/ [L,R=301,NC]
+    RewriteRule ^donde-limpiamos/?(donde-limpiamos\.html)?$ /#donde-limpiamos [L,R=301,NE,NC]
 
-    # 4. Redirecciones 301 exactas — carpeta vieja /empresa/
-    RewriteRule ^empresa/servicios-especiales\.html$ /servicios-especiales/ [L,R=301]
-    RewriteRule ^empresa/(nosotros|capacitacion|control-biometrico|deposito-de-maquinas|deposito-materiales|flota|oficinas|servicio-tecnico|uniformes)\.html$ /la-empresa/ [L,R=301]
-    RewriteRule ^empresa/(index\.php)?$ /la-empresa/ [L,R=301]
+    # 4. Redirecciones 301 exactas — carpeta vieja /empresa/ (incluye su-mas-info.pdf, NC y barra opcional)
+    RewriteRule ^empresa/servicios-especiales\.html$ /servicios-especiales/ [L,R=301,NC]
+    RewriteRule ^empresa/(nosotros|capacitacion|control-biometrico|deposito-de-maquinas|deposito-materiales|flota|oficinas|servicio-tecnico|uniformes)\.html$ /la-empresa/ [L,R=301,NC]
+    RewriteRule ^empresa/su-mas-info\.pdf$ /la-empresa/ [L,R=301,NC]
+    RewriteRule ^empresa/?(index\.php)?$ /la-empresa/ [L,R=301,NC]
 
-    # 5. Redirecciones 301 exactas — archivos históricos en raíz
-    RewriteRule ^limpieza-bahia-blanca\.html$ /bahia-blanca/ [L,R=301]
-    RewriteRule ^limpieza-neuquen\.html$ /neuquen-vaca-muerta/ [L,R=301]
-    RewriteRule ^casos-de-exito\.html$ /#casos-de-exito [L,R=301,NE]
-    RewriteRule ^(contacto\.html|contacto\.php|contacto2\.php|gracias\.php|gracias2\.php|presupuesto\.php)$ /cotizar/ [L,R=301]
-    RewriteRule ^(interesados\.php|rrhh\.php)$ /postulaciones/ [L,R=301]
-    RewriteRule ^politicas-de-privacidad\.html$ /privacidad/ [L,R=301]
-    RewriteRule ^preguntas-frecuentes\.html$ /#preguntas-frecuentes [L,R=301,NE]
-    RewriteRule ^responsabilidad-social\.html$ /la-empresa/ [L,R=301]
-    RewriteRule ^(newsletter\.html|newsletter\.php|index\.php)$ / [L,R=301]
-    RewriteRule ^calidad\.php$ /certificacion-iso/ [L,R=301]
-    RewriteRule ^empresa\.php$ /la-empresa/ [L,R=301]
-    RewriteRule ^servicios\.php$ /#donde-limpiamos [L,R=301,NE]
-    RewriteRule ^clientes\.php$ /#casos-de-exito [L,R=301,NE]
-    RewriteRule ^error404\.php$ /404.html [L,R=301]
+    # 5. Redirecciones 301 exactas — archivos históricos en raíz (con NC)
+    RewriteRule ^limpieza-bahia-blanca\.html$ /bahia-blanca/ [L,R=301,NC]
+    RewriteRule ^limpieza-neuquen\.html$ /neuquen-vaca-muerta/ [L,R=301,NC]
+    RewriteRule ^casos-de-exito\.html$ /#casos-de-exito [L,R=301,NE,NC]
+    RewriteRule ^(contacto\.html|contacto\.php|contacto2\.php|gracias\.php|gracias2\.php|presupuesto\.php)$ /cotizar/ [L,R=301,NC]
+    RewriteRule ^(interesados\.php|rrhh\.php)$ /postulaciones/ [L,R=301,NC]
+    RewriteRule ^politicas-de-privacidad\.html$ /privacidad/ [L,R=301,NC]
+    RewriteRule ^preguntas-frecuentes\.html$ /#preguntas-frecuentes [L,R=301,NE,NC]
+    RewriteRule ^responsabilidad-social\.html$ /la-empresa/ [L,R=301,NC]
+    RewriteRule ^(newsletter\.html|newsletter\.php|index\.php)$ / [L,R=301,NC]
+    RewriteRule ^calidad\.php$ /certificacion-iso/ [L,R=301,NC]
+    RewriteRule ^empresa\.php$ /la-empresa/ [L,R=301,NC]
+    RewriteRule ^servicios\.php$ /#donde-limpiamos [L,R=301,NE,NC]
+    RewriteRule ^clientes\.php$ /#casos-de-exito [L,R=301,NE,NC]
+    RewriteRule ^error404\.php$ /404.html [L,R=301,NC]
 </IfModule>

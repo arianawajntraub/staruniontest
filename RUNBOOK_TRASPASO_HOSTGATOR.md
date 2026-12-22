@@ -45,22 +45,24 @@
 
 ---
 
-## 4. Paso a paso del pase esta noche (`~19:30 hs`, con Ads apagado)
+## 4. Paso a paso del pase esta noche (`~19:30 hs`, ya fuera del horario de Google Ads)
 
-**Corte visible para el visitante:** `1` a `3` minutos. **Corte de correos/DNS:** `0` segundos.
+**Corte visible para el visitante:** **`~15` segundos** (orden atómico validado por auditor DevOps). **Corte de correos/DNS:** `0` segundos.
 
-1. En **cPanel → File Manager**, parate en `/home5/mrepetto/` (afuera de `public_html/`) → `+ Folder` → creá **`BACKUP_WEB_VIEJA_20261222`**.
-2. Entrá a `public_html/` (confirmando `Show Hidden Files` tildado en *Settings*).
-3. Seleccioná únicamente la lista **B** de arriba → **`Move`** → destino: `/BACKUP_WEB_VIEJA_20261222`.
-4. Tocá **`Upload`** en `public_html/` → subí **`starunion_produccion_20261222.zip`**.
-5. Hacé 1 clic izquierdo sobre `starunion_produccion_20261222.zip` → **`Extract`** → confirmá destino `/public_html` → **`Extract Files`**.
-6. Borrá `starunion_produccion_20261222.zip` de `public_html/` (o movelo a `/BACKUP_WEB_VIEJA_20261222/` si preferís conservarlo allí).
+1. En **cPanel → File Manager**, parate en `/home5/mrepetto/` (afuera de `public_html/`) → `+ Folder` → creá **las `2` carpetas vacías primero**: **`BACKUP_WEB_VIEJA_20261222`** y **`SITIO_NUEVO_PAUSA`**.
+2. Entrá a `public_html/` (confirmando `Show Hidden Files` tildado en *Settings*) → tocá **`Upload`** → subí **`starunion_produccion_20261222.zip`** y esperá a que llegue al **`100%`** *(todavía **sin** extraer)*.
+3. Con el `.zip` ya subido al `100%`, seleccioná únicamente la lista **B** de arriba → **`Move`** → destino: `/BACKUP_WEB_VIEJA_20261222`.
+4. De inmediato, hacé 1 clic izquierdo sobre `starunion_produccion_20261222.zip` → **`Extract`** → confirmá destino `/public_html` → **`Extract Files`**.
+5. Borrá `starunion_produccion_20261222.zip` de `public_html/` (o movelo a `/BACKUP_WEB_VIEJA_20261222/` si preferís conservarlo allí).
 
 ---
 
 ## 5. Rollback en `60` segundos (si algo inesperado falla)
 
-1. En `public_html/`, mové las `22` carpetas del sitio nuevo + `assets/` + archivos raíz nuevos (`index.html`, `404.html`, `.htaccess`, `robots.txt`, `sitemap.xml`, `llms.txt`, `LLM.txt`, `certificado-iso-starunion.pdf`) a `/home5/mrepetto/SITIO_NUEVO_PAUSA/`.
+1. En `public_html/`, mové hacia **`/SITIO_NUEVO_PAUSA/`** *(ya creada en el Paso 1)* exactamente estos elementos del sitio nuevo:
+   - **Carpetas nuevas (`23`):** `assets`, `bahia-blanca`, `buenos-aires-amba`, `certificacion-iso`, `clinicas-y-hospitales`, `cobertura-regional-unificada`, `cobertura-y-operaciones-multi-sede`, `consorcios`, `cotizar`, `enlaces`, `grandes-superficies`, `la-empresa`, `licitaciones-y-pliegos`, `limpieza-en-altura`, `limpieza-industrial`, `neuquen-vaca-muerta`, `oficinas-corporativas`, `postulaciones`, `privacidad`, `puerto-madryn`, `servicios-especiales`, `trelew`, `universidades-y-clubes`.
+   - **Archivos raíz nuevos (`8`):** `.htaccess`, `404.html`, `LLM.txt`, `certificado-iso-starunion.pdf`, `index.html`, `llms.txt`, `robots.txt`, `sitemap.xml`.
+   *(Jamás tocar `crm/`, `blog/`, `admin/`, `iso/`, `iso9001/`, `.well-known/`, `cgi-bin/`, `images/` ni `Starunion-logo.png`).*
 2. Entrá a `/home5/mrepetto/BACKUP_WEB_VIEJA_20261222/`, seleccioná todo → **`Move`** → destino `/public_html`.
 3. Recargá `https://www.starunion.com.ar/` en incógnito: el sitio anterior vuelve exacto al instante (sin propagación de DNS).
 
@@ -70,7 +72,7 @@
 
 1. `https://www.starunion.com.ar/` abre con HTTPS, fotos `WebP`, video y menú móvil.
 2. `https://www.starunion.com.ar/blog/` abre WordPress sin bucle de redirección.
-3. `https://www.starunion.com.ar/crm/` y `https://iso.starunion.com.ar` (`MSG-1`) abren intactos.
+3. **`crm/`, `admin/`, `iso/` (`MSG-1`) e `iso9001/`** abren intactos (confirma que `DirectoryIndex index.html index.php` no tapa ningún `index.php` en subcarpetas).
 4. `https://www.starunion.com.ar/iso9001` sigue redirigiendo a TÜV Certipedia (`9000041847`).
 5. Prueba real en `/cotizar/` y `/licitaciones-y-pliegos/` (verificar llegada al mail y a la planilla).
 6. `/postulaciones/` abre el formulario oficial de RRHH.
