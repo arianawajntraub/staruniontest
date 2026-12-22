@@ -92,3 +92,12 @@ Copiá y pegá este bloque en un chat nuevo, adjuntando `htaccess_fusionado_prod
 > 3. **Cobertura de redirecciones `301`** respecto a las URLs del sitemap viejo (`donde-limpiamos/`, `empresa/`, `limpieza-bahia-blanca.html`, `limpieza-neuquen.html`, `casos-de-exito.html`, `contacto.html/.php`, `interesados.php`, `politicas-de-privacidad.html`, `preguntas-frecuentes.html`, `responsabilidad-social.html`, `newsletter.html/.php`, `error404.php`).
 > 4. **Claridad y seguridad del rollback en `60` segundos.**
 > Devolveme veredicto **`APROBADO`** o **`CORREGIR`** con líneas exactas. No inventes mejoras genéricas.
+
+---
+
+## 8. Dependencia crítica de infraestructura (no dar de baja sin migrar)
+
+- **Cuenta titular obligatoria:** **`ariana@starunionservicios.com.ar`** (Google Workspace).
+- Todo el motor de formularios del sitio nuevo (`/cotizar/` y `/licitaciones-y-pliegos/`), la escritura en Google Sheet (`1cw_tDx8zbKNCV5ufPrYcMi_UO19KfFnAri6h65WRAxk`), la carga de pliegos en Google Drive y el despacho de correos mediante el alias **`notificaciones@starunionservicios.com.ar`** (con filtro de reenvío automático hacia **`comercial@starunion.com.ar`**) dependen de esa cuenta.
+- **Si `ariana@starunionservicios.com.ar` se da de baja o se suspende, todo este circuito deja de funcionar** hasta migrar el Apps Script, la planilla y la carpeta de pliegos a otra cuenta Google titular.
+- **Todo el correo corporativo `@starunion.com.ar` sigue en cPanel sin ninguna alteración.**

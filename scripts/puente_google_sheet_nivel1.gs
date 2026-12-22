@@ -1,28 +1,52 @@
 // =========================================================================
 // STAR UNION S.R.L. — PUENTE NIVEL 1 (GOOGLE SHEET + DRIVE + 2 MAILS · $0)
 // =========================================================================
-// 1) Mail interno (prueba: mrepetto@ + CC ariana@ / producción: contacto@) con Reply-To al cliente
+// ⚠️ DEPENDENCIA CRÍTICA: todo este motor (formularios /cotizar/ y
+// /licitaciones-y-pliegos/, pliegos en Drive, planilla y mails vía
+// notificaciones@starunionservicios.com.ar) depende de la cuenta Google
+// Workspace ariana@starunionservicios.com.ar. Si esa cuenta se da de baja
+// o se suspende, los formularios dejan de operar hasta migrar el Apps Script,
+// la planilla y Drive a otra cuenta titular.
+// =========================================================================
+// 1) Mail interno (prueba: mrepetto@ + CC ariana@ / producción: contacto@ + CC ariana@ 15 días) con Reply-To al cliente
 // 2) Comprobante automático al cliente con su pedido completo y Reply-To a comercial@starunion.com.ar
 
 const CONFIG = {
-  MODO_PRUEBA: true, // Cambiar a false al pasar a www.starunion.com.ar
+  MODO_PRUEBA: false,
   SHEET_NAME: '1. Pedidos entrantes',
   MAURO_SHEET_NAME: '2. Respuestas Mauro Sitio',
   DRIVE_FOLDER_ID: '1Ej5GKIBQZs2HExQgUopGc3OU95uwibNH',
   MAIL_PRUEBA_TO: 'mrepetto@starunion.com.ar',
   MAIL_PRUEBA_CC: 'ariana@starunion.com.ar',
   MAIL_PRODUCCION_TO: 'contacto@starunion.com.ar',
-  MAIL_PRODUCCION_CC: '',
+  MAIL_PRODUCCION_CC: 'ariana@starunionservicios.com.ar',
+  MAIL_FROM_ALIAS: 'notificaciones@starunionservicios.com.ar',
   MAIL_CLIENTE_REPLY_TO: 'comercial@starunion.com.ar',
   MAIL_RESPUESTAS_MAURO_TO: 'ariana@starunionservicios.com.ar',
   MAIL_RESPUESTAS_MAURO_CC: 'ariana@starunion.com.ar'
 };
+
+function enviarCorreoConAlias(to, subject, body, opts) {
+  try {
+    const aliasTarget = String(CONFIG.MAIL_FROM_ALIAS || '').trim().toLowerCase();
+    if (aliasTarget) {
+      const aliases = GmailApp.getAliases().map(function (a) { return String(a).trim().toLowerCase(); });
+      if (aliases.indexOf(aliasTarget) !== -1) {
+        const gOpts = Object.assign({}, opts, { from: CONFIG.MAIL_FROM_ALIAS });
+        GmailApp.sendEmail(to, subject, body, gOpts);
+        return;
+      }
+    }
+  } catch (errAlias) {}
+  MailApp.sendEmail(to, subject, body, opts);
+}
 
 function doGet() {
   return ContentService.createTextOutput(JSON.stringify({
     ok: true,
     service: 'star-union-nivel1-google-sheet',
     modo_prueba: CONFIG.MODO_PRUEBA,
+    from_alias: CONFIG.MAIL_FROM_ALIAS,
     auto_respuesta_cliente: true,
     respuestas_mauro: true
   })).setMimeType(ContentService.MimeType.JSON);
@@ -142,7 +166,7 @@ function doPost(e) {
         });
         if (blobs.length) mailOpts.attachments = blobs;
       }
-      MailApp.sendEmail(toAddr, asuntoInterno, bodyTxt, mailOpts);
+      enviarCorreoConAlias(toAddr, asuntoInterno, bodyTxt, mailOpts);
       mailInternoEnviado = true;
 
       // 2B) COMPROBANTE AUTOMÁTICO AL CLIENTE (Reply-To a comercial@starunion.com.ar)
@@ -204,7 +228,7 @@ function doPost(e) {
           '</div></div></div>';
 
         try {
-          MailApp.sendEmail(clienteEmails.join(', '), asuntoCliente, clienteTxt, {
+          enviarCorreoConAlias(clienteEmails.join(', '), asuntoCliente, clienteTxt, {
             htmlBody: clienteHtml,
             name: 'Star Union S.R.L. · Atención Comercial',
             replyTo: CONFIG.MAIL_CLIENTE_REPLY_TO
