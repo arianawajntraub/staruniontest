@@ -87,6 +87,8 @@ const BANNED_RULES = [
   [/Juan\s+(?:A\.\s+)?Repetto/i, "Juan Repetto"],
   [/\bC1440\b/, "C1440"],
   [/\bPergamino\b/i, "Pergamino"],
+  [/Chomba gris/i, "Chomba gris"],
+  [/\bARCIEL\b/, "ARCIEL"],
   [/Referencias y Trayectoria Comprobable/, "TitleCase Referencias"],
 ];
 
@@ -607,6 +609,20 @@ async function auditPageInChrome(cdp, baseUrl, pageRel, viewport) {
         }
       }
 
+      const tinyProse = [];
+      if (innerW >= 1024) {
+        for (const el of document.querySelectorAll('p')) {
+          if (!el.offsetParent || el.closest('footer')) continue;
+          const txt = el.textContent.trim().replace(/\\s+/g, ' ');
+          if (txt.length < 55) continue;
+          const fs = parseFloat(getComputedStyle(el).fontSize);
+          if (fs && fs < 13.5) {
+            tinyProse.push(fs.toFixed(1) + 'px: ' + txt.slice(0, 40));
+            if (tinyProse.length >= 4) break;
+          }
+        }
+      }
+
       const shortVideos = [];
       if (innerW <= 480) {
         for (const v of document.querySelectorAll('video')) {
@@ -635,7 +651,7 @@ async function auditPageInChrome(cdp, baseUrl, pageRel, viewport) {
         navTest = (openedOk && closedOk) ? 'ok' : ('FAIL open=' + openedOk + ' close=' + closedOk);
       }
 
-      return { twLoaded, innerW, scrollW, scrollH: document.documentElement.scrollHeight, overflow, offenders, brokenImages, splitInlinePills, thinBodyText, shortVideos, navTest };
+      return { twLoaded, innerW, scrollW, scrollH: document.documentElement.scrollHeight, overflow, offenders, brokenImages, splitInlinePills, thinBodyText, tinyProse, shortVideos, navTest };
     })()`,
   });
 
@@ -681,6 +697,7 @@ async function auditPageInChrome(cdp, baseUrl, pageRel, viewport) {
   for (const img of d.brokenImages) issues.push(`BROKEN_IMG ${label}: ${img}`);
   for (const pill of d.splitInlinePills) issues.push(`SPLIT_PILL ${label}: "${pill}"`);
   for (const t of d.thinBodyText) issues.push(`THIN_TEXT ${label}: ${t}`);
+  for (const tp of (d.tinyProse || [])) issues.push(`MIN_PROSE_FONT ${label}: ${tp}`);
   for (const v of d.shortVideos) issues.push(`SHORT_MOBILE_VIDEO ${label}: ${v}`);
   if (d.navTest !== "skip" && d.navTest !== "ok") issues.push(`MOBILE_NAV_FAIL ${label}: ${d.navTest}`);
   for (const he of sameOriginHttpErrors) issues.push(`HTTP_ERR ${label}: ${he}`);
