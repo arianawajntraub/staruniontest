@@ -19,9 +19,16 @@ const ROOT = process.cwd();
 const BASELINE_PATH = path.join(ROOT, "scripts", "qa_link_baseline.json");
 const CHROME_PATH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
-const ARGS = new Set(process.argv.slice(2));
+const RAW_ARGS = process.argv.slice(2);
+const ARGS = new Set(RAW_ARGS);
 const STATIC_ONLY = ARGS.has("--static-only");
 const UPDATE_BASELINE = ARGS.has("--update-baseline");
+const SHOT_ARG = RAW_ARGS.find((a) => a.startsWith("--screenshots="));
+const SCREENSHOTS_DIR = SHOT_ARG ? path.resolve(SHOT_ARG.slice("--screenshots=".length)) : null;
+const ONLY_ARG = RAW_ARGS.find((a) => a.startsWith("--only="));
+const ONLY_SET = ONLY_ARG
+  ? new Set(ONLY_ARG.slice("--only=".length).split(",").map((s) => s.trim()).filter(Boolean))
+  : null;
 
 const PUBLIC_PAGES = [
   "index.html",
@@ -514,17 +521,21 @@ async function auditPageInChrome(cdp, baseUrl, pageRel, viewport) {
   await loadPromise;
   await sleep(600);
 
-  // Scroll through entire page to trigger lazy-loaded images
+  // Scroll through entire page to trigger lazy-loaded images, then snap cleanly back to top (avoiding smooth-scroll lag)
   await cdp.send("Runtime.evaluate", {
     awaitPromise: true,
     expression: `(async () => {
-      const h = document.documentElement.scrollHeight;
+      const htmlEl = document.documentElement;
+      const prevSB = htmlEl.style.scrollBehavior;
+      htmlEl.style.scrollBehavior = 'auto';
+      const h = htmlEl.scrollHeight;
       for (let y = 0; y <= h; y += 650) {
         window.scrollTo(0, y);
         await new Promise(r => setTimeout(r, 80));
       }
       window.scrollTo(0, 0);
       await new Promise(r => setTimeout(r, 250));
+      htmlEl.style.scrollBehavior = prevSB;
       if (document.fonts && document.fonts.ready) {
         await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2000))]);
       }
@@ -624,7 +635,7 @@ async function auditPageInChrome(cdp, baseUrl, pageRel, viewport) {
         navTest = (openedOk && closedOk) ? 'ok' : ('FAIL open=' + openedOk + ' close=' + closedOk);
       }
 
-      return { twLoaded, innerW, scrollW, overflow, offenders, brokenImages, splitInlinePills, thinBodyText, shortVideos, navTest };
+      return { twLoaded, innerW, scrollW, scrollH: document.documentElement.scrollHeight, overflow, offenders, brokenImages, splitInlinePills, thinBodyText, shortVideos, navTest };
     })()`,
   });
 
@@ -632,6 +643,35 @@ async function auditPageInChrome(cdp, baseUrl, pageRel, viewport) {
   if (!d) {
     issues.push(`EVAL_EMPTY ${label}`);
     return { label, issues, twLoaded: false };
+  }
+
+  if (SCREENSHOTS_DIR) {
+    fs.mkdirSync(SCREENSHOTS_DIR, { recursive: true });
+    const slug = pageRel.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/[^a-z0-9_-]+/gi, "_") || "home";
+    const totalH = Math.max(height, d.scrollH || height);
+    const clips = mobile
+      ? [
+          { name: `${slug}__mob_1.jpg`, y: 0, h: Math.min(1600, totalH) },
+          ...(totalH > 1700 ? [{ name: `${slug}__mob_2.jpg`, y: 1600, h: Math.min(1600, totalH - 1600) }] : []),
+          ...(totalH > 3300 ? [{ name: `${slug}__mob_3.jpg`, y: 3200, h: Math.min(1600, totalH - 3200) }] : []),
+        ]
+      : [{ name: `${slug}__desk_1.jpg`, y: 0, h: Math.min(1300, totalH) }];
+
+    for (const c of clips) {
+      try {
+        const shot = await cdp.send("Page.captureScreenshot", {
+          format: "jpeg",
+          quality: 80,
+          captureBeyondViewport: true,
+          clip: { x: 0, y: c.y, width, height: c.h, scale: 1 },
+        });
+        if (shot?.data) {
+          fs.writeFileSync(path.join(SCREENSHOTS_DIR, c.name), Buffer.from(shot.data, "base64"));
+        }
+      } catch (e) {
+        issues.push(`SHOT_ERR ${label} (${c.name}): ${e.message}`);
+      }
+    }
   }
   if (!d.twLoaded) issues.push(`TAILWIND_NOT_LOADED ${label}`);
   if (d.overflow > 1) {
@@ -679,7 +719,11 @@ async function main() {
         { width: 1440, height: 900, mobile: false },
       ];
 
-      for (const pageRel of PUBLIC_PAGES) {
+      const pagesToAudit = ONLY_SET
+        ? PUBLIC_PAGES.filter((p) => ONLY_SET.has(p) || ONLY_SET.has(p.replace(/\/index\.html$/, "")))
+        : PUBLIC_PAGES;
+
+      for (const pageRel of pagesToAudit) {
         const pageIssues = [];
         for (const vp of viewports) {
           const r = await auditPageInChrome(chrome.cdp, baseUrl, pageRel, vp);

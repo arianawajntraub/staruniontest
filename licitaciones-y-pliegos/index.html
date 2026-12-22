@@ -116,17 +116,17 @@
 
     <!-- BARRA SUPERIOR CORPORATIVA (OCULTA EN CELULAR) -->
     <div class="hidden lg:block bg-gray-50 border-b border-gray-200 text-[#676b67] py-1.5 px-6 lg:px-8 text-xs">
-        <div class="max-w-7xl mx-auto flex justify-between items-center gap-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center gap-4 whitespace-nowrap">
             <div class="flex items-center gap-3">
                 <a href="../la-empresa/index.html" class="hover:text-brand transition font-medium">
-                    Base operativa propia: <strong class="text-[#000000]">3.000 m² · Guaminí 5667 (C1439HAW), CABA</strong>
+                    Base operativa: <strong class="text-[#000000]">3.000 m² · Guaminí 5667, CABA</strong>
                 </a>
                 <span class="text-gray-300">|</span>
-                <span class="text-[#03582d] font-semibold">Exclusivo empresas, industrias, consorcios e instituciones</span>
+                <span class="text-[#03582d] font-semibold">Exclusivo empresas e instituciones</span>
             </div>
-            <div class="flex items-center gap-4 font-semibold">
+            <div class="flex items-center gap-3 font-semibold">
                 <a href="../certificacion-iso/index.html" class="text-brand hover:underline">
-                    Sistema de Gestión certificado ISO 9001:2015 · TÜV Rheinland
+                    ISO 9001:2015 · TÜV Rheinland
                 </a>
                 <span class="text-gray-300">|</span>
                 <a href="mailto:contacto@starunion.com.ar" class="text-[#111827] hover:text-brand transition">contacto@starunion.com.ar</a>
@@ -288,18 +288,18 @@
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label for="rfp-empresa" class="block text-xs font-bold text-[#111827] mb-1">Organización o razón social *</label>
-                                        <input type="text" id="rfp-empresa" name="empresa" required placeholder="Nombre de la empresa o institución" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-[#111827] outline-none transition">
+                                        <input type="text" id="rfp-empresa" name="empresa" required placeholder="Razón social o institución" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-[#111827] outline-none transition">
                                     </div>
                                     <div>
                                         <label for="rfp-nombre" class="block text-xs font-bold text-[#111827] mb-1">Contacto y área *</label>
-                                        <input type="text" id="rfp-nombre" name="nombre" required placeholder="Ej.: Martín Gómez · Compras / Facility" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-[#111827] outline-none transition">
+                                        <input type="text" id="rfp-nombre" name="nombre" required placeholder="Ej.: Martín Gómez · Compras" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-[#111827] outline-none transition">
                                     </div>
                                 </div>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label for="rfp-email" class="block text-xs font-bold text-[#111827] mb-1">Correo corporativo <span class="font-normal text-[#676b67]">(varios con coma)</span></label>
-                                        <input type="text" inputmode="email" autocomplete="email" id="rfp-email" name="email" placeholder="compras@empresa.com.ar, otro@empresa.com.ar" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-[#111827] outline-none transition">
+                                        <input type="text" inputmode="email" autocomplete="email" id="rfp-email" name="email" placeholder="compras@empresa.com.ar" class="w-full bg-white border border-gray-300 focus:border-brand rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-[#111827] outline-none transition">
                                     </div>
                                     <div>
                                         <label for="rfp-tel" class="block text-xs font-bold text-[#111827] mb-1">Teléfono directo</label>
@@ -704,7 +704,7 @@
                             filesSummary,
                             '  <div class="pt-3 border-t border-gray-200 flex flex-wrap justify-between gap-2 text-xs text-[#4b5563]">',
                             '    <span>Correo comercial: <strong class="text-brand">contacto@starunion.com.ar</strong></span>',
-                            '    <span>Base Central CABA (3.000 m²) · ISO 9001:2015</span>',
+                            '    <span>Base central CABA (3.000 m²) · ISO 9001:2015</span>',
                             '  </div>',
                             '</div>'
                         ].join('');
