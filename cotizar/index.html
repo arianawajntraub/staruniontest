@@ -378,7 +378,8 @@
             if (ql.indexOf('consorcio') !== -1) return RUBROS[3].val;
             if (ql.indexOf('clínica') !== -1 || ql.indexOf('clinica') !== -1 || ql.indexOf('salud') !== -1) return RUBROS[4].val;
             if (ql.indexOf('altura') !== -1 || ql.indexOf('especial') !== -1) return RUBROS[5].val;
-            if (ql.indexOf('otro') !== -1) return RUBROS[6].val;
+            if (ql.indexOf('grande') !== -1 || ql.indexOf('superficie') !== -1 || ql.indexOf('aeropuerto') !== -1 || ql.indexOf('shopping') !== -1) return RUBROS[6].val;
+            if (ql.indexOf('otro') !== -1) return RUBROS[7].val;
             return '';
         }
 
@@ -1413,7 +1414,7 @@
                         if (typeof window.gtag === 'function') {
                             window.gtag('event', 'lead_descartado_fuera_alcance', { motivo: 'texto_vivienda_particular' });
                         }
-                        state.subview = 'particulares';
+                        state.subview = 'particular';
                         render();
                         return;
                     }
@@ -1595,7 +1596,7 @@
             var tag = (e.target && e.target.tagName) || '';
             if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || state.subview) return;
             var k = (e.key || '').toUpperCase();
-            if (state.step === 2 && k >= '1' && k <= '7') {
+            if (state.step === 2 && k >= '1' && k <= '8') {
                 var idx = parseInt(k, 10) - 1;
                 if (RUBROS[idx]) {
                     state.rubro = RUBROS[idx].val;

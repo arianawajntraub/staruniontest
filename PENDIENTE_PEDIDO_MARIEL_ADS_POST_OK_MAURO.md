@@ -28,3 +28,4 @@
    - **Atribución limpia:** se purgaron todos los `?utm_source=starunion_web` de los enlaces internos a `www.starunion.com.ar/iso9001` (ahora medidos vía evento `click_iso_certipedia`).
    - **CTAs directos de verticales:** las 8 verticales envían directo a `/cotizar/?rubro=<rubro>` (incluyendo `Grandes superficies` como rubro nativo #7).
    - **Stand-by 30 días:** medir `%` de ruido doméstico/chico sobre envíos reales de `/cotizar/` (gatillo `> 15%` o `> 3`/sem para activar compuerta dura de 3 botones), tasa Paso 1 → Paso 4 en Clarity/GA4 y balance `generate_lead` vs `salida_rrhh_form` / `lead_descartado_fuera_alcance`.
+   - **Pendiente de definir con Mauro (Fase posterior, sin inventar datos):** eventual inclusión de CUIT, constancia de póliza de RC o SLA fijo de respuesta en `/licitaciones-y-pliegos/`, y publicación de mails de felicitación reales de clientes si en el futuro se aprueba compartir alguno.
