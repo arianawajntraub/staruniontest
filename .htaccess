@@ -1,27 +1,72 @@
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php82” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php82___lsphp .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
+
 # ============================================================================
-# STAR UNION S.R.L. — REDIRECCIONES 301 DESDE EL SITIO HISTÓRICO (.php) EN HOSTGATOR
-# Garantiza 0 errores 404 y conserva el 100% de la autoridad SEO en Google.
+# STAR UNION S.R.L. — CONFIGURACIÓN APACHE PRODUCCIÓN (HOSTGATOR / public_html)
+# Fusionado el 22/12/2026 con el .htaccess real de HostGator (ea-php82).
+#
+# CARPETAS Y ARCHIVOS INTOCABLES (NO TOCADOS POR ESTAS REGLAS):
+#   crm/, blog/, admin/, iso/, iso9001/, .well-known/, cgi-bin/,
+#   images/, Starunion-logo.png, blog.back/, encuesta/, estadisticas/,
+#   form/, mailling/, news/, php/, resultados/, sistema/, testing/,
+#   loginClientes.php, loginEmpleados.php, indexClientes.php, indexEmpleados.php,
+#   cambioPasswordCliente.php, cambioPasswordEmpleado.php,
+#   conexion.php, connect.php, funciones.php
+#
+# NOTA CRÍTICA SOBRE www / no-www:
+#   WordPress en /blog/ redirige www.starunion.com.ar/blog/ -> starunion.com.ar/blog/.
+#   Por eso NO forzamos www. de forma global (evita bucles infinitos 301).
+#   La canonicalización principal vive en las etiquetas <link rel="canonical">.
 # ============================================================================
+
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Forzar HTTPS en dominio productivo
-    RewriteCond %{HTTP_HOST} ^(www\.)?starunion\.com\.ar$ [NC]
+    # 1. Forzar HTTPS preservando el host exacto (compatible con /blog/ sin www)
     RewriteCond %{HTTPS} !=on
-    RewriteRule ^ https://www.starunion.com.ar%{REQUEST_URI} [L,R=301]
+    RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-    # Eliminar /index.html de las URLs públicas en producción (301 limpio)
+    # 2. Quitar /index.html de las URLs públicas (excluyendo apps/portales activos)
+    RewriteCond %{REQUEST_URI} !^/(blog|crm|admin|iso|iso9001)(/|$) [NC]
     RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
     RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
 
-    # Redirecciones 301 de páginas históricas PHP a las nuevas URLs limpias
-    RewriteRule ^index\.php$ / [L,R=301]
+    # 3. Redirecciones 301 exactas — carpeta vieja /donde-limpiamos/
+    RewriteRule ^donde-limpiamos/fabricas\.html$ /limpieza-industrial/ [L,R=301]
+    RewriteRule ^donde-limpiamos/(oficinas|organismos-oficiales)\.html$ /oficinas-corporativas/ [L,R=301]
+    RewriteRule ^donde-limpiamos/(universidades-y-colegios|instituciones-deportivas)\.html$ /universidades-y-clubes/ [L,R=301]
+    RewriteRule ^donde-limpiamos/consorcios\.html$ /consorcios/ [L,R=301]
+    RewriteRule ^donde-limpiamos/(clinicas-y-hospitales|laboratorios)\.html$ /clinicas-y-hospitales/ [L,R=301]
+    RewriteRule ^donde-limpiamos/(aeropuertos|centros-comerciales|concesionarios|hoteles|terminal-de-omnibus)\.html$ /grandes-superficies/ [L,R=301]
+    RewriteRule ^donde-limpiamos/final-de-obra\.html$ /servicios-especiales/ [L,R=301]
+    RewriteRule ^donde-limpiamos/(donde-limpiamos\.html)?$ /#donde-limpiamos [L,R=301,NE]
+
+    # 4. Redirecciones 301 exactas — carpeta vieja /empresa/
+    RewriteRule ^empresa/servicios-especiales\.html$ /servicios-especiales/ [L,R=301]
+    RewriteRule ^empresa/(nosotros|capacitacion|control-biometrico|deposito-de-maquinas|deposito-materiales|flota|oficinas|servicio-tecnico|uniformes)\.html$ /la-empresa/ [L,R=301]
+    RewriteRule ^empresa/(index\.php)?$ /la-empresa/ [L,R=301]
+
+    # 5. Redirecciones 301 exactas — archivos históricos en raíz
+    RewriteRule ^limpieza-bahia-blanca\.html$ /bahia-blanca/ [L,R=301]
+    RewriteRule ^limpieza-neuquen\.html$ /neuquen-vaca-muerta/ [L,R=301]
+    RewriteRule ^casos-de-exito\.html$ /#casos-de-exito [L,R=301,NE]
+    RewriteRule ^(contacto\.html|contacto\.php|contacto2\.php|gracias\.php|gracias2\.php|presupuesto\.php)$ /cotizar/ [L,R=301]
+    RewriteRule ^(interesados\.php|rrhh\.php)$ /postulaciones/ [L,R=301]
+    RewriteRule ^politicas-de-privacidad\.html$ /privacidad/ [L,R=301]
+    RewriteRule ^preguntas-frecuentes\.html$ /#preguntas-frecuentes [L,R=301,NE]
+    RewriteRule ^responsabilidad-social\.html$ /la-empresa/ [L,R=301]
+    RewriteRule ^(newsletter\.html|newsletter\.php|index\.php)$ / [L,R=301]
+    RewriteRule ^calidad\.php$ /certificacion-iso/ [L,R=301]
     RewriteRule ^empresa\.php$ /la-empresa/ [L,R=301]
     RewriteRule ^servicios\.php$ /#donde-limpiamos [L,R=301,NE]
     RewriteRule ^clientes\.php$ /#casos-de-exito [L,R=301,NE]
-    RewriteRule ^contacto\.php$ /cotizar/ [L,R=301]
-    RewriteRule ^presupuesto\.php$ /cotizar/ [L,R=301]
-    RewriteRule ^interesados\.php$ /postulaciones/ [L,R=301]
-    RewriteRule ^rrhh\.php$ /postulaciones/ [L,R=301]
-    RewriteRule ^calidad\.php$ /certificacion-iso/ [L,R=301]
+    RewriteRule ^error404\.php$ /404.html [L,R=301]
 </IfModule>

@@ -1,12 +1,18 @@
 User-agent: *
 Allow: /
+Allow: /blog/
 Disallow: /accesos/
 Disallow: /acuerdos/
+Disallow: /admin/
 Disallow: /api/
+Disallow: /blog.back/
 Disallow: /brochures/
 Disallow: /cobertura-regional-unificada/
 Disallow: /comunicacion-interna/
+Disallow: /crm/
 Disallow: /dossier/
+Disallow: /encuesta/
+Disallow: /estadisticas/
 Disallow: /fabrica/
 Disallow: /iso/
 Disallow: /llamada-mauro/
@@ -14,6 +20,9 @@ Disallow: /propuesta-sitio-mauro/
 Disallow: /radar-comercial/
 Disallow: /relevamiento-gerencia/
 Disallow: /redes-sociales/
+Disallow: /resultados/
+Disallow: /sistema/
+Disallow: /testing/
 
 Sitemap: https://www.starunion.com.ar/sitemap.xml
 LLMs-Txt: https://www.starunion.com.ar/llms.txt
