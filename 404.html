@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no, address=no">
+    <title>Página no encontrada | Star Union</title>
+    <meta name="robots" content="noindex, follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Open Sans"', 'sans-serif'] },
+                    colors: { brand: '#03582d', 'brand-dark': '#024121' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#f7f9f8] text-[#111827] font-sans antialiased min-h-screen flex flex-col">
+    <header class="bg-white border-b border-gray-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a data-su-link="" href="/" aria-label="Star Union S.R.L. - Inicio">
+                <img data-su-img="assets/img/logo-star-union.png" src="/assets/img/logo-star-union.png" alt="Star Union Servicios Integrales de Limpieza" class="h-9 sm:h-11 w-auto object-contain">
+            </a>
+            <a data-su-link="cotizar/" href="/cotizar/" class="bg-brand hover:bg-brand-dark text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-lg min-h-[42px] inline-flex items-center transition">Cotizá hoy</a>
+        </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-4 py-16">
+        <div class="max-w-xl w-full bg-white rounded-2xl border border-gray-200 shadow-sm p-8 sm:p-10 text-center space-y-5">
+            <span class="inline-block bg-brand/10 text-brand text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">Error 404</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#000000] tracking-tight">No encontramos esta dirección.</h1>
+            <p class="text-sm sm:text-base text-[#4b5563] leading-relaxed">
+                El enlace puede haber cambiado o estar mal escrito. Desde acá podés volver al inicio, solicitar una cotización para tu empresa o enviar un pliego de licitación.
+            </p>
+            <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
+                <a data-su-link="" href="/" class="bg-brand hover:bg-brand-dark text-white font-bold text-sm px-6 py-3 rounded-xl transition">Volver al inicio</a>
+                <a data-su-link="cotizar/" href="/cotizar/" class="bg-white border border-gray-300 hover:border-brand text-[#111827] hover:text-brand font-bold text-sm px-6 py-3 rounded-xl transition">Cotizar servicio</a>
+                <a data-su-link="licitaciones-y-pliegos/" href="/licitaciones-y-pliegos/" class="bg-white border border-gray-300 hover:border-brand text-[#111827] hover:text-brand font-bold text-sm px-6 py-3 rounded-xl transition">Enviar pliego</a>
+            </div>
+            <p class="text-xs text-[#676b67] pt-3 border-t border-gray-100">
+                Consultas comerciales: <a href="mailto:contacto@starunion.com.ar" class="text-brand font-bold hover:underline">contacto@starunion.com.ar</a>
+            </p>
+        </div>
+    </main>
+
+    <footer class="bg-[#081d11] text-white/75 text-xs py-5 px-4 text-center">
+        © 2001–2026 Star Union S.R.L. · Guaminí 5667 (C1439HAW), CABA
+    </footer>
+
+    <script>
+        (function () {
+            var base = window.location.pathname.indexOf('/staruniontest/') === 0 ? '/staruniontest/' : '/';
+            document.querySelectorAll('[data-su-link]').forEach(function (a) {
+                a.setAttribute('href', base + a.getAttribute('data-su-link'));
+            });
+            document.querySelectorAll('[data-su-img]').forEach(function (img) {
+                img.setAttribute('src', base + img.getAttribute('data-su-img'));
+            });
+        })();
+    </script>
+</body>
+</html>

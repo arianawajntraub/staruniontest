@@ -41,6 +41,7 @@ TARGETS = [
     "licitaciones-y-pliegos/index.html",
     "cotizar/index.html",
     "postulaciones/index.html",
+    "privacidad/index.html",
 ]
 
 def main():

@@ -482,3 +482,22 @@ Prohibido usar un único tono plano para todo Star Union. El sistema distingue o
   - En **sitio web (FAQs y páginas), propuestas, licitaciones, brochures técnicos y cartas de Mauro**, rige la lista mensual aprobada por Mauro (`ARCA`, `ART` y cláusula de no repetición, `F. 931` y tickets de pago, recibos de sueldo, capacitaciones y `EPP`, fichas técnicas y hojas de seguridad, Programa de seguridad). Prohibido escribir `AFIP`.
   - En **redes sociales públicas (`IG`, `FB`, `LinkedIn`, `Shorts`)**, siguen prohibidos `F.931`, `ART al día`, `carpeta laboral`, `cláusula de no repetición`, `control de contratistas`, `SRT` y `psicofísico`.
 - **Sincronización realizada (`21/12/2026`):** `BIBLIA_OFICIAL_MARCA_STAR_UNION.md` (repo + Drive), `BIBLIA_OFICIAL_MARCA_STAR_UNION.html` (Drive), `BRAND_AND_CONNECTORS.lock.json` v`3.0.0` (repo + Drive), `GEMINI.md` (repo + Drive), `SKILL.md`, `llms.txt` / `LLM.txt` y memoria de Aprobalo Cloud (`D1`).
+
+
+---
+
+## 25. Ajustes post-auditoría B2B y seguimiento a 30 días (22-DIC-2026)
+
+1. **Stand-by 30 días en `/cotizar/` (respetando el cotizador liviano pedido por Mauro el `17/12/2026`):**
+   - La compuerta dura de 3 botones de esquema operativo NO se activó en el lanzamiento (se conserva `Empresa` opcional en Paso 4 y el flujo de 4 pasos con aviso positivo + freno suave por palabras domésticas).
+   - **Métricas a revisar a los `30` días de producción (planilla de `/cotizar/` + GA4 + Clarity):**
+     1. **`%` de ruido sobre envíos reales de `/cotizar/`** (casas particulares, eventos cortos o `1–3` días/sem). Gatillo para activar la compuerta dura: **`> 15%`** o **`> 3` solicitudes fuera de alcance por semana**.
+     2. **Tasa de finalización Paso 1 → Paso 4** en Clarity/GA4.
+     3. **Balance de eventos en GA4:** `generate_lead` / `lead_b2b_calificado_starunion` frente a `salida_rrhh_form` y `lead_descartado_fuera_alcance`.
+2. **Consulta próxima a Mauro sobre `/licitaciones-y-pliegos/`:**
+   - Evaluar si aprueba publicar **CUIT oficial** y **SLA de respuesta a pliegos** (en el interín quedó publicado `Art. 30 LCT` + descarga directa de `certificado-iso-starunion.pdf` + nota de legajo fiscal, constancias ARCA y pólizas disponibles para alta de proveedor).
+3. **Política de prueba social y compliance:**
+   - Descartados logos de terceros y exposición de empleados por compliance corporativo. Si llega un correo de felicitación de un cliente, se incorpora como cita breve validada (anónima por rubro o con autorización).
+4. **Eventos GA4 / Ads vigentes desde `22/12/2026`:**
+   - El sitio dispara ahora el evento estándar **`generate_lead`** junto a `lead_b2b_calificado_starunion` (solo tras envío B2B exitoso) y **`lead_descartado_fuera_alcance`** en frenos domésticos (jamás importar como conversión en Ads).
+   - Se eliminaron todos los parámetros `?utm_source=starunion_web` de los enlaces internos a `www.starunion.com.ar/iso9001` (ahora medidos vía evento `click_iso_certipedia` en `assets/js/starunion-b2b.js` sin partir sesiones).

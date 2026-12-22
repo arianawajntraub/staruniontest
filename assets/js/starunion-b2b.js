@@ -82,8 +82,8 @@
     } else if (p.indexOf('/servicios-especiales') !== -1) {
       res.rubro = 'Servicios especiales (altura, final de obra, predios y plagas)';
     } else if (p.indexOf('/grandes-superficies') !== -1) {
-      res.rubro = 'Otro espacio empresarial o comercial';
-      res.otroDetalle = 'Grandes superficies / centro comercial / red de sucursales';
+      res.rubro = 'Grandes superficies, aeropuertos y centros comerciales';
+      res.otroDetalle = '';
     }
 
     if (p.indexOf('/buenos-aires-amba') !== -1) {
@@ -321,6 +321,13 @@
       b2b_location: payload.ubicacion,
       b2b_multisede: isMultiSede ? 'si' : 'no'
     });
+    window.dataLayer.push({
+      event: 'generate_lead',
+      lead_type: 'b2b_cotizador',
+      b2b_vertical: payload.tipo_organizacion,
+      b2b_location: payload.ubicacion,
+      b2b_multisede: isMultiSede ? 'si' : 'no'
+    });
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'lead_b2b_calificado_starunion', {
         event_category: 'B2B_Form',
@@ -328,6 +335,12 @@
         b2b_specialty: payload.especialidad_requerida || 'abono_regular',
         b2b_headcount: payload.cantidad_personas || 'especial',
         b2b_hours: payload.cantidad_horas || payload.escala_especial || '',
+        b2b_location: payload.ubicacion || '',
+        b2b_multisede: isMultiSede ? 'si' : 'no'
+      });
+      window.gtag('event', 'generate_lead', {
+        lead_type: 'b2b_cotizador',
+        b2b_vertical: payload.tipo_organizacion,
         b2b_location: payload.ubicacion || '',
         b2b_multisede: isMultiSede ? 'si' : 'no'
       });
@@ -384,9 +397,39 @@
     injectGlobalUxStyles();
     initMobileNavDrawer();
 
-    // Marcar botón flotante de WhatsApp para compactarlo en celular y ocultarlo cuando el cotizador o inputs están activos
+    // Marcar botón flotante de WhatsApp para compactarlo en celular, ocultarlo cuando el cotizador/inputs están activos y retrasarlo en escritorio hasta scrollear 220px
     document.querySelectorAll('a.fixed[href*="whatsapp"], a.fixed[href*="wa.me"], a.fixed[href="#atencion-whatsapp"]').forEach(function (el) {
       el.classList.add('su-wa-floating-btn');
+      el.style.transition = 'opacity .2s ease, transform .2s ease';
+    });
+    function updateWaDesktopVisibility() {
+      var isDesktop = window.innerWidth >= 1024;
+      var show = !isDesktop || (window.scrollY || document.documentElement.scrollTop || 0) > 220;
+      document.querySelectorAll('.su-wa-floating-btn').forEach(function (el) {
+        if (isDesktop) {
+          el.style.opacity = show ? '1' : '0';
+          el.style.pointerEvents = show ? 'auto' : 'none';
+          el.style.transform = show ? 'translateY(0)' : 'translateY(8px)';
+        } else {
+          el.style.opacity = '';
+          el.style.pointerEvents = '';
+          el.style.transform = '';
+        }
+      });
+    }
+    window.addEventListener('scroll', updateWaDesktopVisibility, { passive: true });
+    window.addEventListener('resize', updateWaDesktopVisibility, { passive: true });
+    updateWaDesktopVisibility();
+
+    // Tracking GA4 unificado para todos los enlaces de verificación ISO 9001 (sin UTMs internos)
+    document.querySelectorAll('a[href*="starunion.com.ar/iso9001"]').forEach(function (isoLink) {
+      isoLink.addEventListener('click', function () {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'click_iso_certipedia', {
+            page_path: window.location.pathname
+          });
+        }
+      });
     });
 
     document.addEventListener('focusin', function (e) {
@@ -822,8 +865,8 @@
       });
     });
 
-    // Tracking GA4 para video institucional MP4 propio (play, 50% y completo — 1 vez por carga)
-    document.querySelectorAll('video[data-ga-video]').forEach(function (videoEl) {
+    // Fachada limpia para videos institucionales (inyecta <video> + <track> al clic)
+    function bindVideoGaEvents(videoEl) {
       var videoId = videoEl.getAttribute('data-ga-video') || 'video_institucional_35s';
       var firedPlay = false;
       var fired50 = false;
@@ -852,6 +895,46 @@
         if (firedEnd) return;
         firedEnd = true;
         sendVideoEv('video_institucional_complete');
+      });
+    }
+
+    document.querySelectorAll('video[data-ga-video]').forEach(bindVideoGaEvents);
+
+    document.querySelectorAll('[data-su-video-facade]').forEach(function (box) {
+      box.addEventListener('click', function () {
+        if (box.getAttribute('data-mounted') === '1') return;
+        box.setAttribute('data-mounted', '1');
+        var src = box.getAttribute('data-src') || '';
+        var poster = box.getAttribute('data-poster') || '';
+        var vtt = box.getAttribute('data-vtt') || '';
+        var gaId = box.getAttribute('data-ga-id') || 'video_institucional_35s';
+        var v = document.createElement('video');
+        v.controls = true;
+        v.autoplay = true;
+        v.playsInline = true;
+        v.setAttribute('playsinline', '');
+        v.setAttribute('data-ga-video', gaId);
+        if (poster) v.setAttribute('poster', poster);
+        v.className = 'w-full h-full object-cover bg-[#024121] block';
+        var s = document.createElement('source');
+        s.src = src;
+        s.type = 'video/mp4';
+        v.appendChild(s);
+        if (vtt) {
+          var tr = document.createElement('track');
+          tr.kind = 'captions';
+          tr.srclang = 'es';
+          tr.label = 'Español';
+          tr.src = vtt;
+          tr.default = true;
+          v.appendChild(tr);
+        }
+        box.innerHTML = '';
+        box.appendChild(v);
+        box.style.cursor = 'default';
+        bindVideoGaEvents(v);
+        var pr = v.play();
+        if (pr && typeof pr.catch === 'function') pr.catch(function () {});
       });
     });
 

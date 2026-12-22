@@ -75,13 +75,13 @@
         .ig-seg.is-clickable { cursor: pointer; }
 
         .tf-dim-prev {
-            opacity: 0.34;
-            transform: scale(0.98);
+            opacity: 0.72;
+            transform: scale(0.985);
             transition: opacity 0.2s ease, transform 0.2s ease;
             cursor: pointer;
         }
         .tf-dim-prev:hover {
-            opacity: 0.82;
+            opacity: 0.92;
             transform: scale(0.992);
         }
         .tf-dim-next {
@@ -142,7 +142,7 @@
             color: #ffffff;
         }
         .tf-pill {
-            border: 1.5px solid #d1d5db;
+            border: 1.5px solid #94a3b8;
             background: #ffffff;
             border-radius: 11px;
             padding: 9px 13px;
@@ -162,7 +162,7 @@
         .tf-input {
             width: 100%;
             background: #ffffff;
-            border: 1.5px solid #d1d5db;
+            border: 1.5px solid #94a3b8;
             border-radius: 12px;
             padding: 11px 14px;
             font-size: 16px;
@@ -171,6 +171,10 @@
             transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
         @media (min-width: 640px) { .tf-input { font-size: 14.5px; } }
+        .tf-input::placeholder {
+            color: #6b7280;
+            opacity: 1;
+        }
         .tf-input:focus {
             border-color: #03582d;
             box-shadow: 0 0 0 3px rgba(3, 88, 45, 0.12);
@@ -286,6 +290,8 @@
     (function () {
         var SHEET_BRIDGE_URL = 'https://script.google.com/macros/s/AKfycbwnBTLtcf1mTQbfpLOmP2IcxTx4E3AJB7RGtimwDLHj7KCKYB8jF2g6hg6ajfHWVYqUPA/exec';
         var WA_PHONE = '5491122759369';
+        var SU_LOAD_TS = Date.now();
+        var RESIDENTIAL_RE = /\b(casa particular|mi casa|mi departamento|mi depto|vivienda particular|mudanza doméstica|mudanza de departamento|limpiar mi casa|empleada doméstica)\b/i;
 
         var RUBROS = [
             { key: '1', slug: 'industrial', val: 'Plantas industriales, fábricas y centros logísticos', short: 'Plantas industriales, fábricas y logística' },
@@ -294,7 +300,8 @@
             { key: '4', slug: 'consorcios', val: 'Consorcios de vivienda y grandes torres', short: 'Consorcios y grandes torres' },
             { key: '5', slug: 'salud', val: 'Clínicas, sanatorios, hospitales y laboratorios', short: 'Clínicas, sanatorios y laboratorios' },
             { key: '6', slug: 'especiales', val: 'Servicios especiales (altura, final de obra, predios y plagas)', short: 'Trabajos en altura, final de obra y predios' },
-            { key: '7', slug: 'otro', val: 'Otro espacio empresarial o comercial', short: 'Otro espacio empresarial o comercial' }
+            { key: '7', slug: 'grandes-superficies', val: 'Grandes superficies, aeropuertos y centros comerciales', short: 'Grandes superficies y centros comerciales' },
+            { key: '8', slug: 'otro', val: 'Otro espacio empresarial o comercial', short: 'Otro espacio empresarial o comercial' }
         ];
 
         var ESPECIALIDADES = [
@@ -686,7 +693,7 @@
             if (state.step === 1) {
                 prevSlot.innerHTML = [
                     '<div class="rounded-2xl border border-gray-200/80 bg-white/60 px-4 py-2.5 text-center sm:text-left text-xs text-[#676b67]">',
-                    '  <span>Cotización exclusiva para empresas, industrias, instituciones educativas, salud y consorcios</span>',
+                    '  <span>Exclusivo empresas, consorcios e instituciones · Jornada completa (8 hs), reducida (4 hs) o servicios especiales corporativos</span>',
                     '</div>'
                 ].join('');
                 return;
@@ -1335,6 +1342,8 @@
                     '    <button type="submit" id="btn-submit-final" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm sm:text-base py-3.5 rounded-xl shadow-sm transition cursor-pointer">',
                     '      Enviar solicitud de cotización →',
                     '    </button>',
+                    '    <p class="text-xs sm:text-sm text-[#4b5563] text-center leading-relaxed">Tus datos y pliegos se tratan con confidencialidad conforme a la <a href="../privacidad/" target="_blank" rel="noopener noreferrer" class="text-brand font-semibold underline hover:text-brand-dark">Política de privacidad (Ley 25.326)</a>.</p>',
+                    '    <input type="text" id="inp-website-hp" name="website_hp" value="" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">',
                     '    <div class="pt-1 text-center">',
                     '      <a href="' + esc(buildWaSummaryUrl()) + '" id="btn-wa-handoff" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand underline decoration-brand/40 hover:decoration-brand">',
                     (state.files.length > 0
@@ -1393,6 +1402,21 @@
 
                     var errBox = document.getElementById('step4-err');
                     errBox.classList.add('hidden');
+
+                    var hpEl = document.getElementById('inp-website-hp');
+                    if ((hpEl && hpEl.value.trim()) || (Date.now() - SU_LOAD_TS < 2500)) {
+                        return;
+                    }
+
+                    var freeTextCheck = [state.otroDetalle, state.alcanceServicio, state.comentarios].join(' ');
+                    if (RESIDENTIAL_RE.test(freeTextCheck)) {
+                        if (typeof window.gtag === 'function') {
+                            window.gtag('event', 'lead_descartado_fuera_alcance', { motivo: 'texto_vivienda_particular' });
+                        }
+                        state.subview = 'particulares';
+                        render();
+                        return;
+                    }
 
                     if (!buildLocalidadResumen()) {
                         errBox.textContent = 'Marcá una o más zonas arriba, o escribí la ubicación abajo.';
@@ -1486,7 +1510,18 @@
                                 b2b_location: locFinal,
                                 b2b_has_rfp: state.files.length > 0 ? 'si' : 'no'
                             });
+                            window.gtag('event', 'generate_lead', {
+                                lead_type: state.files.length > 0 ? 'b2b_licitacion' : 'b2b_cotizador',
+                                b2b_vertical: rubroFinal,
+                                b2b_location: locFinal
+                            });
                         }
+                        window.dataLayer.push({
+                            event: 'generate_lead',
+                            lead_type: state.files.length > 0 ? 'b2b_licitacion' : 'b2b_cotizador',
+                            b2b_vertical: rubroFinal,
+                            b2b_location: locFinal
+                        });
 
                         state.subview = 'done';
                         render();

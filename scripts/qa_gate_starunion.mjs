@@ -36,6 +36,7 @@ const PUBLIC_PAGES = [
   "la-empresa/index.html",
   "cotizar/index.html",
   "postulaciones/index.html",
+  "privacidad/index.html",
   "licitaciones-y-pliegos/index.html",
   "enlaces/index.html",
   "limpieza-industrial/index.html",
@@ -61,6 +62,7 @@ const ALL_STATIC_PAGES = [...PUBLIC_PAGES, ...EXTRA_STATIC_PAGES];
 const NON_STANDARD_NAV_PAGES = new Set([
   "cotizar/index.html",
   "postulaciones/index.html",
+  "privacidad/index.html",
   "enlaces/index.html",
   "dossier/index.html",
 ]);
@@ -227,6 +229,9 @@ function runStaticGate() {
         const ref = m[1].trim();
         if (isExternalOrDynamic(ref)) continue;
         errors.push(`INDEX_HTML_HREF ${p}: ${ref}`);
+      }
+      for (const m of noComments.matchAll(/https:\/\/www\.starunion\.com\.ar\/iso9001\?utm_source=starunion_web/gi)) {
+        errors.push(`INTERNAL_UTM ${p}: ${m[0]}`);
       }
     }
 
@@ -648,7 +653,7 @@ async function auditPageInChrome(cdp, baseUrl, pageRel, viewport) {
 
       const shortVideos = [];
       if (innerW <= 480) {
-        for (const v of document.querySelectorAll('video')) {
+        for (const v of document.querySelectorAll('video, [data-su-video-facade]')) {
           if (!v.offsetParent) continue;
           const r = v.getBoundingClientRect();
           if (r.height < 240) {
@@ -752,6 +757,17 @@ async function auditPageInChrome(cdp, baseUrl, pageRel, viewport) {
               closeBtn.click();
               await new Promise(r => setTimeout(r, 100));
               if (getComputedStyle(modal).display !== 'none') errs.push('WA_MODAL_CLOSE_FAIL');
+            }
+          }
+
+          if (p === '/') {
+            const fac = document.querySelector('[data-su-video-facade]');
+            if (fac) {
+              fac.click();
+              await new Promise(r => setTimeout(r, 120));
+              const mountedV = fac.querySelector('video');
+              const hasTrack = mountedV && mountedV.querySelector('track[kind="captions"]');
+              if (!mountedV || !hasTrack) errs.push('VIDEO_FACADE_MOUNT_FAIL');
             }
           }
 
