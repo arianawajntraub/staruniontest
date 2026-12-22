@@ -33,6 +33,7 @@
 | **Google Analytics 4** | Medición `G-YDDJQHK8VC` · Propiedad `356146296` | Cuenta Google Analytics / Mariel + Ariana | Tráfico, `generate_lead`, `lead_b2b_calificado_starunion`, `contacto_wa_empresa_b2b`, `click_iso_certipedia` |
 | **Google Ads** | Cuenta `447-724-2318` | Gestión Mariel | Campañas de búsqueda (`Red de Búsqueda` L–V 8–17 hs, `Search-Marca` L–V 8–18 hs) |
 | **Microsoft Clarity** | Proyecto `zwqttk7mln` | Clarity (vinculado a GA4) | Mapas de calor y grabaciones de sesión |
+| **Google Search Console** | Propiedad dominio `starunion.com.ar` (verificada TXT) | `starunionsocial@gmail.com` | Indexación y envío de `sitemap.xml` |
 | **Email marketing** | Perfit (`cleany@...` → responde a `comercial@starunion.com.ar`) | Perfit | Mailing mensual a base comercial |
 
 ---
