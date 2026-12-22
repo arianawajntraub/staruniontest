@@ -854,5 +854,39 @@
         sendVideoEv('video_institucional_complete');
       });
     });
+
+    // Botón flotante "Volver arriba" (izquierda inferior, opuesto a la burbuja de WhatsApp)
+    (function initBackToTop() {
+      if (document.getElementById('su-back-to-top')) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'su-back-to-top';
+      btn.setAttribute('aria-label', 'Volver arriba');
+      btn.setAttribute('title', 'Volver arriba');
+      btn.style.cssText = 'position:fixed;bottom:20px;left:16px;z-index:45;width:44px;height:44px;border-radius:9999px;background:rgba(255,255,255,0.96);color:#03582d;border:1.5px solid #cbd5e1;box-shadow:0 6px 18px rgba(0,0,0,0.14);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,background-color .15s ease,color .15s ease;';
+      btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>';
+      btn.addEventListener('mouseenter', function () {
+        btn.style.background = '#03582d';
+        btn.style.color = '#ffffff';
+        btn.style.borderColor = '#03582d';
+      });
+      btn.addEventListener('mouseleave', function () {
+        btn.style.background = 'rgba(255,255,255,0.96)';
+        btn.style.color = '#03582d';
+        btn.style.borderColor = '#cbd5e1';
+      });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.body.appendChild(btn);
+      function updateVisibility() {
+        var show = (window.scrollY || document.documentElement.scrollTop || 0) > 420;
+        btn.style.opacity = show ? '1' : '0';
+        btn.style.pointerEvents = show ? 'auto' : 'none';
+        btn.style.transform = show ? 'translateY(0)' : 'translateY(8px)';
+      }
+      window.addEventListener('scroll', updateVisibility, { passive: true });
+      updateVisibility();
+    })();
   });
 })();
