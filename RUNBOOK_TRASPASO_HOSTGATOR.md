@@ -61,7 +61,7 @@
 
 1. En `public_html/`, mové hacia **`/SITIO_NUEVO_PAUSA/`** *(ya creada en el Paso 1)* exactamente estos elementos del sitio nuevo:
    - **Carpetas nuevas (`23`):** `assets`, `bahia-blanca`, `buenos-aires-amba`, `certificacion-iso`, `clinicas-y-hospitales`, `cobertura-regional-unificada`, `cobertura-y-operaciones-multi-sede`, `consorcios`, `cotizar`, `enlaces`, `grandes-superficies`, `la-empresa`, `licitaciones-y-pliegos`, `limpieza-en-altura`, `limpieza-industrial`, `neuquen-vaca-muerta`, `oficinas-corporativas`, `postulaciones`, `privacidad`, `puerto-madryn`, `servicios-especiales`, `trelew`, `universidades-y-clubes`.
-   - **Archivos raíz nuevos (`8`):** `.htaccess`, `404.html`, `LLM.txt`, `certificado-iso-starunion.pdf`, `index.html`, `llms.txt`, `robots.txt`, `sitemap.xml`.
+   - **Archivos raíz nuevos (`10`):** `.htaccess`, `404.html`, `LLM.txt`, `certificado-iso-starunion.pdf`, `favicon.ico`, `favicon.svg`, `index.html`, `llms.txt`, `robots.txt`, `sitemap.xml`.
    *(Jamás tocar `crm/`, `blog/`, `admin/`, `iso/`, `iso9001/`, `.well-known/`, `cgi-bin/`, `images/` ni `Starunion-logo.png`).*
 2. Entrá a `/home5/mrepetto/BACKUP_WEB_VIEJA_20261222/`, seleccioná todo → **`Move`** → destino `/public_html`.
 3. Recargá `https://www.starunion.com.ar/` en incógnito: el sitio anterior vuelve exacto al instante (sin propagación de DNS).
