@@ -18,7 +18,9 @@ PROD_BASE = "https://www.starunion.com.ar/"
 TARGETS = [
     "index.html",
     "llms.txt",
+    "LLM.txt",
     "sitemap.xml",
+    "enlaces/index.html",
     "limpieza-industrial/index.html",
     "oficinas-corporativas/index.html",
     "universidades-y-clubes/index.html",

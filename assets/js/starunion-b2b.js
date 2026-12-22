@@ -33,7 +33,7 @@
   }
 
   function resolveRrhhFormUrl() {
-    return resolveBaseRoot() + 'postulaciones/index.html';
+    return resolveBaseRoot() + 'postulaciones/';
   }
 
   function resolveApiUrl() {
@@ -261,7 +261,7 @@
     if (utmSource) qp.push('utm_source=' + encodeURIComponent(utmSource));
     if (utmMedium) qp.push('utm_medium=' + encodeURIComponent(utmMedium));
     if (utmCampaign) qp.push('utm_campaign=' + encodeURIComponent(utmCampaign));
-    return resolveBaseRoot() + 'cotizar/index.html' + (qp.length ? '?' + qp.join('&') : '');
+    return resolveBaseRoot() + 'cotizar/' + (qp.length ? '?' + qp.join('&') : '');
   }
 
   function submitPayloadToApi(payload, onSuccess, onError) {

@@ -132,10 +132,23 @@ function isExternalOrDynamic(ref) {
 function resolveLocal(pagePath, ref) {
   const clean = ref.split("?")[0].split("#")[0];
   if (!clean) return null;
+  let rel;
   if (clean.startsWith("/")) {
-    return path.normalize(clean.replace(/^\/+/, ""));
+    rel = path.posix.normalize(clean.replace(/^\/+/, ""));
+  } else {
+    rel = path.posix.normalize(path.posix.join(path.posix.dirname(pagePath), clean));
   }
-  return path.normalize(path.join(path.dirname(pagePath), clean));
+  if (rel === "." || rel === "" || rel === "./") {
+    return "index.html";
+  }
+  if (rel.endsWith("/")) {
+    return rel + "index.html";
+  }
+  const abs = path.join(ROOT, rel);
+  if (fs.existsSync(abs) && fs.statSync(abs).isDirectory()) {
+    return path.posix.join(rel, "index.html");
+  }
+  return rel;
 }
 
 function runStaticGate() {
@@ -205,6 +218,15 @@ function runStaticGate() {
         } else if (tracked.size > 0 && !tracked.has(resolved) && !fs.statSync(path.join(ROOT, resolved)).isDirectory()) {
           errors.push(`UNTRACKED_IN_GIT ${p}: ${resolved}`);
         }
+      }
+    }
+
+    // Ban internal href="...index.html" on public pages (clean trailing-slash URLs)
+    if (!isDossier) {
+      for (const m of noComments.matchAll(/<a[^>]+href=["']([^"']*index\.html[^"']*)["']/gi)) {
+        const ref = m[1].trim();
+        if (isExternalOrDynamic(ref)) continue;
+        errors.push(`INDEX_HTML_HREF ${p}: ${ref}`);
       }
     }
 
@@ -518,7 +540,8 @@ async function auditPageInChrome(cdp, baseUrl, pageRel, viewport) {
     });
   });
 
-  const url = `${baseUrl}/${pageRel}`;
+  const cleanUrlPath = pageRel === "index.html" ? "" : pageRel.replace(/\/index\.html$/, "/");
+  const url = `${baseUrl}/${cleanUrlPath}`;
   await cdp.send("Page.navigate", { url });
   await loadPromise;
   await sleep(600);
@@ -651,7 +674,26 @@ async function auditPageInChrome(cdp, baseUrl, pageRel, viewport) {
         navTest = (openedOk && closedOk) ? 'ok' : ('FAIL open=' + openedOk + ' close=' + closedOk);
       }
 
-      return { twLoaded, innerW, scrollW, scrollH: document.documentElement.scrollHeight, overflow, offenders, brokenImages, splitInlinePills, thinBodyText, tinyProse, shortVideos, navTest };
+      // Desktop nav dropdown & single-line check
+      const desktopNavIssues = [];
+      if (innerW >= 1280) {
+        const nav = document.querySelector('header nav');
+        if (nav) {
+          for (const el of nav.querySelectorAll(':scope > a, :scope > div > a, :scope > div > button')) {
+            const r = el.getBoundingClientRect();
+            if (r.width === 0 || r.height === 0) continue;
+            if (r.height > 40) {
+              desktopNavIssues.push('wrapped(' + Math.round(r.height) + 'px): ' + el.textContent.trim().slice(0, 30));
+            }
+          }
+          const ddLinks = nav.querySelectorAll('div[class*="group-hover"] a, div[class*="absolute"] a');
+          if (ddLinks.length > 0 && ddLinks.length < 8) {
+            desktopNavIssues.push('dropdown_links=' + ddLinks.length);
+          }
+        }
+      }
+
+      return { twLoaded, innerW, scrollW, scrollH: document.documentElement.scrollHeight, overflow, offenders, brokenImages, splitInlinePills, thinBodyText, tinyProse, shortVideos, navTest, desktopNavIssues };
     })()`,
   });
 
@@ -661,17 +703,96 @@ async function auditPageInChrome(cdp, baseUrl, pageRel, viewport) {
     return { label, issues, twLoaded: false };
   }
 
+  // Real mobile interactive checks: back-to-top button + WhatsApp 3-door modal + FAQ accordion
+  const interactiveIssues = [];
+  if (mobile && d.scrollH > 1000) {
+    const intRes = await cdp.send("Runtime.evaluate", {
+      awaitPromise: true,
+      returnByValue: true,
+      expression: `(async () => {
+        const errs = [];
+        const htmlEl = document.documentElement;
+        const prevSB = htmlEl.style.scrollBehavior;
+        htmlEl.style.scrollBehavior = 'auto';
+
+        const b2t = document.getElementById('su-back-to-top');
+        if (b2t) {
+          window.scrollTo(0, 700);
+          await new Promise(r => setTimeout(r, 200));
+          const op = parseFloat(getComputedStyle(b2t).opacity || '0');
+          if (op < 0.9) errs.push('B2T_HIDDEN_ON_SCROLL(op=' + op + ')');
+          const waFloat = document.querySelector('a.fixed[href="#atencion-whatsapp"], a.fixed[href*="wa.me"]');
+          if (waFloat) {
+            const br = b2t.getBoundingClientRect();
+            const wr = waFloat.getBoundingClientRect();
+            if (br.right > wr.left - 8) errs.push('B2T_OVERLAPS_WA');
+          }
+          window.scrollTo(0, 0);
+          await new Promise(r => setTimeout(r, 100));
+        }
+
+        const p = location.pathname;
+        if (p === '/' || p === '/limpieza-industrial/') {
+          const waTrigger = document.querySelector('a.fixed[href="#atencion-whatsapp"], a[href="#atencion-whatsapp"]');
+          const modal = document.getElementById('su-wa-filter-modal');
+          if (!modal) {
+            errs.push('WA_MODAL_MISSING');
+          } else if (waTrigger) {
+            waTrigger.click();
+            await new Promise(r => setTimeout(r, 120));
+            const openOk = getComputedStyle(modal).display === 'flex';
+            const b2b = document.getElementById('su-wa-go-b2b');
+            const rrhh = document.getElementById('su-wa-go-rrhh');
+            const comp = document.getElementById('su-wa-open-compras');
+            if (!openOk || !b2b || !rrhh || !comp) {
+              errs.push('WA_MODAL_OPEN_FAIL(open=' + openOk + ')');
+            }
+            const closeBtn = document.getElementById('su-wa-close');
+            if (closeBtn) {
+              closeBtn.click();
+              await new Promise(r => setTimeout(r, 100));
+              if (getComputedStyle(modal).display !== 'none') errs.push('WA_MODAL_CLOSE_FAIL');
+            }
+          }
+
+          const firstDet = document.querySelector('details');
+          if (firstDet) {
+            const sum = firstDet.querySelector('summary');
+            if (sum) {
+              const wasOpen = firstDet.open;
+              sum.click();
+              if (firstDet.open === wasOpen) errs.push('FAQ_TOGGLE_OPEN_FAIL');
+              sum.click();
+              if (firstDet.open !== wasOpen) errs.push('FAQ_TOGGLE_CLOSE_FAIL');
+            }
+          }
+        }
+
+        htmlEl.style.scrollBehavior = prevSB;
+        window.scrollTo(0, 0);
+        return errs;
+      })()`,
+    });
+    if (Array.isArray(intRes.result?.value)) {
+      for (const e of intRes.result.value) interactiveIssues.push(`INTERACTIVE ${label}: ${e}`);
+    }
+  }
+
   if (SCREENSHOTS_DIR) {
     fs.mkdirSync(SCREENSHOTS_DIR, { recursive: true });
     const slug = pageRel.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/[^a-z0-9_-]+/gi, "_") || "home";
     const totalH = Math.max(height, d.scrollH || height);
     const clips = mobile
       ? [
-          { name: `${slug}__mob_1.jpg`, y: 0, h: Math.min(1600, totalH) },
-          ...(totalH > 1700 ? [{ name: `${slug}__mob_2.jpg`, y: 1600, h: Math.min(1600, totalH - 1600) }] : []),
-          ...(totalH > 3300 ? [{ name: `${slug}__mob_3.jpg`, y: 3200, h: Math.min(1600, totalH - 3200) }] : []),
+          { name: `${slug}__mob_1.jpg`, y: 0, h: Math.min(1400, totalH) },
+          ...(totalH > 1800 ? [{ name: `${slug}__mob_2.jpg`, y: Math.round(totalH * 0.40), h: Math.min(1400, totalH - Math.round(totalH * 0.40)) }] : []),
+          ...(totalH > 2600 ? [{ name: `${slug}__mob_foot.jpg`, y: Math.max(0, totalH - 1400), h: Math.min(1400, totalH) }] : []),
         ]
-      : [{ name: `${slug}__desk_1.jpg`, y: 0, h: Math.min(1300, totalH) }];
+      : [
+          { name: `${slug}__desk_1.jpg`, y: 0, h: Math.min(1100, totalH) },
+          ...(totalH > 2000 ? [{ name: `${slug}__desk_2.jpg`, y: Math.round(totalH * 0.42), h: Math.min(1100, totalH - Math.round(totalH * 0.42)) }] : []),
+          ...(totalH > 1600 ? [{ name: `${slug}__desk_foot.jpg`, y: Math.max(0, totalH - 1100), h: Math.min(1100, totalH) }] : []),
+        ];
 
     for (const c of clips) {
       try {
@@ -700,6 +821,8 @@ async function auditPageInChrome(cdp, baseUrl, pageRel, viewport) {
   for (const tp of (d.tinyProse || [])) issues.push(`MIN_PROSE_FONT ${label}: ${tp}`);
   for (const v of d.shortVideos) issues.push(`SHORT_MOBILE_VIDEO ${label}: ${v}`);
   if (d.navTest !== "skip" && d.navTest !== "ok") issues.push(`MOBILE_NAV_FAIL ${label}: ${d.navTest}`);
+  for (const dni of (d.desktopNavIssues || [])) issues.push(`DESKTOP_NAV ${label}: ${dni}`);
+  for (const ii of interactiveIssues) issues.push(ii);
   for (const he of sameOriginHttpErrors) issues.push(`HTTP_ERR ${label}: ${he}`);
   for (const pe of pageExceptions) issues.push(`PAGE_EXC ${label}: ${pe}`);
   for (const ce of consoleErrors) {
@@ -751,6 +874,61 @@ async function main() {
         console.log(`  [${status}] ${pageRel}${pageIssues.length ? ` (${pageIssues.length})` : ""}`);
         for (const iss of pageIssues) console.log(`     - ${iss}`);
         chromeErrors.push(...pageIssues);
+      }
+
+      // Dedicated /cotizar/?rubro=... interactive flow check (no POST submitted)
+      if (!ONLY_SET || ONLY_SET.has("cotizar") || ONLY_SET.has("cotizar/index.html")) {
+        const cotIssues = [];
+        for (const vp of viewports) {
+          await chrome.cdp.send("Emulation.setDeviceMetricsOverride", {
+            width: vp.width, height: vp.height, deviceScaleFactor: 1, mobile: vp.mobile,
+          });
+          chrome.cdp.clearHandlers();
+          const loadCot = new Promise((resolve) => {
+            const to = setTimeout(() => resolve(false), 12000);
+            chrome.cdp.on("Page.loadEventFired", () => { clearTimeout(to); resolve(true); });
+          });
+          await chrome.cdp.send("Page.navigate", {
+            url: `${baseUrl}/cotizar/?rubro=${encodeURIComponent("Plantas industriales, fábricas y centros logísticos")}`,
+          });
+          await loadCot;
+          await sleep(400);
+          const flowRes = await chrome.cdp.send("Runtime.evaluate", {
+            returnByValue: true,
+            expression: `(() => {
+              const errs = [];
+              const badge = document.getElementById('btn-change-rubro-s1');
+              if (!badge) errs.push('MISSING_PRESELECTED_BADGE');
+              const keepBtns = document.querySelectorAll('#btn-step2-keep').length;
+              if (keepBtns !== 0) errs.push('UNEXPECTED_STEP2_BTN_ON_STEP1=' + keepBtns);
+              const s1Next = document.getElementById('btn-step1-next');
+              if (!s1Next) { errs.push('MISSING_STEP1_NEXT'); return errs; }
+              // Test empty validation keeps user on Paso 1
+              s1Next.click();
+              const warn = document.getElementById('step1-warn');
+              if (!warn || warn.classList.contains('hidden')) errs.push('EMPTY_VALIDATION_DID_NOT_SHOW');
+              // Fill valid inputs and verify jump directly to Paso 3 (skipping Paso 2)
+              document.getElementById('inp-empresa').value = 'Industria Prueba SA';
+              document.getElementById('inp-nombre').value = 'Ana Test';
+              document.getElementById('inp-email').value = 'ana@industriaprueba.com.ar';
+              document.getElementById('inp-tel').value = '1155550000';
+              s1Next.click();
+              const s3Next = document.getElementById('btn-step3-next');
+              if (!s3Next) errs.push('DID_NOT_ADVANCE_TO_STEP3');
+              const counter = (document.getElementById('tf-step-counter') || {}).textContent || '';
+              if (!counter.includes('3')) errs.push('COUNTER_NOT_3(' + counter.trim() + ')');
+              return errs;
+            })()`,
+          });
+          chromeRan++;
+          for (const e of (flowRes.result?.value || [])) {
+            cotIssues.push(`COTIZAR_FLOW @ ${vp.width}x${vp.height}: ${e}`);
+          }
+        }
+        const stCot = cotIssues.length === 0 ? "PASS" : "FAIL";
+        console.log(`  [${stCot}] /cotizar/?rubro=... flujo interactivo${cotIssues.length ? ` (${cotIssues.length})` : ""}`);
+        for (const ci of cotIssues) console.log(`     - ${ci}`);
+        chromeErrors.push(...cotIssues);
       }
     } finally {
       if (chrome) chrome.close();

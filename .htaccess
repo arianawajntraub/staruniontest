@@ -10,6 +10,10 @@
     RewriteCond %{HTTPS} !=on
     RewriteRule ^ https://www.starunion.com.ar%{REQUEST_URI} [L,R=301]
 
+    # Eliminar /index.html de las URLs públicas en producción (301 limpio)
+    RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+    RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
+
     # Redirecciones 301 de páginas históricas PHP a las nuevas URLs limpias
     RewriteRule ^index\.php$ / [L,R=301]
     RewriteRule ^empresa\.php$ /la-empresa/ [L,R=301]
