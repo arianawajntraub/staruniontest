@@ -144,7 +144,8 @@ def main():
 
         # 4. Collect all referenced assets under assets/
         refs = set()
-        # Always include core JS + institutional videos/captions
+        # Always include core CSS/JS + institutional videos/captions
+        refs.add("assets/css/starunion.min.css")
         refs.add("assets/js/starunion-b2b.js")
         video_dir = os.path.join(REPO, "assets", "video")
         if os.path.isdir(video_dir):
@@ -212,8 +213,9 @@ def main():
         if bad_tops:
             errors.append(f"Colisión con carpetas/archivos prohibidos o intocables: {bad_tops}")
 
-        # Verify 0 references to wajntraub.ar/staruniontest
+        # Verify 0 references to wajntraub.ar/staruniontest or Tailwind CDN
         staging_hits = []
+        tailwind_hits = []
         missing_assets = []
         for root, _, files in os.walk(stage):
             for fname in files:
@@ -227,6 +229,10 @@ def main():
                 if "wajntraub.ar/staruniontest" in txt:
                     staging_hits.append(rel_f)
                 if ext == ".html":
+                    if "cdn.tailwindcss.com" in txt:
+                        tailwind_hits.append(rel_f)
+                    if 'src=\\"' in txt or 'href=\\"' in txt:
+                        errors.append(f"Comillas escapadas inválidas en HTML: {rel_f}")
                     for m in ASSET_REF_RE.findall(txt):
                         aref = clean_asset_rel(m)
                         if not aref or aref.endswith("/"):
@@ -236,6 +242,8 @@ def main():
 
         if staging_hits:
             errors.append(f"Quedaron URLs de staging en: {staging_hits}")
+        if tailwind_hits:
+            errors.append(f"Quedó cdn.tailwindcss.com en: {tailwind_hits}")
         if missing_assets:
             errors.append(f"Assets faltantes en ZIP: {missing_assets}")
 
@@ -246,6 +254,8 @@ def main():
             "ErrorDocument 404 /404.html",
             "!^/(blog|crm|admin|iso|iso9001)(/|$)",
             "RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]",
+            "mod_expires.c",
+            "Cache-Control",
         ):
             if needle not in ht:
                 errors.append(f"Falta directiva obligatoria en .htaccess: {needle}")
@@ -256,7 +266,7 @@ def main():
                 print(" -", e)
             sys.exit(1)
 
-        # 6. Build ZIP (flat inside root so Extract drops directly into public_html/)
+        # 6. Build full ZIP + lightweight incremental speed-update ZIP (no videos/PDF already live)
         file_count = 0
         with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
             for root, dirs, files in os.walk(stage):
@@ -267,6 +277,21 @@ def main():
                     zf.write(fpath, arcname)
                     file_count += 1
 
+        speed_zip_path = os.path.join(DRIVE_OUT, "ACTUALIZACION_VELOCIDAD_20261222.zip")
+        speed_count = 0
+        with zipfile.ZipFile(speed_zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+            for root, dirs, files in os.walk(stage):
+                dirs.sort()
+                for fname in sorted(files):
+                    fpath = os.path.join(root, fname)
+                    arcname = os.path.relpath(fpath, stage)
+                    if arcname.startswith("assets/video/") and arcname.endswith(".mp4"):
+                        continue
+                    if arcname == "certificado-iso-starunion.pdf":
+                        continue
+                    zf.write(fpath, arcname)
+                    speed_count += 1
+
         # Copy .htaccess readable + runbook alongside ZIP in Drive
         shutil.copy2(os.path.join(stage, ".htaccess"), os.path.join(DRIVE_OUT, "htaccess_fusionado_produccion.txt"))
         rb_src = os.path.join(REPO, "RUNBOOK_TRASPASO_HOSTGATOR.md")
@@ -274,10 +299,13 @@ def main():
             shutil.copy2(rb_src, os.path.join(DRIVE_OUT, "RUNBOOK_TRASPASO_HOSTGATOR.md"))
 
         size_mb = os.path.getsize(zip_path) / (1024 * 1024)
+        speed_mb = os.path.getsize(speed_zip_path) / (1024 * 1024)
         print(f"OK ZIP GENERADO: {zip_path}")
         print(f"  archivos={file_count} | tamano={size_mb:.2f} MB | staging_url_replacements={replaced_files}")
+        print(f"OK SPEED ZIP: {speed_zip_path}")
+        print(f"  archivos={speed_count} | tamano={speed_mb:.2f} MB")
         print("  top_entries:", sorted(top_entries))
-        print("  assets_missing=0 | staging_hits=0 | forbidden_collisions=0 | htaccess_checks=PASS")
+        print("  assets_missing=0 | staging_hits=0 | tailwind_hits=0 | forbidden_collisions=0 | htaccess_checks=PASS")
 
 
 if __name__ == "__main__":

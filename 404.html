@@ -12,18 +12,9 @@
     <meta name="robots" content="noindex, follow">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['"Open Sans"', 'sans-serif'] },
-                    colors: { brand: '#03582d', 'brand-dark': '#024121' }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap"></noscript>
+    <link id="su-main-css" data-su-href="assets/css/starunion.min.css?v=20261222" rel="stylesheet" href="/assets/css/starunion.min.css?v=20261222">
 </head>
 <body class="bg-[#f7f9f8] text-[#111827] font-sans antialiased min-h-screen flex flex-col">
     <header class="bg-white border-b border-gray-200">
@@ -65,6 +56,9 @@
             });
             document.querySelectorAll('[data-su-img]').forEach(function (img) {
                 img.setAttribute('src', base + img.getAttribute('data-su-img'));
+            });
+            document.querySelectorAll('[data-su-href]').forEach(function (el) {
+                el.setAttribute('href', base + el.getAttribute('data-su-href'));
             });
         })();
     </script>
