@@ -59,7 +59,7 @@ ErrorDocument 404 /404.html
     # 5. Redirecciones 301 exactas — archivos históricos en raíz (con NC)
     RewriteRule ^limpieza-bahia-blanca\.html$ /bahia-blanca/ [L,R=301,NC]
     RewriteRule ^limpieza-neuquen\.html$ /neuquen-vaca-muerta/ [L,R=301,NC]
-    RewriteRule ^casos-de-exito\.html$ /#casos-de-exito [L,R=301,NE,NC]
+    RewriteRule ^casos-de-exito\.html$ /#donde-limpiamos [L,R=301,NE,NC]
     RewriteRule ^(contacto\.html|contacto\.php|contacto2\.php|gracias\.php|gracias2\.php|presupuesto\.php)$ /cotizar/ [L,R=301,NC]
     RewriteRule ^(interesados\.php|rrhh\.php)$ /postulaciones/ [L,R=301,NC]
     RewriteRule ^politicas-de-privacidad\.html$ /privacidad/ [L,R=301,NC]
@@ -69,7 +69,7 @@ ErrorDocument 404 /404.html
     RewriteRule ^calidad\.php$ /certificacion-iso/ [L,R=301,NC]
     RewriteRule ^empresa\.php$ /la-empresa/ [L,R=301,NC]
     RewriteRule ^servicios\.php$ /#donde-limpiamos [L,R=301,NE,NC]
-    RewriteRule ^clientes\.php$ /#casos-de-exito [L,R=301,NE,NC]
+    RewriteRule ^clientes\.php$ /#donde-limpiamos [L,R=301,NE,NC]
     RewriteRule ^error404\.php$ /404.html [L,R=301,NC]
 </IfModule>
 
