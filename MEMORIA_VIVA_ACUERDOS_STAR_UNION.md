@@ -504,3 +504,50 @@ Prohibido usar un único tono plano para todo Star Union. El sistema distingue o
 5. **⚠️ DEPENDENCIA CRÍTICA DE INFRAESTRUCTURA (`ariana@starunionservicios.com.ar` · `22/12/2026`):**
    - Todo el motor de recepción del sitio nuevo (`/cotizar/` y `/licitaciones-y-pliegos/` vía Google Apps Script, guardado de pliegos en Google Drive, planilla `1cw_tDx8zbKNCV5ufPrYcMi_UO19KfFnAri6h65WRAxk` y envío de correos mediante el alias **`notificaciones@starunionservicios.com.ar`** con **`Reply-To` directo a `comercial@starunion.com.ar`, sin filtro de reenvío automático**) depende directamente de la cuenta Google Workspace **`ariana@starunionservicios.com.ar`**.
    - **Si esa cuenta se da de baja o se suspende, todo el circuito de formularios, Drive, Sheet y comprobantes deja de funcionar** hasta migrar el proyecto de Apps Script, la planilla y la carpeta de pliegos a otra cuenta Google titular.
+
+---
+
+## 26. MAILING FIESTAS 2026 (#121), SITIO NUEVO EN PRODUCCIÓN Y PLAN PERFIT ENERO 2027 (22-DIC-2026)
+
+1. **Campaña `#121 · Fiestas 2026-2027` confirmada (`SCHEDULED`):**
+   - Programada por Ariana para el **miércoles `23/12/2026` a las `09:30 hs AR`** (`launchDate: 2026-12-23T12:30:00Z`).
+   - `28` listas activas (`EXCLUDE_INACTIVE=1`, `GOOGLE_ANALYTICS=1`, `RESEND_ENABLED=0`, `PREHEADER` completo, `Reply-To: ventas@starunion.com.ar`).
+   - Aterriza ya sobre el **nuevo sitio `www.starunion.com.ar` en producción**.
+   - *Nota histórica:* en el HTML del `18/12` había quedado `0810-333-UNION (8646)` (prohibido desde el `21/12` por la Biblia de marca); **no volver a incluir ningún teléfono fijo ni `0810`** en los mailings siguientes.
+
+2. **Hito +7 días (Miércoles `30/12/2026`) — Auditoría de `#121`:**
+   - Cruzar métricas reales de Perfit API (`sent`, `bounced`, `opened`, `clicked`, links clickeados) con GA4 (`356146296`, `perfit / email` y eventos clave `generate_lead`, `lead_b2b_calificado_starunion`, `contacto_wa_empresa_b2b`, `click_iso_certipedia`).
+   - Separar clics humanos reales de escáneres/antivirus corporativos y devolver pistas concretas a Ariana antes del mailing de enero.
+
+3. **Hito +20 días (Martes `12/01/2027`) — Nuevo mailing comercial con landings definitivas:**
+   - Diseñar y preparar el mailing comercial de Enero 2027 en Perfit apuntando a las **landings definitivas del sitio nuevo** (sin `0810` ni teléfonos fijos, `GOOGLE_ANALYTICS=1`, sin UTMs manuales, preheader completo y reenvío `+5 días` con asunto distinto).
+
+4. **Mapa definitivo de URLs del sitio nuevo (`www.starunion.com.ar`, en producción):**
+   - **Verticales (8 landings dedicadas — cada vertical deriva al cotizador con `/cotizar/?rubro=...&origen=/<slug>/`):**
+     - Plantas industriales, fábricas y logística: https://www.starunion.com.ar/limpieza-industrial/
+     - Edificios corporativos de oficinas, bancos y sedes: https://www.starunion.com.ar/oficinas-corporativas/
+     - Universidades, colegios y clubes deportivos: https://www.starunion.com.ar/universidades-y-clubes/
+     - Consorcios de vivienda y grandes torres: https://www.starunion.com.ar/consorcios/
+     - Clínicas, sanatorios, hospitales y laboratorios: https://www.starunion.com.ar/clinicas-y-hospitales/
+     - Limpieza de vidrios y trabajos en altura: https://www.starunion.com.ar/limpieza-en-altura/
+     - Servicios especiales (final de obra, parques y control de plagas / fumigación): https://www.starunion.com.ar/servicios-especiales/
+     - Grandes superficies, aeropuertos, centros comerciales y cadenas (con rubro propio en el cotizador): https://www.starunion.com.ar/grandes-superficies/
+   - **Cobertura y plazas (6 páginas):**
+     - Cobertura nacional y multi-sede: https://www.starunion.com.ar/cobertura-y-operaciones-multi-sede/
+     - Buenos Aires / AMBA: https://www.starunion.com.ar/buenos-aires-amba/
+     - Bahía Blanca: https://www.starunion.com.ar/bahia-blanca/
+     - Neuquén / Vaca Muerta: https://www.starunion.com.ar/neuquen-vaca-muerta/
+     - Trelew: https://www.starunion.com.ar/trelew/
+     - Puerto Madryn: https://www.starunion.com.ar/puerto-madryn/
+   - **Formularios e institucionales (6 páginas):**
+     - Cotizador online: https://www.starunion.com.ar/cotizar/
+     - Licitaciones y carga de pliegos: https://www.starunion.com.ar/licitaciones-y-pliegos/
+     - La empresa: https://www.starunion.com.ar/la-empresa/
+     - Certificación ISO 9001:2015: https://www.starunion.com.ar/certificacion-iso/
+     - Postulaciones / RRHH (para excluir en campañas comerciales): https://www.starunion.com.ar/postulaciones/
+     - Política de privacidad (para excluir en campañas comerciales): https://www.starunion.com.ar/privacidad/
+
+5. **Diferenciales aprobados vigentes para textos comerciales y mailings:**
+   - **Escala e infraestructura:** `+500 personas en nómina directa`, `+25 años`, `ISO 9001:2015`, `base operativa propia de 3.000 m²` (con centro de capacitación, taller electromecánico y flota propia).
+   - **Operación y respaldo laboral:** servicio `365 días / 24 hs`, control digital de presentismo (`GPS + validación facial`) con reemplazo con personal propio ante ausencias, documentación mensual completa (`ARCA`, `ART` con cláusula de no repetición, `F. 931`, recibos y hojas de seguridad), contratos multi-sede en todo el país.
+   - **Colegios y universidades:** adaptación al calendario escolar (pausa o reducción del abono en vacaciones de verano e invierno).
