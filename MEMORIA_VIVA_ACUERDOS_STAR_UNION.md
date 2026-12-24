@@ -551,3 +551,20 @@ Prohibido usar un único tono plano para todo Star Union. El sistema distingue o
    - **Escala e infraestructura:** `+500 personas en nómina directa`, `+25 años`, `ISO 9001:2015`, `base operativa propia de 3.000 m²` (con centro de capacitación, taller electromecánico y flota propia).
    - **Operación y respaldo laboral:** servicio `365 días / 24 hs`, control digital de presentismo (`GPS + validación facial`) con reemplazo con personal propio ante ausencias, documentación mensual completa (`ARCA`, `ART` con cláusula de no repetición, `F. 931`, recibos y hojas de seguridad), contratos multi-sede en todo el país.
    - **Colegios y universidades:** adaptación al calendario escolar (pausa o reducción del abono en vacaciones de verano e invierno).
+
+---
+
+## 27. ESTÁNDAR OBLIGATORIO DE NITIDEZ MP4, CERO FOTOS PIXELADAS Y QA VISUAL PRE-APROBALO (24-DIC-2026)
+
+1. **Video MP4 siempre nítido y a pantalla completa (`1080×1920` a sangre):**
+   - Prohibido diseñar Reels con una tarjeta blanca chica flotando entre márgenes vacíos grises. Toda escena `9:16` se renderiza a sangre (`full-bleed`) sobre blanco puro `#FFFFFF` (respetando la zona segura `y: 225..1540` para textos y elementos clave).
+   - **Prohibido alimentar `ffmpeg -loop 1` con archivos `.jpg`:** usar siempre intermedios **PNG sin pérdida** para evitar que `ffmpeg` produzca `yuvj420p` (rango completo lavado).
+   - Parámetros obligatorios de codificación: `1080×1920`, `30 fps`, `libx264`, `-crf 18`, `-maxrate 6M`, `-bufsize 12M`, `-pix_fmt yuv420p` (**prohibido `yuvj420p`**), `-color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709`, `-movflags +faststart`.
+   - Validación automática obligatoria en stderr de `ffmpeg` antes de subir: confirmar presencia de `yuv420p`, `1080x1920`, `30 fps`, duración exacta y **ausencia total de `yuvj420p`**.
+2. **Cero fotos borrosas, pixeladas o apiladas:**
+   - Prohibido usar fotos del banco con lado menor **`< 1080 px`** o que se vean borrosas/pixeladas al agrandarlas (candado `assert_hd_photo()` en generadores Python).
+   - Prohibido apilar 2 fotos chicas en una misma lámina o colocar pastillas blancas sobre una foto borrosa.
+   - Cuando no haya una foto real nítida de alta resolución para esa escena, construir una **lámina 100% editorial tipográfica limpia** (`#03582D`, `#FFFFFF`, `#F4F7F5`, `#FFCC29`, `Open Sans`, logo oficial y mascota vectorial/QR limpio `/iso9001`).
+3. **Verificación visual obligatoria (`read_file`) ANTES de subir a Aprobalo Cloud:**
+   - Abrir siempre con `read_file` **todas las láminas `4:5`** y al menos **2–4 cuadros reales extraídos directamente del MP4 final** (`t=0.2s` y mitad/escenas del video). Si hay cualquier desenfoque, pixelado, texto cortado en el segundo `0`, roce de descendentes o problema de márgenes, corregir y re-renderizar antes de invocar `aprobala_crear_o_editar_pieza` o subir a `/render/`.
+4. **Aplicación inmediata (`24/12/2026`):** aplicada en `scripts/generar_redes_fiestas_2312.py` y en la pieza `0d034369-e350-4f13-91f7-6778bef82ac9` (Fiestas `24/12`, portada y cierre con `Cleany Navidad` intactos en formato full-bleed, láminas `2` y `3` 100% tipográficas editoriales, audio oficial `audio/starunion_audio_oficial_12s_voz_inicio.wav`, `estado: en_duenio` sin publicar). Respaldo en Drive: `Redes_Fiestas_2026_Clientes/2026-12-24_Especial_Fiestas_Redes_HD/`.
