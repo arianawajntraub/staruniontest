@@ -20,8 +20,9 @@
 #
 # NOTA CRÍTICA SOBRE www / no-www:
 #   WordPress en /blog/ redirige www.starunion.com.ar/blog/ -> starunion.com.ar/blog/.
-#   Por eso NO forzamos www. de forma global (evita bucles infinitos 301).
-#   La canonicalización principal vive en las etiquetas <link rel="canonical">.
+#   Por eso la regla 1a unifica starunion.com.ar -> https://www.starunion.com.ar (301)
+#   excluyendo /blog/, /crm/, /admin/, /iso/ y /.well-known/ (evita bucles infinitos 301).
+#   La canonicalización principal vive además en las etiquetas <link rel="canonical">.
 # ============================================================================
 
 DirectoryIndex index.html index.php
@@ -30,7 +31,13 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # 1. Forzar HTTPS preservando el host exacto (compatible con /blog/ sin www)
+    # 1a. Unificar dominio principal a https://www.starunion.com.ar (excluyendo /blog/ sin www, portales internos y AutoSSL)
+    RewriteCond %{HTTP_HOST} ^starunion\.com\.ar$ [NC]
+    RewriteCond %{REQUEST_URI} !^/(blog|crm|admin|iso)(/|$) [NC]
+    RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
+    RewriteRule ^ https://www.starunion.com.ar%{REQUEST_URI} [L,R=301]
+
+    # 1b. Forzar HTTPS preservando el host exacto (cubre http://www.starunion.com.ar y http://starunion.com.ar/blog/)
     RewriteCond %{HTTPS} !=on
     RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
