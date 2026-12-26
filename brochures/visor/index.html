@@ -438,8 +438,8 @@
       </div>
 
       <div class="seg" role="tablist" aria-label="Cambiar página">
-        <button type="button" id="btnFrente" class="active">Frente</button>
-        <button type="button" id="btnDorso">Dorso</button>
+        <button type="button" id="btnFrente" class="active">Página 1</button>
+        <button type="button" id="btnDorso">Página 2</button>
         <button type="button" id="btnAbierto" class="desktop-only">Vista abierta</button>
       </div>
 
@@ -455,17 +455,17 @@
   </header>
 
   <main class="stage-wrap" id="stageWrap">
-    <button type="button" class="nav-arrow nav-prev" id="arrowPrev" aria-label="Ver tapa">‹<span>Tapa</span></button>
-    <button type="button" class="nav-arrow nav-next" id="arrowNext" aria-label="Ver dorso">›<span>Dorso</span></button>
+    <button type="button" class="nav-arrow nav-prev" id="arrowPrev" aria-label="Ver página 1">‹<span>Pág. 1</span></button>
+    <button type="button" class="nav-arrow nav-next" id="arrowNext" aria-label="Ver página 2">›<span>Pág. 2</span></button>
 
     <div class="viewport-scaler" id="viewportScaler">
       <div class="perspective-box" id="perspectiveBox">
         <div class="flip-card" id="flipCard">
           <div class="face face-front">
-            <iframe id="frameFront" title="Tapa del brochure"></iframe>
+            <iframe id="frameFront" title="Página 1 del brochure"></iframe>
           </div>
           <div class="face face-back">
-            <iframe id="frameBack" title="Dorso del brochure"></iframe>
+            <iframe id="frameBack" title="Página 2 del brochure"></iframe>
           </div>
         </div>
       </div>
@@ -475,13 +475,13 @@
   <footer class="bottombar">
     <div class="page-indicator">
       <div class="dot-track">
-        <button type="button" class="dot active" id="dot1" aria-label="Página 1 Tapa"></button>
-        <button type="button" class="dot" id="dot2" aria-label="Página 2 Dorso"></button>
+        <button type="button" class="dot active" id="dot1" aria-label="Página 1"></button>
+        <button type="button" class="dot" id="dot2" aria-label="Página 2"></button>
       </div>
-      <span id="pageLabel">Página 1 de 2 · Tapa</span>
+      <span id="pageLabel">Página 1 de 2</span>
     </div>
 
-    <button type="button" class="flip-cta" id="btnFlipCta">Dar vuelta la hoja ↻</button>
+    <button type="button" class="flip-cta" id="btnFlipCta">Pasar a página 2 →</button>
 
     <span class="hint-text">Deslizá en celular o usá ← / → · Todos los enlaces internos son clicables</span>
   </footer>
@@ -511,7 +511,7 @@
 
     const params = new URLSearchParams(window.location.search);
     let currentRubro = DOCS[params.get('rubro')] ? params.get('rubro') : 'fabricas';
-    let currentSide = params.get('cara') === 'dorso' ? 'dorso' : 'frente';
+    let currentSide = (params.get('pagina') === '2' || params.get('cara') === 'dorso') ? 'dorso' : 'frente';
     let isSpread = params.get('vista') === 'abierta' && window.innerWidth >= 1024;
     let isSolo = params.get('solo') === '1';
     let zoomIdx = 0;
@@ -546,7 +546,8 @@
       try {
         const u = new URL(window.location.href);
         u.searchParams.set('rubro', currentRubro);
-        u.searchParams.set('cara', currentSide);
+        u.searchParams.set('pagina', currentSide === 'dorso' ? '2' : '1');
+        u.searchParams.delete('cara');
         if (isSpread) u.searchParams.set('vista', 'abierta');
         else u.searchParams.delete('vista');
         if (isSolo) u.searchParams.set('solo', '1');
@@ -603,13 +604,13 @@
         elArrowPrev.hidden = true;
         elArrowNext.hidden = true;
       } else if (currentSide === 'frente') {
-        elPageLabel.textContent = 'Página 1 de 2 · Tapa';
-        elBtnFlipCta.textContent = 'Dar vuelta al dorso ↻';
+        elPageLabel.textContent = 'Página 1 de 2';
+        elBtnFlipCta.textContent = 'Pasar a página 2 →';
         elArrowPrev.hidden = true;
         elArrowNext.hidden = false;
       } else {
-        elPageLabel.textContent = 'Página 2 de 2 · Dorso';
-        elBtnFlipCta.textContent = 'Volver a la tapa ↺';
+        elPageLabel.textContent = 'Página 2 de 2';
+        elBtnFlipCta.textContent = '← Volver a página 1';
         elArrowPrev.hidden = false;
         elArrowNext.hidden = true;
       }
