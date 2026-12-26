@@ -162,6 +162,22 @@
       outline: 2px solid var(--su-yellow);
       border-color: var(--su-green);
     }
+    .field label.toggle-img {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 8px 0 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--su-muted);
+      cursor: pointer;
+    }
+    .field input[type="checkbox"] {
+      width: auto;
+      padding: 0;
+      margin: 0;
+      flex-shrink: 0;
+    }
 
     .seg {
       display: grid;
@@ -430,6 +446,7 @@
         <div class="presets" aria-label="Ejemplos rápidos">
           <button type="button" class="preset-btn active" data-preset="mauro">Mauro Repetto</button>
           <button type="button" class="preset-btn" data-preset="comercial">Área Comercial</button>
+          <button type="button" class="preset-btn" data-preset="operaciones">Operaciones</button>
           <button type="button" class="preset-btn" data-preset="admin">Administración</button>
           <button type="button" class="preset-btn" data-preset="rrhh">RRHH</button>
         </div>
@@ -447,6 +464,18 @@
         <div class="field">
           <label for="inpEmail">Correo corporativo</label>
           <input type="email" id="inpEmail" value="comercial@starunion.com.ar" placeholder="nombre@starunion.com.ar">
+        </div>
+
+        <div class="field">
+          <label for="inpCel">Celular corporativo (opcional)</label>
+          <input type="tel" id="inpCel" value="" placeholder="Ej.: 11 5555-0000 (dejar vacío si no usa)">
+          <label class="toggle-img" style="margin-top:6px;">
+            <input type="checkbox" id="chkCelWa" checked>
+            Incluir enlace directo a WhatsApp (wa.me)
+          </label>
+          <div id="celWarn" style="display:none;margin-top:6px;font-size:11.5px;color:#9a3412;font-weight:600;">
+            Ese número corresponde al WhatsApp comercial general: no se escribe visible en la firma (se usa el enlace automático del modo Comercial).
+          </div>
         </div>
 
         <div class="field">
@@ -537,10 +566,11 @@
     const IG_URL = 'https://www.instagram.com/starunionservicios/';
 
     const PRESETS = {
-      mauro: { nombre: 'Mauro Repetto', cargo: 'Dirección Comercial', email: 'comercial@starunion.com.ar', tipo: 'comercial' },
-      comercial: { nombre: 'Área Comercial', cargo: 'Star Union Servicios', email: 'contacto@starunion.com.ar', tipo: 'comercial' },
-      admin: { nombre: 'Administración', cargo: 'Star Union S.R.L.', email: 'administracion@starunion.com.ar', tipo: 'institucional' },
-      rrhh: { nombre: 'Recursos Humanos', cargo: 'Star Union S.R.L.', email: 'rrhh@starunion.com.ar', tipo: 'institucional' }
+      mauro: { nombre: 'Mauro Repetto', cargo: 'Dirección Comercial', email: 'comercial@starunion.com.ar', cel: '', tipo: 'comercial' },
+      comercial: { nombre: 'Área Comercial', cargo: 'Star Union Servicios', email: 'contacto@starunion.com.ar', cel: '', tipo: 'comercial' },
+      operaciones: { nombre: 'Gerencia de Servicios', cargo: 'Operaciones', email: 'operaciones@starunion.com.ar', cel: '', tipo: 'institucional' },
+      admin: { nombre: 'Administración', cargo: 'Star Union S.R.L.', email: 'administracion@starunion.com.ar', cel: '', tipo: 'institucional' },
+      rrhh: { nombre: 'Recursos Humanos', cargo: 'Star Union S.R.L.', email: 'rrhh@starunion.com.ar', cel: '', tipo: 'institucional' }
     };
 
     let currentTipo = 'comercial';
@@ -548,6 +578,9 @@
     const elNombre = document.getElementById('inpNombre');
     const elCargo = document.getElementById('inpCargo');
     const elEmail = document.getElementById('inpEmail');
+    const elCel = document.getElementById('inpCel');
+    const elCelWa = document.getElementById('chkCelWa');
+    const elCelWarn = document.getElementById('celWarn');
     const elBtnCom = document.getElementById('btnComercial');
     const elBtnInst = document.getElementById('btnInstitucional');
     const elBtnViewDesktop = document.getElementById('btnViewDesktop');
@@ -572,6 +605,41 @@
       return !norm || norm === 'star union' || norm === 'star union srl' || norm === 'star union servicios';
     }
 
+    function normalizeArMobile(raw) {
+      const d = String(raw || '').replace(/\D/g, '');
+      if (d.length < 8) return null;
+      if (d.endsWith('22759369')) return { blockedCommercial: true };
+      let waDigits = d;
+      let display = String(raw || '').trim();
+      if (d.length === 10 && d.startsWith('15')) {
+        waDigits = '54911' + d.slice(2);
+        display = '+54 9 11 ' + d.slice(2, 6) + '-' + d.slice(6);
+      } else if (d.length === 10 && d.startsWith('11')) {
+        waDigits = '549' + d;
+        display = '+54 9 11 ' + d.slice(2, 6) + '-' + d.slice(6);
+      } else if (d.length === 11 && d.startsWith('011')) {
+        waDigits = '549' + d.slice(1);
+        display = '+54 9 11 ' + d.slice(3, 7) + '-' + d.slice(7);
+      } else if (d.length === 10) {
+        waDigits = '549' + d;
+        display = '+54 9 ' + String(raw || '').trim();
+      } else if (d.startsWith('549') && d.length === 13 && d.slice(3, 5) === '11') {
+        waDigits = d;
+        display = '+54 9 11 ' + d.slice(5, 9) + '-' + d.slice(9);
+      } else if (d.startsWith('549') && d.length >= 12) {
+        waDigits = d;
+        display = '+54 9 ' + d.slice(3);
+      } else if (d.startsWith('54') && !d.startsWith('549') && d.length === 12) {
+        waDigits = '549' + d.slice(2);
+        display = '+54 9 ' + d.slice(2);
+      }
+      return {
+        telHref: 'tel:+' + waDigits,
+        waHref: 'https://wa.me/' + waDigits,
+        display
+      };
+    }
+
     function buildSignatureHtml(simulateNoImg) {
       const FONT = "font-family:Arial,Helvetica,sans-serif;";
       const BG = "background-color:transparent;";
@@ -580,12 +648,21 @@
       const cargo = esc(cargoRaw);
       const emailRaw = elEmail.value.trim() || 'contacto@starunion.com.ar';
       const email = esc(emailRaw);
+      const celInfo = normalizeArMobile(elCel.value);
 
       const imgSrc = simulateNoImg ? 'about:blank' : LOGO_URL;
 
       const cargoLine = isDuplicateCompanyLabel(cargoRaw)
         ? ''
         : `\n      <div style="${FONT}${BG}font-size:12.5px;font-weight:bold;color:#03582d;line-height:1.35;margin:0 0 2px 0;">${cargo}</div>`;
+
+      const celWaPart = (celInfo && !celInfo.blockedCommercial && elCelWa.checked)
+        ? `<span style="${FONT}${BG}color:#c2cec6;">&nbsp;&middot;&nbsp;</span><a href="${celInfo.waHref}" target="_blank" style="${FONT}${BG}font-size:11.5px;color:#03582d;text-decoration:none;font-weight:bold;white-space:nowrap;">WhatsApp</a>`
+        : '';
+
+      const celLine = (celInfo && !celInfo.blockedCommercial)
+        ? `\n      <div style="${FONT}${BG}font-size:11.5px;color:#374151;line-height:1.5;margin:0 0 2px 0;"><span style="${FONT}${BG}color:#526057;">Cel.:</span> <a href="${celInfo.telHref}" style="${FONT}${BG}font-size:11.5px;color:#1f2937;text-decoration:none;white-space:nowrap;">${esc(celInfo.display)}</a>${celWaPart}</div>`
+        : '';
 
       const sep = ` <span style="${FONT}${BG}color:#c2cec6;font-size:11px;">&middot;</span> `;
       const footerLinks = currentTipo === 'comercial'
@@ -623,7 +700,7 @@
       <div style="${FONT}${BG}font-size:11.5px;color:#526057;line-height:1.45;margin:0 0 3px 0;"><span style="${FONT}${BG}color:#526057;">Star Union S.R.L.</span> <span style="${FONT}${BG}color:#c2cec6;">&middot;</span> <span style="${FONT}${BG}color:#526057;">Operaciones en todo el país</span></div>
       <div style="${FONT}${BG}font-size:12px;color:#03582d;line-height:1.5;margin:0 0 2px 0;">
         <a href="mailto:${email}" style="${FONT}${BG}font-size:12px;color:#03582d;text-decoration:none;white-space:nowrap;">${email}</a>
-      </div>
+      </div>${celLine}
       <div style="${FONT}${BG}font-size:11.5px;color:#526057;line-height:1.5;margin:0 0 2px 0;">
         <a href="${HOME_URL}" target="_blank" style="${FONT}${BG}font-size:11.5px;color:#03582d;text-decoration:none;font-weight:bold;white-space:nowrap;">www.starunion.com.ar</a>
         <span style="${FONT}${BG}color:#c2cec6;">&nbsp;&middot;&nbsp;</span>
@@ -643,6 +720,8 @@
     }
 
     function render() {
+      const celInfo = normalizeArMobile(elCel.value);
+      elCelWarn.style.display = (celInfo && celInfo.blockedCommercial) ? 'block' : 'none';
       const cleanHtml = buildSignatureHtml(false);
       elPreview.innerHTML = buildSignatureHtml(elNoImg.checked);
       elRaw.textContent = cleanHtml;
@@ -663,7 +742,9 @@
       const html = buildSignatureHtml(false);
       const cargoRaw = elCargo.value.trim();
       const cargoLine = isDuplicateCompanyLabel(cargoRaw) ? '' : `${cargoRaw}\n`;
-      const plain = `${elNombre.value.trim()}\n${cargoLine}Star Union S.R.L. · Operaciones en todo el país\n${elEmail.value.trim()}\nwww.starunion.com.ar · Guaminí 5667, CABA\nISO 9001:2015 · TÜV Rheinland`;
+      const celInfo = normalizeArMobile(elCel.value);
+      const celPlain = (celInfo && !celInfo.blockedCommercial) ? `Cel.: ${celInfo.display}\n` : '';
+      const plain = `${elNombre.value.trim()}\n${cargoLine}Star Union S.R.L. · Operaciones en todo el país\n${elEmail.value.trim()}\n${celPlain}www.starunion.com.ar · Guaminí 5667, CABA\nISO 9001:2015 · TÜV Rheinland`;
       try {
         if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
           const item = new ClipboardItem({
@@ -719,15 +800,17 @@
         elNombre.value = p.nombre;
         elCargo.value = p.cargo;
         elEmail.value = p.email;
+        elCel.value = p.cel || '';
         currentTipo = p.tipo;
         render();
       });
     });
 
-    [elNombre, elCargo, elEmail].forEach(inp => inp.addEventListener('input', () => {
+    [elNombre, elCargo, elEmail, elCel].forEach(inp => inp.addEventListener('input', () => {
       document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
       render();
     }));
+    elCelWa.addEventListener('change', render);
     elBtnCom.addEventListener('click', () => { currentTipo = 'comercial'; render(); });
     elBtnInst.addEventListener('click', () => { currentTipo = 'institucional'; render(); });
     elBtnViewDesktop.addEventListener('click', () => {
