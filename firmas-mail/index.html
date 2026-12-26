@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Star Union · Generador de firmas de correo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --su-green: #03582d;
+      --su-green-dark: #024121;
+      --su-green-soft: #eef6f1;
+      --su-yellow: #ffcc29;
+      --su-bg: #f4f7f5;
+      --su-border: #d7e1da;
+      --su-text: #18231c;
+      --su-muted: #526057;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--su-bg);
+      color: var(--su-text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 26px 18px 64px;
+    }
+    .topbar {
+      background: #ffffff;
+      border: 1px solid var(--su-border);
+      border-top: 5px solid var(--su-green);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+    .topbar-left img {
+      height: 42px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--su-muted);
+    }
+    h1 {
+      margin: 2px 0 0;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--su-green-dark);
+    }
+    .pill {
+      background: var(--su-green-soft);
+      border: 1px solid #b6d6c3;
+      color: var(--su-green-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .topbar-left { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .topbar { padding: 16px 18px; }
+      h1 { font-size: 19px; }
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--su-border);
+      border-radius: 14px;
+      padding: 22px;
+      min-width: 0;
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--su-green-dark);
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .preset-btn {
+      appearance: none;
+      border: 1px solid var(--su-border);
+      background: #f8faf8;
+      color: var(--su-green-dark);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      background: var(--su-green-soft);
+      border-color: #9ec0ac;
+    }
+    .preset-btn.active {
+      background: var(--su-green);
+      border-color: var(--su-green);
+      color: #ffffff;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--su-green-dark);
+      margin-bottom: 5px;
+    }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c3d1c8;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--su-text);
+      background: #ffffff;
+    }
+    .field input:focus {
+      outline: 2px solid var(--su-yellow);
+      border-color: var(--su-green);
+    }
+
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f1f5f2;
+      border: 1px solid var(--su-border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--su-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--su-green);
+      color: #ffffff;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--su-muted);
+      background: #f7faf8;
+      border-left: 3px solid var(--su-green);
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin-top: 12px;
+    }
+
+    .preview-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .preview-head h2 { margin: 0; }
+    .toggle-img {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--su-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .mail-mock {
+      border: 1px solid #d7e1da;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .mail-chrome {
+      background: #f6f8f7;
+      border-bottom: 1px solid #e3ebe6;
+      padding: 10px 16px;
+      font-size: 12px;
+      color: var(--su-muted);
+    }
+    .mail-chrome strong { color: var(--su-text); }
+    .mail-body {
+      padding: 20px 22px 24px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13.5px;
+      color: #374151;
+    }
+    .mail-body .sample-text {
+      margin: 0 0 18px;
+      color: #4b5563;
+    }
+    .sig-stage {
+      padding-top: 14px;
+      border-top: 1px dashed #e5e7eb;
+      overflow-x: auto;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--su-border);
+      background: #ffffff;
+      color: var(--su-green-dark);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .btn:hover {
+      background: var(--su-green-soft);
+      border-color: #9ec0ac;
+    }
+    .btn-primary {
+      background: var(--su-green);
+      border-color: var(--su-green);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--su-green-dark);
+      border-color: var(--su-green-dark);
+    }
+    .btn-accent {
+      background: var(--su-yellow);
+      border-color: #e6b422;
+      color: var(--su-green-dark);
+    }
+    .btn-accent:hover {
+      filter: brightness(0.97);
+    }
+
+    .toast {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--su-green-dark);
+      background: var(--su-green-soft);
+      border: 1px solid #b6d6c3;
+      border-radius: 8px;
+      padding: 9px 13px;
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    .guide-card {
+      margin-top: 20px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .step {
+      background: #f8faf8;
+      border: 1px solid var(--su-border);
+      border-left: 4px solid var(--su-green);
+      border-radius: 10px;
+      padding: 14px 15px;
+      font-size: 13px;
+    }
+    .step strong {
+      display: block;
+      color: var(--su-green-dark);
+      margin-bottom: 4px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      background: #e9efeb;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      color: #133522;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    details {
+      margin-top: 14px;
+      border: 1px solid var(--su-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: #fbfdfb;
+    }
+    summary {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--su-green-dark);
+      cursor: pointer;
+    }
+    pre {
+      margin: 10px 0 0;
+      padding: 12px;
+      background: #132219;
+      color: #e6f2ea;
+      border-radius: 8px;
+      font-size: 11.5px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <img src="https://www.starunion.com.ar/assets/img/logo-star-union.png" alt="Star Union S.R.L.">
+        <div>
+          <div class="eyebrow">Herramienta interna · cPanel Roundcube, Outlook y Gmail</div>
+          <h1>Generador de firmas de correo Star Union</h1>
+        </div>
+      </div>
+      <div class="pill">HTML real en tabla · Sin adjuntos basura</div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Datos de la persona</h2>
+
+        <div class="presets" aria-label="Ejemplos rápidos">
+          <button type="button" class="preset-btn active" data-preset="mauro">Mauro Repetto</button>
+          <button type="button" class="preset-btn" data-preset="comercial">Área Comercial</button>
+          <button type="button" class="preset-btn" data-preset="admin">Administración</button>
+          <button type="button" class="preset-btn" data-preset="rrhh">RRHH</button>
+        </div>
+
+        <div class="field">
+          <label for="inpNombre">Nombre y apellido (o área)</label>
+          <input type="text" id="inpNombre" value="Mauro Repetto" placeholder="Ej.: Mauro Repetto">
+        </div>
+
+        <div class="field">
+          <label for="inpCargo">Cargo o sector</label>
+          <input type="text" id="inpCargo" value="Dirección Comercial" placeholder="Ej.: Dirección Comercial">
+        </div>
+
+        <div class="field">
+          <label for="inpEmail">Correo corporativo</label>
+          <input type="email" id="inpEmail" value="comercial@starunion.com.ar" placeholder="nombre@starunion.com.ar">
+        </div>
+
+        <div class="field">
+          <label>Tipo de firma</label>
+          <div class="seg" role="tablist">
+            <button type="button" id="btnComercial" class="active">Comercial</button>
+            <button type="button" id="btnInstitucional">Institucional</button>
+          </div>
+        </div>
+
+        <div class="note">
+          Cumple la Biblia de marca (<code>21/12/2026</code>): sin <code>0810</code>, sin teléfonos fijos, sin número de WhatsApp escrito en texto y con enlace medido hacia <code>/iso9001</code>.
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="preview-head">
+          <h2>2. Vista previa en correo real</h2>
+          <label class="toggle-img">
+            <input type="checkbox" id="chkNoImg">
+            Simular destinatario con imágenes bloqueadas
+          </label>
+        </div>
+
+        <div class="mail-mock">
+          <div class="mail-chrome">
+            <strong>De:</strong> <span id="mockFrom">Mauro Repetto &lt;comercial@starunion.com.ar&gt;</span> &nbsp;·&nbsp;
+            <strong>Asunto:</strong> Propuesta de servicio — Star Union S.R.L.
+          </div>
+          <div class="mail-body">
+            <p class="sample-text">Hola, gracias por comunicarte. Quedo a disposición para coordinar una visita técnica.</p>
+            <div class="sig-stage" id="sigPreview"></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btnCopyRich">Copiar firma (pegar directo)</button>
+          <button type="button" class="btn btn-accent" id="btnCopyHtml">Copiar código HTML (cPanel &lt;/&gt;)</button>
+        </div>
+
+        <div class="toast" id="toastMsg"></div>
+
+        <details>
+          <summary>Ver código HTML generado (tablas e inline CSS)</summary>
+          <pre id="rawCode"></pre>
+        </details>
+      </section>
+    </div>
+
+    <section class="card guide-card">
+      <h2>3. Cómo cargarla en cPanel Webmail (Roundcube) en 30 segundos</h2>
+      <div class="steps">
+        <div class="step">
+          <strong>Paso 1 · Abrir Identidades</strong>
+          En Roundcube ir a <code>Configuración</code> → <code>Identidades</code> → elegir la cuenta de correo y tildar la casilla <code>Firma HTML</code>.
+        </div>
+        <div class="step">
+          <strong>Paso 2 · Pegar la firma</strong>
+          Hacer clic en el botón <code>&lt;/&gt;</code> (<em>Código fuente</em>) del editor, borrar lo viejo y pegar lo copiado con <code>Copiar código HTML (cPanel &lt;/&gt;)</code>.
+        </div>
+        <div class="step">
+          <strong>Paso 3 · Guardar y probar</strong>
+          Tocar <code>Ok</code> y luego <code>Guardar</code>. En <code>Preferencias → Redacción de mensajes</code>, confirmar <em>Redactar mensajes HTML: siempre</em>.
+        </div>
+      </div>
+      <div class="note" style="margin-top:14px;">
+        <strong>¿Y en Gmail, Outlook o Apple Mail?</strong> Usar el botón verde <code>Copiar firma (pegar directo)</code> y pegar con <code>Ctrl+V</code> / <code>Cmd+V</code> en la sección de firma. La única imagen alojada en <code>www.starunion.com.ar/assets/img/logo-star-union.png</code> es un PNG liviano, compatible con Outlook de escritorio y celular.
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const LOGO_URL = 'https://www.starunion.com.ar/assets/img/logo-star-union.png';
+    const MAPS_URL = 'https://maps.app.goo.gl/EUh7uEF1q3T4dFTx9';
+    const ISO_URL = 'https://www.starunion.com.ar/iso9001?utm_source=firma_mail&utm_medium=email&utm_campaign=firma_corporativa';
+    const HOME_URL = 'https://www.starunion.com.ar/?utm_source=firma_mail&utm_medium=email&utm_campaign=firma_corporativa';
+    const COTIZAR_URL = 'https://www.starunion.com.ar/cotizar/?utm_source=firma_mail&utm_medium=email&utm_campaign=firma_corporativa';
+    const IND_URL = 'https://www.starunion.com.ar/limpieza-industrial/?utm_source=firma_mail&utm_medium=email&utm_campaign=firma_corporativa';
+    const OFI_URL = 'https://www.starunion.com.ar/oficinas-corporativas/?utm_source=firma_mail&utm_medium=email&utm_campaign=firma_corporativa';
+    const WA_URL = 'https://wa.me/5491122759369?text=Hola%20Star%20Union%2C%20les%20escribo%20desde%20la%20firma%20de%20correo%20por%20una%20consulta%20comercial.';
+    const LI_URL = 'https://ar.linkedin.com/company/starunion';
+    const IG_URL = 'https://www.instagram.com/starunionservicios/';
+
+    const PRESETS = {
+      mauro: { nombre: 'Mauro Repetto', cargo: 'Dirección Comercial', email: 'comercial@starunion.com.ar', tipo: 'comercial' },
+      comercial: { nombre: 'Área Comercial', cargo: 'Star Union Servicios', email: 'contacto@starunion.com.ar', tipo: 'comercial' },
+      admin: { nombre: 'Administración', cargo: 'Star Union S.R.L.', email: 'administracion@starunion.com.ar', tipo: 'institucional' },
+      rrhh: { nombre: 'Recursos Humanos', cargo: 'Star Union S.R.L.', email: 'rrhh@starunion.com.ar', tipo: 'institucional' }
+    };
+
+    let currentTipo = 'comercial';
+
+    const elNombre = document.getElementById('inpNombre');
+    const elCargo = document.getElementById('inpCargo');
+    const elEmail = document.getElementById('inpEmail');
+    const elBtnCom = document.getElementById('btnComercial');
+    const elBtnInst = document.getElementById('btnInstitucional');
+    const elNoImg = document.getElementById('chkNoImg');
+    const elPreview = document.getElementById('sigPreview');
+    const elRaw = document.getElementById('rawCode');
+    const elMockFrom = document.getElementById('mockFrom');
+    const elToast = document.getElementById('toastMsg');
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function buildSignatureHtml(simulateNoImg) {
+      const nombre = esc(elNombre.value.trim() || 'Nombre y apellido');
+      const cargo = esc(elCargo.value.trim() || 'Cargo o sector');
+      const emailRaw = elEmail.value.trim() || 'contacto@starunion.com.ar';
+      const email = esc(emailRaw);
+
+      const imgSrc = simulateNoImg ? 'about:blank' : LOGO_URL;
+
+      const footerLinks = currentTipo === 'comercial'
+        ? `<a href="${COTIZAR_URL}" target="_blank" style="color:#03582d;text-decoration:none;font-weight:bold;">Cotizá online</a>` +
+          `&nbsp;&nbsp;<span style="color:#c2cec6;">|</span>&nbsp;&nbsp;` +
+          `<a href="${WA_URL}" target="_blank" style="color:#03582d;text-decoration:none;font-weight:bold;">WhatsApp comercial</a>` +
+          `&nbsp;&nbsp;<span style="color:#c2cec6;">|</span>&nbsp;&nbsp;` +
+          `<a href="${IND_URL}" target="_blank" style="color:#4b5563;text-decoration:none;">Industrial</a>` +
+          `&nbsp;&nbsp;<span style="color:#c2cec6;">|</span>&nbsp;&nbsp;` +
+          `<a href="${OFI_URL}" target="_blank" style="color:#4b5563;text-decoration:none;">Oficinas</a>` +
+          `&nbsp;&nbsp;<span style="color:#c2cec6;">|</span>&nbsp;&nbsp;` +
+          `<a href="${LI_URL}" target="_blank" style="color:#4b5563;text-decoration:none;">LinkedIn</a>` +
+          `&nbsp;&nbsp;<span style="color:#c2cec6;">|</span>&nbsp;&nbsp;` +
+          `<a href="${IG_URL}" target="_blank" style="color:#4b5563;text-decoration:none;">Instagram</a>`
+        : `<a href="${LI_URL}" target="_blank" style="color:#03582d;text-decoration:none;font-weight:bold;">LinkedIn</a>` +
+          `&nbsp;&nbsp;<span style="color:#c2cec6;">|</span>&nbsp;&nbsp;` +
+          `<a href="${IG_URL}" target="_blank" style="color:#03582d;text-decoration:none;font-weight:bold;">Instagram</a>`;
+
+      return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1f2937;max-width:560px;width:100%;">
+  <tr>
+    <td valign="middle" style="padding:2px 16px 6px 0;width:164px;text-align:left;">
+      <a href="${HOME_URL}" target="_blank" style="text-decoration:none;border:0;">
+        <img src="${imgSrc}" alt="Star Union Servicios" width="148" height="54" style="display:block;border:0;width:148px;height:54px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#03582d;">
+      </a>
+      <div style="font-size:9.5px;font-weight:bold;letter-spacing:0.8px;color:#676b67;text-transform:uppercase;padding-top:4px;font-family:Arial,Helvetica,sans-serif;">Sabemos de limpieza</div>
+    </td>
+    <td valign="top" style="border-left:3px solid #03582d;padding:2px 0 6px 16px;font-family:Arial,Helvetica,sans-serif;">
+      <div style="font-size:15px;font-weight:bold;color:#024121;line-height:1.25;">${nombre}</div>
+      <div style="font-size:12.5px;font-weight:bold;color:#03582d;line-height:1.35;padding-bottom:4px;">${cargo}</div>
+      <div style="font-size:11.5px;color:#526057;line-height:1.45;">Star Union S.R.L. &middot; Operaciones en todo el país</div>
+      <div style="font-size:11.5px;color:#374151;line-height:1.5;">
+        <a href="mailto:${email}" style="color:#03582d;text-decoration:none;">${email}</a>
+        &nbsp;&middot;&nbsp;
+        <a href="${HOME_URL}" target="_blank" style="color:#03582d;text-decoration:none;font-weight:bold;">www.starunion.com.ar</a>
+      </div>
+      <div style="font-size:11px;color:#526057;line-height:1.5;">
+        <a href="${MAPS_URL}" target="_blank" style="color:#526057;text-decoration:none;">Guaminí 5667, CABA</a>
+        &nbsp;&middot;&nbsp;
+        <a href="${ISO_URL}" target="_blank" style="color:#03582d;text-decoration:none;font-weight:bold;">ISO 9001:2015 · TÜV Rheinland</a>
+      </div>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="border-top:1px solid #dce5df;padding:8px 0 2px 0;font-size:11px;line-height:1.4;font-family:Arial,Helvetica,sans-serif;color:#526057;">
+      ${footerLinks}
+    </td>
+  </tr>
+</table>`;
+    }
+
+    function render() {
+      const cleanHtml = buildSignatureHtml(false);
+      elPreview.innerHTML = buildSignatureHtml(elNoImg.checked);
+      elRaw.textContent = cleanHtml;
+      elMockFrom.textContent = `${elNombre.value.trim() || 'Star Union'} <${elEmail.value.trim() || 'contacto@starunion.com.ar'}>`;
+      elBtnCom.classList.toggle('active', currentTipo === 'comercial');
+      elBtnInst.classList.toggle('active', currentTipo === 'institucional');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      elToast.textContent = msg;
+      elToast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => elToast.classList.remove('show'), 3200);
+    }
+
+    async function copyRichSignature() {
+      const html = buildSignatureHtml(false);
+      const plain = `${elNombre.value.trim()}\n${elCargo.value.trim()}\nStar Union S.R.L. · ${elEmail.value.trim()}\nwww.starunion.com.ar · Guaminí 5667, CABA · ISO 9001:2015 TÜV Rheinland`;
+      try {
+        if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+          const item = new ClipboardItem({
+            'text/html': new Blob([html], { type: 'text/html' }),
+            'text/plain': new Blob([plain], { type: 'text/plain' })
+          });
+          await navigator.clipboard.write([item]);
+          showToast('✓ Firma copiada. Pegala directo en Gmail, Outlook, Apple Mail o Roundcube.');
+          return;
+        }
+      } catch (e) {}
+
+      // Fallback por selección DOM
+      const temp = document.createElement('div');
+      temp.innerHTML = html;
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      const range = document.createRange();
+      range.selectNodeContents(temp);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand('copy');
+      sel.removeAllRanges();
+      document.body.removeChild(temp);
+      showToast('✓ Firma copiada. Pegala directo en tu correo.');
+    }
+
+    async function copyRawHtml() {
+      const html = buildSignatureHtml(false);
+      try {
+        await navigator.clipboard.writeText(html);
+        showToast('✓ Código HTML copiado. En Roundcube tocá </> (Código fuente) y pegá.');
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = html;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('✓ Código HTML copiado. En Roundcube tocá </> (Código fuente) y pegá.');
+      }
+    }
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = PRESETS[btn.dataset.preset];
+        elNombre.value = p.nombre;
+        elCargo.value = p.cargo;
+        elEmail.value = p.email;
+        currentTipo = p.tipo;
+        render();
+      });
+    });
+
+    [elNombre, elCargo, elEmail].forEach(inp => inp.addEventListener('input', () => {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      render();
+    }));
+    elBtnCom.addEventListener('click', () => { currentTipo = 'comercial'; render(); });
+    elBtnInst.addEventListener('click', () => { currentTipo = 'institucional'; render(); });
+    elNoImg.addEventListener('change', render);
+    document.getElementById('btnCopyRich').addEventListener('click', copyRichSignature);
+    document.getElementById('btnCopyHtml').addEventListener('click', copyRawHtml);
+
+    render();
+  </script>
+</body>
+</html>
