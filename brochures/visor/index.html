@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Star Union · Brochure interactivo</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YDDJQHK8VC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-YDDJQHK8VC');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --su-green: #03582d;
+      --su-green-dark: #024121;
+      --su-green-soft: #eef6f1;
+      --su-yellow: #ffcc29;
+      --su-bg: #e7ede9;
+      --su-border: #cfd9d2;
+      --su-text: #16221b;
+      --su-muted: #526057;
+      --page-w: 794px;
+      --page-h: 1123px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      height: 100%;
+      overflow-x: hidden;
+      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--su-bg);
+      color: var(--su-text);
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* BARRA SUPERIOR */
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--su-border);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(2, 65, 33, 0.06);
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-group img {
+      height: 32px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+    .brand-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--su-border);
+      flex-shrink: 0;
+    }
+    .brochure-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--su-green-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brochure-sub {
+      font-size: 11px;
+      color: var(--su-muted);
+      display: block;
+      line-height: 1.15;
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .seg {
+      display: inline-flex;
+      background: #f1f5f2;
+      border: 1px solid var(--su-border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--su-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .seg button:hover {
+      color: var(--su-green-dark);
+    }
+    .seg button.active {
+      background: var(--su-green);
+      color: #ffffff;
+      box-shadow: 0 1px 4px rgba(3, 88, 45, 0.25);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--su-border);
+      background: #ffffff;
+      color: var(--su-green-dark);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--su-green-soft);
+      border-color: #9ec0ac;
+    }
+    .btn-primary {
+      background: var(--su-green);
+      border-color: var(--su-green);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--su-green-dark);
+      border-color: var(--su-green-dark);
+    }
+    .btn-icon {
+      padding: 6px 9px;
+      min-width: 32px;
+      justify-content: center;
+    }
+    .zoom-readout {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--su-muted);
+      min-width: 38px;
+      text-align: center;
+    }
+    .desktop-only {
+      display: inline-flex;
+    }
+    body.mode-solo .rubro-switch {
+      display: none !important;
+    }
+
+    /* ESCENARIO CENTRAL */
+    .stage-wrap {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 64px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.65), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(3,88,45,0.06), transparent 50%),
+        var(--su-bg);
+    }
+    .stage-wrap.zoomed {
+      overflow: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .nav-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 30;
+      appearance: none;
+      border: 1px solid var(--su-border);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--su-green-dark);
+      width: 44px;
+      height: 72px;
+      border-radius: 12px;
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 400;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 8px 24px rgba(2, 65, 33, 0.12);
+      transition: background 0.15s ease, transform 0.15s ease, opacity 0.2s ease;
+    }
+    .nav-arrow span {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .nav-arrow:hover {
+      background: var(--su-green);
+      border-color: var(--su-green);
+      color: #ffffff;
+    }
+    .nav-prev { left: 14px; }
+    .nav-next { right: 14px; }
+    .nav-arrow[hidden] { display: none; }
+    body.mode-spread .nav-arrow { display: none; }
+
+    /* CONTENEDOR ESCALADO */
+    .viewport-scaler {
+      position: relative;
+      flex-shrink: 0;
+      transform-origin: top left;
+    }
+    .perspective-box {
+      width: var(--page-w);
+      height: var(--page-h);
+      perspective: 2200px;
+      -webkit-perspective: 2200px;
+      transform-origin: top left;
+    }
+    .flip-card {
+      position: relative;
+      width: var(--page-w);
+      height: var(--page-h);
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card.no-anim {
+      transition: none !important;
+    }
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .face {
+      position: absolute;
+      inset: 0;
+      width: var(--page-w);
+      height: var(--page-h);
+      background: #ffffff;
+      border-radius: 4px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 22px 54px rgba(2, 65, 33, 0.20), 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+    .face iframe {
+      width: var(--page-w);
+      height: var(--page-h);
+      border: 0;
+      display: block;
+      background: #ffffff;
+    }
+    .face-front {
+      transform: rotateY(0deg) translateZ(1px);
+      z-index: 2;
+      pointer-events: auto;
+    }
+    .face-back {
+      transform: rotateY(180deg) translateZ(1px);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .flip-card.is-flipped .face-front {
+      z-index: 1;
+      pointer-events: none;
+    }
+    .flip-card.is-flipped .face-back {
+      z-index: 2;
+      pointer-events: auto;
+    }
+
+    /* VISTA ABIERTA (2 PÁGINAS LADO A LADO EN DESKTOP) */
+    body.mode-spread .perspective-box {
+      width: calc(var(--page-w) * 2 + 22px);
+      height: var(--page-h);
+      perspective: none;
+    }
+    body.mode-spread .flip-card {
+      width: calc(var(--page-w) * 2 + 22px);
+      height: var(--page-h);
+      transform: none !important;
+      display: flex;
+      gap: 22px;
+      transition: none;
+    }
+    body.mode-spread .face {
+      position: relative;
+      transform: none !important;
+      pointer-events: auto !important;
+      flex-shrink: 0;
+    }
+
+    /* BARRA INFERIOR */
+    .bottombar {
+      background: #ffffff;
+      border-top: 1px solid var(--su-border);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-size: 12px;
+      color: var(--su-muted);
+      z-index: 40;
+    }
+    .page-indicator {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--su-green-dark);
+    }
+    .dot-track {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #c8d5cd;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .dot.active {
+      width: 24px;
+      background: var(--su-green);
+    }
+    .flip-cta {
+      appearance: none;
+      background: var(--su-yellow);
+      color: var(--su-green-dark);
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(2, 65, 33, 0.14);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .flip-cta:hover {
+      filter: brightness(0.97);
+    }
+    .flip-cta:active {
+      transform: scale(0.98);
+    }
+    .hint-text {
+      font-size: 11.5px;
+      color: var(--su-muted);
+    }
+
+    @media (max-width: 1023px) {
+      .desktop-only { display: none !important; }
+      .stage-wrap { padding: 14px 12px; }
+      .nav-arrow { display: none !important; }
+    }
+    @media (max-width: 640px) {
+      .topbar { padding: 8px 10px; gap: 7px; }
+      .brand-group { width: 100%; gap: 8px; }
+      .brand-group img { height: 24px; }
+      .brand-divider, .brochure-sub { display: none; }
+      .brochure-title { font-size: 12px; }
+      .controls-group { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 4px; }
+      .seg { padding: 2px; gap: 1px; }
+      .seg button { font-size: 11px; padding: 5px 7px; }
+      .btn { font-size: 11px; padding: 5px 7px; }
+      #btnCotizar { display: none; }
+      .stage-wrap { padding: 10px; }
+      .bottombar { padding: 8px 10px; gap: 8px; justify-content: space-between; flex-wrap: nowrap; }
+      .page-indicator { gap: 7px; font-size: 11px; white-space: nowrap; }
+      .flip-cta { font-size: 11.5px; padding: 7px 12px; white-space: nowrap; }
+      .hint-text { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <a href="https://www.starunion.com.ar/" target="_blank" rel="noopener noreferrer" aria-label="Star Union">
+        <img src="../../logo-horizontal-1200x300.png" alt="Star Union S.R.L.">
+      </a>
+      <div class="brand-divider"></div>
+      <div style="min-width:0;">
+        <span class="brochure-title" id="docTitle">Limpieza de fábricas y plantas industriales</span>
+        <span class="brochure-sub">Brochure interactivo · Enlaces activos</span>
+      </div>
+    </div>
+
+    <div class="controls-group">
+      <div class="seg rubro-switch" role="tablist" aria-label="Elegir brochure">
+        <button type="button" id="btnRubroFabricas" data-rubro="fabricas">Fábricas</button>
+        <button type="button" id="btnRubroOficinas" data-rubro="oficinas">Oficinas</button>
+      </div>
+
+      <div class="seg" role="tablist" aria-label="Cambiar página">
+        <button type="button" id="btnFrente" class="active">Frente</button>
+        <button type="button" id="btnDorso">Dorso</button>
+        <button type="button" id="btnAbierto" class="desktop-only">Vista abierta</button>
+      </div>
+
+      <div class="desktop-only" style="align-items:center; gap:4px;">
+        <button type="button" class="btn btn-icon" id="btnZoomOut" title="Alejar">−</button>
+        <span class="zoom-readout" id="zoomLabel">Ajustar</span>
+        <button type="button" class="btn btn-icon" id="btnZoomIn" title="Acercar">+</button>
+      </div>
+
+      <a class="btn" id="btnDownloadPdf" href="../pdf/brochure-fabricas-e-industrias-version-b.pdf" download>⬇ PDF</a>
+      <a class="btn btn-primary" id="btnCotizar" href="https://www.starunion.com.ar/cotizar/" target="_blank" rel="noopener noreferrer">Cotizá online ↗</a>
+    </div>
+  </header>
+
+  <main class="stage-wrap" id="stageWrap">
+    <button type="button" class="nav-arrow nav-prev" id="arrowPrev" aria-label="Ver tapa">‹<span>Tapa</span></button>
+    <button type="button" class="nav-arrow nav-next" id="arrowNext" aria-label="Ver dorso">›<span>Dorso</span></button>
+
+    <div class="viewport-scaler" id="viewportScaler">
+      <div class="perspective-box" id="perspectiveBox">
+        <div class="flip-card" id="flipCard">
+          <div class="face face-front">
+            <iframe id="frameFront" title="Tapa del brochure"></iframe>
+          </div>
+          <div class="face face-back">
+            <iframe id="frameBack" title="Dorso del brochure"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bottombar">
+    <div class="page-indicator">
+      <div class="dot-track">
+        <button type="button" class="dot active" id="dot1" aria-label="Página 1 Tapa"></button>
+        <button type="button" class="dot" id="dot2" aria-label="Página 2 Dorso"></button>
+      </div>
+      <span id="pageLabel">Página 1 de 2 · Tapa</span>
+    </div>
+
+    <button type="button" class="flip-cta" id="btnFlipCta">Dar vuelta la hoja ↻</button>
+
+    <span class="hint-text">Deslizá en celular o usá ← / → · Todos los enlaces internos son clicables</span>
+  </footer>
+
+  <script>
+    const DOCS = {
+      fabricas: {
+        title: 'Limpieza de fábricas y plantas industriales',
+        html: '../editables/brochure-fabricas-e-industrias-version-b.html',
+        pdf: '../pdf/brochure-fabricas-e-industrias-version-b.pdf',
+        pdfName: 'Star Union - Limpieza de Fabricas.pdf',
+        cotizar: 'https://www.starunion.com.ar/cotizar/?rubro=Plantas%20industriales%2C%20f%C3%A1bricas%20y%20centros%20log%C3%ADsticos&origen=/visor-brochure-fabricas/'
+      },
+      oficinas: {
+        title: 'Limpieza de oficinas corporativas',
+        html: '../editables/brochure-oficinas-corporativas.html',
+        pdf: '../pdf/brochure-oficinas-corporativas.pdf',
+        pdfName: 'Star Union - Limpieza de Oficinas.pdf',
+        cotizar: 'https://www.starunion.com.ar/cotizar/?rubro=Oficinas%20corporativas&origen=/visor-brochure-oficinas/'
+      }
+    };
+
+    const PAGE_W = 794;
+    const PAGE_H = 1123;
+    const SPREAD_GAP = 22;
+    const ZOOM_STEPS = [0, 1.0, 1.25, 1.5]; // 0 = auto ajustar
+
+    const params = new URLSearchParams(window.location.search);
+    let currentRubro = DOCS[params.get('rubro')] ? params.get('rubro') : 'fabricas';
+    let currentSide = params.get('cara') === 'dorso' ? 'dorso' : 'frente';
+    let isSpread = params.get('vista') === 'abierta' && window.innerWidth >= 1024;
+    let isSolo = params.get('solo') === '1';
+    let zoomIdx = 0;
+
+    const elTitle = document.getElementById('docTitle');
+    const elStage = document.getElementById('stageWrap');
+    const elScaler = document.getElementById('viewportScaler');
+    const elBox = document.getElementById('perspectiveBox');
+    const elCard = document.getElementById('flipCard');
+    const elFront = document.getElementById('frameFront');
+    const elBack = document.getElementById('frameBack');
+    const elBtnFrente = document.getElementById('btnFrente');
+    const elBtnDorso = document.getElementById('btnDorso');
+    const elBtnAbierto = document.getElementById('btnAbierto');
+    const elBtnPdf = document.getElementById('btnDownloadPdf');
+    const elBtnCotizar = document.getElementById('btnCotizar');
+    const elBtnFlipCta = document.getElementById('btnFlipCta');
+    const elArrowPrev = document.getElementById('arrowPrev');
+    const elArrowNext = document.getElementById('arrowNext');
+    const elPageLabel = document.getElementById('pageLabel');
+    const elDot1 = document.getElementById('dot1');
+    const elDot2 = document.getElementById('dot2');
+    const elZoomLabel = document.getElementById('zoomLabel');
+
+    function track(name, extra) {
+      if (typeof gtag === 'function') {
+        gtag('event', name, Object.assign({ rubro: currentRubro }, extra || {}));
+      }
+    }
+
+    function updateUrlParams() {
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set('rubro', currentRubro);
+        u.searchParams.set('cara', currentSide);
+        if (isSpread) u.searchParams.set('vista', 'abierta');
+        else u.searchParams.delete('vista');
+        if (isSolo) u.searchParams.set('solo', '1');
+        history.replaceState(null, '', u.toString());
+      } catch (e) {}
+    }
+
+    function loadRubro(rubro, initial) {
+      currentRubro = DOCS[rubro] ? rubro : 'fabricas';
+      const doc = DOCS[currentRubro];
+      elTitle.textContent = doc.title;
+      document.title = `Star Union · ${doc.title}`;
+      elFront.src = `${doc.html}?face=1`;
+      elBack.src = `${doc.html}?face=2`;
+      elBtnPdf.href = doc.pdf;
+      elBtnPdf.setAttribute('download', doc.pdfName);
+      elBtnCotizar.href = doc.cotizar;
+
+      document.getElementById('btnRubroFabricas').classList.toggle('active', currentRubro === 'fabricas');
+      document.getElementById('btnRubroOficinas').classList.toggle('active', currentRubro === 'oficinas');
+
+      if (!initial) {
+        currentSide = 'frente';
+        applyViewState(true);
+        track('brochure_visor_open', { modo: isSpread ? 'abierta' : 'hoja' });
+      }
+      updateUrlParams();
+    }
+
+    function applyViewState(skipAnim) {
+      if (window.innerWidth < 1024 && isSpread) {
+        isSpread = false;
+      }
+      document.body.classList.toggle('mode-spread', isSpread);
+      if (skipAnim) elCard.classList.add('no-anim');
+
+      const flipped = !isSpread && currentSide === 'dorso';
+      elCard.classList.toggle('is-flipped', flipped);
+
+      if (skipAnim) {
+        void elCard.offsetWidth;
+        elCard.classList.remove('no-anim');
+      }
+
+      elBtnFrente.classList.toggle('active', !isSpread && currentSide === 'frente');
+      elBtnDorso.classList.toggle('active', !isSpread && currentSide === 'dorso');
+      elBtnAbierto.classList.toggle('active', isSpread);
+      elDot1.classList.toggle('active', isSpread || currentSide === 'frente');
+      elDot2.classList.toggle('active', isSpread || currentSide === 'dorso');
+
+      if (isSpread) {
+        elPageLabel.textContent = 'Páginas 1 y 2 · Vista abierta';
+        elBtnFlipCta.textContent = 'Volver a hoja individual';
+        elArrowPrev.hidden = true;
+        elArrowNext.hidden = true;
+      } else if (currentSide === 'frente') {
+        elPageLabel.textContent = 'Página 1 de 2 · Tapa';
+        elBtnFlipCta.textContent = 'Dar vuelta al dorso ↻';
+        elArrowPrev.hidden = true;
+        elArrowNext.hidden = false;
+      } else {
+        elPageLabel.textContent = 'Página 2 de 2 · Dorso';
+        elBtnFlipCta.textContent = 'Volver a la tapa ↺';
+        elArrowPrev.hidden = false;
+        elArrowNext.hidden = true;
+      }
+
+      resizeStage();
+      updateUrlParams();
+    }
+
+    function setSide(side) {
+      if (isSpread) isSpread = false;
+      if (currentSide === side && !document.body.classList.contains('mode-spread')) return;
+      currentSide = side;
+      applyViewState(false);
+      track('brochure_visor_flip', { cara: currentSide });
+    }
+
+    function resizeStage() {
+      const naturalW = isSpread ? (PAGE_W * 2 + SPREAD_GAP) : PAGE_W;
+      const naturalH = PAGE_H;
+      const isNarrow = window.innerWidth < 1024;
+      const padX = isNarrow ? 20 : 132;
+      const padY = isNarrow ? 20 : 36;
+      const stageW = Math.min(elStage.clientWidth, window.innerWidth);
+      const availW = Math.max(240, stageW - padX);
+      const availH = Math.max(280, elStage.clientHeight - padY);
+      const fitScale = Math.min(availW / naturalW, availH / naturalH, 1.0);
+      const scale = zoomIdx === 0 ? fitScale : ZOOM_STEPS[zoomIdx];
+
+      elBox.style.transform = `scale(${scale})`;
+      elScaler.style.width = `${Math.floor(naturalW * scale)}px`;
+      elScaler.style.height = `${Math.floor(naturalH * scale)}px`;
+      elStage.classList.toggle('zoomed', zoomIdx !== 0 && naturalH * scale > elStage.clientHeight);
+      elZoomLabel.textContent = zoomIdx === 0 ? 'Ajustar' : `${Math.round(scale * 100)}%`;
+    }
+
+    // Event bindings
+    document.getElementById('btnRubroFabricas').addEventListener('click', () => loadRubro('fabricas', false));
+    document.getElementById('btnRubroOficinas').addEventListener('click', () => loadRubro('oficinas', false));
+    elBtnFrente.addEventListener('click', () => setSide('frente'));
+    elBtnDorso.addEventListener('click', () => setSide('dorso'));
+    elBtnAbierto.addEventListener('click', () => {
+      isSpread = !isSpread;
+      applyViewState(true);
+      track('brochure_visor_flip', { cara: isSpread ? 'abierta' : currentSide });
+    });
+    elBtnFlipCta.addEventListener('click', () => {
+      if (isSpread) {
+        isSpread = false;
+        applyViewState(true);
+      } else {
+        setSide(currentSide === 'frente' ? 'dorso' : 'frente');
+      }
+    });
+    elArrowPrev.addEventListener('click', () => setSide('frente'));
+    elArrowNext.addEventListener('click', () => setSide('dorso'));
+    elDot1.addEventListener('click', () => setSide('frente'));
+    elDot2.addEventListener('click', () => setSide('dorso'));
+
+    document.getElementById('btnZoomIn').addEventListener('click', () => {
+      zoomIdx = Math.min(ZOOM_STEPS.length - 1, zoomIdx + 1);
+      resizeStage();
+    });
+    document.getElementById('btnZoomOut').addEventListener('click', () => {
+      zoomIdx = Math.max(0, zoomIdx - 1);
+      resizeStage();
+    });
+
+    elBtnPdf.addEventListener('click', () => track('brochure_visor_pdf_download'));
+    elBtnCotizar.addEventListener('click', () => track('brochure_visor_cotizar_click'));
+
+    // Teclado
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') setSide('dorso');
+      else if (e.key === 'ArrowLeft') setSide('frente');
+      else if (e.key === ' ') {
+        e.preventDefault();
+        setSide(currentSide === 'frente' ? 'dorso' : 'frente');
+      }
+    });
+
+    // Swipe desde el marco padre
+    let sx = 0, sy = 0;
+    elStage.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+    }, { passive: true });
+    elStage.addEventListener('touchend', (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        setSide(dx < 0 ? 'dorso' : 'frente');
+      }
+    }, { passive: true });
+
+    // Swipe recibido desde los iframes
+    window.addEventListener('message', (e) => {
+      if (!e.data || e.data.type !== 'su-brochure-swipe') return;
+      if (e.data.dir === 'next') setSide('dorso');
+      else if (e.data.dir === 'prev') setSide('frente');
+    });
+
+    window.addEventListener('resize', resizeStage);
+
+    // Init
+    if (isSolo) document.body.classList.add('mode-solo');
+    loadRubro(currentRubro, true);
+    applyViewState(true);
+    track('brochure_visor_open', { modo: isSpread ? 'abierta' : currentSide, solo: isSolo });
+  </script>
+</body>
+</html>

@@ -667,6 +667,25 @@
     display: none;
     z-index: 10000;
   }
+
+  /* MODO EMBED PARA VISOR INTERACTIVO (?face=1 tapa / ?face=2 dorso) */
+  body.embed-face-1, body.embed-face-2 {
+    background: transparent;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+  }
+  body.embed-face-1 .editor-toolbar,
+  body.embed-face-2 .editor-toolbar,
+  body.embed-face-1 #page2,
+  body.embed-face-2 #page1 {
+    display: none !important;
+  }
+  body.embed-face-1 .page,
+  body.embed-face-2 .page {
+    margin: 0;
+    box-shadow: none;
+  }
 </style>
 </head>
 <body class="">
@@ -954,6 +973,27 @@
   });
 
   window.addEventListener('DOMContentLoaded', () => {
+    const faceParam = new URLSearchParams(window.location.search).get('face');
+    if (faceParam === '1' || faceParam === '2') {
+      document.body.classList.add(faceParam === '1' ? 'embed-face-1' : 'embed-face-2');
+      setEditableState(false);
+      // Deslizamiento horizontal táctil para girar la hoja desde dentro del visor
+      let sx = 0, sy = 0;
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      }, { passive: true });
+      document.addEventListener('touchend', (e) => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          window.parent.postMessage({ type: 'su-brochure-swipe', dir: dx < 0 ? 'next' : 'prev' }, '*');
+        }
+      }, { passive: true });
+      return;
+    }
     loadState();
     if (isEditParam) {
       document.body.classList.add('show-editor-toolbar');
