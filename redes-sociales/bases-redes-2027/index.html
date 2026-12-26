@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Star Union · Bases de Redes Sociales 2027 (Sitio Nuevo + Biblia de Marca)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --su-green: #03582d;
+      --su-green-dark: #024121;
+      --su-green-soft: #eef6f1;
+      --su-yellow: #ffcc29;
+      --su-gray: #5f6762;
+      --su-text: #18231c;
+      --su-bg: #f6f8f7;
+      --su-border: #dce5df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--su-bg);
+      color: var(--su-text);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+    .topbar {
+      background: #ffffff;
+      border: 1px solid var(--su-border);
+      border-top: 6px solid var(--su-green);
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .topbar img { height: 48px; width: auto; }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--su-gray);
+      margin-bottom: 4px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--su-green-dark);
+    }
+    .badge-status {
+      background: var(--su-green-soft);
+      border: 1px solid #b6d6c3;
+      color: var(--su-green-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .kpi {
+      background: #ffffff;
+      border: 1px solid var(--su-border);
+      border-left: 4px solid var(--su-green);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .kpi strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--su-green-dark);
+      line-height: 1.15;
+    }
+    .kpi span {
+      font-size: 12.5px;
+      color: var(--su-gray);
+    }
+    .section {
+      background: #ffffff;
+      border: 1px solid var(--su-border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 26px;
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--su-border);
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--su-green-dark);
+    }
+    .sec-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--su-green);
+      background: var(--su-green-soft);
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .tpl-card {
+      border: 1px solid var(--su-border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+    .tpl-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #fff;
+    }
+    .tpl-meta {
+      padding: 13px 14px;
+      border-top: 1px solid var(--su-border);
+      background: #fbfdfb;
+      flex: 1;
+    }
+    .tpl-meta strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--su-green-dark);
+      margin-bottom: 4px;
+    }
+    .tpl-meta p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #374151;
+    }
+    .tpl-pill {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--su-green-soft);
+      color: var(--su-green-dark);
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+    .split-vertical {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .split-vertical { grid-template-columns: 1fr; }
+    }
+    .split-vertical img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--su-border);
+      display: block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--su-border);
+      padding: 12px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--su-green-soft);
+      color: var(--su-green-dark);
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:last-child td { border-bottom: none; }
+    .alert-pending {
+      background: #fffbeb;
+      border: 1px solid #f5d66b;
+      border-left: 5px solid #e6b422;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13px;
+      color: #4a3a06;
+      margin-top: 18px;
+    }
+    .alert-two-lanes {
+      background: var(--su-green-soft);
+      border: 1px solid #b6d6c3;
+      border-left: 5px solid var(--su-green);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13px;
+      color: var(--su-green-dark);
+      margin-bottom: 18px;
+    }
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .chk-item {
+      background: #fbfdfb;
+      border: 1px solid var(--su-border);
+      border-left: 4px solid var(--su-green);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+    }
+    .chk-item strong {
+      display: block;
+      color: var(--su-green-dark);
+      margin-bottom: 4px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.8px;
+      background: #eef2ef;
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: #133522;
+    }
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <img src="media/logo-horizontal-1200x300.png" alt="Star Union S.R.L.">
+        <div>
+          <div class="eyebrow">Sistema maestro · Sitio nuevo en producción + Biblia 21/12/2026</div>
+          <h1>Bases de Redes Sociales 2027 — Layouts y Plantillas por Red</h1>
+        </div>
+      </div>
+      <div class="badge-status">Pendiente de validación · Cero tandas armadas</div>
+    </header>
+
+    <div class="kpi-strip">
+      <div class="kpi"><strong>7 plantillas</strong><span>Muestras HD 1080px listas para validar</span></div>
+      <div class="kpi"><strong>19 FAQs reales</strong><span>Fuente viva del sitio nuevo + respuestas Mauro</span></div>
+      <div class="kpi"><strong>2 carriles</strong><span>Legal/HyS queda en web y brochures</span></div>
+      <div class="kpi"><strong>0 datos inventados</strong><span>Sin 0810, sin teléfonos fijos, sin WA visible</span></div>
+    </div>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>1. Plantillas base 4:5 (Instagram Carrusel y LinkedIn PDF nativo)</h2>
+        <span class="sec-tag">1080×1350 · Open Sans · Full-bleed #FFFFFF / #03582D / #FFCC29 ≤ 5%</span>
+      </div>
+      <div class="grid-cards">
+        <div class="tpl-card">
+          <img src="media/base_01_portada_foto_hd_4x5.jpg" alt="Plantilla P1 Portada Foto HD">
+          <div class="tpl-meta">
+            <strong>P1 · Portada con foto real HD</strong>
+            <p>Usar cuando exista foto real propia ≥ 1080 px (uniforme oficial y maquinaria sin 0810). Degradé oscuro inferior y filete dorado.</p>
+            <span class="tpl-pill">Carrusel IG · Portada LinkedIn</span>
+          </div>
+        </div>
+        <div class="tpl-card">
+          <img src="media/base_02_portada_editorial_4x5.jpg" alt="Plantilla P2 Portada Editorial">
+          <div class="tpl-meta">
+            <strong>P2 · Portada editorial tipográfica</strong>
+            <p>Usar para KPIs, FAQs o cuando no haya foto HD nueva de la vertical. Cero fotos pixeladas o apiladas.</p>
+            <span class="tpl-pill">Carrusel IG · LinkedIn PDF</span>
+          </div>
+        </div>
+        <div class="tpl-card">
+          <img src="media/base_03_modelo_T1_estructura_4x5.jpg" alt="Plantilla T1 Estructura FAQ">
+          <div class="tpl-meta">
+            <strong>T1 · Interna de estructura o FAQ</strong>
+            <p>Explica un diferenciador real del sitio (365/24 hs, plan del primer mes, GPS + facial, reemplazo con nómina propia).</p>
+            <span class="tpl-pill">Láminas internas 2 a 4</span>
+          </div>
+        </div>
+        <div class="tpl-card">
+          <img src="media/base_04_modelo_T2_dato_infra_4x5.jpg" alt="Plantilla T2 Dato + Foto HD">
+          <div class="tpl-meta">
+            <strong>T2 · Dato duro + 1 sola foto HD</strong>
+            <p>KPI real de escala (3.000 m², +500 personas, +25 años) acompañado por una única foto real nítida sin apilar.</p>
+            <span class="tpl-pill">Lámina interna de respaldo</span>
+          </div>
+        </div>
+        <div class="tpl-card">
+          <img src="media/base_05_modelo_T3_cierre_iso_4x5.jpg" alt="Plantilla T3 Cierre Auditable">
+          <div class="tpl-meta">
+            <strong>T3 · Cierre ISO 9001:2015 corregido</strong>
+            <p>Márgenes seguros holgados, QR limpio a <code>starunion.com.ar/iso9001</code> y CTA B2B real (sin relevamientos por DM).</p>
+            <span class="tpl-pill">Lámina final de cierre</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>2. Base vertical 9:16 (Reels, YouTube Shorts, TikTok) y ficha GMB 1:1</h2>
+        <span class="sec-tag">Esquema sitio nuevo (09/12) + Estándar MP4 HD (24/12)</span>
+      </div>
+      <div class="split-vertical" style="margin-bottom: 28px;">
+        <img src="media/base_06_reel_vidA_9x16.jpg" alt="Base VID-A 9:16 con zona segura y mosca Cleany">
+        <div>
+          <h3 style="margin-top:0; color:#024121; font-size:17px;">VID-A · Video vertical full-bleed 1080×1920</h3>
+          <p style="font-size:13.5px; margin-top:6px;">Integra lo acordado para el sitio nuevo: escena real limpia sin portada oscura tapando el segundo 0, <strong>mosca transparente arriba derecha</strong> girando entre logo y Cleany entero (sin caja blanca, <code>y=226..354</code>, <code>x≤990</code>) y bloques de texto dentro de la caja segura real de Shorts/Reels/TikTok (<code>SAFE_L=72</code>, <code>SAFE_T=225</code>, <code>SAFE_R=875</code>, <code>SAFE_B=1520</code>).</p>
+          <div class="checklist" style="margin-top:14px;">
+            <div class="chk-item"><strong>Codificación obligatoria</strong>PNG sin pérdida → <code>libx264</code>, <code>30 fps</code>, <code>-crf 18</code>, <code>-maxrate 6M</code>, <code>-bufsize 12M</code>, <code>yuv420p</code> (cero <code>yuvj420p</code>), <code>bt709</code>, <code>+faststart</code>.</div>
+            <div class="chk-item"><strong>Audio oficial 13/12</strong><code>MUSICA PARA USAR LIBRE DE DERECHOS SU 1.wav</code> + voz firma alternando de forma flexible inicio (<code>0,25 s</code>) y cierre (<code>9,00 s</code>).</div>
+          </div>
+          <p style="font-size:12.5px; color:#5f6762; margin-top:12px;"><em>Nota: las líneas punteadas amarillas son solo una guía visual en esta plantilla de referencia; no salen en los videos finales.</em></p>
+        </div>
+      </div>
+
+      <div class="split-vertical">
+        <img src="media/base_07_gmb_1x1.jpg" alt="Base Google Business 1:1">
+        <div>
+          <h3 style="margin-top:0; color:#024121; font-size:17px;">GMB-1 · Google Business Profile (1080×1080)</h3>
+          <p style="font-size:13.5px; margin-top:6px;">Placa cuadrada limpia para actualizaciones de perfil con enlace directo a la landing correspondiente de <code>www.starunion.com.ar</code> (por ejemplo <code>/limpieza-industrial/</code>, <code>/oficinas-corporativas/</code> o <code>/cotizar/</code>). Mantiene logo, QR limpio <code>/iso9001</code>, KPI real y 1 sola foto HD sin sticker de teléfono viejo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>3. Matriz operativa por red social</h2>
+        <span class="sec-tag">Handle unificado: @starunionservicios</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Red</th>
+              <th>Formatos base</th>
+              <th>Links y CTA</th>
+              <th>Foco editorial y tono</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>LinkedIn</strong><br><span style="color:#5f6762;font-size:11.5px;">Prioridad B2B #1</span></td>
+              <td>Carrusel PDF nativo (P1/P2 + T1 + T2 + T3), video 9:16 o 4:5 (VID-A) y posteo técnico corto.</td>
+              <td><strong>URL limpia directa</strong> a cada landing de <code>www.starunion.com.ar</code> (<code>/limpieza-industrial/</code>, <code>/oficinas-corporativas/</code>, <code>/licitaciones-y-pliegos/</code>, etc.).</td>
+              <td>Par a par con Gerencias de Operaciones, Facilities y Compras. Estructura, continuidad 365/24 hs, escala multi-sede e ISO 9001:2015.</td>
+            </tr>
+            <tr>
+              <td><strong>Instagram</strong><br><span style="color:#5f6762;font-size:11.5px;">@starunionservicios</span></td>
+              <td>Carrusel 4:5 (P1/P2 + T1 + T2 + T3), Reel 9:16 (VID-A) y Stories de respaldo con sticker de enlace.</td>
+              <td><strong>Cero URLs crudas ni teléfonos en copy.</strong> Derivación siempre al link de la biografía o a Stories.</td>
+              <td>Sobrio, técnico y visualmente pulcro. Sin preguntas tipo B2C, sin checklists condescendientes, sin fotos de civil ni personas sin uniforme.</td>
+            </tr>
+            <tr>
+              <td><strong>YouTube Shorts</strong><br><span style="color:#5f6762;font-size:11.5px;">@starunionservicios</span></td>
+              <td>MP4 1080×1920 (VID-A), 12 s a 20 s, mosca transparente arriba derecha.</td>
+              <td>URL limpia en descripción del canal/video hacia la vertical correspondiente.</td>
+              <td>Capsulitas técnicas de infraestructura propia, parque de maquinaria, capacitación y cobertura nacional.</td>
+            </tr>
+            <tr>
+              <td><strong>TikTok</strong><br><span style="color:#5f6762;font-size:11.5px;">Bloqueado hasta app propia</span></td>
+              <td>Mismo master MP4 1080×1920 (VID-A) que Shorts/Reels.</td>
+              <td>Sin URLs ni teléfonos en texto. Link solo en perfil.</td>
+              <td>Mismo carril institucional B2B, escenas reales y ritmo directo sin música viral prohibida.</td>
+            </tr>
+            <tr>
+              <td><strong>Google Business</strong><br><span style="color:#5f6762;font-size:11.5px;">Perfil oficial</span></td>
+              <td>Placa 1:1 (GMB-1) + texto conciso de 2 a 3 párrafos.</td>
+              <td>Botón nativo / enlace directo a la vertical o <code>/cotizar/</code>.</td>
+              <td>Diferenciales duros locales y nacionales: base 3.000 m², +500 personas, ISO 9001:2015, cobertura en todo el país.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>4. Las 6 familias de contenido B2B listas para calendario</h2>
+        <span class="sec-tag">Nacidas del sitio nuevo + Biblia 21/12 (cero relleno)</span>
+      </div>
+      <div class="alert-two-lanes">
+        <strong>Regla de dos carriles obligatoria (21/12/2026):</strong> la lista mensual de documentación laboral (<code>ARCA</code>, <code>ART</code> y cláusula de no repetición, <code>F. 931</code>, recibos, <code>EPP</code>, hojas de seguridad y Programa de seguridad) está <strong>aprobada para web, FAQs, brochures, propuestas y licitaciones</strong>. En <strong>redes sociales públicas</strong> queda bloqueada por linter.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Familia / Vertical</th>
+              <th>Qué va en redes (aprobado y verificable)</th>
+              <th>Plantillas sugeridas</th>
+              <th>Qué NO va en redes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1</strong></td>
+              <td><strong>Plantas industriales y logística</strong><br><code>/limpieza-industrial/</code></td>
+              <td>Servicio 365 días / 24 hs, plan de trabajo armado en el primer mes, mantenimiento preventivo y correctivo en el cliente y en nuestra base operativa.</td>
+              <td>P1 + T1 + T2 + T3 · VID-A</td>
+              <td><code>F.931</code>, <code>ART</code>, <code>cláusula de no repetición</code>, marcas de máquinas o <code>Convertamatic</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td><strong>Edificios corporativos y oficinas</strong><br><code>/oficinas-corporativas/</code></td>
+              <td>Contratos unificados para sede central y sucursales, pasillos, salas y áreas de trabajo con supervisión constante y cuadrilla propia de altura.</td>
+              <td>P2 + T1 + T3</td>
+              <td><code>Halls</code>, mención a residencias o ajustes no cerrados de <code>F2</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>3</strong></td>
+              <td><strong>Universidades, colegios y clubes</strong><br><code>/universidades-y-clubes/</code></td>
+              <td>Diferenciador aprobado por Mauro: adaptación al calendario escolar, <strong>pausando o reduciendo el abono en vacaciones de verano e invierno</strong>. Piletas (no piscinas), vestuarios y aulas.</td>
+              <td>P2 + T1 + T3</td>
+              <td><code>Piscinas</code>, promesas no aprobadas fuera de FAQ <code>F3</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>4</strong></td>
+              <td><strong>Consorcios y grandes torres</strong><br><code>/consorcios/</code></td>
+              <td>Fichaje digital geolocalizado (GPS) con validación facial, alertas de presentismo en tiempo real y reemplazo con personal propio para sostener la cobertura.</td>
+              <td>P2 + T1 + T3</td>
+              <td><code>Reloj biométrico</code>, <code>huella</code>, <code>15 min</code>, marca <code>Browix</code>, <code>Art. 30 / F.931</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>5</strong></td>
+              <td><strong>Clínicas, sanatorios y laboratorios</strong><br><code>/clinicas-y-hospitales/</code></td>
+              <td>Equipos dedicados formados en el centro de capacitación de nuestra base operativa, supervisión en cada turno e higiene técnica con trazabilidad ISO 9001:2015.</td>
+              <td>P2 + T1 + T3</td>
+              <td><code>ANMAT</code>, <code>biodegradables</code>, <code>código de 4 colores</code> o términos legales/HyS.</td>
+            </tr>
+            <tr>
+              <td><strong>6</strong></td>
+              <td><strong>Escala, ISO y cobertura nacional</strong><br><code>/la-empresa/</code> · <code>/certificacion-iso/</code> · <code>/grandes-superficies/</code> · <code>/limpieza-en-altura/</code></td>
+              <td>+500 personas en relación de dependencia directa, base propia de 3.000 m², flota de logística propia, cobertura en todo el país, grandes superficies/terminales y cuadrilla propia de altura.</td>
+              <td>P1 + T2 + T3 · VID-A · GMB-1</td>
+              <td><code>ARAA</code>, <code>0810</code>, fijos, WA visible, <code>tu aeropuerto</code>, <code>+450</code>, <code>800 m²</code>, <code>relevamiento por DM</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert-pending">
+        <strong>Único pendiente abierto con Mauro (`F2 · Edificios de oficinas`):</strong> en la planilla del 21/12 marcó <em>Con cambios</em> con nota vacía. Las 3 FAQs de oficinas (franjas horarias, repaso de sanitarios/directorios y contrato unificado multi-sede) quedan en espera de su ajuste puntual antes de armar piezas específicas de esa sub-regla.
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>5. Checklist obligatorio antes de subir cualquier pieza a Aprobalo Cloud</h2>
+        <span class="sec-tag">Compuerta de calidad (24/12/2026)</span>
+      </div>
+      <div class="checklist">
+        <div class="chk-item"><strong>1. Fotos reales ≥ 1080 px</strong>Validar con <code>assert_hd_photo()</code>. Prohibido apilar 2 fotos chicas o poner pastillas sobre fotos borrosas. Sin foto HD → plantilla P2 editorial.</div>
+        <div class="chk-item"><strong>2. MP4 HD a sangre</strong>Renderizar desde PNG sin pérdida en <code>1080×1920</code>, <code>30 fps</code>, <code>libx264</code>, <code>-crf 18</code>, <code>-maxrate 6M</code>, <code>-bufsize 12M</code>, <code>yuv420p</code> (cero <code>yuvj420p</code>), <code>bt709</code>, <code>+faststart</code>.</div>
+        <div class="chk-item"><strong>3. QA visual con read_file</strong>Abrir todas las láminas 4:5 y cuadros reales del MP4 (<code>t=0.2s</code> y mitad) antes de llamar a <code>aprobala_crear_o_editar_pieza</code>.</div>
+        <div class="chk-item"><strong>4. Linter + dos carriles</strong>Cero adverbios <code>-mente</code>, cero género/<code>-e</code>/<code>-x</code>/<code>@</code>, cero términos legales/HyS en redes públicas, cero <code>0810</code>/fijos/WA visible y cero URLs en IG/TikTok.</div>
+        <div class="chk-item"><strong>5. Nota Aprobalo Cloud</strong>El servidor auto-reemplaza <code>"ISO 9001"</code> en copies de texto (bug regex). En copies enviados a Aprobalo usar <em>"gestión ya certificada, en la mejora continua"</em> y <code>#CalidadCertificada</code>.</div>
+        <div class="chk-item"><strong>6. Cero datos inventados</strong>Si hace falta cualquier especificación técnica nueva que no esté en la Biblia o en el sitio aprobado, preguntar a Ariana antes de diseñar.</div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
