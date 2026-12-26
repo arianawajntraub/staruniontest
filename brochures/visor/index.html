@@ -305,6 +305,38 @@
       pointer-events: auto;
     }
 
+    /* INDICADOR SUTIL DE CARGA */
+    .stage-loader {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(231, 237, 233, 0.82);
+      z-index: 20;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--su-green-dark);
+      transition: opacity 0.22s ease;
+    }
+    .stage-loader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .loader-spinner {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 3px solid rgba(3, 88, 45, 0.2);
+      border-top-color: var(--su-green);
+      animation: su-spin 0.7s linear infinite;
+    }
+    @keyframes su-spin {
+      to { transform: rotate(360deg); }
+    }
+
     /* VISTA ABIERTA (2 PÁGINAS LADO A LADO EN DESKTOP) */
     body.mode-spread .perspective-box {
       width: calc(var(--page-w) * 2 + 22px);
@@ -422,7 +454,7 @@
   <header class="topbar">
     <div class="brand-group">
       <a href="https://www.starunion.com.ar/" target="_blank" rel="noopener noreferrer" aria-label="Star Union">
-        <img src="../../logo-horizontal-1200x300.png" alt="Star Union S.R.L.">
+        <img src="../img/web/logo-horizontal-1200x300.webp" alt="Star Union S.R.L.">
       </a>
       <div class="brand-divider"></div>
       <div style="min-width:0;">
@@ -455,6 +487,10 @@
   </header>
 
   <main class="stage-wrap" id="stageWrap">
+    <div class="stage-loader" id="stageLoader">
+      <div class="loader-spinner"></div>
+      <span>Cargando brochure…</span>
+    </div>
     <button type="button" class="nav-arrow nav-prev" id="arrowPrev" aria-label="Ver página 1">‹<span>Pág. 1</span></button>
     <button type="button" class="nav-arrow nav-next" id="arrowNext" aria-label="Ver página 2">›<span>Pág. 2</span></button>
 
@@ -518,6 +554,7 @@
 
     const elTitle = document.getElementById('docTitle');
     const elStage = document.getElementById('stageWrap');
+    const elLoader = document.getElementById('stageLoader');
     const elScaler = document.getElementById('viewportScaler');
     const elBox = document.getElementById('perspectiveBox');
     const elCard = document.getElementById('flipCard');
@@ -555,13 +592,95 @@
       } catch (e) {}
     }
 
+    const WEB_IMG_MAP = {
+      'logo-horizontal-1200x300.png': 'logo-horizontal-1200x300.webp',
+      'cleany-transparente.png': 'cleany-transparente.webp',
+      'fabricas-industrias-1.jpg': 'fabricas-industrias-1.webp',
+      'fabricas-industrias-3.jpg': 'fabricas-industrias-3.webp',
+      'perfit-base-maquinas.jpg': 'perfit-base-maquinas.webp',
+      'oficinas-corporativas-1.jpg': 'oficinas-corporativas-1.webp',
+      'oficinas-corporativas-2.jpg': 'oficinas-corporativas-2.webp',
+      'oficinas-corporativas-3.jpg': 'oficinas-corporativas-3.webp',
+      'p2-guamini-fachada-flota-hd.jpg': 'p2-guamini-fachada-flota-hd.webp',
+      'p2-guamini-parque-maquinas-hd.jpg': 'p2-guamini-parque-maquinas-hd.webp',
+      'perfit-uniforme-oficial.jpg': 'perfit-uniforme-oficial.webp',
+      'perfit-flota-utilitario.jpg': 'perfit-flota-utilitario.webp'
+    };
+
+    const canFetchSingle = location.protocol === 'http:' || location.protocol === 'https:';
+    const docCache = new Map();
+    const webImgBase = new URL('../img/web/', window.location.href).href;
+    const SWIPE_SNIPPET = `<script>(function(){var sx=0,sy=0;document.addEventListener('touchstart',function(e){if(e.touches.length!==1)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});document.addEventListener('touchend',function(e){if(!e.changedTouches.length)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5){window.parent.postMessage({type:'su-brochure-swipe',dir:dx<0?'next':'prev'},'*');}},{passive:true});})();<\/script>`;
+
+    function buildSingleFaceHtml(parsedDoc, faceId, baseHref) {
+      const pageEl = parsedDoc.getElementById(faceId);
+      if (!pageEl) return '';
+      const clone = pageEl.cloneNode(true);
+      clone.querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', 'false'));
+      clone.querySelectorAll('img').forEach(img => {
+        const rawSrc = img.getAttribute('src') || '';
+        const fname = rawSrc.split('?')[0].split('/').pop();
+        if (WEB_IMG_MAP[fname]) {
+          img.setAttribute('src', webImgBase + WEB_IMG_MAP[fname]);
+        } else {
+          try {
+            img.setAttribute('src', new URL(rawSrc, baseHref).href);
+          } catch (e) {}
+        }
+        img.setAttribute('decoding', 'async');
+      });
+      const headStyles = Array.from(parsedDoc.querySelectorAll('head link[rel="stylesheet"], head style'))
+        .map(el => el.outerHTML).join('\n');
+      const embedCss = '<style>html,body{width:794px!important;height:1123px!important;margin:0!important;padding:0!important;background:transparent!important;overflow:hidden!important;}.page{margin:0!important;box-shadow:none!important;}</style>';
+      return `<!DOCTYPE html><html lang="es-AR"><head><meta charset="UTF-8"><base href="${baseHref}">${headStyles}${embedCss}</head><body>${clone.outerHTML}${SWIPE_SNIPPET}</body></html>`;
+    }
+
+    async function getParsedFaces(rubro) {
+      if (docCache.has(rubro)) return docCache.get(rubro);
+      const doc = DOCS[rubro];
+      const absUrl = new URL(doc.html, window.location.href).href;
+      const baseHref = absUrl.substring(0, absUrl.lastIndexOf('/') + 1);
+      const p = fetch(absUrl)
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+        .then(html => {
+          const parsed = new DOMParser().parseFromString(html, 'text/html');
+          return {
+            f1: buildSingleFaceHtml(parsed, 'page1', baseHref),
+            f2: buildSingleFaceHtml(parsed, 'page2', baseHref)
+          };
+        });
+      docCache.set(rubro, p);
+      return p;
+    }
+
+    let loadSeq = 0;
+    function hideLoader() {
+      elLoader.classList.add('hidden');
+    }
+
+    function preloadOtherRubro(activeRubro) {
+      const other = activeRubro === 'fabricas' ? 'oficinas' : 'fabricas';
+      const run = () => {
+        if (!canFetchSingle) return;
+        getParsedFaces(other).then(faces => {
+          const tmp = document.createElement('div');
+          tmp.innerHTML = faces.f1 + faces.f2;
+          tmp.querySelectorAll('img').forEach(img => {
+            const pre = new Image();
+            pre.src = img.getAttribute('src');
+          });
+        }).catch(() => {});
+      };
+      if (typeof requestIdleCallback === 'function') requestIdleCallback(run, { timeout: 2500 });
+      else setTimeout(run, 1200);
+    }
+
     function loadRubro(rubro, initial) {
       currentRubro = DOCS[rubro] ? rubro : 'fabricas';
       const doc = DOCS[currentRubro];
+      const mySeq = ++loadSeq;
       elTitle.textContent = doc.title;
       document.title = `Star Union · ${doc.title}`;
-      elFront.src = `${doc.html}?face=1`;
-      elBack.src = `${doc.html}?face=2`;
       elBtnPdf.href = doc.pdf;
       elBtnPdf.setAttribute('download', doc.pdfName);
       elBtnCotizar.href = doc.cotizar;
@@ -575,6 +694,35 @@
         track('brochure_visor_open', { modo: isSpread ? 'abierta' : 'hoja' });
       }
       updateUrlParams();
+
+      elLoader.classList.remove('hidden');
+      const activeFrame = currentSide === 'dorso' ? elBack : elFront;
+      const done = () => { if (mySeq === loadSeq) hideLoader(); };
+      activeFrame.onload = done;
+
+      if (canFetchSingle) {
+        getParsedFaces(currentRubro).then(faces => {
+          if (mySeq !== loadSeq) return;
+          elFront.removeAttribute('src');
+          elBack.removeAttribute('src');
+          elFront.srcdoc = faces.f1;
+          elBack.srcdoc = faces.f2;
+          // Fallback rápido por si el navegador no redispara onload con srcdoc cacheado
+          setTimeout(done, 1500);
+          if (initial) preloadOtherRubro(currentRubro);
+        }).catch(() => {
+          if (mySeq !== loadSeq) return;
+          elFront.removeAttribute('srcdoc');
+          elBack.removeAttribute('srcdoc');
+          elFront.src = `${doc.html}?face=1`;
+          elBack.src = `${doc.html}?face=2`;
+          setTimeout(done, 2500);
+        });
+      } else {
+        elFront.src = `${doc.html}?face=1`;
+        elBack.src = `${doc.html}?face=2`;
+        setTimeout(done, 1800);
+      }
     }
 
     function applyViewState(skipAnim) {
