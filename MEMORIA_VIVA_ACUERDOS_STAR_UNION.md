@@ -464,7 +464,7 @@ Prohibido usar un único tono plano para todo Star Union. El sistema distingue o
 - **Fuente única de verdad creada:** [`BIBLIA_OFICIAL_MARCA_STAR_UNION.md`](./BIBLIA_OFICIAL_MARCA_STAR_UNION.md) (copia gemela + versión imprimible `BIBLIA_OFICIAL_MARCA_STAR_UNION.html` en `su para AG/`).
 - **Respuestas oficiales recibidas de Mauro (`21/12/2026 14:58`, solapa `2. Respuestas Mauro Sitio` de la planilla Nivel 1):**
   1. **P1 · Video `35 s`:** corregir recorte del texto al maximizar. Cotizador sin observaciones.
-  2. **P2 · Dotación oficial:** **`+ de 500 personas en relación de dependencia directa`** (reemplaza `+430` y `+450`).
+  2. **P2 · Dotación oficial:** **`+500 personas en relación de dependencia directa`** (reemplaza `+430` y `+450`; **prohibido escribir `+ de 500`**).
   3. **P3 · Sigla `ARAA` (altura):** **sacarla** de todo el sitio y piezas.
   4. **P4 · `/certificacion-iso/` (`96/100` y clientes):** **mantener**.
   5. **P5 · Línea `0810-333-UNION (8646)` y teléfonos fijos (`4602-4906` / `5263-0286`):** **sacar** de toda pieza nueva, web, PDF, firma, mailing, redes y anuncios. Actualización Ariana `21/12/2026 19:12`: **sin teléfono fijo público** (no hay línea fija real) y **WhatsApp Comercial únicamente en burbuja flotante** (no escribir el número `+54 9 11 2275-9369` en texto visible; canal escrito oficial: `contacto@starunion.com.ar`). Tampoco se retocan las fotos de camionetas (apenas se ve el `0810`).

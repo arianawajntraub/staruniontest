@@ -48,7 +48,7 @@ SCENES = [
         "focus": (0.50, 0.38),
         "eyebrow": "LIMPIEZA PROFESIONAL B2B · DESDE 2001",
         "title": "Más de 25 años de respaldo operativo para empresas e instituciones.",
-        "body": "+ de 500 personas en relación de dependencia directa, con cobertura en todo el país y abonos multi-sede.",
+        "body": "+500 personas en relación de dependencia directa, con cobertura en todo el país y abonos multi-sede.",
         "extra": None,
     },
     {
