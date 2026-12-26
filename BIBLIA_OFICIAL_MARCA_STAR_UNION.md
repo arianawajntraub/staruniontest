@@ -79,7 +79,7 @@
 
 ### Cobertura geográfica por soporte
 - **Sitio web, cotizador, pliegos y redes sociales:** **todo el país** (coordinación centralizada con Compras en CABA/GBA o gestión *in situ* en cada plaza).
-- **Brochures impresos:** **`CABA, GBA, La Plata y Zárate`**.
+- **Brochures impresos y digitales:** **`Operaciones en todo el país y contratos multi-sede`** (unificado con el sitio web; prohibido limitar a `CABA, GBA, La Plata y Zárate`).
 - **Páginas regionales SEO / expansión:** `Buenos Aires · AMBA`, `Bahía Blanca`, `Neuquén y Vaca Muerta`, `Trelew` y `Puerto Madryn`.
 
 ---
