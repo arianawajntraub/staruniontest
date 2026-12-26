@@ -208,6 +208,37 @@
       margin-bottom: 12px;
     }
     .preview-head h2 { margin: 0; }
+    .preview-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .view-toggle {
+      display: inline-flex;
+      background: #f1f5f2;
+      border: 1px solid var(--su-border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .view-toggle button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--su-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .view-toggle button.active {
+      background: var(--su-green);
+      color: #ffffff;
+    }
     .toggle-img {
       display: inline-flex;
       align-items: center;
@@ -224,6 +255,12 @@
       border-radius: 12px;
       overflow: hidden;
       background: #ffffff;
+      transition: max-width 0.18s ease;
+    }
+    .mail-mock.is-mobile {
+      max-width: 320px;
+      margin: 0 auto;
+      box-shadow: 0 8px 24px rgba(2, 65, 33, 0.08);
     }
     .mail-chrome {
       background: #f6f8f7;
@@ -232,12 +269,21 @@
       font-size: 12px;
       color: var(--su-muted);
     }
+    .mail-mock.is-mobile .mail-chrome {
+      padding: 9px 12px;
+      font-size: 11px;
+    }
     .mail-chrome strong { color: var(--su-text); }
     .mail-body {
       padding: 20px 22px 24px;
       font-family: Arial, Helvetica, sans-serif;
       font-size: 13.5px;
       color: #374151;
+      background: #ffffff;
+    }
+    .mail-mock.is-mobile .mail-body {
+      padding: 14px 12px 18px;
+      font-size: 13px;
     }
     .mail-body .sample-text {
       margin: 0 0 18px;
@@ -246,6 +292,7 @@
     .sig-stage {
       padding-top: 14px;
       border-top: 1px dashed #e5e7eb;
+      background: #ffffff;
       overflow-x: auto;
     }
 
@@ -418,13 +465,19 @@
       <section class="card">
         <div class="preview-head">
           <h2>2. Vista previa en correo real</h2>
-          <label class="toggle-img">
-            <input type="checkbox" id="chkNoImg">
-            Simular destinatario con imágenes bloqueadas
-          </label>
+          <div class="preview-controls">
+            <div class="view-toggle" role="tablist" aria-label="Ancho de vista previa">
+              <button type="button" id="btnViewDesktop" class="active">Vista PC</button>
+              <button type="button" id="btnViewMobile">Vista Celular (320 px)</button>
+            </div>
+            <label class="toggle-img">
+              <input type="checkbox" id="chkNoImg">
+              Sin imágenes
+            </label>
+          </div>
         </div>
 
-        <div class="mail-mock">
+        <div class="mail-mock" id="mailMock">
           <div class="mail-chrome">
             <strong>De:</strong> <span id="mockFrom">Mauro Repetto &lt;comercial@starunion.com.ar&gt;</span> &nbsp;·&nbsp;
             <strong>Asunto:</strong> Propuesta de servicio — Star Union S.R.L.
@@ -497,6 +550,9 @@
     const elEmail = document.getElementById('inpEmail');
     const elBtnCom = document.getElementById('btnComercial');
     const elBtnInst = document.getElementById('btnInstitucional');
+    const elBtnViewDesktop = document.getElementById('btnViewDesktop');
+    const elBtnViewMobile = document.getElementById('btnViewMobile');
+    const elMailMock = document.getElementById('mailMock');
     const elNoImg = document.getElementById('chkNoImg');
     const elPreview = document.getElementById('sigPreview');
     const elRaw = document.getElementById('rawCode');
@@ -511,56 +567,75 @@
         .replace(/"/g, '&quot;');
     }
 
+    function isDuplicateCompanyLabel(val) {
+      const norm = String(val || '').trim().toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ');
+      return !norm || norm === 'star union' || norm === 'star union srl' || norm === 'star union servicios';
+    }
+
     function buildSignatureHtml(simulateNoImg) {
+      const FONT = "font-family:Arial,Helvetica,sans-serif;";
+      const BG = "background-color:transparent;";
       const nombre = esc(elNombre.value.trim() || 'Nombre y apellido');
-      const cargo = esc(elCargo.value.trim() || 'Cargo o sector');
+      const cargoRaw = elCargo.value.trim();
+      const cargo = esc(cargoRaw);
       const emailRaw = elEmail.value.trim() || 'contacto@starunion.com.ar';
       const email = esc(emailRaw);
 
       const imgSrc = simulateNoImg ? 'about:blank' : LOGO_URL;
 
-      const footerLinks = currentTipo === 'comercial'
-        ? `<a href="${COTIZAR_URL}" target="_blank" style="color:#03582d;text-decoration:none;font-weight:bold;">Cotizá online</a>` +
-          `&nbsp;&nbsp;<span style="color:#c2cec6;">|</span>&nbsp;&nbsp;` +
-          `<a href="${WA_URL}" target="_blank" style="color:#03582d;text-decoration:none;font-weight:bold;">WhatsApp comercial</a>` +
-          `&nbsp;&nbsp;<span style="color:#c2cec6;">|</span>&nbsp;&nbsp;` +
-          `<a href="${IND_URL}" target="_blank" style="color:#4b5563;text-decoration:none;">Industrial</a>` +
-          `&nbsp;&nbsp;<span style="color:#c2cec6;">|</span>&nbsp;&nbsp;` +
-          `<a href="${OFI_URL}" target="_blank" style="color:#4b5563;text-decoration:none;">Oficinas</a>` +
-          `&nbsp;&nbsp;<span style="color:#c2cec6;">|</span>&nbsp;&nbsp;` +
-          `<a href="${LI_URL}" target="_blank" style="color:#4b5563;text-decoration:none;">LinkedIn</a>` +
-          `&nbsp;&nbsp;<span style="color:#c2cec6;">|</span>&nbsp;&nbsp;` +
-          `<a href="${IG_URL}" target="_blank" style="color:#4b5563;text-decoration:none;">Instagram</a>`
-        : `<a href="${LI_URL}" target="_blank" style="color:#03582d;text-decoration:none;font-weight:bold;">LinkedIn</a>` +
-          `&nbsp;&nbsp;<span style="color:#c2cec6;">|</span>&nbsp;&nbsp;` +
-          `<a href="${IG_URL}" target="_blank" style="color:#03582d;text-decoration:none;font-weight:bold;">Instagram</a>`;
+      const cargoLine = isDuplicateCompanyLabel(cargoRaw)
+        ? ''
+        : `\n      <div style="${FONT}${BG}font-size:12.5px;font-weight:bold;color:#03582d;line-height:1.35;margin:0 0 2px 0;">${cargo}</div>`;
 
-      return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1f2937;max-width:560px;width:100%;">
-  <tr>
-    <td valign="middle" style="padding:2px 16px 6px 0;width:164px;text-align:left;">
-      <a href="${HOME_URL}" target="_blank" style="text-decoration:none;border:0;">
-        <img src="${imgSrc}" alt="Star Union Servicios" width="148" height="54" style="display:block;border:0;width:148px;height:54px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#03582d;">
+      const sep = ` <span style="${FONT}${BG}color:#c2cec6;font-size:11px;">&middot;</span> `;
+      const footerLinks = currentTipo === 'comercial'
+        ? `<a href="${COTIZAR_URL}" target="_blank" style="${FONT}${BG}font-size:11px;color:#03582d;text-decoration:none;font-weight:bold;white-space:nowrap;">Cotizá online</a>` +
+          sep +
+          `<a href="${WA_URL}" target="_blank" style="${FONT}${BG}font-size:11px;color:#03582d;text-decoration:none;font-weight:bold;white-space:nowrap;">WhatsApp</a>` +
+          sep +
+          `<a href="${LI_URL}" target="_blank" style="${FONT}${BG}font-size:11px;color:#4b5563;text-decoration:none;white-space:nowrap;">LinkedIn</a>` +
+          sep +
+          `<a href="${IG_URL}" target="_blank" style="${FONT}${BG}font-size:11px;color:#4b5563;text-decoration:none;white-space:nowrap;">Instagram</a>`
+        : `<a href="${LI_URL}" target="_blank" style="${FONT}${BG}font-size:11px;color:#03582d;text-decoration:none;font-weight:bold;white-space:nowrap;">LinkedIn</a>` +
+          sep +
+          `<a href="${IG_URL}" target="_blank" style="${FONT}${BG}font-size:11px;color:#03582d;text-decoration:none;font-weight:bold;white-space:nowrap;">Instagram</a>`;
+
+      return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;${FONT}${BG}color:#1f2937;max-width:420px;width:100%;margin:0;">
+  <tr style="${BG}">
+    <td style="${FONT}${BG}padding:0 0 8px 0;text-align:left;vertical-align:top;">
+      <a href="${HOME_URL}" target="_blank" style="${FONT}${BG}text-decoration:none;border:0;display:inline-block;">
+        <img src="${imgSrc}" alt="Star Union S.R.L." width="136" height="49" style="display:block;border:0;width:136px;height:49px;${FONT}${BG}font-size:15px;font-weight:bold;color:#03582d;">
       </a>
-      <div style="font-size:9.5px;font-weight:bold;letter-spacing:0.8px;color:#676b67;text-transform:uppercase;padding-top:4px;font-family:Arial,Helvetica,sans-serif;">Sabemos de limpieza</div>
     </td>
-    <td valign="top" style="border-left:3px solid #03582d;padding:2px 0 6px 16px;font-family:Arial,Helvetica,sans-serif;">
-      <div style="font-size:15px;font-weight:bold;color:#024121;line-height:1.25;">${nombre}</div>
-      <div style="font-size:12.5px;font-weight:bold;color:#03582d;line-height:1.35;padding-bottom:4px;">${cargo}</div>
-      <div style="font-size:11.5px;color:#526057;line-height:1.45;">Star Union S.R.L. &middot; Operaciones en todo el país</div>
-      <div style="font-size:11.5px;color:#374151;line-height:1.5;">
-        <a href="mailto:${email}" style="color:#03582d;text-decoration:none;">${email}</a>
-        &nbsp;&middot;&nbsp;
-        <a href="${HOME_URL}" target="_blank" style="color:#03582d;text-decoration:none;font-weight:bold;">www.starunion.com.ar</a>
+  </tr>
+  <tr style="${BG}">
+    <td style="${FONT}${BG}padding:0 0 9px 0;line-height:0;font-size:0;">
+      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;${BG}margin:0;">
+        <tr style="${BG}">
+          <td width="44" height="2" style="width:44px;height:2px;background-color:#03582d;font-size:0;line-height:0;padding:0;">&nbsp;</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr style="${BG}">
+    <td style="${FONT}${BG}padding:0 0 9px 0;text-align:left;vertical-align:top;">
+      <div style="${FONT}${BG}font-size:15px;font-weight:bold;color:#024121;line-height:1.28;margin:0 0 1px 0;">${nombre}</div>${cargoLine}
+      <div style="${FONT}${BG}font-size:11.5px;color:#526057;line-height:1.45;margin:0 0 3px 0;"><span style="${FONT}${BG}color:#526057;">Star Union S.R.L.</span> <span style="${FONT}${BG}color:#c2cec6;">&middot;</span> <span style="${FONT}${BG}color:#526057;">Operaciones en todo el país</span></div>
+      <div style="${FONT}${BG}font-size:12px;color:#03582d;line-height:1.5;margin:0 0 2px 0;">
+        <a href="mailto:${email}" style="${FONT}${BG}font-size:12px;color:#03582d;text-decoration:none;white-space:nowrap;">${email}</a>
       </div>
-      <div style="font-size:11px;color:#526057;line-height:1.5;">
-        <a href="${MAPS_URL}" target="_blank" style="color:#526057;text-decoration:none;">Guaminí 5667, CABA</a>
-        &nbsp;&middot;&nbsp;
-        <a href="${ISO_URL}" target="_blank" style="color:#03582d;text-decoration:none;font-weight:bold;">ISO 9001:2015 · TÜV Rheinland</a>
+      <div style="${FONT}${BG}font-size:11.5px;color:#526057;line-height:1.5;margin:0 0 2px 0;">
+        <a href="${HOME_URL}" target="_blank" style="${FONT}${BG}font-size:11.5px;color:#03582d;text-decoration:none;font-weight:bold;white-space:nowrap;">www.starunion.com.ar</a>
+        <span style="${FONT}${BG}color:#c2cec6;">&nbsp;&middot;&nbsp;</span>
+        <a href="${MAPS_URL}" target="_blank" style="${FONT}${BG}font-size:11.5px;color:#526057;text-decoration:none;white-space:nowrap;">Guaminí 5667, CABA</a>
+      </div>
+      <div style="${FONT}${BG}font-size:11px;color:#03582d;line-height:1.5;margin:0;">
+        <a href="${ISO_URL}" target="_blank" style="${FONT}${BG}font-size:11px;color:#03582d;text-decoration:none;font-weight:bold;white-space:nowrap;">ISO 9001:2015 &middot; TÜV Rheinland</a>
       </div>
     </td>
   </tr>
-  <tr>
-    <td colspan="2" style="border-top:1px solid #dce5df;padding:8px 0 2px 0;font-size:11px;line-height:1.4;font-family:Arial,Helvetica,sans-serif;color:#526057;">
+  <tr style="${BG}">
+    <td style="${FONT}${BG}border-top:1px solid #dce5df;padding:8px 0 0 0;font-size:11px;line-height:1.6;color:#526057;text-align:left;">
       ${footerLinks}
     </td>
   </tr>
@@ -586,7 +661,9 @@
 
     async function copyRichSignature() {
       const html = buildSignatureHtml(false);
-      const plain = `${elNombre.value.trim()}\n${elCargo.value.trim()}\nStar Union S.R.L. · ${elEmail.value.trim()}\nwww.starunion.com.ar · Guaminí 5667, CABA · ISO 9001:2015 TÜV Rheinland`;
+      const cargoRaw = elCargo.value.trim();
+      const cargoLine = isDuplicateCompanyLabel(cargoRaw) ? '' : `${cargoRaw}\n`;
+      const plain = `${elNombre.value.trim()}\n${cargoLine}Star Union S.R.L. · Operaciones en todo el país\n${elEmail.value.trim()}\nwww.starunion.com.ar · Guaminí 5667, CABA\nISO 9001:2015 · TÜV Rheinland`;
       try {
         if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
           const item = new ClipboardItem({
@@ -604,6 +681,8 @@
       temp.innerHTML = html;
       temp.style.position = 'fixed';
       temp.style.left = '-9999px';
+      temp.style.background = '#ffffff';
+      temp.style.fontFamily = 'Arial, Helvetica, sans-serif';
       document.body.appendChild(temp);
       const range = document.createRange();
       range.selectNodeContents(temp);
@@ -651,6 +730,16 @@
     }));
     elBtnCom.addEventListener('click', () => { currentTipo = 'comercial'; render(); });
     elBtnInst.addEventListener('click', () => { currentTipo = 'institucional'; render(); });
+    elBtnViewDesktop.addEventListener('click', () => {
+      elMailMock.classList.remove('is-mobile');
+      elBtnViewDesktop.classList.add('active');
+      elBtnViewMobile.classList.remove('active');
+    });
+    elBtnViewMobile.addEventListener('click', () => {
+      elMailMock.classList.add('is-mobile');
+      elBtnViewMobile.classList.add('active');
+      elBtnViewDesktop.classList.remove('active');
+    });
     elNoImg.addEventListener('change', render);
     document.getElementById('btnCopyRich').addEventListener('click', copyRichSignature);
     document.getElementById('btnCopyHtml').addEventListener('click', copyRawHtml);
