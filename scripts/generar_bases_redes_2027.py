@@ -134,8 +134,7 @@ def paste_photo_box(canvas, path, box, radius=0, centering=(0.5, 0.5)):
 def draw_chrome(canvas, left_bar=False):
     w, h = canvas.size
     d = ImageDraw.Draw(canvas)
-    d.rectangle([0, 0, w, 20], fill=GREEN)
-    d.rectangle([0, 20, w, 26], fill=GOLD_LINE)
+    d.rectangle([0, 0, w, 22], fill=GREEN)
     d.rectangle([0, h - 14, w, h], fill=GREEN)
     if left_bar:
         d.rectangle([0, 0, 18, h], fill=GREEN)
@@ -203,45 +202,40 @@ def build_01_portada_foto():
     canvas = Image.new("RGBA", (w, h), WHITE)
     paste_photo_box(canvas, PHOTO_PARQUE, (0, 0, w, h), centering=(0.56, 0.55))
 
-    # Subtle top gradient for crisp logo badge separation + strong bottom dark-green editorial scrim
+    # Degradé superior muy sutil para logo transparente + esfumado inferior liviano (foto respira)
     ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     od = ImageDraw.Draw(ov)
-    for y in range(210):
-        alpha = int(115 * (1 - y / 210))
-        od.line([0, y, w, y], fill=(2, 34, 18, alpha))
-    for y in range(560, h):
-        t = (y - 560) / (h - 560)
-        alpha = int(238 * (t ** 1.25))
-        od.line([0, y, w, y], fill=(2, 52, 26, alpha))
+    for y in range(240):
+        alpha = int(105 * (1 - y / 240))
+        od.line([0, y, w, y], fill=(4, 34, 18, alpha))
+    for y in range(810, h):
+        t = (y - 810) / (h - 810)
+        alpha = int(205 * (t ** 1.45))
+        od.line([0, y, w, y], fill=(4, 34, 18, alpha))
     canvas.alpha_composite(ov)
 
     d = ImageDraw.Draw(canvas)
-    # Crisp brand chrome top/bottom
-    d.rectangle([0, 0, w, 16], fill=GREEN)
-    d.rectangle([0, 16, w, 21], fill=GOLD_LINE)
+    # Barra superior e inferior 100% verde #03582D (cero franjas amarillas)
+    d.rectangle([0, 0, w, 22], fill=GREEN)
 
-    # Top-left clean white logo pill
-    d.rounded_rectangle([64, 58, 376, 174], radius=16, fill=(255, 255, 255, 248))
-    paste_fit(canvas, LOGO_PATH, 262, 86, 220, 116)
+    # Logo SIEMPRE con fondo transparente directo sobre la foto (sin caja ni parche)
+    paste_fit(canvas, LOGO_WHITE_PATH, 286, 92, 72 + 143, 102)
 
-    # Top-right subtle tag
-    draw_pill(d, 742, 116, "MODELO P1 · FOTO HD", fnt(FONT_EX, 19), (255, 255, 255, 238), GREEN_DARK, pad_x=22, pad_y=11)
-
-    # Lower editorial headline
+    # Lower editorial headline (amarillo solo en la rayita fina debajo del título)
     x0 = 72
-    d.rounded_rectangle([x0, 922, x0 + 104, 930], radius=4, fill=GOLD)
-    d.text((x0, 954), "PLANTAS INDUSTRIALES · BASE PROPIA", font=fnt(FONT_EX, 22), fill=GOLD)
+    d.text((x0, 962), "PLANTAS INDUSTRIALES · BASE PROPIA", font=fnt(FONT_EX, 22), fill=(232, 241, 236, 255))
     end_t = draw_left_text(
-        d, x0, 998,
+        d, x0, 1004,
         "Estructura propia para\noperar los 365 días",
         fnt(FONT_EX, 62), WHITE, max_w=w - 144, line_gap=10,
     )
+    d.rounded_rectangle([x0, end_t + 16, x0 + 96, end_t + 22], radius=3, fill=GOLD)
     draw_left_text(
-        d, x0, end_t + 20,
+        d, x0, end_t + 36,
         "Gestión certificada ISO 9001:2015 · TÜV Rheinland",
         fnt(FONT_SEMI, 27), (226, 238, 231, 255), max_w=w - 144,
     )
-    d.rectangle([0, h - 14, w, h], fill=GOLD)
+    d.rectangle([0, h - 14, w, h], fill=GREEN)
     save_jpg(canvas, "base_01_portada_foto_hd_4x5.jpg")
 
 
@@ -259,7 +253,7 @@ def build_02_portada_editorial():
     d.text((x0, 260), "STAR UNION SERVICIOS · ESCALA OPERATIVA", font=fnt(FONT_EX, 22), fill=GREEN)
     end_kpi = draw_left_text(d, x0, 310, "+500 personas", fnt(FONT_EX, 90), GREEN_DARK, line_gap=4)
     end_sub = draw_left_text(d, x0, end_kpi + 14, "en relación de dependencia directa", fnt(FONT_BOLD, 37), GREEN, max_w=cw)
-    d.rounded_rectangle([x0, end_sub + 28, x0 + 165, end_sub + 37], radius=4, fill=GOLD)
+    d.rounded_rectangle([x0, end_sub + 28, x0 + 140, end_sub + 34], radius=3, fill=GOLD)
 
     c1_y = end_sub + 96
     draw_editorial_card(
@@ -295,7 +289,7 @@ def build_03_modelo_t1():
         "¿Cómo sostenemos la\noperación los 365 días?",
         fnt(FONT_EX, 58), GREEN_DARK, max_w=cw, line_gap=10,
     )
-    d.rounded_rectangle([x0, end_t + 26, x0 + 140, end_t + 35], radius=4, fill=GOLD)
+    d.rounded_rectangle([x0, end_t + 26, x0 + 128, end_t + 32], radius=3, fill=GOLD)
     end_lead = draw_left_text(
         d, x0, end_t + 68,
         "Servicio las 24 hs con plan de trabajo armado durante el primer mes para definir alcance y optimizar el control operativo.",
@@ -332,7 +326,7 @@ def build_04_modelo_t2():
     d.text((x0, 98), "MODELO T2 · CAPACIDAD OPERATIVA", font=fnt(FONT_EX, 22), fill=GRAY)
     end_kpi = draw_left_text(d, x0, 146, "3.000 m²", fnt(FONT_EX, 92), GREEN_DARK, line_gap=4)
     end_sub = draw_left_text(d, x0, end_kpi + 10, "Base operativa propia · CABA", fnt(FONT_BOLD, 34), GREEN, max_w=cw)
-    d.rounded_rectangle([x0, end_sub + 22, x0 + 140, end_sub + 30], radius=4, fill=GOLD)
+    d.rounded_rectangle([x0, end_sub + 22, x0 + 128, end_sub + 28], radius=3, fill=GOLD)
     end_lead = draw_left_text(
         d, x0, end_sub + 58,
         "Centro de capacitación sobre 6 superficies reales, depósito de maquinarias, taller electromecánico y flota de logística propia.",
@@ -363,7 +357,7 @@ def build_05_modelo_t3():
         "Gestión de la Calidad\ncertificada ISO 9001:2015",
         fnt(FONT_EX, 56), GREEN_DARK, max_w=cw, line_gap=10,
     )
-    d.rounded_rectangle([x0, end_t + 26, x0 + 140, end_t + 35], radius=4, fill=GOLD)
+    d.rounded_rectangle([x0, end_t + 26, x0 + 128, end_t + 32], radius=3, fill=GOLD)
     end_lead = draw_left_text(
         d, x0, end_t + 68,
         "Sistema auditado por TÜV Rheinland para plantas industriales, oficinas corporativas y grandes superficies.",
@@ -400,13 +394,13 @@ def build_06_reel_vida():
 
     ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     od = ImageDraw.Draw(ov)
-    for y in range(420):
-        alpha = int(115 * (1 - y / 420))
-        od.line([0, y, w, y], fill=(2, 34, 18, alpha))
-    for y in range(780, h):
-        t = (y - 780) / (h - 780)
-        alpha = int(246 * (t ** 1.05))
-        od.line([0, y, w, y], fill=(2, 46, 23, alpha))
+    for y in range(360):
+        alpha = int(105 * (1 - y / 360))
+        od.line([0, y, w, y], fill=(4, 34, 18, alpha))
+    for y in range(1080, h):
+        t = (y - 1080) / (h - 1080)
+        alpha = int(208 * (t ** 1.45))
+        od.line([0, y, w, y], fill=(4, 34, 18, alpha))
     canvas.alpha_composite(ov)
 
     # Mosca transparente giratoria (Logo <-> Cleany entero) en x: 780..990, y: 226..354 (sin caja blanca!)
@@ -433,19 +427,19 @@ def build_06_reel_vida():
     # Lower text strictly inside SAFE_L=72, SAFE_R=875, SAFE_B=1520
     x0 = 72
     safe_w = 875 - 72  # 803 px max width avoiding right social icon rail
-    d.rounded_rectangle([x0, 1110, x0 + 116, 1119], radius=4, fill=GOLD)
-    d.text((x0, 1144), "TALLER ELECTROMECÁNICO PROPIO", font=fnt(FONT_EX, 22), fill=GOLD)
+    d.text((x0, 1170), "TALLER ELECTROMECÁNICO PROPIO", font=fnt(FONT_EX, 22), fill=(232, 241, 236, 255))
     end_t = draw_left_text(
-        d, x0, 1188,
+        d, x0, 1210,
         "Maquinaria propia y\nmantenimiento preventivo",
         fnt(FONT_EX, 52), WHITE, max_w=safe_w, line_gap=10,
     )
+    d.rounded_rectangle([x0, end_t + 16, x0 + 96, end_t + 22], radius=3, fill=GOLD)
     end_sub = draw_left_text(
-        d, x0, end_t + 22,
+        d, x0, end_t + 36,
         "En cada cliente y en nuestra base operativa de 3.000 m².",
         fnt(FONT_SEMI, 29), (232, 241, 236, 255), max_w=safe_w, line_gap=10,
     )
-    d.text((x0, end_sub + 28), "ISO 9001:2015 · TÜV Rheinland  |  Audio oficial 13/12", font=fnt(FONT_BOLD, 21), fill=GOLD)
+    d.text((x0, end_sub + 24), "ISO 9001:2015 · TÜV Rheinland  |  Audio oficial 13/12", font=fnt(FONT_BOLD, 21), fill=(232, 241, 236, 255))
 
     # Faint dashed safe-zone overlay (template spec visual reference)
     guide = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -470,7 +464,7 @@ def build_07_gmb():
     # Left column
     draw_pill(d, x0, 238, "COBERTURA EN TODO EL PAÍS", fnt(FONT_EX, 19), GREEN_SOFT, GREEN_DARK, pad_x=24, pad_y=10)
     end_t = draw_left_text(d, x0, 294, "Limpieza industrial\ny corporativa", fnt(FONT_EX, 52), GREEN_DARK, max_w=510, line_gap=8)
-    d.rounded_rectangle([x0, end_t + 22, x0 + 140, end_t + 31], radius=4, fill=GOLD)
+    d.rounded_rectangle([x0, end_t + 22, x0 + 128, end_t + 28], radius=3, fill=GOLD)
     end_b = draw_left_text(
         d, x0, end_t + 58,
         "Base operativa propia de 3.000 m², +500 personas en nómina directa y operación los 365 días.",

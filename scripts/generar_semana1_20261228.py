@@ -36,6 +36,7 @@ FONT_BOLD = os.path.join(ROOT, "assets/fonts/OpenSans-Bold.ttf")
 FONT_EX = os.path.join(ROOT, "assets/fonts/OpenSans-ExtraBold.ttf")
 
 LOGO_PATH = os.path.join(ROOT, "logo-horizontal-1200x300.png")
+LOGO_WHITE_PATH = os.path.join(ROOT, "assets/img/logo-footer-blanco.png")
 ISO_QR_PATH = os.path.join(ROOT, "assets/img/tuv-iso-9001-qr-starunion.png")
 CLEANY_PATH = os.path.join(ROOT, "assets/img/cleany-transparente.png")
 
@@ -213,8 +214,7 @@ def paste_cleany_with_floor_shadow(canvas, path, target_h, cx, sole_y):
 def draw_chrome(canvas, left_bar=False):
     w, h = canvas.size
     d = ImageDraw.Draw(canvas)
-    d.rectangle([0, 0, w, 20], fill=GREEN)
-    d.rectangle([0, 20, w, 26], fill=GOLD_LINE)
+    d.rectangle([0, 0, w, 22], fill=GREEN)
     d.rectangle([0, h - 14, w, h], fill=GREEN)
     if left_bar:
         d.rectangle([0, 0, 18, h], fill=GREEN)
@@ -263,7 +263,8 @@ def save_png(img_rgba, path):
 
 
 # ---------------------------------------------------------------------------
-# COMPOSITORES REUTILIZABLES (CERO NUMERACIÓN, CERO ETIQUETAS MODELO)
+# COMPOSITORES REUTILIZABLES (CERO NUMERACIÓN, CERO ETIQUETAS MODELO,
+# LOGO SIEMPRE TRANSPARENTE, AMARILLO SOLO EN SUTILEZAS)
 # ---------------------------------------------------------------------------
 def comp_portada_foto(w, h, safe_t, safe_b, photo_path, centering, eyebrow, headline, subline):
     assert_clean_slide_text([eyebrow, headline, subline], "portada_foto")
@@ -271,48 +272,49 @@ def comp_portada_foto(w, h, safe_t, safe_b, photo_path, centering, eyebrow, head
     canvas = Image.new("RGBA", (w, h), WHITE)
     paste_photo_box(canvas, photo_path, (0, 0, w, h), centering=centering)
 
+    # Degradé superior suave para logo transparente + esfumado inferior menos presente
     ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     od = ImageDraw.Draw(ov)
-    top_fade = 380 if is_tall else 220
+    top_fade = 360 if is_tall else 240
     for y in range(top_fade):
-        alpha = int(120 * (1 - y / top_fade))
-        od.line([0, y, w, y], fill=(2, 34, 18, alpha))
-    bot_start = 760 if is_tall else 540
+        alpha = int(105 * (1 - y / top_fade))
+        od.line([0, y, w, y], fill=(4, 34, 18, alpha))
+    bot_start = 1080 if is_tall else 810
+    max_alpha = 208 if is_tall else 205
     for y in range(bot_start, h):
         t = (y - bot_start) / (h - bot_start)
-        alpha = int(244 * (t ** 1.15))
-        od.line([0, y, w, y], fill=(2, 50, 25, alpha))
+        alpha = int(max_alpha * (t ** 1.45))
+        od.line([0, y, w, y], fill=(4, 34, 18, alpha))
     canvas.alpha_composite(ov)
 
     d = ImageDraw.Draw(canvas)
-    d.rectangle([0, 0, w, 16], fill=GREEN)
-    d.rectangle([0, 16, w, 21], fill=GOLD_LINE)
+    # Barras superior e inferior 100% verde #03582D (cero franjas amarillas)
+    d.rectangle([0, 0, w, 22], fill=GREEN)
 
-    x0 = 76 if is_tall else 72
-    logo_top = (safe_t + 26) if is_tall else 58
-    d.rounded_rectangle([x0, logo_top, x0 + 312, logo_top + 114], radius=16, fill=(255, 255, 255, 248))
-    paste_fit(canvas, LOGO_PATH, 260, 84, x0 + 156, logo_top + 57)
+    # Logo SIEMPRE con fondo transparente directo sobre la foto (sin caja ni parche)
+    x0 = 92 if is_tall else 84
+    logo_cy = (safe_t + 56) if is_tall else 128
+    paste_fit(canvas, LOGO_WHITE_PATH, 286, 92, x0 + 143, logo_cy)
 
-    # Lower editorial headline strictly inside safe zone
-    text_w = (875 - x0) if is_tall else (w - 144)
+    # Lower editorial headline strictly inside safe zone (amarillo solo rayita fina bajo el título)
+    text_w = (940 - x0) if is_tall else (996 - x0)
     f_ey = fnt(FONT_EX, 22)
     f_hd = fnt(FONT_EX, 58 if is_tall else 60)
     f_sub = fnt(FONT_SEMI, 28 if is_tall else 27)
     total_h = (
-        9 + 26
-        + measure_h(d, eyebrow, f_ey, text_w, 6) + 18
-        + measure_h(d, headline, f_hd, text_w, 10) + 22
+        measure_h(d, eyebrow, f_ey, text_w, 6) + 16
+        + measure_h(d, headline, f_hd, text_w, 10) + 16
+        + 6 + 18
         + measure_h(d, subline, f_sub, text_w, 8)
     )
-    anchor_bot = (safe_b - 28) if is_tall else (h - 76)
-    y_bar = anchor_bot - total_h
-    d.rounded_rectangle([x0, y_bar, x0 + 108, y_bar + 9], radius=4, fill=GOLD)
-    y_ey = y_bar + 32
-    y_ey = draw_left_text(d, x0, y_ey, eyebrow, f_ey, GOLD, max_w=text_w, line_gap=6)
-    y_hd = draw_left_text(d, x0, y_ey + 12, headline, f_hd, WHITE, max_w=text_w, line_gap=10)
-    draw_left_text(d, x0, y_hd + 14, subline, f_sub, (226, 238, 231, 255), max_w=text_w, line_gap=8)
+    anchor_bot = (safe_b - 10) if is_tall else (safe_b - 10)
+    y_ey = anchor_bot - total_h
+    y_ey = draw_left_text(d, x0, y_ey, eyebrow, f_ey, (232, 241, 236, 255), max_w=text_w, line_gap=6)
+    y_hd = draw_left_text(d, x0, y_ey + 10, headline, f_hd, WHITE, max_w=text_w, line_gap=10)
+    d.rounded_rectangle([x0, y_hd + 14, x0 + 96, y_hd + 20], radius=3, fill=GOLD)
+    draw_left_text(d, x0, y_hd + 36, subline, f_sub, (226, 238, 231, 255), max_w=text_w, line_gap=8)
 
-    d.rectangle([0, h - 14, w, h], fill=GOLD)
+    d.rectangle([0, h - 14, w, h], fill=GREEN)
     return canvas
 
 
@@ -322,56 +324,56 @@ def comp_editorial_cards(w, h, safe_t, safe_b, eyebrow, headline, subline, cards
     is_tall = h > 1500
     canvas = Image.new("RGBA", (w, h), WHITE)
     d = draw_chrome(canvas, left_bar=True)
-    cx = w / 2
-    x0 = 88 if is_tall else 82
-    x1 = w - (88 if is_tall else 76)
+    x0 = 92 if is_tall else 84
+    x1 = 940 if is_tall else 996
+    cx = (x0 + x1) / 2
     cw = x1 - x0
     content_h = safe_b - safe_t
 
-    cur_y = safe_t + int(content_h * 0.045)
+    cur_y = safe_t + int(content_h * 0.03)
     if show_header:
-        hdr_y = safe_t + int(content_h * 0.062)
-        draw_header_row(canvas, x0, x1, hdr_y, logo_w=285, qr_w=268)
-        d.line([x0, hdr_y + 68, x1, hdr_y + 68], fill=DIVIDER, width=2)
-        cur_y = hdr_y + (122 if is_tall else 112)
+        hdr_y = safe_t + int(content_h * 0.052)
+        draw_header_row(canvas, x0, x1, hdr_y, logo_w=275, qr_w=260)
+        d.line([x0, hdr_y + 66, x1, hdr_y + 66], fill=DIVIDER, width=2)
+        cur_y = hdr_y + (112 if is_tall else 104)
 
     d.text((x0, cur_y), eyebrow, font=fnt(FONT_EX, 22), fill=GREEN)
-    cur_y += 46
+    cur_y += 44
 
     if hero_kpi:
-        f_hd = fnt(FONT_EX, 88 if is_tall else 84)
+        f_hd = fnt(FONT_EX, 84 if is_tall else 80)
         cur_y = draw_left_text(d, x0, cur_y, headline, f_hd, GREEN_DARK, max_w=cw, line_gap=4)
-        cur_y = draw_left_text(d, x0, cur_y + 10, subline, fnt(FONT_BOLD, 37 if is_tall else 35), GREEN, max_w=cw, line_gap=8)
+        cur_y = draw_left_text(d, x0, cur_y + 10, subline, fnt(FONT_BOLD, 35 if is_tall else 34), GREEN, max_w=cw, line_gap=8)
     else:
-        f_hd = fnt(FONT_EX, 54 if is_tall else 52)
+        f_hd = fnt(FONT_EX, 52 if is_tall else 50)
         cur_y = draw_left_text(d, x0, cur_y, headline, f_hd, GREEN_DARK, max_w=cw, line_gap=10)
-        d.rounded_rectangle([x0, cur_y + 20, x0 + 152, cur_y + 29], radius=4, fill=GOLD)
-        cur_y = draw_left_text(d, x0, cur_y + 56, subline, fnt(FONT_REG, 31 if is_tall else 29), TEXT_DARK, max_w=cw, line_gap=12)
+        d.rounded_rectangle([x0, cur_y + 18, x0 + 128, cur_y + 24], radius=3, fill=GOLD)
+        cur_y = draw_left_text(d, x0, cur_y + 48, subline, fnt(FONT_REG, 30 if is_tall else 28), TEXT_DARK, max_w=cw, line_gap=12)
 
     if hero_kpi:
-        d.rounded_rectangle([x0, cur_y + 20, x0 + 162, cur_y + 29], radius=4, fill=GOLD)
-        cur_y += 74
+        d.rounded_rectangle([x0, cur_y + 18, x0 + 128, cur_y + 24], radius=3, fill=GOLD)
+        cur_y += 62
     else:
-        cur_y += 46
+        cur_y += 40
 
-    card_h = 188 if is_tall else 174
-    gap = 26 if is_tall else 22
-    foot_line_y = safe_b - (88 if is_tall else 80)
-    avail = foot_line_y - 36 - cur_y
+    card_h = 182 if is_tall else 166
+    gap = 24 if is_tall else 20
+    foot_line_y = safe_b - (78 if is_tall else 72)
+    avail = foot_line_y - 30 - cur_y
     if len(cards) * card_h + (len(cards) - 1) * gap > avail:
-        card_h = max(144, int((avail - (len(cards) - 1) * gap) / len(cards)))
+        card_h = max(136, int((avail - (len(cards) - 1) * gap) / len(cards)))
 
     for title, desc in cards:
         draw_editorial_card(
             d, x0, cur_y, x1, cur_y + card_h,
             title, desc,
-            fnt(FONT_EX, 31 if is_tall else 30),
-            fnt(FONT_REG, 27 if is_tall else 26),
+            fnt(FONT_EX, 30 if is_tall else 29),
+            fnt(FONT_REG, 26 if is_tall else 25),
         )
         cur_y += card_h + gap
 
     d.line([x0, foot_line_y, x1, foot_line_y], fill=DIVIDER, width=2)
-    draw_centered_text(d, cx, foot_line_y + 24, "Somos Star Union. Sabemos de limpieza.", fnt(FONT_EX, 27), GREEN_DARK)
+    draw_centered_text(d, cx, foot_line_y + 22, "Somos Star Union. Sabemos de limpieza.", fnt(FONT_EX, 26), GREEN_DARK)
     return canvas
 
 
@@ -380,20 +382,20 @@ def comp_dato_foto(w, h, safe_t, safe_b, eyebrow, kpi, subhead, lead, photo_path
     is_tall = h > 1500
     canvas = Image.new("RGBA", (w, h), WHITE)
     d = draw_chrome(canvas, left_bar=True)
-    x0 = 88 if is_tall else 82
-    x1 = w - (88 if is_tall else 76)
+    x0 = 92 if is_tall else 84
+    x1 = 940 if is_tall else 996
     cw = x1 - x0
 
-    cur_y = safe_t + (46 if is_tall else 44)
+    cur_y = safe_t + (32 if is_tall else 28)
     d.text((x0, cur_y), eyebrow, font=fnt(FONT_EX, 22), fill=GRAY)
-    cur_y = draw_left_text(d, x0, cur_y + 44, kpi, fnt(FONT_EX, 92 if is_tall else 88), GREEN_DARK, max_w=cw, line_gap=4)
-    cur_y = draw_left_text(d, x0, cur_y + 8, subhead, fnt(FONT_BOLD, 35 if is_tall else 33), GREEN, max_w=cw, line_gap=8)
-    d.rounded_rectangle([x0, cur_y + 18, x0 + 148, cur_y + 27], radius=4, fill=GOLD)
-    cur_y = draw_left_text(d, x0, cur_y + 52, lead, fnt(FONT_REG, 29 if is_tall else 28), TEXT_DARK, max_w=cw, line_gap=11)
+    cur_y = draw_left_text(d, x0, cur_y + 42, kpi, fnt(FONT_EX, 90 if is_tall else 84), GREEN_DARK, max_w=cw, line_gap=4)
+    cur_y = draw_left_text(d, x0, cur_y + 8, subhead, fnt(FONT_BOLD, 34 if is_tall else 32), GREEN, max_w=cw, line_gap=8)
+    d.rounded_rectangle([x0, cur_y + 16, x0 + 128, cur_y + 22], radius=3, fill=GOLD)
+    cur_y = draw_left_text(d, x0, cur_y + 46, lead, fnt(FONT_REG, 28 if is_tall else 27), TEXT_DARK, max_w=cw, line_gap=11)
 
-    foot_line_y = safe_b - (96 if is_tall else 94)
-    ph_y0 = cur_y + 34
-    ph_y1 = foot_line_y - 34
+    foot_line_y = safe_b - (88 if is_tall else 84)
+    ph_y0 = cur_y + 30
+    ph_y1 = foot_line_y - 30
     paste_photo_box(canvas, photo_path, (x0, ph_y0, x1, ph_y1), radius=20, centering=centering)
     d.rounded_rectangle([x0, ph_y0, x1, ph_y1], radius=20, outline=DIVIDER, width=2)
 
@@ -406,36 +408,36 @@ def comp_cierre_iso(w, h, safe_t, safe_b, eyebrow, headline, subline, cta_text):
     is_tall = h > 1500
     canvas = Image.new("RGBA", (w, h), WHITE)
     d = draw_chrome(canvas, left_bar=False)
-    cx = w / 2
-    x0 = 90 if is_tall else 86
-    x1 = w - (90 if is_tall else 86)
+    x0 = 92 if is_tall else 84
+    x1 = 940 if is_tall else 996
+    cx = (x0 + x1) / 2
     cw = x1 - x0
 
-    cur_y = safe_t + (64 if is_tall else 68)
+    cur_y = safe_t + (36 if is_tall else 30)
     d.text((x0, cur_y), eyebrow, font=fnt(FONT_EX, 22), fill=GRAY)
-    cur_y = draw_left_text(d, x0, cur_y + 46, headline, fnt(FONT_EX, 54 if is_tall else 52), GREEN_DARK, max_w=cw, line_gap=10)
-    d.rounded_rectangle([x0, cur_y + 22, x0 + 148, cur_y + 31], radius=4, fill=GOLD)
-    cur_y = draw_left_text(d, x0, cur_y + 60, subline, fnt(FONT_REG, 30 if is_tall else 29), TEXT_DARK, max_w=cw, line_gap=12)
+    cur_y = draw_left_text(d, x0, cur_y + 44, headline, fnt(FONT_EX, 52 if is_tall else 50), GREEN_DARK, max_w=cw, line_gap=10)
+    d.rounded_rectangle([x0, cur_y + 20, x0 + 128, cur_y + 26], radius=3, fill=GOLD)
+    cur_y = draw_left_text(d, x0, cur_y + 52, subline, fnt(FONT_REG, 29 if is_tall else 28), TEXT_DARK, max_w=cw, line_gap=12)
 
-    qb_h = 258 if is_tall else 248
-    qb_y0 = cur_y + 48
+    qb_h = 246 if is_tall else 234
+    qb_y0 = cur_y + 42
     qb_y1 = qb_y0 + qb_h
     d.rounded_rectangle([x0, qb_y0, x1, qb_y1], radius=22, fill=PANEL_SOFT, outline=DIVIDER, width=2)
-    paste_fit(canvas, ISO_QR_PATH, 540, 196, cx, (qb_y0 + qb_y1) / 2)
+    paste_fit(canvas, ISO_QR_PATH, 520, 186, cx, (qb_y0 + qb_y1) / 2)
 
-    cta_h = 186 if is_tall else 178
-    cta_y0 = qb_y1 + 44
+    cta_h = 178 if is_tall else 168
+    cta_y0 = qb_y1 + 40
     cta_y1 = cta_y0 + cta_h
     d.rounded_rectangle([x0, cta_y0, x1, cta_y1], radius=24, fill=GREEN_DARK)
-    f_cta = fnt(FONT_EX, 33 if is_tall else 32)
+    f_cta = fnt(FONT_EX, 32 if is_tall else 31)
     f_web = fnt(FONT_BOLD, 25)
     hc = measure_h(d, cta_text, f_cta, cw - 70, 6) + 14 + measure_h(d, "www.starunion.com.ar", f_web, cw - 70, 4)
     cy = cta_y0 + (cta_h - hc) / 2
     cy = draw_centered_text(d, cx, cy, cta_text, f_cta, WHITE, max_w=cw - 70, line_gap=6)
     draw_centered_text(d, cx, cy + 12, "www.starunion.com.ar", f_web, GOLD, max_w=cw - 70, line_gap=4)
 
-    draw_centered_text(d, cx, cta_y1 + 36, "Somos Star Union. Sabemos de limpieza.", fnt(FONT_EX, 26), GREEN_DARK)
-    foot_line_y = safe_b - (96 if is_tall else 94)
+    draw_centered_text(d, cx, cta_y1 + 32, "Somos Star Union. Sabemos de limpieza.", fnt(FONT_EX, 26), GREEN_DARK)
+    foot_line_y = safe_b - (88 if is_tall else 84)
     draw_footer_web(canvas, x0, x1, foot_line_y)
     return canvas
 
@@ -445,35 +447,36 @@ def comp_gmb_photo(pill_text, headline, body, cta_text, photo_path, centering):
     w, h = 1080, 1080
     canvas = Image.new("RGBA", (w, h), WHITE)
     d = draw_chrome(canvas, left_bar=False)
-    x0, x1 = 62, w - 62
+    x0, x1 = 80, w - 80
 
-    draw_header_row(canvas, x0, x1, 114, logo_w=268, qr_w=258)
-    d.line([x0, 180, x1, 180], fill=DIVIDER, width=2)
+    draw_header_row(canvas, x0, x1, 130, logo_w=258, qr_w=248)
+    d.line([x0, 192, x1, 192], fill=DIVIDER, width=2)
 
-    draw_pill_left(d, x0, 240, pill_text, fnt(FONT_EX, 19), GREEN_SOFT, GREEN_DARK, pad_x=24, pad_y=10)
-    end_t = draw_left_text(d, x0, 296, headline, fnt(FONT_EX, 50), GREEN_DARK, max_w=510, line_gap=8)
-    d.rounded_rectangle([x0, end_t + 22, x0 + 140, end_t + 31], radius=4, fill=GOLD)
-    end_b = draw_left_text(d, x0, end_t + 58, body, fnt(FONT_SEMI, 26), TEXT_DARK, max_w=500, line_gap=11)
+    draw_pill_left(d, x0, 248, pill_text, fnt(FONT_EX, 19), GREEN_SOFT, GREEN_DARK, pad_x=22, pad_y=10)
+    end_t = draw_left_text(d, x0, 302, headline, fnt(FONT_EX, 48), GREEN_DARK, max_w=475, line_gap=8)
+    d.rounded_rectangle([x0, end_t + 20, x0 + 120, end_t + 26], radius=3, fill=GOLD)
+    end_b = draw_left_text(d, x0, end_t + 52, body, fnt(FONT_SEMI, 25), TEXT_DARK, max_w=475, line_gap=11)
 
-    cta_y0 = max(end_b + 44, 718)
-    cta_y1 = cta_y0 + 112
-    d.rounded_rectangle([x0, cta_y0, 560, cta_y1], radius=16, fill=GREEN_DARK)
-    f_cta = fnt(FONT_EX, 24)
-    hc = measure_h(d, cta_text, f_cta, 460, 6)
-    draw_centered_text(d, (x0 + 560) / 2, cta_y0 + ((cta_y1 - cta_y0) - hc) / 2, cta_text, f_cta, WHITE, max_w=460, line_gap=6)
+    cta_y0 = max(end_b + 40, 718)
+    cta_y1 = cta_y0 + 108
+    d.rounded_rectangle([x0, cta_y0, 545, cta_y1], radius=16, fill=GREEN_DARK)
+    f_cta = fnt(FONT_EX, 23)
+    hc = measure_h(d, cta_text, f_cta, 430, 6)
+    draw_centered_text(d, (x0 + 545) / 2, cta_y0 + ((cta_y1 - cta_y0) - hc) / 2, cta_text, f_cta, WHITE, max_w=430, line_gap=6)
 
-    paste_photo_box(canvas, photo_path, (602, 224, x1, 902), radius=20, centering=centering)
-    d.rounded_rectangle([602, 224, x1, 902], radius=20, outline=DIVIDER, width=2)
+    paste_photo_box(canvas, photo_path, (585, 232, x1, 882), radius=20, centering=centering)
+    d.rounded_rectangle([585, 232, x1, 882], radius=20, outline=DIVIDER, width=2)
 
-    d.line([x0, 952, x1, 952], fill=DIVIDER, width=2)
-    d.text((x0, 984), "Somos Star Union. Sabemos de limpieza.", font=fnt(FONT_EX, 23), fill=GREEN_DARK)
-    rw = d.textbbox((0, 0), "www.starunion.com.ar", font=fnt(FONT_BOLD, 23))[2]
-    d.text((x1 - rw, 984), "www.starunion.com.ar", font=fnt(FONT_BOLD, 23), fill=GRAY)
+    d.line([x0, 926, x1, 926], fill=DIVIDER, width=2)
+    d.text((x0, 956), "Somos Star Union. Sabemos de limpieza.", font=fnt(FONT_EX, 22), fill=GREEN_DARK)
+    rw = d.textbbox((0, 0), "www.starunion.com.ar", font=fnt(FONT_BOLD, 22))[2]
+    d.text((x1 - rw, 956), "www.starunion.com.ar", font=fnt(FONT_BOLD, 22), fill=GRAY)
     return canvas
 
 
 # ---------------------------------------------------------------------------
-# COMPOSITORES PIEZA 3 · JUEVES 31/12 (¡FELIZ 2027! — CERO 'FIESTAS 26/27')
+# COMPOSITORES PIEZA 3 · JUEVES 31/12 (¡FELIZ 2027! — CERO 'FIESTAS 26/27',
+# AMARILLO SOLO EN RAYITA FINA Y URL)
 # ---------------------------------------------------------------------------
 def comp_2027_portada(w, h, safe_t, safe_b):
     texts = [
@@ -486,51 +489,45 @@ def comp_2027_portada(w, h, safe_t, safe_b):
     is_tall = h > 1500
     canvas = Image.new("RGBA", (w, h), WHITE)
     d = draw_chrome(canvas, left_bar=False)
-    cx = w / 2
-    x0 = 90 if is_tall else 76
-    x1 = w - (90 if is_tall else 76)
+    x0 = 92 if is_tall else 84
+    x1 = 940 if is_tall else 996
+    cx = (x0 + x1) / 2
     cw = x1 - x0
     content_h = safe_b - safe_t
 
-    if is_tall:
-        draw_sparkle(d, 118, 128, 12, 4, (230, 180, 34, 150))
-        draw_sparkle(d, w - 118, 148, 10, 4, (230, 180, 34, 120))
-        draw_sparkle(d, 130, h - 180, 12, 4, (230, 180, 34, 130))
-        draw_sparkle(d, w - 130, h - 165, 14, 5, (230, 180, 34, 150))
+    hdr_y = safe_t + int(content_h * 0.056)
+    draw_header_row(canvas, x0, x1, hdr_y, logo_w=285, qr_w=270)
+    d.line([x0, hdr_y + 68, x1, hdr_y + 68], fill=DIVIDER, width=2)
 
-    hdr_y = safe_t + int(content_h * 0.068)
-    draw_header_row(canvas, x0, x1, hdr_y, logo_w=295, qr_w=280)
-    d.line([x0, hdr_y + 70, x1, hdr_y + 70], fill=DIVIDER, width=2)
-
-    cleany_h = int(content_h * (0.345 if is_tall else 0.34))
-    sole_y = hdr_y + int(content_h * 0.10) + cleany_h
-    draw_sparkle(d, cx - 285, sole_y - cleany_h * 0.72, 28, 10, GOLD)
-    draw_sparkle(d, cx + 285, sole_y - cleany_h * 0.64, 24, 9, GOLD)
-    draw_sparkle(d, cx - 238, sole_y - cleany_h * 0.28, 16, 6, (105, 138, 120, 210))
-    draw_sparkle(d, cx + 242, sole_y - cleany_h * 0.22, 18, 6, (105, 138, 120, 210))
+    cleany_h = int(content_h * (0.335 if is_tall else 0.32))
+    sole_y = hdr_y + int(content_h * 0.095) + cleany_h
+    draw_sparkle(d, cx - 265, sole_y - cleany_h * 0.72, 20, 7, (165, 190, 175, 220))
+    draw_sparkle(d, cx + 265, sole_y - cleany_h * 0.64, 18, 6, (165, 190, 175, 220))
+    draw_sparkle(d, cx - 220, sole_y - cleany_h * 0.28, 13, 5, (105, 138, 120, 200))
+    draw_sparkle(d, cx + 225, sole_y - cleany_h * 0.22, 15, 5, (105, 138, 120, 200))
     paste_cleany_with_floor_shadow(canvas, CLEANY_PATH, cleany_h, cx, sole_y)
 
-    title_y = sole_y + int(content_h * 0.056)
-    end_t = draw_centered_text(d, cx, title_y, "¡Feliz 2027!", fnt(FONT_EX, 92 if is_tall else 86), GREEN_DARK, line_gap=8)
-    bar_y = end_t + 22
-    d.rounded_rectangle([cx - 135, bar_y, cx + 135, bar_y + 9], radius=4, fill=GOLD)
+    title_y = sole_y + int(content_h * 0.052)
+    end_t = draw_centered_text(d, cx, title_y, "¡Feliz 2027!", fnt(FONT_EX, 88 if is_tall else 82), GREEN_DARK, line_gap=8)
+    bar_y = end_t + 20
+    d.rounded_rectangle([cx - 104, bar_y, cx + 104, bar_y + 6], radius=3, fill=GOLD)
 
     box_h = int(content_h * (0.195 if is_tall else 0.205))
-    by0 = bar_y + int(content_h * 0.046)
+    by0 = bar_y + int(content_h * 0.042)
     by1 = by0 + box_h
     d.rounded_rectangle([x0, by0, x1, by1], radius=28, fill=GREEN_DARK)
 
-    f_gold = fnt(FONT_EX, 40 if is_tall else 38)
-    f_sub = fnt(FONT_SEMI, 31 if is_tall else 29)
-    max_w = cw - 86
+    f_head = fnt(FONT_EX, 38 if is_tall else 36)
+    f_sub = fnt(FONT_SEMI, 29 if is_tall else 28)
+    max_w = cw - 80
     sub_txt = "Cerramos un año de intenso trabajo junto a cada empresa, institución y equipo."
-    h_tot = measure_h(d, "Gracias por acompañarnos", f_gold, max_w, 6) + 18 + measure_h(d, sub_txt, f_sub, max_w, 10)
+    h_tot = measure_h(d, "Gracias por acompañarnos", f_head, max_w, 6) + 16 + measure_h(d, sub_txt, f_sub, max_w, 10)
     ty = by0 + (box_h - h_tot) / 2
-    ty = draw_centered_text(d, cx, ty, "Gracias por acompañarnos", f_gold, GOLD, max_w=max_w, line_gap=6)
-    draw_centered_text(d, cx, ty + 14, sub_txt, f_sub, WHITE, max_w=max_w, line_gap=10)
+    ty = draw_centered_text(d, cx, ty, "Gracias por acompañarnos", f_head, WHITE, max_w=max_w, line_gap=6)
+    draw_centered_text(d, cx, ty + 14, sub_txt, f_sub, (226, 238, 231, 255), max_w=max_w, line_gap=10)
 
-    sig_y = by1 + int((safe_b - by1) * 0.44)
-    draw_centered_text(d, cx, sig_y, "Somos Star Union. Sabemos de limpieza.", fnt(FONT_EX, 29), GREEN_DARK)
+    sig_y = by1 + int((safe_b - by1) * 0.42)
+    draw_centered_text(d, cx, sig_y, "Somos Star Union. Sabemos de limpieza.", fnt(FONT_EX, 27), GREEN_DARK)
     return canvas
 
 
@@ -545,56 +542,50 @@ def comp_2027_cierre(w, h, safe_t, safe_b):
     is_tall = h > 1500
     canvas = Image.new("RGBA", (w, h), WHITE)
     d = draw_chrome(canvas, left_bar=False)
-    cx = w / 2
-    x0 = 90 if is_tall else 76
-    x1 = w - (90 if is_tall else 76)
+    x0 = 92 if is_tall else 84
+    x1 = 940 if is_tall else 996
+    cx = (x0 + x1) / 2
     cw = x1 - x0
     content_h = safe_b - safe_t
 
-    if is_tall:
-        draw_sparkle(d, 118, 128, 12, 4, (230, 180, 34, 150))
-        draw_sparkle(d, w - 118, 148, 10, 4, (230, 180, 34, 120))
-        draw_sparkle(d, 130, h - 180, 12, 4, (230, 180, 34, 130))
-        draw_sparkle(d, w - 130, h - 165, 14, 5, (230, 180, 34, 150))
+    logo_cy = safe_t + int(content_h * 0.056)
+    paste_fit(canvas, LOGO_PATH, 315, 110, cx, logo_cy)
 
-    logo_cy = safe_t + int(content_h * 0.068)
-    paste_fit(canvas, LOGO_PATH, 335, 118, cx, logo_cy)
-
-    title_y = logo_cy + int(content_h * 0.088)
-    wish_max_w = cw - 40
-    end_w = draw_centered_text(d, cx, title_y, "¡Excelente comienzo de año!", fnt(FONT_EX, 52 if is_tall else 48), GREEN_DARK, max_w=wish_max_w, line_gap=10)
+    title_y = logo_cy + int(content_h * 0.082)
+    wish_max_w = cw - 36
+    end_w = draw_centered_text(d, cx, title_y, "¡Excelente comienzo de año!", fnt(FONT_EX, 49 if is_tall else 46), GREEN_DARK, max_w=wish_max_w, line_gap=10)
+    bar_y = end_w + 16
+    d.rounded_rectangle([cx - 92, bar_y, cx + 92, bar_y + 6], radius=3, fill=GOLD)
     end_sub = draw_centered_text(
-        d, cx, end_w + 18,
+        d, cx, bar_y + 24,
         "Que el 2027 llegue con grandes proyectos, metas cumplidas y buenos momentos.",
-        fnt(FONT_SEMI, 32 if is_tall else 30), GRAY, max_w=wish_max_w, line_gap=10,
+        fnt(FONT_SEMI, 30 if is_tall else 28), GRAY, max_w=wish_max_w, line_gap=10,
     )
 
-    box_h = int(content_h * (0.175 if is_tall else 0.178))
-    by1 = safe_b - 22
+    box_h = int(content_h * (0.180 if is_tall else 0.184))
+    by1 = safe_b - 12
     by0 = by1 - box_h
     d.rounded_rectangle([x0, by0, x1, by1], radius=28, fill=GREEN_DARK)
 
-    f_l1 = fnt(FONT_EX, 36 if is_tall else 34)
-    f_l2 = fnt(FONT_BOLD, 29 if is_tall else 28)
-    f_l3 = fnt(FONT_SEMI, 24)
-    ht = measure_h(d, "En 2027: contá con Star Union.", f_l1, cw - 40, 0) + 16 + measure_h(d, "Somos Star Union. Sabemos de limpieza.", f_l2, cw - 40, 0) + 12 + measure_h(d, "www.starunion.com.ar", f_l3, cw - 40, 0)
+    f_l1 = fnt(FONT_EX, 34 if is_tall else 33)
+    f_l2 = fnt(FONT_BOLD, 27 if is_tall else 26)
+    f_l3 = fnt(FONT_BOLD, 24)
+    ht = measure_h(d, "En 2027: contá con Star Union.", f_l1, cw - 40, 0) + 15 + measure_h(d, "Somos Star Union. Sabemos de limpieza.", f_l2, cw - 40, 0) + 12 + measure_h(d, "www.starunion.com.ar", f_l3, cw - 40, 0)
     sy = by0 + (box_h - ht) / 2
     sy = draw_centered_text(d, cx, sy, "En 2027: contá con Star Union.", f_l1, WHITE, line_gap=0)
-    sy = draw_centered_text(d, cx, sy + 16, "Somos Star Union. Sabemos de limpieza.", f_l2, GOLD, line_gap=0)
-    draw_centered_text(d, cx, sy + 12, "www.starunion.com.ar", f_l3, (226, 238, 231, 255), line_gap=0)
+    sy = draw_centered_text(d, cx, sy + 15, "Somos Star Union. Sabemos de limpieza.", f_l2, (226, 238, 231, 255), line_gap=0)
+    draw_centered_text(d, cx, sy + 12, "www.starunion.com.ar", f_l3, GOLD, line_gap=0)
 
-    qr_h = 98 if is_tall else 86
-    qr_cy = by0 - 26 - qr_h / 2
-    paste_fit(canvas, ISO_QR_PATH, 310, qr_h, cx, qr_cy)
+    qr_h = 94 if is_tall else 84
+    qr_cy = by0 - 24 - qr_h / 2
+    paste_fit(canvas, ISO_QR_PATH, 300, qr_h, cx, qr_cy)
 
-    avail_top = end_sub + 22
-    avail_bot = qr_cy - qr_h / 2 - 26
-    cleany_h = max(210, min(375 if is_tall else 348, int(avail_bot - avail_top)))
+    avail_top = end_sub + 20
+    avail_bot = qr_cy - qr_h / 2 - 22
+    cleany_h = max(210, min(360 if is_tall else 325, int(avail_bot - avail_top)))
     sole_y = avail_top + (avail_bot - avail_top - cleany_h) / 2 + cleany_h
-    draw_sparkle(d, cx - 275, sole_y - cleany_h * 0.68, 26, 9, GOLD)
-    draw_sparkle(d, cx + 275, sole_y - cleany_h * 0.62, 24, 9, GOLD)
-    draw_sparkle(d, cx - 230, sole_y - cleany_h * 0.25, 16, 6, (105, 138, 120, 210))
-    draw_sparkle(d, cx + 235, sole_y - cleany_h * 0.22, 18, 6, (105, 138, 120, 210))
+    draw_sparkle(d, cx - 255, sole_y - cleany_h * 0.68, 20, 7, (165, 190, 175, 220))
+    draw_sparkle(d, cx + 255, sole_y - cleany_h * 0.62, 18, 6, (165, 190, 175, 220))
     paste_cleany_with_floor_shadow(canvas, CLEANY_PATH, cleany_h, cx, sole_y)
     return canvas
 
@@ -611,41 +602,40 @@ def comp_2027_gmb():
     w, h = 1080, 1080
     canvas = Image.new("RGBA", (w, h), WHITE)
     d = draw_chrome(canvas, left_bar=False)
-    x0, x1 = 64, w - 64
+    x0, x1 = 80, w - 80
 
-    draw_header_row(canvas, x0, x1, 118, logo_w=275, qr_w=265)
-    d.line([x0, 184, x1, 184], fill=DIVIDER, width=2)
+    draw_header_row(canvas, x0, x1, 130, logo_w=258, qr_w=248)
+    d.line([x0, 192, x1, 192], fill=DIVIDER, width=2)
 
     tx_left = x0
-    d.text((tx_left, 268), "¡Feliz 2027!", font=fnt(FONT_EX, 78), fill=GREEN_DARK)
-    d.rounded_rectangle([tx_left, 392, tx_left + 186, 401], radius=4, fill=GOLD)
+    d.text((tx_left, 272), "¡Feliz 2027!", font=fnt(FONT_EX, 74), fill=GREEN_DARK)
+    d.rounded_rectangle([tx_left, 386, tx_left + 150, 392], radius=3, fill=GOLD)
 
     end_p = draw_left_text(
-        d, tx_left, 442,
+        d, tx_left, 434,
         "Cerramos un año de intenso trabajo junto a cada empresa, institución y equipo.",
-        fnt(FONT_SEMI, 31), TEXT_DARK, max_w=540, line_gap=12,
+        fnt(FONT_SEMI, 29), TEXT_DARK, max_w=515, line_gap=12,
     )
 
-    bx0, by0, bx1, by1 = tx_left, max(end_p + 56, 650), 612, 898
+    bx0, by0, bx1, by1 = tx_left, max(end_p + 52, 646), 598, 882
     d.rounded_rectangle([bx0, by0, bx1, by1], radius=24, fill=GREEN_DARK)
     sub_cx = (bx0 + bx1) / 2
     g1 = "Que el 2027 llegue con grandes proyectos y metas cumplidas."
     g2 = "En 2027: contá con Star Union."
-    gh = measure_h(d, g1, fnt(FONT_SEMI, 27), 490, 9) + 18 + measure_h(d, g2, fnt(FONT_EX, 30), 490, 6)
+    gh = measure_h(d, g1, fnt(FONT_SEMI, 26), 470, 9) + 16 + measure_h(d, g2, fnt(FONT_EX, 28), 470, 6)
     gy = by0 + ((by1 - by0) - gh) / 2
-    wt = draw_centered_text(d, sub_cx, gy, g1, fnt(FONT_SEMI, 27), WHITE, max_w=490, line_gap=9)
-    draw_centered_text(d, sub_cx, wt + 12, g2, fnt(FONT_EX, 30), GOLD, max_w=490, line_gap=6)
+    wt = draw_centered_text(d, sub_cx, gy, g1, fnt(FONT_SEMI, 26), (226, 238, 231, 255), max_w=470, line_gap=9)
+    draw_centered_text(d, sub_cx, wt + 12, g2, fnt(FONT_EX, 28), WHITE, max_w=470, line_gap=6)
 
-    cleany_cx, sole_y = 838, 886
-    draw_sparkle(d, 712, 378, 22, 8, GOLD)
-    draw_sparkle(d, 968, 428, 19, 7, GOLD)
-    draw_sparkle(d, 958, 708, 14, 5, (105, 138, 120, 210))
-    paste_cleany_with_floor_shadow(canvas, CLEANY_PATH, 455, cleany_cx, sole_y)
+    cleany_cx, sole_y = 818, 872
+    draw_sparkle(d, 700, 384, 18, 6, (165, 190, 175, 220))
+    draw_sparkle(d, 938, 434, 16, 6, (165, 190, 175, 220))
+    paste_cleany_with_floor_shadow(canvas, CLEANY_PATH, 430, cleany_cx, sole_y)
 
-    d.line([x0, 952, x1, 952], fill=DIVIDER, width=2)
-    d.text((x0, 982), "Somos Star Union. Sabemos de limpieza.", font=fnt(FONT_EX, 24), fill=GREEN_DARK)
-    rw = d.textbbox((0, 0), "www.starunion.com.ar", font=fnt(FONT_BOLD, 24))[2]
-    d.text((x1 - rw, 983), "www.starunion.com.ar", font=fnt(FONT_BOLD, 24), fill=GRAY)
+    d.line([x0, 926, x1, 926], fill=DIVIDER, width=2)
+    d.text((x0, 956), "Somos Star Union. Sabemos de limpieza.", font=fnt(FONT_EX, 22), fill=GREEN_DARK)
+    rw = d.textbbox((0, 0), "www.starunion.com.ar", font=fnt(FONT_BOLD, 22))[2]
+    d.text((x1 - rw, 956), "www.starunion.com.ar", font=fnt(FONT_BOLD, 22), fill=GRAY)
     return canvas
 
 
@@ -728,7 +718,7 @@ def build_piece(folder_name, qa_prefix, audio_wav, renderers, gmb_fn):
     with tempfile.TemporaryDirectory(prefix=f"su_{qa_prefix}_") as tmp_dir:
         png_paths = []
         for i, fn in enumerate(renderers):
-            im = fn(1080, 1920, 225, 1540)
+            im = fn(1080, 1920, 225, 1500)
             jpg_p = os.path.join(out_dir, f"story_{i}.jpg")
             png_p = os.path.join(tmp_dir, f"story_{i}.png")
             save_jpg(im, jpg_p)
@@ -737,7 +727,7 @@ def build_piece(folder_name, qa_prefix, audio_wav, renderers, gmb_fn):
             print(f"  9:16 story_{i}.jpg  {os.path.getsize(jpg_p):>8d} bytes")
 
         for i, fn in enumerate(renderers):
-            im = fn(1080, 1350, 48, 1302)
+            im = fn(1080, 1350, 90, 1240)
             jpg_p = os.path.join(out_dir, f"feed_{i}.jpg")
             save_jpg(im, jpg_p)
             print(f"  4:5  feed_{i}.jpg   {os.path.getsize(jpg_p):>8d} bytes")

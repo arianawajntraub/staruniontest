@@ -88,6 +88,12 @@
    - **MP4 nítido a pantalla completa (`1080×1920` a sangre):** alimentar `ffmpeg` con **PNG sin pérdida** (prohibido pasar `.jpg` directo a `-loop 1`), codificar con `30 fps`, `libx264`, `-crf 18`, `-maxrate 6M`, `-bufsize 12M`, `-pix_fmt yuv420p` (**prohibido `yuvj420p`**), `bt709` rango `tv`, `-movflags +faststart`. Prohibido tarjeta blanca chica flotando con márgenes grises alrededor.
    - **Cero fotos borrosas/apiladas:** prohibido usar fotos `< 1080 px` en su lado menor, apilar 2 fotos chicas en una misma lámina o poner pastillas blancas encima de fotos borrosas. Sin foto real HD nítida, usar **lámina 100% editorial tipográfica limpia** (`#03582D`, `#FFFFFF`, `Open Sans`, logo oficial, mascota vectorial/QR limpio).
    - **QA visual obligatorio antes de Aprobalo:** abrir con `read_file` todas las láminas `4:5` y al menos 2 cuadros reales extraídos del MP4 (`t=0` y mitad del video) antes de subir o llamar a `aprobala_crear_o_editar_pieza`.
+10. **Reglas de arte anti-bandera de Brasil, logo transparente y flujo Aprobalo Cloud (`28/12/2026`):**
+   - **Amarillo solo para sutilezas:** prohibido usar amarillo en subtítulos, volantas o franjas pegadas a barras verdes; dejarlo únicamente para la URL escrita y rayitas finas (`<= 6 px`). Barras superior/inferior 100% verde `#03582D` y esfumado inferior sobre foto más sutil.
+   - **Logo siempre con fondo transparente directo:** prohibido encerrar el logo en recuadros o parches sólidos (blanco, verde o amarillo). Sobre fotos usar `assets/img/logo-footer-blanco.png` transparente directo.
+   - **Dominio real Aprobalo Cloud:** siempre `https://aprobala-app.943ari.workers.dev/ver/<id>` (nunca `aprobalo.943ari.workers.dev`).
+   - **Campos y aduana obligatorios:** correr siempre `aprobala.mjs contexto` y `aprobala.mjs auditar` antes de subir; asignar `tema_id` / `categoria_tema` activa, los 4 ítems de revisión (`pide`: video/corte, carteles, portada, copies), y en efemérides `efemeride: true` + `soloEseDia: true`.
+   - **Destinos activos:** IG, FB y LinkedIn automático; TikTok y Google Business en Bandeja manual (incluir copies + placa `1:1` GMB); YouTube token vencido sin frenar las demás redes.
 
 ## 10. ESTÁNDAR DE COMUNICACIÓN INTERNA (RRHH / EMILIANA ABAL) Y SISTEMA VISUAL FIESTAS 2026–2027 (PACK 2)
 - **Detalle completo en:** `MEMORIA_VIVA_ACUERDOS_STAR_UNION.md` (Sección 16 y 17).

@@ -568,3 +568,22 @@ Prohibido usar un único tono plano para todo Star Union. El sistema distingue o
 3. **Verificación visual obligatoria (`read_file`) ANTES de subir a Aprobalo Cloud:**
    - Abrir siempre con `read_file` **todas las láminas `4:5`** y al menos **2–4 cuadros reales extraídos directamente del MP4 final** (`t=0.2s` y mitad/escenas del video). Si hay cualquier desenfoque, pixelado, texto cortado en el segundo `0`, roce de descendentes o problema de márgenes, corregir y re-renderizar antes de invocar `aprobala_crear_o_editar_pieza` o subir a `/render/`.
 4. **Aplicación inmediata (`24/12/2026`):** aplicada en `scripts/generar_redes_fiestas_2312.py` y en la pieza `0d034369-e350-4f13-91f7-6778bef82ac9` (Fiestas `24/12`, portada y cierre con `Cleany Navidad` intactos en formato full-bleed, láminas `2` y `3` 100% tipográficas editoriales, audio oficial `audio/starunion_audio_oficial_12s_voz_inicio.wav`, `estado: en_duenio` sin publicar). Respaldo en Drive: `Redes_Fiestas_2026_Clientes/2026-12-24_Especial_Fiestas_Redes_HD/`.
+
+---
+
+## 28. REGLAS DE ARTE ANTI-BANDERA DE BRASIL, LOGO TRANSPARENTE Y ADUANA APROBALO CLOUD (28-DIC-2026)
+
+1. **Reglas de arte obligatorias (grabadas en la cuenta Star Union en Aprobalo Cloud):**
+   - **Amarillo solo para sutilezas:** prohibido usar amarillo en subtítulos, volantas o franjas pegadas a barras verdes (parece bandera de Brasil). Usarlo únicamente en detalles mínimos como la URL escrita (`www.starunion.com.ar`) o rayitas finas que enmarcan/subrayan (`<= 6 px`). Barras superior e inferior 100% verdes (`#03582D`).
+   - **Logo siempre con fondo transparente directo sobre la placa o foto:** prohibido encerrar el logo en recuadros o parches de color sólido (ni blanco, ni verde, ni amarillo). Sobre fotos usar el PNG blanco transparente (`assets/img/logo-footer-blanco.png`) directo; aunque en 2 de cada 10 fondos el contraste no sea perfecto, prima la presencia limpia de marca.
+   - **Esfumado inferior sobre foto más sutil:** empezar más abajo (`y=810` en `4:5`, `y=1080` en `9:16`) con opacidad moderada (`alpha <= 205–208`) para que respire la foto real.
+2. **Dominio real único de Aprobalo Cloud:** siempre `https://aprobala-app.943ari.workers.dev/ver/<id>` (nunca `aprobalo.943ari.workers.dev`).
+3. **Campos obligatorios al subir o actualizar:**
+   - Asignar siempre una categoría temática activa (`tema_id` / `categoria_tema` de `aprobala.mjs contexto`).
+   - Marcar los 4 ítems de revisión (`pide: ["corte", "carteles", "portada", "copies"]` / `["video", "carteles", "portada", "copies"]`).
+   - En efemérides (ej. `31/12` Año Nuevo `2ac4600c-8707-44ce-b6a4-ed2aed8205d1`), marcar `efemeride: true` y `soloEseDia: true` para que salga solo ese día y nunca se recicle en Stories.
+4. **Aduana local endurecida antes de subir:**
+   - Correr siempre `cd /Users/arianawajntraub/antigravity-cm && node aprobala.mjs contexto --cuenta "Star Union"` y `node aprobala.mjs auditar <archivo.json>`.
+   - Bloquea automáticamente `yuvj420p` o video sobrecomprimido: renderizar siempre en `1080x1920`, `30 fps`, `libx264`, `-crf 18`, `-maxrate 6M`, `-bufsize 12M`, `-pix_fmt yuv420p`, `-movflags +faststart`, full-bleed y cuadro `0:00` completo sin texto cortado.
+   - Fotos `>= 1080 px` sin borrosidad y verificación visual con `read_file` antes de subir.
+5. **Destinos activos de Star Union:** IG, FB y LinkedIn publican automático; TikTok y Google Business quedan en **Bandeja manual** (incluir copies y placa `1:1` GMB); YouTube sigue con token vencido hasta renovación manual pero no frena las demás redes.
