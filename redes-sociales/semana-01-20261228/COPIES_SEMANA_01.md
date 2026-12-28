@@ -17,7 +17,7 @@ Operación continua los 365 días del año para plantas industriales y centros l
 
 Durante el primer mes armamos el plan de trabajo junto a tu planta para ordenar turnos, naves productivas, depósitos, vestuarios y comedores.
 
-Sostenemos cada servicio con control digital de presentismo (GPS y validación facial), reemplazo con personal propio ante ausencias y parque de maquinaria con mantenimiento preventivo y correctivo en el cliente y en nuestra base operativa propia de 3.000 m².
+Sostenemos cada servicio con control digital de presentismo (GPS y validación facial), reemplazo con personal propio ante ausencias y parque de maquinaria respaldado por taller electromecánico propio con mantenimiento preventivo calendarizado y stock de reposición.
 
 Gestión ya certificada, en la mejora continua, con auditoría de TÜV Rheinland.
 
@@ -33,7 +33,7 @@ En Star Union Servicios operamos los 365 días del año, las 24 hs, con un plan 
 Respaldo operativo propio:
 - Fichaje digital geolocalizado (GPS) con validación facial y reemplazo con personal propio ante ausencias.
 - Base operativa propia de 3.000 m² con centro de capacitación, depósito de materiales y taller electromecánico.
-- Mantenimiento preventivo y correctivo de maquinaria en el cliente y en nuestra base.
+- Mantenimiento preventivo calendarizado y stock de reposición propio para que cada equipo funcione sin pausas.
 - Gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.
 
 Conocé el detalle para plantas industriales: https://www.starunion.com.ar
@@ -43,7 +43,7 @@ Conocé el detalle para plantas industriales: https://www.starunion.com.ar
 ### Facebook
 Operación continua los 365 días del año para plantas industriales y centros logísticos.
 
-Armamos el plan de trabajo en el primer mes junto a tu planta, con fichaje digital geolocalizado, reemplazo con personal propio ante ausencias y mantenimiento preventivo y correctivo de maquinaria en el cliente y en nuestra base operativa propia de 3.000 m².
+Armamos el plan de trabajo en el primer mes junto a tu planta, con fichaje digital geolocalizado, reemplazo con personal propio ante ausencias y taller electromecánico propio con mantenimiento preventivo y stock de reposición.
 
 Gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.
 
@@ -54,18 +54,18 @@ Conocé el servicio para plantas industriales en https://www.starunion.com.ar
 ### Google Business
 Limpieza industrial y logística los 365 días del año, las 24 hs, con plan de trabajo armado en el primer mes junto a cada planta.
 
-Contamos con base operativa propia de 3.000 m², taller electromecánico propio, control digital de presentismo con validación facial y gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.
+Contamos con taller electromecánico propio, mantenimiento preventivo, stock de reposición, control digital de presentismo con validación facial y gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.
 
 Más información en https://www.starunion.com.ar
 
 ### TikTok (cero URLs ni teléfonos)
-Operación continua los 365 días del año en plantas industriales y centros logísticos. Base operativa propia de 3.000 m², taller electromecánico, fichaje digital geolocalizado y gestión ya certificada, en la mejora continua. Conocé más desde el enlace del perfil.
+Operación continua los 365 días del año en plantas industriales y centros logísticos. Taller electromecánico propio, mantenimiento preventivo, stock de reposición, fichaje digital geolocalizado y gestión ya certificada, en la mejora continua. Conocé más desde el enlace del perfil.
 
 #StarUnionServicios #LimpiezaIndustrial #Logistica #CalidadCertificada
 
 ### YouTube Shorts
 - **Título:** Limpieza industrial los 365 días del año · Star Union Servicios
-- **Descripción:** Plan de trabajo armado en el primer mes, base operativa propia de 3.000 m², taller electromecánico y control digital de presentismo. Gestión ya certificada, en la mejora continua. https://www.starunion.com.ar #StarUnionServicios #LimpiezaIndustrial #CalidadCertificada
+- **Descripción:** Plan de trabajo armado en el primer mes, taller electromecánico propio con stock de reposición y control digital de presentismo. Gestión ya certificada, en la mejora continua. https://www.starunion.com.ar #StarUnionServicios #LimpiezaIndustrial #CalidadCertificada
 - **Tags:** `star union, limpieza industrial, plantas industriales, logistica, calidad certificada`
 
 ---
@@ -79,7 +79,7 @@ Operación continua los 365 días del año en plantas industriales y centros log
 
 Centralizamos contratos multi-sede en todo el país bajo un mismo estándar operativo, con equipos formados en el centro de capacitación de nuestra base operativa con práctica sobre 6 superficies reales.
 
-Desde nuestra base de 3.000 m² sostenemos cada turno con depósito de materiales, parque de maquinaria, taller electromecánico y logística propia.
+Desde nuestra base operativa sostenemos cada turno con depósito de materiales, parque de maquinaria, taller electromecánico y logística propia.
 
 Gestión ya certificada, en la mejora continua, con auditoría de TÜV Rheinland.
 
@@ -103,7 +103,7 @@ Conocé más sobre nuestra estructura operativa: https://www.starunion.com.ar
 ### Facebook
 +500 personas en relación de dependencia directa, +25 años de trayectoria y contratos multi-sede en todo el país.
 
-Formamos a cada equipo en el centro de capacitación de nuestra base operativa de 3.000 m² y sostenemos cada turno con parque de maquinaria, depósito de materiales y taller electromecánico propio.
+Formamos a cada equipo en el centro de capacitación de nuestra base operativa y sostenemos cada turno con parque de maquinaria, depósito de materiales y taller electromecánico propio.
 
 Conocé más en https://www.starunion.com.ar
 
@@ -112,17 +112,17 @@ Conocé más en https://www.starunion.com.ar
 ### Google Business
 Star Union Servicios acompaña contratos multi-sede en todo el país con +500 personas en relación de dependencia directa y +25 años de trayectoria.
 
-Base operativa propia de 3.000 m², con centro de capacitación sobre 6 superficies reales, depósito de materiales y taller electromecánico propio.
+Base operativa propia, con centro de capacitación sobre 6 superficies reales, depósito de materiales y taller electromecánico propio.
 
 Más información en https://www.starunion.com.ar
 
 ### TikTok (cero URLs ni teléfonos)
-+500 personas en nómina directa, +25 años de trayectoria y base operativa propia de 3.000 m² para contratos multi-sede en todo el país. Conocé más en el enlace del perfil.
++500 personas en nómina directa, +25 años de trayectoria y estructura propia para contratos multi-sede en todo el país. Conocé más en el enlace del perfil.
 
 #StarUnionServicios #FacilitiesManagement #LimpiezaProfesional #CalidadCertificada
 
 ### YouTube Shorts
-- **Título:** +500 personas y base operativa de 3.000 m² · Star Union Servicios
+- **Título:** +500 personas y cobertura en todo el país · Star Union Servicios
 - **Descripción:** Contratos multi-sede en todo el país con +500 personas en relación de dependencia directa, centro de capacitación propio y gestión ya certificada, en la mejora continua. https://www.starunion.com.ar #StarUnionServicios #FacilitiesManagement #CalidadCertificada
 - **Tags:** `star union, limpieza profesional, multi sede, base operativa, calidad certificada`
 
@@ -137,7 +137,7 @@ Más información en https://www.starunion.com.ar
 
 Cerramos un año de intenso trabajo junto a cada empresa, institución y equipo.
 
-Empezamos el 2027 en movimiento, acompañando cada operación en todo el país con +500 personas en nómina directa, base operativa propia de 3.000 m² y profundizando nuestra gestión ya certificada, en la mejora continua.
+Empezamos el 2027 en movimiento, acompañando cada operación en todo el país con +500 personas en nómina directa, infraestructura propia y profundizando nuestra gestión ya certificada, en la mejora continua.
 
 Que el 2027 llegue con grandes proyectos, metas cumplidas y buenos momentos.
 
@@ -151,7 +151,7 @@ Somos Star Union. Sabemos de limpieza.
 
 Cerramos un año de intenso trabajo y agradecemos a cada empresa, institución y equipo que eligió a Star Union Servicios para cuidar sus instalaciones.
 
-Empezamos el 2027 en movimiento, con +500 personas en relación de dependencia directa, base operativa propia de 3.000 m², presencia en todo el país y profundizando nuestra gestión ya certificada, en la mejora continua.
+Empezamos el 2027 en movimiento, con +500 personas en relación de dependencia directa, presencia en todo el país y profundizando nuestra gestión ya certificada, en la mejora continua.
 
 Que el 2027 llegue con grandes proyectos, metas cumplidas y buenos momentos.
 
@@ -175,7 +175,7 @@ https://www.starunion.com.ar
 ### Google Business
 ¡Feliz 2027! Cerramos un año de intenso trabajo junto a cada empresa, institución y equipo en todo el país.
 
-Empezamos el 2027 en movimiento desde nuestra base operativa propia de 3.000 m², profundizando nuestra gestión ya certificada, en la mejora continua.
+Empezamos el 2027 en movimiento desde nuestra base operativa propia, profundizando nuestra gestión ya certificada, en la mejora continua.
 
 En 2027: contá con Star Union. https://www.starunion.com.ar
 

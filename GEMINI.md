@@ -94,6 +94,11 @@
    - **Dominio real Aprobalo Cloud:** siempre `https://aprobala-app.943ari.workers.dev/ver/<id>` (nunca `aprobalo.943ari.workers.dev`).
    - **Campos y aduana obligatorios:** correr siempre `aprobala.mjs contexto` y `aprobala.mjs auditar` antes de subir; asignar `tema_id` / `categoria_tema` activa, los 4 ítems de revisión (`pide`: video/corte, carteles, portada, copies), y en efemérides `efemeride: true` + `soloEseDia: true`.
    - **Destinos activos:** IG, FB y LinkedIn automático; TikTok y Google Business en Bandeja manual (incluir copies + placa `1:1` GMB); YouTube token vencido sin frenar las demás redes.
+11. **Motor Reel Dirección de Arte, `3.000 m²` contextual, taller lógico y biblioteca combinatoria (`28/12/2026`):**
+   - Reels vía `scripts/reel_engine_su.py`: cuadro `0:00` cerrado y fijo; franja blurreada `#082417` `72%` + blur `22 px` + rayita `#FFCC29` `52×4 px` (`x=64..924`, `y1=1520`); `title settle` `<= 500 ms` + Ken Burns subpíxel; mosca superior derecha 100% transparente rotativa (adaptativa por luminancia y apagada en editoriales con header).
+   - `3.000 m²` **solo** cuando se habla de la base operativa central en CABA (omitir en cobertura nacional/multi-sede, interior y saludos).
+   - Taller propio: **prohibido** `"en cada cliente y en nuestra base"` y `"arenado"`; usar mantenimiento preventivo calendarizado + taller propio + stock de reposición.
+   - Biblioteca combinatoria en `redes-sociales/bases-redes-2027/matriz_rotacion_b2b.json` (`11` pilares, `74` variaciones, `26` fotos HD `Tier A/B` + `4` clips `N1` en Drive).
 
 ## 10. ESTÁNDAR DE COMUNICACIÓN INTERNA (RRHH / EMILIANA ABAL) Y SISTEMA VISUAL FIESTAS 2026–2027 (PACK 2)
 - **Detalle completo en:** `MEMORIA_VIVA_ACUERDOS_STAR_UNION.md` (Sección 16 y 17).

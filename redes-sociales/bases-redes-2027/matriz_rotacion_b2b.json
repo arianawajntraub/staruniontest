@@ -1,0 +1,1071 @@
+{
+  "version": "2026-12-28",
+  "marca": "Star Union S.R.L.",
+  "fuente_verdad": "BIBLIA_OFICIAL_MARCA_STAR_UNION.md (21/12/2026)",
+  "reglas_contextuales": [
+    {
+      "id": "regla_3000m2",
+      "titulo": "Uso lógico de '3.000 m²'",
+      "detalle": "Mencionar '3.000 m²' solo cuando la placa o el copy hablan puntualmente de la base operativa central en CABA. En piezas de cobertura nacional, contratos multi-sede, plazas del interior o saludos institucionales, decir 'nuestra base operativa' sin estampar la superficie fuera de contexto."
+    },
+    {
+      "id": "regla_taller_logico",
+      "titulo": "Redacción lógica de taller electromecánico propio",
+      "detalle": "Prohibido escribir 'en cada cliente y en nuestra base' o 'en servicio y en nuestro taller'. Explicar la ventaja real para el cliente: mantenimiento preventivo calendarizado, taller propio y stock de reposición para sostener cada servicio sin pausas ni esperas de terceros."
+    },
+    {
+      "id": "regla_rotacion_compleja",
+      "titulo": "Rotación audiovisual compleja (Ángulo × Foto HD × Formato)",
+      "detalle": "Combinar un mismo titular con distintas fotos HD a lo largo de las semanas y reutilizar una misma foto HD con otro ángulo comercial semanas después. Prohibido repetir la misma foto dentro de una pieza o entre piezas publicadas en la misma semana."
+    },
+    {
+      "id": "regla_agenda_elastica",
+      "titulo": "Agenda elástica ante novedades y efemérides",
+      "detalle": "Cuando ingresa una novedad operativa, hito comercial o fecha especial, se abre el espacio prioritario y se desplaza la cola de rotación hacia la semana siguiente sin superponer publicaciones."
+    },
+    {
+      "id": "regla_dos_carriles",
+      "titulo": "Regla de dos carriles y lista negra en redes públicas",
+      "detalle": "En redes públicas quedan prohibidos términos laborales/HyS (F.931, ART, cláusula de no repetición, ARCA, SRT, psicofísico), teléfonos fijos, 0810, WhatsApp en texto visible, '+ de 500', 'piscinas', 'halls', 'tu aeropuerto', adverbios en -mente, marcas de género y cualquier dato fuera de la Biblia."
+    }
+  ],
+  "pilares_combinables": [
+    {
+      "id": "maquinaria_taller",
+      "nombre": "Maquinaria propia y taller electromecánico",
+      "landing": "https://www.starunion.com.ar/limpieza-industrial/",
+      "variantes": [
+        {
+          "id": "maq_01",
+          "volanta": "TALLER ELECTROMECÁNICO PROPIO",
+          "titular": "Maquinaria propia y mantenimiento preventivo",
+          "bajada": "Soporte técnico propio desde nuestra base operativa para que cada equipo funcione sin pausas.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["VID-A", "P1", "T2"],
+          "fotos_compatibles": ["R01", "R03", "R04", "D01", "D02"]
+        },
+        {
+          "id": "maq_02",
+          "volanta": "RESPALDO TÉCNICO PROPIO",
+          "titular": "Maquinaria propia sin frenar servicios",
+          "bajada": "Soporte técnico propio y stock de reposición para que cada equipo funcione sin pausas.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["VID-A", "P1", "T1", "GMB-1"],
+          "fotos_compatibles": ["R01", "R02", "R03", "R04", "R06"]
+        },
+        {
+          "id": "maq_03",
+          "volanta": "MANTENIMIENTO PLANIFICADO",
+          "titular": "Taller propio para cuidar cada equipo a tiempo",
+          "bajada": "Preventivo calendarizado y reparaciones en nuestra base operativa para sostener la continuidad.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["VID-A", "T1", "T2"],
+          "fotos_compatibles": ["R04", "D02", "R01", "R03"]
+        },
+        {
+          "id": "maq_04",
+          "volanta": "CONTINUIDAD OPERATIVA",
+          "titular": "Stock de reposición para no detener tu operación",
+          "bajada": "Contamos con taller electromecánico propio y equipos de respaldo ante cualquier falla.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P2", "T1", "VID-A"],
+          "fotos_compatibles": ["R03", "R04", "R01", "D01"]
+        },
+        {
+          "id": "maq_05",
+          "volanta": "PLANIFICACIÓN DE RECURSOS",
+          "titular": "Servicios con insumos y maquinaria propia",
+          "bajada": "El mantenimiento preventivo de nuestro taller nos permite sostener cada turno sin interrupciones.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "T2", "VID-A"],
+          "fotos_compatibles": ["R01", "R02", "R09", "R03"]
+        },
+        {
+          "id": "maq_06",
+          "volanta": "TALLER ACTIVO DESDE 2010",
+          "titular": "Cero espera por reparaciones de terceros",
+          "bajada": "Diagnosticamos, mantenemos y reponemos nuestro parque de maquinaria con equipo técnico propio.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["VID-A", "T1", "P2"],
+          "fotos_compatibles": ["R04", "D02", "R01"]
+        },
+        {
+          "id": "maq_07",
+          "volanta": "EQUIPAMIENTO PROFESIONAL",
+          "titular": "Maquinaria lista para cada turno",
+          "bajada": "Revisamos cada equipo antes y después de salir de nuestra base operativa para asegurar rendimiento.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "VID-A", "GMB-1"],
+          "fotos_compatibles": ["R02", "R03", "R05", "D01"]
+        },
+        {
+          "id": "maq_08",
+          "volanta": "INGENIERÍA DE OPERACIONES",
+          "titular": "Mantenimiento preventivo y correctivo propio",
+          "bajada": "Un parque cuidado por nuestro propio taller se traduce en estabilidad real para tu empresa.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "T2", "VID-A"],
+          "fotos_compatibles": ["R04", "R01", "R06", "D02"]
+        }
+      ]
+    },
+    {
+      "id": "nomina_escala",
+      "nombre": "Escala, nómina propia y trayectoria",
+      "landing": "https://www.starunion.com.ar/la-empresa/",
+      "variantes": [
+        {
+          "id": "nom_01",
+          "volanta": "ESCALA OPERATIVA",
+          "titular": "+500 personas en nómina directa",
+          "bajada": "Personal en relación de dependencia directa respaldando cada turno en todo el país.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P2", "T2", "GMB-1"],
+          "fotos_compatibles": ["D01", "D05", "R06", "R17"]
+        },
+        {
+          "id": "nom_02",
+          "volanta": "TRAYECTORIA B2B",
+          "titular": "+25 años acompañando operaciones exigentes",
+          "bajada": "Desde 2001 construimos estructura propia para responder con previsibilidad a cada organización.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P2", "T1", "VID-A"],
+          "fotos_compatibles": ["R01", "R02", "R06", "R07"]
+        },
+        {
+          "id": "nom_03",
+          "volanta": "CARTERA ACTIVA",
+          "titular": "+100 objetivos activos en todo el país",
+          "bajada": "Industria, edificios corporativos, consorcios, educación, salud y grandes superficies bajo un mismo estándar.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P2", "T2", "GMB-1"],
+          "fotos_compatibles": ["R02", "R10", "R11", "R08"]
+        },
+        {
+          "id": "nom_04",
+          "volanta": "EQUIPO PROPIO",
+          "titular": "Personal registrado y capacitado",
+          "bajada": "Cada persona que forma parte de nuestro equipo ingresa con formación técnica y supervisión cercana.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "T1", "VID-A"],
+          "fotos_compatibles": ["D02", "D05", "D06", "R17"]
+        },
+        {
+          "id": "nom_05",
+          "volanta": "SOLIDEZ OPERATIVA",
+          "titular": "Capacidad real para grandes dotaciones",
+          "bajada": "Sostenemos servicios continuos con +500 personas en nómina directa y mandos medios en campo.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P2", "T1"],
+          "fotos_compatibles": ["D01", "D05", "R06"]
+        },
+        {
+          "id": "nom_06",
+          "volanta": "ESTRUCTURA Y RESPALDO",
+          "titular": "Más que un servicio de limpieza",
+          "bajada": "Acompañamos a gerencias de operaciones y compras con escala, procesos claros y equipo propio.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P2", "T1", "T3"],
+          "fotos_compatibles": ["R01", "R06", "D02"]
+        },
+        {
+          "id": "nom_07",
+          "volanta": "STAR UNION SERVICIOS",
+          "titular": "Un equipo sólido en cada turno",
+          "bajada": "Desde 2001 brindamos continuidad operativa para empresas e instituciones con alto tránsito.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "VID-A", "GMB-1"],
+          "fotos_compatibles": ["R05", "R06", "R07", "D05"]
+        }
+      ]
+    },
+    {
+      "id": "capacitacion_propia",
+      "nombre": "Centro de capacitación propio",
+      "landing": "https://www.starunion.com.ar/la-empresa/",
+      "variantes": [
+        {
+          "id": "cap_01",
+          "volanta": "CENTRO DE CAPACITACIÓN PROPIO",
+          "titular": "Equipos formados antes de ingresar al servicio",
+          "bajada": "Entrenamiento práctico sobre 6 superficies reales y uso seguro de maquinaria profesional.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["VID-A", "P1", "T1"],
+          "fotos_compatibles": ["D02", "D01", "D05", "D06"]
+        },
+        {
+          "id": "cap_02",
+          "volanta": "FORMACIÓN EN BASE OPERATIVA",
+          "titular": "Práctica real sobre 6 superficies",
+          "bajada": "Cada integrante entrena en el centro de capacitación de nuestra base operativa antes de salir a campo.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["VID-A", "P1", "T2"],
+          "fotos_compatibles": ["D01", "D02", "D05", "D06"]
+        },
+        {
+          "id": "cap_03",
+          "volanta": "OFICIO Y PROCEDIMIENTOS",
+          "titular": "El método se entrena antes del primer turno",
+          "bajada": "Alineamos técnica, productos y operación de equipos para cuidar cada superficie de tu sede.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "VID-A", "P2"],
+          "fotos_compatibles": ["D02", "D06", "D03"]
+        },
+        {
+          "id": "cap_04",
+          "volanta": "CAPACITACIÓN CONTINUA",
+          "titular": "Criterio técnico en cada equipo de trabajo",
+          "bajada": "Formamos a personal operario y mandos medios en procedimientos, calidad y seguridad operativa.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P2", "T1", "GMB-1"],
+          "fotos_compatibles": ["D05", "D02", "D01"]
+        },
+        {
+          "id": "cap_05",
+          "volanta": "INDUCCIÓN PRÁCTICA",
+          "titular": "Dominio real de la maquinaria profesional",
+          "bajada": "Revisamos cada equipo en aula práctica para asegurar uso correcto, rendimiento y cuidado de los pisos.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["VID-A", "P1", "T2"],
+          "fotos_compatibles": ["D02", "D01", "D06"]
+        },
+        {
+          "id": "cap_06",
+          "volanta": "SUPERVISIÓN Y FORMACIÓN",
+          "titular": "Estándar unificado desde el día uno",
+          "bajada": "La capacitación previa reduce desvíos y agiliza la adaptación a las rutinas de cada instalación.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "P2"],
+          "fotos_compatibles": ["D05", "D01", "D02"]
+        },
+        {
+          "id": "cap_07",
+          "volanta": "BASE OPERATIVA · ESCUELA PRÁCTICA",
+          "titular": "Aprender haciendo sobre materiales reales",
+          "bajada": "Nuestros equipos practican procedimientos específicos para plantas, oficinas, colegios y clínicas.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["VID-A", "P1", "T1"],
+          "fotos_compatibles": ["D03", "D06", "D02"]
+        }
+      ]
+    },
+    {
+      "id": "continuidad_presentismo",
+      "nombre": "Continuidad 365/24 y control de presentismo",
+      "landing": "https://www.starunion.com.ar/cotizar/",
+      "variantes": [
+        {
+          "id": "con_01",
+          "volanta": "OPERACIÓN CONTINUA",
+          "titular": "¿Cómo sostenemos la operación los 365 días?",
+          "bajada": "Servicio las 24 hs con plan de trabajo armado durante el primer mes y supervisión cercana.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "P2", "VID-A"],
+          "fotos_compatibles": ["R02", "R05", "R06", "R07"]
+        },
+        {
+          "id": "con_02",
+          "volanta": "CONTROL EN TIEMPO REAL",
+          "titular": "Fichaje digital geolocalizado con validación facial",
+          "bajada": "Detectamos desvíos y alertas de presentismo en tiempo real para sostener cada turno.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "P2", "VID-A"],
+          "fotos_compatibles": ["R06", "R07", "R17"]
+        },
+        {
+          "id": "con_03",
+          "volanta": "CONTINUIDAD Y RELEVOS",
+          "titular": "Cobertura respaldada con personal propio",
+          "bajada": "Si alguien falta, organizamos el reemplazo con personal propio para sostener el servicio.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "P2", "GMB-1"],
+          "fotos_compatibles": ["D05", "R06", "R17"]
+        },
+        {
+          "id": "con_04",
+          "volanta": "ARRANQUE ORDENADO",
+          "titular": "Plan de trabajo armado en el primer mes",
+          "bajada": "Definimos alcance, frecuencias y sectores junto a tu equipo para optimizar el control operativo.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "P2", "VID-A"],
+          "fotos_compatibles": ["R05", "R06", "D01"]
+        },
+        {
+          "id": "con_05",
+          "volanta": "COBERTURA 365 DÍAS / 24 HS",
+          "titular": "Turnos diurnos, nocturnos y fines de semana",
+          "bajada": "Adaptamos la dotación al ritmo real de tu operación sin interrumpir tus actividades.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "VID-A", "T1"],
+          "fotos_compatibles": ["R02", "R05", "R07", "R10"]
+        },
+        {
+          "id": "con_06",
+          "volanta": "TRAZABILIDAD DIARIA",
+          "titular": "Presentismo controlado sin zonas grises",
+          "bajada": "Controles antifraude, validación facial y operación con sincronización al reconectar.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "P2"],
+          "fotos_compatibles": ["R06", "R17"]
+        },
+        {
+          "id": "con_07",
+          "volanta": "SUPERVISIÓN ACTIVA",
+          "titular": "Presencia real en cada servicio",
+          "bajada": "Acompañamiento constante en campo para resolver ajustes y sostener el nivel acordado.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "T1", "VID-A"],
+          "fotos_compatibles": ["D01", "D05", "R06"]
+        },
+        {
+          "id": "con_08",
+          "volanta": "PREVISIBILIDAD B2B",
+          "titular": "Continuidad operativa durante todo el año",
+          "bajada": "Dotación en nómina directa, logística propia y control en tiempo real para evitar imprevistos.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "T2", "GMB-1"],
+          "fotos_compatibles": ["R01", "R02", "R07"]
+        }
+      ]
+    },
+    {
+      "id": "base_operativa",
+      "nombre": "Base operativa propia de 3.000 m² (CABA)",
+      "landing": "https://www.starunion.com.ar/la-empresa/",
+      "variantes": [
+        {
+          "id": "bas_01",
+          "volanta": "BASE OPERATIVA PROPIA · CABA",
+          "titular": "3.000 m² de soporte para el servicio",
+          "bajada": "Centro de capacitación, depósito de materiales y maquinarias, y taller electromecánico propio.",
+          "uso_3000m2": true,
+          "formatos_sugeridos": ["T2", "P1", "VID-A"],
+          "fotos_compatibles": ["R01", "R03", "R18", "D01"]
+        },
+        {
+          "id": "bas_02",
+          "volanta": "INFRAESTRUCTURA CENTRAL",
+          "titular": "Todo integrado en una base de 3.000 m²",
+          "bajada": "Ordenamos stock, capacitación y mantenimiento de equipos desde nuestra sede central en CABA.",
+          "uso_3000m2": true,
+          "formatos_sugeridos": ["T2", "P2", "GMB-1"],
+          "fotos_compatibles": ["R18", "R01", "R03", "R09"]
+        },
+        {
+          "id": "bas_03",
+          "volanta": "DEPÓSITO Y LOGÍSTICA PROPIA",
+          "titular": "Stock permanente desde nuestra base de 3.000 m²",
+          "bajada": "Insumos y maquinaria preparados para abastecer servicios con planificación y flota propia.",
+          "uso_3000m2": true,
+          "formatos_sugeridos": ["T2", "P1", "VID-A"],
+          "fotos_compatibles": ["R09", "R03", "R16"]
+        },
+        {
+          "id": "bas_04",
+          "volanta": "RESPALDO FÍSICO REAL",
+          "titular": "Conocé nuestra base operativa de 3.000 m²",
+          "bajada": "Una estructura diseñada para formar equipos, cuidar maquinaria y sostener contratos exigentes.",
+          "uso_3000m2": true,
+          "formatos_sugeridos": ["P1", "VID-A", "T2"],
+          "fotos_compatibles": ["R18", "R01", "D01"]
+        },
+        {
+          "id": "bas_05",
+          "volanta": "FLOTA Y DEPÓSITO PROPIO",
+          "titular": "Abastecimiento planificado con logística propia",
+          "bajada": "Desde nuestra base operativa organizamos entregas de insumos, repuestos y equipos sin depender de terceros.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "T2", "VID-A"],
+          "fotos_compatibles": ["R16", "R09", "R03"]
+        },
+        {
+          "id": "bas_06",
+          "volanta": "SOPORTE CENTRAL",
+          "titular": "Estructura propia detrás de cada operario",
+          "bajada": "Base operativa con centro de capacitación sobre 6 superficies, depósito y taller electromecánico.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "P2", "T2"],
+          "fotos_compatibles": ["R01", "D01", "D02", "R04"]
+        }
+      ]
+    },
+    {
+      "id": "cobertura_multisede",
+      "nombre": "Cobertura nacional y contratos multi-sede",
+      "landing": "https://www.starunion.com.ar/cobertura-y-operaciones-multi-sede/",
+      "variantes": [
+        {
+          "id": "cob_01",
+          "volanta": "COBERTURA EN TODO EL PAÍS",
+          "titular": "Contratos multi-sede bajo un mismo estándar",
+          "bajada": "Un solo proveedor para sede central, plantas y sucursales con coordinación unificada.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P2", "T1", "GMB-1"],
+          "fotos_compatibles": ["R02", "R07", "R10", "R11"]
+        },
+        {
+          "id": "cob_02",
+          "volanta": "OPERACIONES REGIONALES",
+          "titular": "Presencia operativa en todo el país",
+          "bajada": "Acompañamos proyectos multi-sede con gestión in situ en cada plaza y seguimiento centralizado.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "T1", "VID-A"],
+          "fotos_compatibles": ["R07", "R02", "R16"]
+        },
+        {
+          "id": "cob_03",
+          "volanta": "UNIFICACIÓN DE PROVEEDORES",
+          "titular": "Todas tus sedes con un mismo criterio de calidad",
+          "bajada": "Simplificamos la gestión de compras y operaciones integrando tus instalaciones en un solo contrato.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P2", "T1"],
+          "fotos_compatibles": ["R10", "R11", "R06"]
+        },
+        {
+          "id": "cob_04",
+          "volanta": "REDES DE SUCURSALES",
+          "titular": "Escala lista para crecer con tu empresa",
+          "bajada": "Replicamos protocolos, supervisión y control de presentismo en cada nueva apertura o plaza.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "P2", "VID-A"],
+          "fotos_compatibles": ["R11", "R10", "R16"]
+        },
+        {
+          "id": "cob_05",
+          "volanta": "PROYECTOS A ESCALA",
+          "titular": "Operaciones con dotación fija en cada plaza",
+          "bajada": "Diseñamos esquemas por cantidad de personas y jornada adaptados a las necesidades de cada sede.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "P2", "GMB-1"],
+          "fotos_compatibles": ["R05", "R06", "R07"]
+        },
+        {
+          "id": "cob_06",
+          "volanta": "ALCANCE NACIONAL",
+          "titular": "Un mismo respaldo en cada punto del país",
+          "bajada": "Coordinamos operaciones con personal en nómina directa y supervisión activa desde el inicio.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "VID-A", "GMB-1"],
+          "fotos_compatibles": ["R07", "R02", "R05"]
+        }
+      ]
+    },
+    {
+      "id": "plantas_industria",
+      "nombre": "Plantas industriales, fábricas y logística",
+      "landing": "https://www.starunion.com.ar/limpieza-industrial/",
+      "variantes": [
+        {
+          "id": "ind_01",
+          "volanta": "PLANTAS INDUSTRIALES Y LOGÍSTICA",
+          "titular": "Operación continua los 365 días del año",
+          "bajada": "Naves productivas, depósitos, vestuarios y comedores con plan de trabajo armado en el primer mes.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "VID-A", "T1"],
+          "fotos_compatibles": ["R02", "R05", "R06", "R07"]
+        },
+        {
+          "id": "ind_02",
+          "volanta": "INDUSTRIA Y CENTROS LOGÍSTICOS",
+          "titular": "Limpieza técnica sin detener la producción",
+          "bajada": "Acompañamos turnos rotativos y áreas de alto tránsito con maquinaria industrial propia.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "VID-A", "GMB-1"],
+          "fotos_compatibles": ["R05", "R02", "R07", "R01"]
+        },
+        {
+          "id": "ind_03",
+          "volanta": "DEPÓSITOS Y NAVES",
+          "titular": "Pisos industriales cuidados en cada turno",
+          "bajada": "Combinamos dotación capacitada y maquinaria propia con mantenimiento preventivo planificado.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "T2", "VID-A"],
+          "fotos_compatibles": ["R02", "R07", "R05", "D01"]
+        },
+        {
+          "id": "ind_04",
+          "volanta": "INTEGRACIÓN DE SERVICIOS",
+          "titular": "Un solo proveedor para planta y oficinas técnicas",
+          "bajada": "Integramos áreas productivas, comedores, vestuarios y cuadrilla propia de trabajos en altura.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "P2", "VID-A"],
+          "fotos_compatibles": ["R06", "R08", "R05"]
+        },
+        {
+          "id": "ind_05",
+          "volanta": "METODOLOGÍA INDUSTRIAL",
+          "titular": "Plan de trabajo definido junto a tu planta",
+          "bajada": "Ordenamos sectores, prioridades y frecuencias durante el primer mes para optimizar el control.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "P2"],
+          "fotos_compatibles": ["R06", "R02", "D05"]
+        },
+        {
+          "id": "ind_06",
+          "volanta": "LOGÍSTICA DE ALTO TRÁNSITO",
+          "titular": "Áreas de carga y descarga siempre operativas",
+          "bajada": "Equipos con EPP completo, supervisión en campo y maquinaria propia para superficies exigentes.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "VID-A", "T2"],
+          "fotos_compatibles": ["R07", "R02", "R05"]
+        },
+        {
+          "id": "ind_07",
+          "volanta": "INDUSTRIA B2B",
+          "titular": "Previsibilidad operativa en cada jornada",
+          "bajada": "Cobertura 365/24 hs, control digital de presentismo y reposición de equipos desde taller propio.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "GMB-1", "VID-A"],
+          "fotos_compatibles": ["R05", "R01", "R02"]
+        }
+      ]
+    },
+    {
+      "id": "oficinas_corporativas",
+      "nombre": "Edificios corporativos de oficinas, bancos y sedes",
+      "landing": "https://www.starunion.com.ar/oficinas-corporativas/",
+      "variantes": [
+        {
+          "id": "ofi_01",
+          "volanta": "OFICINAS CORPORATIVAS Y SEDES",
+          "titular": "Espacios de trabajo prolijos desde la apertura",
+          "bajada": "Atendemos edificios corporativos, bancos y sedes con personal en nómina directa y supervisión cercana.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P2", "T1", "GMB-1"],
+          "fotos_compatibles": ["R19", "R08", "R17"]
+        },
+        {
+          "id": "ofi_02",
+          "volanta": "IMAGEN CORPORATIVA",
+          "titular": "Pasillos, salas y sanitarios bajo estándar diario",
+          "bajada": "Cuidamos la experiencia de quienes trabajan y visitan tu edificio con rutinas ordenadas.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "P2"],
+          "fotos_compatibles": ["R19", "R10", "R11"]
+        },
+        {
+          "id": "ofi_03",
+          "volanta": "SEDE CENTRAL Y SUCURSALES",
+          "titular": "Un mismo proveedor para tus sedes",
+          "bajada": "Unificamos la gestión de limpieza interior y vidrios en altura con un solo contrato operativo.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P2", "T1", "VID-A"],
+          "fotos_compatibles": ["R08", "R19", "R11"]
+        },
+        {
+          "id": "ofi_04",
+          "volanta": "BANCOS Y CORPORATIVOS",
+          "titular": "Discreción, uniforme oficial y control real",
+          "bajada": "Equipos formados en procedimientos y fichaje digital geolocalizado en cada jornada.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "P2"],
+          "fotos_compatibles": ["R17", "D05", "R19"]
+        },
+        {
+          "id": "ofi_05",
+          "volanta": "DOTACIONES FIJAS",
+          "titular": "Esquemas por jornada completa o reducida",
+          "bajada": "Cotizamos según la cantidad de personas y horas que requiere tu edificio corporativo.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "P2", "GMB-1"],
+          "fotos_compatibles": ["R19", "R08"]
+        },
+        {
+          "id": "ofi_06",
+          "volanta": "OPERACIÓN CORPORATIVA",
+          "titular": "Orden diario para que tu equipo trabaje cómodo",
+          "bajada": "Supervisión constante y reemplazo con personal propio para sostener cada turno.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P2", "T1"],
+          "fotos_compatibles": ["R19", "R17", "D05"]
+        }
+      ]
+    },
+    {
+      "id": "educacion_clubes",
+      "nombre": "Universidades, colegios y clubes deportivos",
+      "landing": "https://www.starunion.com.ar/universidades-y-clubes/",
+      "variantes": [
+        {
+          "id": "edu_01",
+          "volanta": "COLEGIOS Y UNIVERSIDADES",
+          "titular": "Nos adaptamos al calendario escolar",
+          "bajada": "Pausamos o reducimos el abono durante las vacaciones de verano e invierno según tu actividad.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "T1", "VID-A", "GMB-1"],
+          "fotos_compatibles": ["R13", "R14"]
+        },
+        {
+          "id": "edu_02",
+          "volanta": "INSTITUCIONES EDUCATIVAS",
+          "titular": "Aulas, pasillos y sanitarios listos cada mañana",
+          "bajada": "Coordinamos horarios y refuerzos para acompañar el ritmo real de cursadas y exámenes.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "T1", "VID-A"],
+          "fotos_compatibles": ["R13", "R14", "D05"]
+        },
+        {
+          "id": "edu_03",
+          "volanta": "CLUBES DEPORTIVOS",
+          "titular": "Cuidado técnico de vestuarios, gimnasios y piletas",
+          "bajada": "Mantenimiento diario de pisos deportivos, lockers y sectores húmedos con alto tránsito.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "T2", "VID-A"],
+          "fotos_compatibles": ["R12", "R14", "R15"]
+        },
+        {
+          "id": "edu_04",
+          "volanta": "FLEXIBILIDAD DE ABONO",
+          "titular": "El contrato sigue el ritmo de tu institución",
+          "bajada": "Ajustamos la dotación y el abono en recesos escolares sin perder al equipo formado para tu sede.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "P2"],
+          "fotos_compatibles": ["R13", "R14"]
+        },
+        {
+          "id": "edu_05",
+          "volanta": "PREDIOS Y ESPACIOS VERDES",
+          "titular": "Interior y exterior en un solo proveedor",
+          "bajada": "Acompañamos aulas, vestuarios, piletas y predios deportivos con equipos dedicados.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "T1"],
+          "fotos_compatibles": ["R15", "R12", "R14"]
+        },
+        {
+          "id": "edu_06",
+          "volanta": "EDUCACIÓN Y DEPORTE",
+          "titular": "Higiene constante en espacios de alta rotación",
+          "bajada": "Equipos capacitados y supervisión activa para sostener el orden en cada turno y temporada.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "GMB-1", "VID-A"],
+          "fotos_compatibles": ["R12", "R13", "R14"]
+        }
+      ]
+    },
+    {
+      "id": "consorcios_salud",
+      "nombre": "Consorcios de vivienda y clínicas / sanatorios",
+      "landing": "https://www.starunion.com.ar/consorcios/",
+      "variantes": [
+        {
+          "id": "cs_01",
+          "volanta": "CONSORCIOS Y GRANDES TORRES",
+          "titular": "Presentismo controlado en tiempo real",
+          "bajada": "Fichaje digital geolocalizado con validación facial y reemplazo con personal propio ante ausencias.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P2", "T1", "GMB-1"],
+          "fotos_compatibles": ["R17", "R08", "D05"]
+        },
+        {
+          "id": "cs_02",
+          "volanta": "COMPLEJOS Y TORRES",
+          "titular": "Pasillos, ascensores y cocheras siempre cuidados",
+          "bajada": "Supervisión constante y equipo estable para sostener la imagen y el mantenimiento diario.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "P2"],
+          "fotos_compatibles": ["R17", "R15", "R11"]
+        },
+        {
+          "id": "cs_03",
+          "volanta": "CLÍNICAS, SANATORIOS Y LABORATORIOS",
+          "titular": "Equipos dedicados e higiene técnica con trazabilidad",
+          "bajada": "Personal formado en el centro de capacitación de nuestra base operativa y supervisión en cada turno.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P2", "T1", "T3"],
+          "fotos_compatibles": ["D02", "D05", "R17"]
+        },
+        {
+          "id": "cs_04",
+          "volanta": "ENTORNOS DE SALUD",
+          "titular": "Continuidad y protocolos bajo gestión certificada",
+          "bajada": "Acompañamos clínicas, hospitales y laboratorios con dotación estable los 365 días del año.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P2", "T1", "GMB-1"],
+          "fotos_compatibles": ["D01", "D02", "R17"]
+        },
+        {
+          "id": "cs_05",
+          "volanta": "ADMINISTRACIONES DE CONSORCIOS",
+          "titular": "Menos imprevistos operativos cada mes",
+          "bajada": "Control digital de presentismo y estructura propia para sostener la cobertura pactada.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "P2"],
+          "fotos_compatibles": ["R17", "R08"]
+        },
+        {
+          "id": "cs_06",
+          "volanta": "CALIDAD EN SALUD",
+          "titular": "Orden y rigor en cada área crítica",
+          "bajada": "Capacitación previa, supervisión activa y respaldo operativo para sostener altos estándares.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T1", "P2", "T3"],
+          "fotos_compatibles": ["D02", "D05"]
+        }
+      ]
+    },
+    {
+      "id": "altura_grandes_superficies_iso",
+      "nombre": "Altura, grandes superficies, servicios especiales e ISO",
+      "landing": "https://www.starunion.com.ar/certificacion-iso/",
+      "variantes": [
+        {
+          "id": "esp_01",
+          "volanta": "LIMPIEZA EN ALTURA",
+          "titular": "Cuadrilla propia para fachadas y vidrios",
+          "bajada": "Equipo propio habilitado para trabajos en altura en torres corporativas, plantas y centros comerciales.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "VID-A", "GMB-1"],
+          "fotos_compatibles": ["R08"]
+        },
+        {
+          "id": "esp_02",
+          "volanta": "GRANDES SUPERFICIES",
+          "titular": "Alto tránsito bajo control los 365 días",
+          "bajada": "Acompañamos centros comerciales, terminales, aeropuertos y redes de sucursales en todo el país.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "VID-A", "T2"],
+          "fotos_compatibles": ["R10", "R11", "R02"]
+        },
+        {
+          "id": "esp_03",
+          "volanta": "FINAL DE OBRA B2B",
+          "titular": "Entregá cada obra lista para operar",
+          "bajada": "Limpieza profunda industrial y corporativa para entregas, remodelaciones y nuevas aperturas.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "T2", "GMB-1"],
+          "fotos_compatibles": ["R15", "R20", "R01"]
+        },
+        {
+          "id": "esp_04",
+          "volanta": "SERVICIOS ESPECIALES",
+          "titular": "Corte mecanizado de grandes predios y parques",
+          "bajada": "Sumamos mantenimiento exterior y control de plagas para centralizar tus instalaciones.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["P1", "T1"],
+          "fotos_compatibles": ["R15", "R06"]
+        },
+        {
+          "id": "esp_05",
+          "volanta": "RESPALDO AUDITABLE",
+          "titular": "Gestión de la Calidad certificada ISO 9001:2015",
+          "bajada": "Sistema auditado por TÜV Rheinland para plantas, oficinas corporativas y grandes superficies.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T3", "P2", "GMB-1"],
+          "fotos_compatibles": ["R01", "R10", "R08"]
+        },
+        {
+          "id": "esp_06",
+          "volanta": "ESTÁNDAR AUDITABLE",
+          "titular": "Procesos medidos y mejora continua",
+          "bajada": "Certificación TÜV Rheinland ISO 9001:2015 y cobertura en todo el país.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T3", "P2"],
+          "fotos_compatibles": ["R10", "R11", "R02"]
+        },
+        {
+          "id": "esp_07",
+          "volanta": "COTIZACIÓN CORPORATIVA",
+          "titular": "Cotizá hoy el servicio para tu empresa",
+          "bajada": "Armamos propuestas por dotación y jornada a medida de tus instalaciones.",
+          "uso_3000m2": false,
+          "formatos_sugeridos": ["T3", "GMB-1"],
+          "fotos_compatibles": ["R01", "R06", "R10"]
+        }
+      ]
+    }
+  ],
+  "banco_fotos_hd": [
+    {
+      "id": "R01",
+      "tier": "A",
+      "origen": "Repo",
+      "resolucion": "3392x2435",
+      "ruta": "brochures/img/p2-guamini-parque-maquinas-hd.jpg",
+      "descripcion": "Parque amplio de maquinaria profesional en base operativa.",
+      "verticales": ["maquinaria_taller", "base_operativa", "plantas_industria"],
+      "notas_recorte": "Horizontal HD; excelente para portada 4:5 / 9:16 con centering (0.56, 0.52)."
+    },
+    {
+      "id": "R02",
+      "tier": "A",
+      "origen": "Repo",
+      "resolucion": "3053x1756",
+      "ruta": "brochures/img/p1-industria-hombre-a-bordo-hd.jpg",
+      "descripcion": "Barredora hombre a bordo operando en nave industrial.",
+      "verticales": ["plantas_industria", "grandes_superficies", "cobertura_multisede"],
+      "notas_recorte": "Horizontal HD; en 9:16 y 4:5 encuadrar máquina a la izquierda (0.35, 0.56)."
+    },
+    {
+      "id": "R03",
+      "tier": "A",
+      "origen": "Repo",
+      "resolucion": "1200x1200",
+      "ruta": "assets/img/perfit-curadas/perfit-base-maquinas.jpg",
+      "descripcion": "Stock de maquinaria profesional lista en base operativa.",
+      "verticales": ["maquinaria_taller", "base_operativa", "nomina_escala"],
+      "notas_recorte": "Cuadrada HD; rinde muy bien en T2 y GMB 1:1."
+    },
+    {
+      "id": "D01",
+      "tier": "A",
+      "origen": "Drive N1 #04",
+      "resolucion": "3024x4032",
+      "ruta": "BANCO_IMAGENES_SU/01_N1_PUBLICA_PROTAGONISTA/Capacitaciones_Maquinaria_y_Taller/N1_TALLER-MAQ_salon-maquinas-uniforme_2026_IMG6420.jpg",
+      "descripcion": "Salón de capacitación con piso verde y 3 máquinas profesionales en práctica.",
+      "verticales": ["capacitacion_propia", "maquinaria_taller", "base_operativa"],
+      "notas_recorte": "Vertical nativa 3:4 ultra nítida; ideal para Reels 9:16 y portadas."
+    },
+    {
+      "id": "D02",
+      "tier": "A",
+      "origen": "Drive N1 #05",
+      "resolucion": "3024x4032",
+      "ruta": "BANCO_IMAGENES_SU/01_N1_PUBLICA_PROTAGONISTA/Capacitaciones_Maquinaria_y_Taller/N1_TALLER-MAQ_revision-interna-lavadora-uniforme_2026_IMG6429.jpg",
+      "descripcion": "Equipo con polar oficial Star Union revisando interior de lavadora industrial.",
+      "verticales": ["capacitacion_propia", "maquinaria_taller", "consorcios_salud"],
+      "notas_recorte": "Vertical nativa 3:4 ultra nítida; no nombrar marca visible en la máquina."
+    },
+    {
+      "id": "D03",
+      "tier": "A",
+      "origen": "Drive N1 #02",
+      "resolucion": "3024x4032",
+      "ruta": "BANCO_IMAGENES_SU/01_N1_PUBLICA_PROTAGONISTA/Capacitaciones_Maquinaria_y_Taller/N1_TALLER-MAQ_uniforme-lustradora-cono-seguridad_2026_IMG5643.jpg",
+      "descripcion": "Dos operarios con buzo verde, gorra oficial y calzado de seguridad con lustradora y cono.",
+      "verticales": ["capacitacion_propia", "maquinaria_taller"],
+      "notas_recorte": "Recortar borde izquierdo para excluir persona de civil observando."
+    },
+    {
+      "id": "D04",
+      "tier": "A",
+      "origen": "Drive N1 #06",
+      "resolucion": "3024x4032",
+      "ruta": "BANCO_IMAGENES_SU/01_N1_PUBLICA_PROTAGONISTA/Capacitaciones_Oficina_y_Diplomas/N1_INSTITUCIONAL_operario-chomba-banner-cleany_2026_IMG6491.jpg",
+      "descripcion": "Retrato de operario con chomba verde junto a banner institucional con Cleany.",
+      "verticales": ["nomina_escala", "capacitacion_propia"],
+      "notas_recorte": "Apta apoyo/institucional interno; preferir D01/D02 para portada B2B."
+    },
+    {
+      "id": "D05",
+      "tier": "A",
+      "origen": "Drive N1 #11",
+      "resolucion": "1200x1600",
+      "ruta": "BANCO_IMAGENES_SU/01_N1_PUBLICA_PROTAGONISTA/Capacitaciones_Maquinaria_y_Taller/N1_TALLER-MAQ_uniforme-limpieza-en-accion-sala_2026-04_WA120207_1.jpg",
+      "descripcion": "Demostración práctica con rotativa en sala frente al equipo en ronda.",
+      "verticales": ["capacitacion_propia", "nomina_escala", "continuidad_presentismo"],
+      "notas_recorte": "Vertical nativa 3:4 nítida."
+    },
+    {
+      "id": "D06",
+      "tier": "A",
+      "origen": "Drive N1 #22",
+      "resolucion": "1200x1600",
+      "ruta": "BANCO_IMAGENES_SU/01_N1_PUBLICA_PROTAGONISTA/Capacitaciones_Maquinaria_y_Taller/N1_TALLER-MAQ_operaria-uniforme-guiada-lustradora_2026-04_WA122110.jpg",
+      "descripcion": "Operaria con buzo verde oficial guiada operando lustradora rotativa con tanque.",
+      "verticales": ["capacitacion_propia", "maquinaria_taller", "nomina_escala"],
+      "notas_recorte": "Vertical nativa 3:4 nítida; pantalón jean en práctica interna."
+    },
+    {
+      "id": "R04",
+      "tier": "B",
+      "origen": "Repo",
+      "resolucion": "1035x1400",
+      "ruta": "assets/img/perfit-curadas/perfit-taller-propio.jpg",
+      "descripcion": "Técnico con camisa Star Union operando taladro de banco en taller propio.",
+      "verticales": ["maquinaria_taller", "base_operativa"],
+      "notas_recorte": "Escala máxima 1.04× en 1080×1920; muy nítida."
+    },
+    {
+      "id": "R05",
+      "tier": "B",
+      "origen": "Repo",
+      "resolucion": "1035x1400",
+      "ruta": "assets/img/perfit-curadas/perfit-industria-fregadora.jpg",
+      "descripcion": "Operario con casco amarillo y uniforme oficial operando lavadora en planta.",
+      "verticales": ["plantas_industria", "maquinaria_taller", "continuidad_presentismo"],
+      "notas_recorte": "Prohibido escribir la marca visible en la máquina."
+    },
+    {
+      "id": "R06",
+      "tier": "B",
+      "origen": "Repo",
+      "resolucion": "1036x1400",
+      "ruta": "assets/img/perfit-curadas/perfit-planta-industrial.jpg",
+      "descripcion": "Operario con casco y uniforme oficial en nave exterior de planta industrial.",
+      "verticales": ["plantas_industria", "nomina_escala", "continuidad_presentismo"],
+      "notas_recorte": "Vertical limpia y minimalista."
+    },
+    {
+      "id": "R07",
+      "tier": "B",
+      "origen": "Repo",
+      "resolucion": "1035x1400",
+      "ruta": "assets/img/perfit-curadas/perfit-logistica-pallets.jpg",
+      "descripcion": "Operario con casco, uniforme y barredora entre pallets en centro logístico.",
+      "verticales": ["plantas_industria", "cobertura_multisede", "continuidad_presentismo"],
+      "notas_recorte": "Vertical limpia; cielo claro arriba."
+    },
+    {
+      "id": "R08",
+      "tier": "B",
+      "origen": "Repo",
+      "resolucion": "1035x1400",
+      "ruta": "assets/img/perfit-curadas/perfit-altura-cuadrilla.jpg",
+      "descripcion": "Cuadrilla propia trabajando en altura sobre fachada vidriada.",
+      "verticales": ["altura_grandes_superficies_iso", "oficinas_corporativas", "plantas_industria"],
+      "notas_recorte": "Prohibido citar ARAA; hablar de cuadrilla propia."
+    },
+    {
+      "id": "R09",
+      "tier": "B",
+      "origen": "Repo",
+      "resolucion": "1036x1400",
+      "ruta": "assets/img/perfit-curadas/perfit-base-insumos.jpg",
+      "descripcion": "Depósito de insumos y materiales en base operativa.",
+      "verticales": ["base_operativa", "maquinaria_taller"],
+      "notas_recorte": "Revisar visualmente antes de usar como portada."
+    },
+    {
+      "id": "R10",
+      "tier": "B",
+      "origen": "Repo",
+      "resolucion": "1036x1400",
+      "ruta": "assets/img/perfit-curadas/perfit-aeropuerto-hall.jpg",
+      "descripcion": "Limpieza de grandes superficies en terminal de alto tránsito.",
+      "verticales": ["altura_grandes_superficies_iso", "cobertura_multisede"],
+      "notas_recorte": "Prohibido escribir 'tu aeropuerto'; usar 'grandes superficies y terminales'."
+    },
+    {
+      "id": "R11",
+      "tier": "B",
+      "origen": "Repo",
+      "resolucion": "1035x1400",
+      "ruta": "assets/img/perfit-curadas/perfit-shopping-escaleras.jpg",
+      "descripcion": "Escaleras y circulación de centro comercial.",
+      "verticales": ["altura_grandes_superficies_iso", "cobertura_multisede"],
+      "notas_recorte": "Revisar visualmente antes de portada."
+    },
+    {
+      "id": "R12",
+      "tier": "B",
+      "origen": "Repo",
+      "resolucion": "1035x1400",
+      "ruta": "assets/img/perfit-curadas/perfit-clubes-parquet.jpg",
+      "descripcion": "Piso deportivo de parquet en club/institución deportiva.",
+      "verticales": ["educacion_clubes"],
+      "notas_recorte": "Revisar visualmente antes de portada."
+    },
+    {
+      "id": "R13",
+      "tier": "B",
+      "origen": "Repo",
+      "resolucion": "1036x1400",
+      "ruta": "assets/img/perfit-curadas/perfit-educacion-aula.jpg",
+      "descripcion": "Aula en institución educativa.",
+      "verticales": ["educacion_clubes"],
+      "notas_recorte": "Revisar visualmente antes de portada."
+    },
+    {
+      "id": "R14",
+      "tier": "B",
+      "origen": "Repo",
+      "resolucion": "1036x1400",
+      "ruta": "assets/img/perfit-curadas/perfit-educacion-lockers.jpg",
+      "descripcion": "Sector de vestuarios y lockers en institución educativa o club.",
+      "verticales": ["educacion_clubes"],
+      "notas_recorte": "Revisar visualmente antes de portada."
+    },
+    {
+      "id": "R15",
+      "tier": "B",
+      "origen": "Repo",
+      "resolucion": "1016x1400",
+      "ruta": "assets/img/perfit-curadas/perfit-espacios-verdes.jpg",
+      "descripcion": "Mantenimiento de espacios verdes y predios exteriores.",
+      "verticales": ["altura_grandes_superficies_iso", "educacion_clubes"],
+      "notas_recorte": "Revisar visualmente antes de portada."
+    },
+    {
+      "id": "R16",
+      "tier": "B",
+      "origen": "Repo",
+      "resolucion": "1035x1400",
+      "ruta": "assets/img/perfit-curadas/perfit-flota-utilitario.jpg",
+      "descripcion": "Utilitario de flota logística propia.",
+      "verticales": ["base_operativa", "cobertura_multisede"],
+      "notas_recorte": "Si aparece 0810 legible, evitar; jamás nombrar Ford Transit."
+    },
+    {
+      "id": "R17",
+      "tier": "B",
+      "origen": "Repo",
+      "resolucion": "1036x1400",
+      "ruta": "assets/img/perfit-curadas/perfit-uniforme-oficial.jpg",
+      "descripcion": "Detalle de uniforme oficial de Star Union.",
+      "verticales": ["nomina_escala", "consorcios_salud", "oficinas_corporativas"],
+      "notas_recorte": "Revisar visualmente antes de portada."
+    },
+    {
+      "id": "R18",
+      "tier": "B",
+      "origen": "Repo",
+      "resolucion": "1400x1050",
+      "ruta": "assets/img/base-guamini-dron.jpg",
+      "descripcion": "Vista aérea de base operativa central.",
+      "verticales": ["base_operativa", "cobertura_multisede"],
+      "notas_recorte": "Horizontal HD; excelente para T2 y portadas 4:5."
+    },
+    {
+      "id": "R19",
+      "tier": "B",
+      "origen": "Repo",
+      "resolucion": "1060x1060",
+      "ruta": "brochures/img/oficinas-corporativas-2.jpg",
+      "descripcion": "Espacio de oficinas corporativas.",
+      "verticales": ["oficinas_corporativas"],
+      "notas_recorte": "Cuadrada; ideal para GMB 1:1 y T2."
+    },
+    {
+      "id": "R20",
+      "tier": "B",
+      "origen": "Repo",
+      "resolucion": "1036x1400",
+      "ruta": "assets/img/perfit-curadas/perfit-final-de-obra.jpg",
+      "descripcion": "Limpieza de final de obra industrial/corporativo.",
+      "verticales": ["altura_grandes_superficies_iso"],
+      "notas_recorte": "Revisar visualmente antes de portada."
+    }
+  ],
+  "videos_n1_drive": [
+    {
+      "id": "V01",
+      "resolucion": "576x1024",
+      "ruta": "BANCO_IMAGENES_SU/01_N1_PUBLICA_PROTAGONISTA/Capacitaciones_Maquinaria_y_Taller/N1_VIDEO_operario-uniforme-fregadora-sala_2026-04_WA121543.mp4",
+      "descripcion": "Operario con uniforme verde oficial explicando fregadora industrial en sala nueva."
+    },
+    {
+      "id": "V02",
+      "resolucion": "576x1024",
+      "ruta": "BANCO_IMAGENES_SU/01_N1_PUBLICA_PROTAGONISTA/Capacitaciones_Maquinaria_y_Taller/N1_VIDEO_deposito-taller-maquinas-estrella_2026-04_WA121554.mp4",
+      "descripcion": "Recorrido por depósito/taller ordenado con estanterías de maquinarias y estrella Star Union."
+    },
+    {
+      "id": "V03",
+      "resolucion": "576x1024",
+      "ruta": "BANCO_IMAGENES_SU/01_N1_PUBLICA_PROTAGONISTA/Capacitaciones_Maquinaria_y_Taller/N1_VIDEO_capacitacion-fregadora-aspiradora_2026-04_WA121638.mp4",
+      "descripcion": "Operario con uniforme y gorra explicando fregadora eléctrica y aspiradora metálica."
+    },
+    {
+      "id": "V04",
+      "resolucion": "576x1024",
+      "ruta": "BANCO_IMAGENES_SU/01_N1_PUBLICA_PROTAGONISTA/Capacitaciones_Maquinaria_y_Taller/N1_VIDEO_operaria-uniforme-lustradora-guiada_2026-04_WA122128.mp4",
+      "descripcion": "Operaria con buzo verde oficial y calzado de seguridad practicando con lustradora rotativa."
+    }
+  ],
+  "bloqueadas_no_usar": [
+    "brochures/img/p2-guamini-flota-propia-hd.jpg (0810 visible en puerta)",
+    "BANCO_IMAGENES_SU/03_N3_SOLO_INTERNO_BROWIX/* (ropa civil / uso interno RRHH)",
+    "BANCO_IMAGENES_SU/04_N4_ARCHIVO_NO_MOSTRABLE/* (cuarentena / riesgo EPP / repetidas)",
+    "Cualquier imagen < 1000 px en full-bleed (933x1400, 935x1264, etc.)"
+  ]
+}

@@ -28,7 +28,18 @@ OUT_BASE = os.path.join(ROOT, "redes-sociales/semana-01-20261228")
 QA_DIR = "/Users/arianawajntraub/.gemini/antigravity/brain/828117d8-0890-4b6f-821a-4d25c1f60b73/scratch"
 
 sys.path.insert(0, os.path.join(ROOT, "fabrica"))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from lint_copys import lint_text  # noqa: E402
+from reel_engine_su import (  # noqa: E402
+    assert_hd_photo,
+    draw_top_right_mosca,
+    encode_reel_scenes_to_mp4,
+    make_editorial_scene_spec,
+    make_photo_scene_spec,
+    prepare_oversized_photo,
+    render_frosted_card_over_photo,
+    transform_photo_ken_burns,
+)
 
 FONT_REG = os.path.join(ROOT, "assets/fonts/OpenSans-Regular.ttf")
 FONT_SEMI = os.path.join(ROOT, "assets/fonts/OpenSans-SemiBold.ttf")
@@ -65,7 +76,7 @@ RE_BAD_FIESTAS = re.compile(r"FIESTAS\s*2[06]|26\s*/\s*27", re.I)
 RE_BAD_EXTRA = re.compile(
     r"\+\s*de\s*500|0810|4602|5263|2275|renovam|renovand|familia|descanso|nochebuena|"
     r"z[áa]rate|la\s+plata|\bafip\b|f\.?\s*931|\bart\b|cl[áa]usula|anmat|biodegradab|"
-    r"\bhalls?\b|piscina|tu\s+aeropuerto",
+    r"\bhalls?\b|piscina|tu\s+aeropuerto|arenado|en\s+(cada\s+|el\s+)?cliente\s+y",
     re.I,
 )
 
@@ -81,16 +92,6 @@ def assert_clean_slide_text(texts, label):
         errs = lint_text(txt, label)
         if errs:
             raise ValueError(f"[{label}] Linter falló:\n" + "\n".join(errs))
-
-
-def assert_hd_photo(path):
-    if "flota-propia-hd" in path:
-        raise ValueError(f"Foto bloqueada (contiene 0810 en puerta): {path}")
-    with Image.open(path) as im:
-        w, h = im.size
-    if min(w, h) < MIN_PHOTO_SIDE:
-        raise ValueError(f"Foto rechazada (< {MIN_PHOTO_SIDE}px): {w}x{h} -> {path}")
-    return w, h
 
 
 def fnt(path, size):
@@ -269,52 +270,25 @@ def save_png(img_rgba, path):
 def comp_portada_foto(w, h, safe_t, safe_b, photo_path, centering, eyebrow, headline, subline):
     assert_clean_slide_text([eyebrow, headline, subline], "portada_foto")
     is_tall = h > 1500
-    canvas = Image.new("RGBA", (w, h), WHITE)
-    paste_photo_box(canvas, photo_path, (0, 0, w, h), centering=centering)
-
-    # Degradé superior suave para logo transparente + esfumado inferior menos presente
-    ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    od = ImageDraw.Draw(ov)
-    top_fade = 360 if is_tall else 240
-    for y in range(top_fade):
-        alpha = int(105 * (1 - y / top_fade))
-        od.line([0, y, w, y], fill=(4, 34, 18, alpha))
-    bot_start = 1080 if is_tall else 810
-    max_alpha = 208 if is_tall else 205
-    for y in range(bot_start, h):
-        t = (y - bot_start) / (h - bot_start)
-        alpha = int(max_alpha * (t ** 1.45))
-        od.line([0, y, w, y], fill=(4, 34, 18, alpha))
-    canvas.alpha_composite(ov)
-
-    d = ImageDraw.Draw(canvas)
-    # Barras superior e inferior 100% verde #03582D (cero franjas amarillas)
-    d.rectangle([0, 0, w, 22], fill=GREEN)
-
-    # Logo SIEMPRE con fondo transparente directo sobre la foto (sin caja ni parche)
-    x0 = 92 if is_tall else 84
-    logo_cy = (safe_t + 56) if is_tall else 128
-    paste_fit(canvas, LOGO_WHITE_PATH, 286, 92, x0 + 143, logo_cy)
-
-    # Lower editorial headline strictly inside safe zone (amarillo solo rayita fina bajo el título)
-    text_w = (940 - x0) if is_tall else (996 - x0)
-    f_ey = fnt(FONT_EX, 22)
-    f_hd = fnt(FONT_EX, 58 if is_tall else 60)
-    f_sub = fnt(FONT_SEMI, 28 if is_tall else 27)
-    total_h = (
-        measure_h(d, eyebrow, f_ey, text_w, 6) + 16
-        + measure_h(d, headline, f_hd, text_w, 10) + 16
-        + 6 + 18
-        + measure_h(d, subline, f_sub, text_w, 8)
-    )
-    anchor_bot = (safe_b - 10) if is_tall else (safe_b - 10)
-    y_ey = anchor_bot - total_h
-    y_ey = draw_left_text(d, x0, y_ey, eyebrow, f_ey, (232, 241, 236, 255), max_w=text_w, line_gap=6)
-    y_hd = draw_left_text(d, x0, y_ey + 10, headline, f_hd, WHITE, max_w=text_w, line_gap=10)
-    d.rounded_rectangle([x0, y_hd + 14, x0 + 96, y_hd + 20], radius=3, fill=GOLD)
-    draw_left_text(d, x0, y_hd + 36, subline, f_sub, (226, 238, 231, 255), max_w=text_w, line_gap=8)
-
-    d.rectangle([0, h - 14, w, h], fill=GREEN)
+    ov_ph = prepare_oversized_photo(photo_path, w, h, centering=centering, margin_scale=1.04, min_side=1000)
+    ph = transform_photo_ken_burns(ov_ph, w, h, scale=1.0)
+    if is_tall:
+        canvas = render_frosted_card_over_photo(
+            ph, eyebrow, headline, subline,
+            anim_local_f=None, use_top_scrim=True, is_tall=True,
+        )
+        draw_top_right_mosca(canvas, "logo_white", with_shadow=True, alpha=1.0, scale=1.0)
+    else:
+        canvas = render_frosted_card_over_photo(
+            ph, eyebrow, headline, subline,
+            anim_local_f=None,
+            x0=64, x1=w - 64, y1=1278,
+            use_top_scrim=True, bot_scrim_start=860, is_tall=False,
+        )
+        paste_fit(canvas, LOGO_WHITE_PATH, 260, 86, 64 + 130, 108)
+        d = ImageDraw.Draw(canvas)
+        d.rectangle([0, 0, w, 22], fill=GREEN)
+        d.rectangle([0, h - 14, w, h], fill=GREEN)
     return canvas
 
 
@@ -710,36 +684,40 @@ def build_video_mp4(png_scene_paths, audio_wav, out_mp4, qa_prefix):
         print(f"  QA frame {out_f} ({os.path.getsize(out_f)} bytes)")
 
 
-def build_piece(folder_name, qa_prefix, audio_wav, renderers, gmb_fn):
+def build_piece(folder_name, qa_prefix, audio_wav, renderers, gmb_fn, reel_scene1_photo_spec=None):
     out_dir = os.path.join(OUT_BASE, folder_name)
     os.makedirs(out_dir, exist_ok=True)
     print(f"\n>>> Building {folder_name} (audio: {os.path.basename(audio_wav)})")
 
-    with tempfile.TemporaryDirectory(prefix=f"su_{qa_prefix}_") as tmp_dir:
-        png_paths = []
-        for i, fn in enumerate(renderers):
-            im = fn(1080, 1920, 225, 1500)
-            jpg_p = os.path.join(out_dir, f"story_{i}.jpg")
-            png_p = os.path.join(tmp_dir, f"story_{i}.png")
-            save_jpg(im, jpg_p)
-            save_png(im, png_p)
-            png_paths.append(png_p)
-            print(f"  9:16 story_{i}.jpg  {os.path.getsize(jpg_p):>8d} bytes")
+    story_imgs = []
+    for i, fn in enumerate(renderers):
+        im = fn(1080, 1920, 225, 1500)
+        story_imgs.append(im)
+        jpg_p = os.path.join(out_dir, f"story_{i}.jpg")
+        save_jpg(im, jpg_p)
+        print(f"  9:16 story_{i}.jpg  {os.path.getsize(jpg_p):>8d} bytes")
 
-        for i, fn in enumerate(renderers):
-            im = fn(1080, 1350, 90, 1240)
-            jpg_p = os.path.join(out_dir, f"feed_{i}.jpg")
-            save_jpg(im, jpg_p)
-            print(f"  4:5  feed_{i}.jpg   {os.path.getsize(jpg_p):>8d} bytes")
+    for i, fn in enumerate(renderers):
+        im = fn(1080, 1350, 90, 1240)
+        jpg_p = os.path.join(out_dir, f"feed_{i}.jpg")
+        save_jpg(im, jpg_p)
+        print(f"  4:5  feed_{i}.jpg   {os.path.getsize(jpg_p):>8d} bytes")
 
-        gmb = gmb_fn()
-        gmb_p = os.path.join(out_dir, "gmb_1x1.jpg")
-        save_jpg(gmb, gmb_p)
-        print(f"  1:1  gmb_1x1.jpg    {os.path.getsize(gmb_p):>8d} bytes")
+    gmb = gmb_fn()
+    gmb_p = os.path.join(out_dir, "gmb_1x1.jpg")
+    save_jpg(gmb, gmb_p)
+    print(f"  1:1  gmb_1x1.jpg    {os.path.getsize(gmb_p):>8d} bytes")
 
-        mp4_p = os.path.join(out_dir, "reel_12s.mp4")
-        build_video_mp4(png_paths, audio_wav, mp4_p, qa_prefix)
-        print(f"  MP4  reel_12s.mp4   {os.path.getsize(mp4_p):>8d} bytes")
+    scenes = []
+    for i, im in enumerate(story_imgs):
+        if i == 0 and reel_scene1_photo_spec is not None:
+            scenes.append(reel_scene1_photo_spec)
+        else:
+            scenes.append(make_editorial_scene_spec(im, None, mosca_mode=("none", False)))
+
+    mp4_p = os.path.join(out_dir, "reel_12s.mp4")
+    encode_reel_scenes_to_mp4(scenes, audio_wav, mp4_p, qa_prefix, extract_qa_times=(0.0, 3.2, 6.5, 9.5))
+    print(f"  MP4  reel_12s.mp4   {os.path.getsize(mp4_p):>8d} bytes")
 
 
 def main():
@@ -768,10 +746,10 @@ def main():
         ),
         lambda w, h, st, sb: comp_dato_foto(
             w, h, st, sb,
-            "INFRAESTRUCTURA PROPIA · BASE OPERATIVA",
+            "TALLER ELECTROMECÁNICO PROPIO",
             "3.000 m²",
             "Base operativa y taller electromecánico propio",
-            "Mantenimiento preventivo y correctivo del parque de maquinarias en el cliente y en nuestra base.",
+            "Mantenimiento preventivo calendarizado y stock de reposición propio para que cada equipo funcione sin pausas.",
             PHOTO_BARREDORA, (0.35, 0.56),
         ),
         lambda w, h, st, sb: comp_cierre_iso(
@@ -785,9 +763,16 @@ def main():
     p1_gmb = lambda: comp_gmb_photo(
         "PLANTAS INDUSTRIALES",
         "Operación continua\nlos 365 días",
-        "Base operativa propia de 3.000 m², taller electromecánico propio y +500 personas en nómina directa.",
+        "Taller electromecánico propio, mantenimiento preventivo, stock de reposición y +500 personas en nómina directa.",
         "Cotizá hoy para\ntu planta",
         PHOTO_BARREDORA, (0.14, 0.56),
+    )
+    p1_s1_photo = make_photo_scene_spec(
+        PHOTO_PARQUE, (0.56, 0.52),
+        "PLANTAS INDUSTRIALES Y LOGÍSTICA",
+        "Operación continua\nlos 365 días del año",
+        "Gestión certificada ISO 9001:2015 · TÜV Rheinland",
+        mosca_kind="logo_white", kb_dir=1, min_side=1000,
     )
 
     # Pieza 2 · Miércoles 30/12 — Escala operativa, nómina propia y cobertura nacional (voz al cierre)
@@ -833,7 +818,7 @@ def main():
     p2_gmb = lambda: comp_gmb_photo(
         "COBERTURA EN TODO EL PAÍS",
         "+500 personas en\nnómina directa",
-        "Base operativa propia de 3.000 m², centro de capacitación y contratos multi-sede.",
+        "Operación los 365 días, centro de capacitación propio y contratos multi-sede en todo el país.",
         "Cotizá hoy para\ntu empresa",
         PHOTO_BASE_MAQ, (0.5, 0.55),
     )
@@ -848,7 +833,7 @@ def main():
             "Acompañamos cada operación en todo el país con personal en nómina directa, equipamiento propio y supervisión constante.",
             [
                 ("+500 personas en nómina directa", "Equipos formados en nuestro centro de capacitación propio."),
-                ("Base operativa propia de 3.000 m²", "Depósito, taller electromecánico y logística para sostener cada servicio."),
+                ("Infraestructura y logística propia", "Base operativa, depósito, taller electromecánico y flota para sostener cada servicio."),
             ],
             hero_kpi=False, show_header=True,
         ),
@@ -867,7 +852,7 @@ def main():
     ]
     p3_gmb = comp_2027_gmb
 
-    build_piece("01_lun28_industria", "p1_ind", AUDIO_INICIO, p1_renderers, p1_gmb)
+    build_piece("01_lun28_industria", "p1_ind", AUDIO_INICIO, p1_renderers, p1_gmb, reel_scene1_photo_spec=p1_s1_photo)
     build_piece("02_mie30_escala", "p2_esc", AUDIO_CIERRE, p2_renderers, p2_gmb)
     build_piece("03_jue31_feliz_2027", "p3_2027", AUDIO_INICIO, p3_renderers, p3_gmb)
     print("\nALL SEMANA 1 PIECES GENERATED OK.")

@@ -11,10 +11,22 @@ y estándar técnico HD (24/12/2026):
   - JPEG quality=95, subsampling=0 (4:4:4) para tipografía nítida.
 """
 import os
+import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ROOT = "/Users/arianawajntraub/Documents/antigravity/star-union"
 OUT_DIR = os.path.join(ROOT, "redes-sociales/bases-redes-2027/media")
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from reel_engine_su import (  # noqa: E402
+    assert_hd_photo,
+    draw_top_right_mosca,
+    encode_reel_scenes_to_mp4,
+    make_editorial_scene_spec,
+    make_photo_scene_spec,
+    prepare_oversized_photo,
+    render_frosted_card_over_photo,
+    transform_photo_ken_burns,
+)
 
 FONT_REG = os.path.join(ROOT, "assets/fonts/OpenSans-Regular.ttf")
 FONT_SEMI = os.path.join(ROOT, "assets/fonts/OpenSans-SemiBold.ttf")
@@ -28,6 +40,13 @@ CLEANY_PATH = os.path.join(ROOT, "assets/img/cleany-transparente.png")
 
 PHOTO_PARQUE = os.path.join(ROOT, "brochures/img/p2-guamini-parque-maquinas-hd.jpg")   # 3392x2435
 PHOTO_BARREDORA = os.path.join(ROOT, "brochures/img/p1-industria-hombre-a-bordo-hd.jpg") # 3053x1756
+PHOTO_TALLER = os.path.join(ROOT, "assets/img/perfit-curadas/perfit-taller-propio.jpg")  # 1035x1400
+DRIVE_N1_IMG05 = (
+    "/Users/arianawajntraub/Library/CloudStorage/GoogleDrive-ariana@starunionservicios.com.ar"
+    "/Mi unidad/su para AG/BANCO_IMAGENES_SU/01_N1_PUBLICA_PROTAGONISTA"
+    "/Capacitaciones_Maquinaria_y_Taller/N1_TALLER-MAQ_revision-interna-lavadora-uniforme_2026_IMG6429.jpg"
+)
+AUDIO_INICIO = os.path.join(ROOT, "audio/starunion_audio_oficial_12s_voz_inicio.wav")
 
 GREEN = (3, 88, 45, 255)          # #03582D
 GREEN_DARK = (2, 65, 33, 255)     # #024121
@@ -40,15 +59,7 @@ GRAY = (90, 99, 94, 255)
 TEXT_DARK = (23, 35, 28, 255)
 WHITE = (255, 255, 255, 255)
 
-MIN_PHOTO_SIDE = 1080
-
-
-def assert_hd_photo(path):
-    with Image.open(path) as im:
-        w, h = im.size
-    if min(w, h) < MIN_PHOTO_SIDE:
-        raise ValueError(f"Foto rechazada (< {MIN_PHOTO_SIDE}px): {w}x{h} -> {path}")
-    return w, h
+MIN_PHOTO_SIDE = 1000
 
 
 def fnt(path, size):
@@ -386,69 +397,109 @@ def build_05_modelo_t3():
     save_jpg(canvas, "base_05_modelo_T3_cierre_iso_4x5.jpg")
 
 
-# 6. Base Reel / Shorts / TikTok VID-A (9:16 Sitio Nuevo)
-def build_06_reel_vida():
+# 6. Base Reel / Shorts / TikTok VID-A (9:16 Sitio Nuevo + Dirección de Arte)
+def _build_t3_closing_reel_layers():
     w, h = 1080, 1920
-    canvas = Image.new("RGBA", (w, h), WHITE)
-    paste_photo_box(canvas, PHOTO_PARQUE, (0, 0, w, h), centering=(0.56, 0.50))
+    bg = Image.new("RGBA", (w, h), WHITE)
+    d_bg = draw_chrome(bg, left_bar=False)
+    x0, x1 = 92, 940
+    cx = (x0 + x1) / 2
+    cw = x1 - x0
+    foot_line_y = 1500 - 88
+    d_bg.line([x0, foot_line_y, x1, foot_line_y], fill=DIVIDER, width=2)
+    paste_fit(bg, LOGO_PATH, 205, 70, x0 + 102, foot_line_y + 50)
+    f_w = fnt(FONT_BOLD, 22)
+    lbl = "www.starunion.com.ar"
+    bb = d_bg.textbbox((0, 0), lbl, font=f_w)
+    d_bg.text((x1 - (bb[2] - bb[0]), foot_line_y + 38 - bb[1]), lbl, font=f_w, fill=GRAY)
 
-    ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    od = ImageDraw.Draw(ov)
-    for y in range(360):
-        alpha = int(105 * (1 - y / 360))
-        od.line([0, y, w, y], fill=(4, 34, 18, alpha))
-    for y in range(1080, h):
-        t = (y - 1080) / (h - 1080)
-        alpha = int(208 * (t ** 1.45))
-        od.line([0, y, w, y], fill=(4, 34, 18, alpha))
-    canvas.alpha_composite(ov)
+    content = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(content)
+    cur_y = 265
+    d.text((x0, cur_y), "RESPALDO AUDITABLE", font=fnt(FONT_EX, 22), fill=GRAY)
+    cur_y = draw_left_text(
+        d, x0, cur_y + 44,
+        "Gestión de la Calidad\ncertificada ISO 9001:2015",
+        fnt(FONT_EX, 52), GREEN_DARK, max_w=cw, line_gap=10,
+    )
+    d.rounded_rectangle([x0, cur_y + 20, x0 + 128, cur_y + 26], radius=3, fill=GOLD)
+    cur_y = draw_left_text(
+        d, x0, cur_y + 52,
+        "Sistema auditado por TÜV Rheinland para plantas industriales, oficinas corporativas y grandes superficies.",
+        fnt(FONT_REG, 29), TEXT_DARK, max_w=cw, line_gap=12,
+    )
+    qb_y0 = cur_y + 52
+    qb_y1 = qb_y0 + 250
+    d.rounded_rectangle([x0, qb_y0, x1, qb_y1], radius=22, fill=PANEL_SOFT, outline=DIVIDER, width=2)
+    paste_fit(content, ISO_QR_PATH, 520, 188, cx, (qb_y0 + qb_y1) / 2)
 
-    # Mosca transparente giratoria (Logo <-> Cleany entero) en x: 780..990, y: 226..354 (sin caja blanca!)
-    im_cl = Image.open(CLEANY_PATH).convert("RGBA")
-    im_cl = im_cl.crop(im_cl.getbbox())
-    th = 114
-    tw = int(round(im_cl.width * (th / im_cl.height)))
-    im_cl = im_cl.resize((tw, th), Image.Resampling.LANCZOS)
-    cx_bug, cy_bug = 900, 286
-    sh = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
-    ImageDraw.Draw(sh).ellipse([cx_bug - 34, cy_bug + 50, cx_bug + 34, cy_bug + 62], fill=(0, 0, 0, 95))
-    sh = sh.filter(ImageFilter.GaussianBlur(radius=6))
-    canvas.alpha_composite(sh)
-    canvas.alpha_composite(im_cl, (int(cx_bug - tw / 2), int(cy_bug - th / 2)))
+    cta_y0 = qb_y1 + 48
+    cta_y1 = cta_y0 + 182
+    d.rounded_rectangle([x0, cta_y0, x1, cta_y1], radius=24, fill=GREEN_DARK)
+    f_cta = fnt(FONT_EX, 32)
+    f_web = fnt(FONT_BOLD, 25)
+    cta_txt = "Cotizá hoy el servicio para tu empresa"
+    hc = measure_h(d, cta_txt, f_cta, cw - 70, 6) + 14 + measure_h(d, "www.starunion.com.ar", f_web, cw - 70, 4)
+    cy = cta_y0 + ((cta_y1 - cta_y0) - hc) / 2
+    cy = draw_centered_text(d, cx, cy, cta_txt, f_cta, WHITE, max_w=cw - 70, line_gap=6)
+    draw_centered_text(d, cx, cy + 12, "www.starunion.com.ar", f_web, GOLD, max_w=cw - 70, line_gap=4)
 
-    d = ImageDraw.Draw(canvas)
-    f_micro = fnt(FONT_EX, 15)
-    mb = d.textbbox((0, 0), "LOGO / CLEANY", font=f_micro)
-    d.text((cx_bug - (mb[2] - mb[0]) / 2, 352), "LOGO / CLEANY", font=f_micro, fill=(255, 255, 255, 225))
+    draw_centered_text(d, cx, cta_y1 + 38, "Somos Star Union. Sabemos de limpieza.", fnt(FONT_EX, 26), GREEN_DARK)
+    return bg, content
 
-    # Top-left clean identifier badge inside safe zone
-    draw_pill(d, 72, 260, "BASE REEL / SHORTS · VID-A", fnt(FONT_EX, 20), (3, 88, 45, 230), WHITE, pad_x=24, pad_y=12)
 
-    # Lower text strictly inside SAFE_L=72, SAFE_R=875, SAFE_B=1520
-    x0 = 72
-    safe_w = 875 - 72  # 803 px max width avoiding right social icon rail
-    d.text((x0, 1170), "TALLER ELECTROMECÁNICO PROPIO", font=fnt(FONT_EX, 22), fill=(232, 241, 236, 255))
-    end_t = draw_left_text(
-        d, x0, 1210,
+def build_06_reel_vida_and_sample():
+    # Escena 1: portada estática (poster) + frame 0:00 cerrado del sample animado
+    ov_p1 = prepare_oversized_photo(PHOTO_PARQUE, 1080, 1920, centering=(0.56, 0.50), margin_scale=1.074, min_side=1000)
+    ph1 = transform_photo_ken_burns(ov_p1, 1080, 1920, scale=1.0)
+    poster = render_frosted_card_over_photo(
+        ph1,
+        "TALLER ELECTROMECÁNICO PROPIO",
         "Maquinaria propia y\nmantenimiento preventivo",
-        fnt(FONT_EX, 52), WHITE, max_w=safe_w, line_gap=10,
+        "Soporte técnico propio y stock de reposición para que cada equipo funcione sin pausas.",
+        footer_meta="ISO 9001:2015 · TÜV Rheinland  |  Audio oficial 13/12",
+        anim_local_f=None,
+        use_top_scrim=True,
+        is_tall=True,
     )
-    d.rounded_rectangle([x0, end_t + 16, x0 + 96, end_t + 22], radius=3, fill=GOLD)
-    end_sub = draw_left_text(
-        d, x0, end_t + 36,
-        "En cada cliente y en nuestra base operativa de 3.000 m².",
-        fnt(FONT_SEMI, 29), (232, 241, 236, 255), max_w=safe_w, line_gap=10,
+    draw_top_right_mosca(poster, "logo_white", with_shadow=True, alpha=1.0, scale=1.0)
+    save_jpg(poster, "base_06_reel_vidA_9x16.jpg")
+
+    # Sample animado real de 12 s (4 escenas, 3 fotos HD distintas, 0:00 cerrado)
+    s1 = make_photo_scene_spec(
+        PHOTO_PARQUE, (0.56, 0.50),
+        "TALLER ELECTROMECÁNICO PROPIO",
+        "Maquinaria propia y\nmantenimiento preventivo",
+        "Soporte técnico propio y stock de reposición para que cada equipo funcione sin pausas.",
+        footer_meta="ISO 9001:2015 · TÜV Rheinland  |  Audio oficial 13/12",
+        mosca_kind="logo_white", kb_dir=1, min_side=1000,
     )
-    d.text((x0, end_sub + 24), "ISO 9001:2015 · TÜV Rheinland  |  Audio oficial 13/12", font=fnt(FONT_BOLD, 21), fill=(232, 241, 236, 255))
+    s2 = make_photo_scene_spec(
+        DRIVE_N1_IMG05, (0.50, 0.45),
+        "CENTRO DE CAPACITACIÓN PROPIO",
+        "Equipos formados antes\nde ingresar al servicio",
+        "Práctica real sobre 6 superficies y operación segura de maquinaria profesional.",
+        mosca_kind="cleany", kb_dir=-1, min_side=1000,
+    )
+    s3 = make_photo_scene_spec(
+        PHOTO_TALLER, (0.48, 0.42),
+        "MANTENIMIENTO PLANIFICADO",
+        "Taller propio para cuidar\ncada equipo a tiempo",
+        "Preventivo calendarizado y respaldo desde nuestra base operativa para operar sin interrupciones.",
+        mosca_kind="auto", kb_dir=1, min_side=1000,
+    )
+    bg4, ct4 = _build_t3_closing_reel_layers()
+    s4 = make_editorial_scene_spec(bg4, ct4, mosca_mode=("none", False))
 
-    # Faint dashed safe-zone overlay (template spec visual reference)
-    guide = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(guide)
-    draw_dashed_rect(gd, 72, 225, 875, 1520, (255, 204, 41, 145), width=2, dash=16, gap=14)
-    gd.text((76, 1532), "ZONA SEGURA 9:16 (SAFE_L=72 · SAFE_T=225 · SAFE_R=875 · SAFE_B=1520)", font=fnt(FONT_BOLD, 17), fill=(255, 204, 41, 215))
-    canvas.alpha_composite(guide)
-
-    save_jpg(canvas, "base_06_reel_vidA_9x16.jpg")
+    out_mp4 = os.path.join(OUT_DIR, "base_06_reel_vidA_sample_12s.mp4")
+    encode_reel_scenes_to_mp4(
+        [s1, s2, s3, s4],
+        AUDIO_INICIO,
+        out_mp4,
+        "bases_vidA",
+        extract_qa_times=(0.0, 3.2, 3.6, 6.5, 9.5),
+    )
+    print(f"OK base_06_reel_vidA_sample_12s.mp4        1080x1920  {os.path.getsize(out_mp4):>8d} bytes")
 
 
 # 7. Base Google Business Profile (1:1)
@@ -467,7 +518,7 @@ def build_07_gmb():
     d.rounded_rectangle([x0, end_t + 22, x0 + 128, end_t + 28], radius=3, fill=GOLD)
     end_b = draw_left_text(
         d, x0, end_t + 58,
-        "Base operativa propia de 3.000 m², +500 personas en nómina directa y operación los 365 días.",
+        "Base operativa propia, +500 personas en nómina directa y operación los 365 días.",
         fnt(FONT_SEMI, 26), TEXT_DARK, max_w=500, line_gap=11,
     )
 
@@ -491,12 +542,14 @@ def build_07_gmb():
 def main():
     assert_hd_photo(PHOTO_PARQUE)
     assert_hd_photo(PHOTO_BARREDORA)
+    assert_hd_photo(PHOTO_TALLER)
+    assert_hd_photo(DRIVE_N1_IMG05)
     build_01_portada_foto()
     build_02_portada_editorial()
     build_03_modelo_t1()
     build_04_modelo_t2()
     build_05_modelo_t3()
-    build_06_reel_vida()
+    build_06_reel_vida_and_sample()
     build_07_gmb()
 
 

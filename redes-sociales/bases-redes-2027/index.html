@@ -185,12 +185,101 @@
     @media (max-width: 820px) {
       .split-vertical { grid-template-columns: 1fr; }
     }
-    .split-vertical img {
+    .split-vertical img,
+    .split-vertical video {
       width: 100%;
       border-radius: 12px;
       border: 1px solid var(--su-border);
       display: block;
+      background: #082417;
     }
+    .btn-dl {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 14px;
+      background: var(--su-green-dark);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 8px;
+    }
+    .btn-dl:hover { background: var(--su-green); }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .flt-btn {
+      border: 1px solid var(--su-border);
+      background: #fbfdfb;
+      color: var(--su-text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .flt-btn.active {
+      background: var(--su-green-dark);
+      border-color: var(--su-green-dark);
+      color: #ffffff;
+    }
+    .var-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .var-card {
+      background: #fbfdfb;
+      border: 1px solid var(--su-border);
+      border-left: 4px solid var(--su-green);
+      border-radius: 10px;
+      padding: 13px 15px;
+    }
+    .var-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--su-gray);
+      margin-bottom: 4px;
+    }
+    .var-card strong {
+      display: block;
+      font-size: 14px;
+      color: var(--su-green-dark);
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+    .var-card p {
+      margin: 0 0 8px;
+      font-size: 12.5px;
+      color: #374151;
+    }
+    .var-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .var-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--su-green-soft);
+      color: var(--su-green-dark);
+    }
+    .tier-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .tier-a { background: #dcfce7; color: #065f46; }
+    .tier-b { background: #f1f5f9; color: #334155; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -274,9 +363,9 @@
     </header>
 
     <div class="kpi-strip">
-      <div class="kpi"><strong>7 plantillas</strong><span>Muestras HD 1080px listas para validar</span></div>
-      <div class="kpi"><strong>Logo transparente</strong><span>Sin cajas ni parches sólidos sobre fotos</span></div>
-      <div class="kpi"><strong>Amarillo sutil</strong><span>Solo rayitas finas y URL (cero bandera de Brasil)</span></div>
+      <div class="kpi"><strong>7 bases + MP4</strong><span>Muestra animada real 12 s · 30 fps</span></div>
+      <div class="kpi"><strong>74 variaciones</strong><span>11 pilares combinables aprobados</span></div>
+      <div class="kpi"><strong>26 fotos + 4 clips</strong><span>Banco real HD verificado (Drive + repo)</span></div>
       <div class="kpi"><strong>IG · FB · LinkedIn</strong><span>Automático · TikTok/GMB manual · YT token vencido</span></div>
     </div>
 
@@ -335,20 +424,26 @@
         <span class="sec-tag">Esquema sitio nuevo (09/12) + Estándar MP4 HD (24/12)</span>
       </div>
       <div class="split-vertical" style="margin-bottom: 28px;">
-        <img src="media/base_06_reel_vidA_9x16.jpg" alt="Base VID-A 9:16 con zona segura y mosca Cleany">
         <div>
-          <h3 style="margin-top:0; color:#024121; font-size:17px;">VID-A · Video vertical full-bleed 1080×1920</h3>
-          <p style="font-size:13.5px; margin-top:6px;">Escena real limpia con esfumado inferior sutil para que la foto respire, sin portada oscura tapando el segundo 0, <strong>mosca transparente arriba derecha</strong> girando entre logo y Cleany entero (sin caja blanca, <code>y=226..354</code>, <code>x≤990</code>), volantas y subtítulos en blanco (nunca amarillo) y bloques de texto dentro de la caja segura real de Shorts/Reels/TikTok (<code>SAFE_L=72</code>, <code>SAFE_T=225</code>, <code>SAFE_R=875</code>, <code>SAFE_B=1520</code>).</p>
+          <video controls playsinline preload="metadata" poster="media/base_06_reel_vidA_9x16.jpg?v=20261228v3">
+            <source src="media/base_06_reel_vidA_sample_12s.mp4?v=20261228v3" type="video/mp4">
+          </video>
+          <a class="btn-dl" href="media/base_06_reel_vidA_sample_12s.mp4?v=20261228v3" download>Descargar muestra MP4 (12 s · 1080×1920)</a>
+        </div>
+        <div>
+          <h3 style="margin-top:0; color:#024121; font-size:17px;">VID-A · Video vertical full-bleed 1080×1920 (muestra animada real)</h3>
+          <p style="font-size:13.5px; margin-top:6px;">4 escenas de 3 s con audio oficial 13/12 y 3 fotos HD reales distintas (parque de máquinas, capacitación en Drive N1 #05 y taller propio): <strong>cuadro 0:00 cerrado y fijo</strong> (sin pantalla negra ni fade-in inicial), <strong>franja blurreada editorial</strong> (<code>GaussianBlur r=22</code> + tinte <code>#082417</code> al 72% + hairline 1.5 px + rayita <code>#FFCC29</code> de 52×4 px), <strong>micro-animación sobria <em>title settle</em></strong> (≤ 500 ms con ease-out cúbico + Ken Burns subpíxel en fotos) y <strong>mosca superior derecha 100% transparente rotativa</strong> (logo blanco → Cleany → adaptativa por luminancia → apagada en cierre editorial para no duplicar logo).</p>
           <div class="checklist" style="margin-top:14px;">
-            <div class="chk-item"><strong>Codificación obligatoria</strong>PNG sin pérdida → <code>libx264</code>, <code>30 fps</code>, <code>-crf 18</code>, <code>-maxrate 6M</code>, <code>-bufsize 12M</code>, <code>yuv420p</code> (cero <code>yuvj420p</code>), <code>bt709</code>, <code>+faststart</code>.</div>
+            <div class="chk-item"><strong>Codificación obligatoria</strong>Pipe RGB → <code>libx264</code>, <code>30 fps</code>, <code>-crf 18</code>, <code>-maxrate 6M</code>, <code>-bufsize 12M</code>, <code>yuv420p</code> (cero <code>yuvj420p</code>), <code>bt709</code> rango <code>tv</code>, <code>+faststart</code>.</div>
             <div class="chk-item"><strong>Audio oficial 13/12</strong><code>MUSICA PARA USAR LIBRE DE DERECHOS SU 1.wav</code> + voz firma alternando de forma flexible inicio (<code>0,25 s</code>) y cierre (<code>9,00 s</code>).</div>
+            <div class="chk-item"><strong>Safe zones 9:16</strong>Tarjeta <code>x=64..924</code>, <code>y1=1520</code> (156 px libres a la derecha para botonera social). Mosca <code>x_right=1016</code>, <code>y_top=264</code>.</div>
           </div>
-          <p style="font-size:12.5px; color:#5f6762; margin-top:12px;"><em>Nota: las líneas punteadas amarillas son solo una guía visual en esta plantilla de referencia; no salen en los videos finales.</em></p>
+          <p style="font-size:12.5px; color:#5f6762; margin-top:12px;"><em>Ver también el cuadro fijo de portada: <a href="media/base_06_reel_vidA_9x16.jpg?v=20261228v3" target="_blank" style="color:#03582d;font-weight:700;">base_06_reel_vidA_9x16.jpg</a>.</em></p>
         </div>
       </div>
 
       <div class="split-vertical">
-        <img src="media/base_07_gmb_1x1.jpg" alt="Base Google Business 1:1">
+        <img src="media/base_07_gmb_1x1.jpg?v=20261228v3" alt="Base Google Business 1:1">
         <div>
           <h3 style="margin-top:0; color:#024121; font-size:17px;">GMB-1 · Google Business Profile (1080×1080)</h3>
           <p style="font-size:13.5px; margin-top:6px;">Placa cuadrada limpia para actualizaciones de perfil con enlace directo a la landing correspondiente de <code>www.starunion.com.ar</code> (por ejemplo <code>/limpieza-industrial/</code>, <code>/oficinas-corporativas/</code> o <code>/cotizar/</code>). Mantiene logo, QR limpio <code>/iso9001</code>, KPI real y 1 sola foto HD sin sticker de teléfono viejo.</p>
@@ -430,7 +525,7 @@
             <tr>
               <td><strong>1</strong></td>
               <td><strong>Plantas industriales y logística</strong><br><code>/limpieza-industrial/</code></td>
-              <td>Servicio 365 días / 24 hs, plan de trabajo armado en el primer mes, mantenimiento preventivo y correctivo en el cliente y en nuestra base operativa.</td>
+              <td>Servicio 365 días / 24 hs, plan de trabajo armado en el primer mes, taller electromecánico propio con mantenimiento preventivo y stock de reposición.</td>
               <td>P1 + T1 + T2 + T3 · VID-A</td>
               <td><code>F.931</code>, <code>ART</code>, <code>cláusula de no repetición</code>, marcas de máquinas o <code>Convertamatic</code>.</td>
             </tr>
@@ -491,6 +586,105 @@
         <div class="chk-item"><strong>6. Destinos activos</strong>IG, FB y LinkedIn publican automático; TikTok y Google Business quedan en Bandeja manual (copy + placa <code>1:1</code> GMB); YouTube sigue con token vencido hasta renovación manual sin frenar las demás redes.</div>
       </div>
     </section>
+    <section class="section" id="banco-combinatorio">
+      <div class="sec-head">
+        <h2>6. Banco combinatorio B2B y rotación audiovisual compleja (Ángulo × Foto HD × Formato)</h2>
+        <span class="sec-tag">matriz_rotacion_b2b.json · 11 pilares · 74 variaciones · 26 fotos HD + 4 videos N1</span>
+      </div>
+      <div id="rules-grid" class="checklist" style="margin-bottom:20px;"></div>
+      <div id="pillar-filters" class="filter-row"></div>
+      <div id="variants-grid" class="var-grid" style="margin-bottom:26px;"></div>
+
+      <h3 style="color:#024121; font-size:16px; margin:20px 0 10px;">Banco real de fotos HD verificadas (Drive N1 + repo)</h3>
+      <div class="table-wrap" style="max-height:420px; overflow-y:auto; border:1px solid var(--su-border); border-radius:10px;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Tier</th>
+              <th>Origen</th>
+              <th>Resolución</th>
+              <th>Qué muestra y uso</th>
+            </tr>
+          </thead>
+          <tbody id="photos-tbody"></tbody>
+        </table>
+      </div>
+      <div id="videos-n1-box" style="margin-top:16px; font-size:13px;"></div>
+    </section>
   </div>
+
+  <script>
+    (function () {
+      const rulesGrid = document.getElementById('rules-grid');
+      const filtersEl = document.getElementById('pillar-filters');
+      const varsEl = document.getElementById('variants-grid');
+      const photosEl = document.getElementById('photos-tbody');
+      const videosEl = document.getElementById('videos-n1-box');
+      let allPilars = [];
+
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+
+      function renderVariants(pillarId) {
+        const list = pillarId === 'all'
+          ? allPilars.flatMap(p => p.variantes.map(v => ({ ...v, _p: p.nombre })))
+          : (allPilars.find(p => p.id === pillarId)?.variantes || []).map(v => ({ ...v, _p: '' }));
+        varsEl.innerHTML = list.map(v => `
+          <div class="var-card">
+            <div class="var-eyebrow">${esc(v.volanta)}${v.uso_3000m2 ? ' · USA 3.000 m²' : ''}</div>
+            <strong>${esc(v.titular)}</strong>
+            <p>${esc(v.bajada)}</p>
+            <div class="var-tags">
+              ${v.formatos_sugeridos.map(f => `<span class="var-tag">${esc(f)}</span>`).join('')}
+              ${v.fotos_compatibles.map(f => `<span class="var-tag" style="background:#eef2ef;color:#334155;">${esc(f)}</span>`).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      fetch('matriz_rotacion_b2b.json?v=20261228v3')
+        .then(r => r.json())
+        .then(data => {
+          rulesGrid.innerHTML = data.reglas_contextuales.map(r =>
+            `<div class="chk-item"><strong>${esc(r.titulo)}</strong>${esc(r.detalle)}</div>`
+          ).join('');
+
+          allPilars = data.pilares_combinables;
+          const total = allPilars.reduce((a, p) => a + p.variantes.length, 0);
+          const btns = [{ id: 'all', label: `Todos (${total})` }].concat(
+            allPilars.map(p => ({ id: p.id, label: `${p.nombre.split('(')[0].trim()} (${p.variantes.length})` }))
+          );
+          filtersEl.innerHTML = btns.map((b, i) =>
+            `<button class="flt-btn${i === 1 ? ' active' : ''}" data-pid="${esc(b.id)}">${esc(b.label)}</button>`
+          ).join('');
+          filtersEl.addEventListener('click', e => {
+            const btn = e.target.closest('.flt-btn');
+            if (!btn) return;
+            filtersEl.querySelectorAll('.flt-btn').forEach(x => x.classList.remove('active'));
+            btn.classList.add('active');
+            renderVariants(btn.dataset.pid);
+          });
+          renderVariants(allPilars[0].id);
+
+          photosEl.innerHTML = data.banco_fotos_hd.map(f => `
+            <tr>
+              <td><code>${esc(f.id)}</code></td>
+              <td><span class="tier-badge ${f.tier === 'A' ? 'tier-a' : 'tier-b'}">Tier ${esc(f.tier)}</span></td>
+              <td>${esc(f.origen)}</td>
+              <td><code>${esc(f.resolucion)}</code></td>
+              <td><strong>${esc(f.descripcion)}</strong><br><span style="color:#5f6762;font-size:12px;">${esc(f.notas_recorte)} · <code>${esc(f.ruta)}</code></span></td>
+            </tr>
+          `).join('');
+
+          videosEl.innerHTML = `<strong>Videos reales N1 en Drive (${data.videos_n1_drive.length} clips para cápsulas futuras):</strong> ` +
+            data.videos_n1_drive.map(v => `<code>${esc(v.id)}</code> ${esc(v.descripcion)}`).join(' · ');
+        })
+        .catch(() => {
+          varsEl.innerHTML = '<p style="color:#991b1b;font-size:13px;">No se pudo cargar <code>matriz_rotacion_b2b.json</code>.</p>';
+        });
+    })();
+  </script>
 </body>
 </html>
