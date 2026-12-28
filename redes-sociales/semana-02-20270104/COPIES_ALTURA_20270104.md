@@ -11,6 +11,7 @@
 ## Pieza · Lunes 2027-01-04 · Limpieza de fachadas y trabajos en altura
 - **Pieza ID Aprobalo Cloud:** `666bdd66-1f1e-4569-81ee-921fe5f7a023`
 - **Categoría temática:** `Rubro 3 · Edificios Corporativos y Oficinas: Un Solo Proveedor Integral`
+- **Formato GMB:** `Video cuadrado 1:1 (gmb_1x1.mp4 · 12 s)` · **Botón GMB sugerido:** `Más información` → `https://www.starunion.com.ar/limpieza-en-altura/`
 - **Carpeta local:** `redes-sociales/semana-02-20270104/01_lun04_altura/`
 
 ### Instagram (Feed `4:5` / Reel `9:16` · cero URLs ni teléfonos)
@@ -22,7 +23,7 @@ Integramos la limpieza interior diaria y los trabajos en altura en un solo prove
 
 Gestión ya certificada, en la mejora continua, con auditoría de TÜV Rheinland.
 
-Consultá y solicitá cotización desde el enlace de la biografía o en nuestras Stories.
+Cotizá tu servicio hoy desde el enlace de la biografía o pedí referencias para tu sector por mensaje directo.
 
 #StarUnionServicios #LimpiezaEnAltura #FachadasVidriadas #EdificiosCorporativos #FacilitiesManagement #CalidadCertificada
 
@@ -35,7 +36,7 @@ En Star Union Servicios integramos el servicio interior diario y los trabajos en
 - Supervisión constante en sitio y equipamiento profesional.
 - Gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.
 
-Conocé el detalle y solicitá cotización en https://www.starunion.com.ar
+Cotizá tu servicio hoy y pedí referencias para tu sector en https://www.starunion.com.ar/limpieza-en-altura/
 
 #StarUnionServicios #LimpiezaEnAltura #FachadasCorporativas #FacilitiesManagement #OperacionesB2B #CalidadCertificada
 
@@ -44,7 +45,7 @@ Limpieza de fachadas vidriadas y trabajos en altura con cuadrilla propia de Star
 
 Planificamos cada intervención en franjas de menor circulación, con supervisión constante en sitio, personal en nómina directa y gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.
 
-Integramos limpieza interior y trabajos en altura en todo el país: https://www.starunion.com.ar
+Cotizá tu servicio hoy para tu edificio o planta en https://www.starunion.com.ar/limpieza-en-altura/
 
 #StarUnionServicios #LimpiezaEnAltura #CalidadCertificada
 
@@ -53,14 +54,14 @@ Limpieza de fachadas vidriadas y trabajos en altura con cuadrilla propia en nóm
 
 Planificación por franjas de menor circulación, supervisión constante en sitio y cobertura en todo el país para edificios corporativos, plantas industriales y grandes superficies. Gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.
 
-Más información en https://www.starunion.com.ar
+Cotizá tu servicio hoy para tu edificio o planta en https://www.starunion.com.ar/limpieza-en-altura/
 
 ### TikTok (cero URLs ni teléfonos)
-Fachadas vidriadas y trabajos en altura con cuadrilla propia en nómina directa. Planificación por franjas, supervisión en sitio y gestión ya certificada, en la mejora continua. Conocé más desde el enlace del perfil.
+Fachadas vidriadas y trabajos en altura con cuadrilla propia en nómina directa. Planificación por franjas, supervisión en sitio y gestión ya certificada, en la mejora continua. Cotizá tu servicio hoy desde el enlace del perfil.
 
 #StarUnionServicios #LimpiezaEnAltura #FachadasVidriadas #CalidadCertificada
 
 ### YouTube Shorts
 - **Título:** Limpieza de fachadas y trabajos en altura · Star Union Servicios
-- **Descripción:** Cuadrilla propia en nómina directa, planificación por franjas de menor circulación y supervisión en sitio. Gestión ya certificada, en la mejora continua. https://www.starunion.com.ar #StarUnionServicios #LimpiezaEnAltura #CalidadCertificada
+- **Descripción:** Cuadrilla propia en nómina directa, planificación por franjas de menor circulación y supervisión en sitio. Gestión ya certificada, en la mejora continua. Cotizá tu servicio hoy en https://www.starunion.com.ar/limpieza-en-altura/ #StarUnionServicios #LimpiezaEnAltura #CalidadCertificada
 - **Tags:** `star union, limpieza en altura, fachadas vidriadas, edificios corporativos, calidad certificada`

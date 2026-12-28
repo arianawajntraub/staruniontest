@@ -24,11 +24,18 @@ from reel_engine_su import (  # noqa: E402
     assert_hd_photo,
     draw_top_right_mosca,
     encode_reel_scenes_to_mp4,
+    encode_square_scenes_to_mp4,
     make_editorial_scene_spec,
     make_photo_scene_spec,
+    make_square_editorial_scene_spec,
+    make_square_photo_scene_spec,
     prepare_oversized_photo,
     render_frosted_card_over_photo,
     transform_photo_ken_burns,
+)
+from generar_semana2_20270104 import (  # noqa: E402
+    comp_square_cierre_iso,
+    comp_square_editorial_cards,
 )
 from generar_semana1_20261228 import (  # noqa: E402
     DIVIDER,
@@ -126,10 +133,58 @@ def comp_dato_foto_altura(w, h, safe_t, safe_b):
     return canvas
 
 
+def build_altura_gmb_video():
+    alt_gmb_video = [
+        make_square_photo_scene_spec(
+            PHOTO_ALTURA_PORTADA, (0.50, 0.40),
+            "LIMPIEZA EN ALTURA · SERVICIO B2B",
+            "Fachadas y vidrios\ncon cuadrilla propia",
+            "Gestión certificada ISO 9001:2015 · TÜV Rheinland",
+            mosca_kind="logo_green", kb_dir=1,
+        ),
+        make_square_editorial_scene_spec(
+            comp_square_editorial_cards(
+                "TRABAJOS EN ALTURA",
+                "Coordinación planificada\nen cada edificio",
+                "Limpieza de fachadas vidriadas sin frenar la actividad diaria.",
+                [
+                    ("Cuadrilla propia habilitada", "Personal en nómina directa con equipamiento profesional."),
+                    ("Planificación por franjas", "Horarios de menor circulación y supervisión constante en sitio."),
+                ],
+            )
+        ),
+        make_square_photo_scene_spec(
+            PHOTO_ALTURA_T2, (0.48, 0.35),
+            "UN SOLO PROVEEDOR INTEGRAL",
+            "+500 personas\nen nómina directa",
+            "Limpieza interior diaria y altura en todo el país",
+            mosca_kind="auto", kb_dir=-1, min_side=950,
+        ),
+        make_square_editorial_scene_spec(
+            comp_square_cierre_iso(
+                "RESPALDO AUDITABLE",
+                "Gestión de la Calidad\ncertificada ISO 9001:2015",
+                "Sistema auditado por TÜV Rheinland para edificios, plantas y grandes superficies.",
+                "Cotizá tu servicio hoy",
+            )
+        ),
+    ]
+    gmb_mp4_p = os.path.join(OUT_DIR, "gmb_1x1.mp4")
+    encode_square_scenes_to_mp4(alt_gmb_video, AUDIO_CIERRE, gmb_mp4_p, "p4_alt", extract_qa_times=(0.0, 3.2, 6.5, 9.5))
+    print(f"  1:1  gmb_1x1.mp4    {os.path.getsize(gmb_mp4_p):>8d} bytes")
+
+
 def main():
+    gmb_only = "--gmb-only" in sys.argv
     assert_hd_photo(PHOTO_ALTURA_PORTADA, min_side=1000)
     assert_hd_photo(PHOTO_ALTURA_T2, min_side=950)
     os.makedirs(OUT_DIR, exist_ok=True)
+
+    if gmb_only:
+        print(">>> Building 01_lun04_altura GMB video 1:1 ONLY")
+        build_altura_gmb_video()
+        print("\nALTURA 2027-01-04 GMB VIDEO GENERATED OK.")
+        return
 
     renderers = [
         comp_portada_altura,
@@ -150,7 +205,7 @@ def main():
             "RESPALDO AUDITABLE",
             "Gestión de la Calidad\ncertificada ISO 9001:2015",
             "Sistema auditado por TÜV Rheinland para edificios corporativos, plantas y grandes superficies.",
-            "Cotizá hoy el servicio para tu edificio",
+            "Cotizá tu servicio hoy",
         ),
     ]
 
@@ -173,7 +228,7 @@ def main():
         "TRABAJOS EN ALTURA",
         "Fachadas y vidrios\ncon cuadrilla propia",
         "Cuadrilla propia en nómina directa, planificación por franjas y cobertura en todo el país.",
-        "Cotizá hoy para\ntu edificio",
+        "Cotizá tu servicio hoy",
         PHOTO_ALTURA_PORTADA, (0.45, 0.35),
     )
     gmb_p = os.path.join(OUT_DIR, "gmb_1x1.jpg")
@@ -192,6 +247,7 @@ def main():
     mp4_p = os.path.join(OUT_DIR, "reel_12s.mp4")
     encode_reel_scenes_to_mp4(scenes, AUDIO_CIERRE, mp4_p, "p4_alt", extract_qa_times=(0.0, 3.2, 6.5, 9.5))
     print(f"  MP4  reel_12s.mp4   {os.path.getsize(mp4_p):>8d} bytes")
+    build_altura_gmb_video()
     print("\nALTURA 2027-01-04 GENERATED OK.")
 
 

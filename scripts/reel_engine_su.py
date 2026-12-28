@@ -718,3 +718,277 @@ def encode_reel_scenes_to_mp4(scenes, audio_wav, out_mp4, qa_prefix, extract_qa_
         out_frames.append(out_f)
         print(f"  QA frame {out_f} ({os.path.getsize(out_f)} bytes)")
     return out_frames
+
+
+# ---------------------------------------------------------------------------
+# MOTOR CUADRADO 1:1 (1080x1080, 30 fps, 12.0 s) PARA GOOGLE BUSINESS PROFILE
+# ---------------------------------------------------------------------------
+SQ = 1080
+
+
+def _load_square_bug_sprite(kind, with_shadow=True):
+    key = ("sq", kind, bool(with_shadow))
+    if key in _BUG_CACHE:
+        return _BUG_CACHE[key]
+
+    if kind == "logo_white":
+        path, max_w, max_h, y_top = LOGO_WHITE_PATH, 220, 76, 48
+    elif kind == "logo_green":
+        path, max_w, max_h, y_top = LOGO_GREEN_PATH, 220, 76, 48
+    elif kind == "cleany":
+        path, max_w, max_h, y_top = CLEANY_PATH, 140, 130, 40
+    else:
+        raise ValueError(f"Square bug kind desconocido: {kind}")
+
+    im = Image.open(path).convert("RGBA")
+    if im.getbbox():
+        im = im.crop(im.getbbox())
+    ratio = min(max_w / float(im.width), max_h / float(im.height))
+    nw, nh = int(round(im.width * ratio)), int(round(im.height * ratio))
+    im = im.resize((nw, nh), Image.Resampling.LANCZOS)
+
+    pad = 16
+    cw, ch = nw + pad * 2, nh + pad * 2
+    sprite = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    if with_shadow:
+        a = im.getchannel("A").point(lambda v: int(round(v * 0.42)))
+        sh_col = Image.new("RGBA", (nw, nh), (4, 14, 9, 255))
+        sh_col.putalpha(a)
+        sh_pad = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+        sh_pad.alpha_composite(sh_col, (pad, pad + 3))
+        sh_pad = sh_pad.filter(ImageFilter.GaussianBlur(radius=8))
+        sprite.alpha_composite(sh_pad)
+    sprite.alpha_composite(im, (pad, pad))
+
+    x_right = 1024
+    cx = x_right - nw / 2.0
+    cy = y_top + nh / 2.0
+    val = (sprite, cx, cy)
+    _BUG_CACHE[key] = val
+    return val
+
+
+def draw_square_top_right_mosca(canvas_rgba, kind, with_shadow=True, alpha=1.0, scale=1.0):
+    if not kind or kind == "none" or alpha <= 0.01:
+        return canvas_rgba
+    sprite, cx, cy = _load_square_bug_sprite(kind, with_shadow=with_shadow)
+    sp = sprite
+    if abs(scale - 1.0) > 0.002:
+        nw = max(1, int(round(sp.width * scale)))
+        nh = max(1, int(round(sp.height * scale)))
+        sp = sp.resize((nw, nh), Image.Resampling.LANCZOS)
+    if alpha < 0.999:
+        sp = scale_alpha(sp, alpha)
+    px = int(round(cx - sp.width / 2.0))
+    py = int(round(cy - sp.height / 2.0))
+    canvas_rgba.alpha_composite(sp, (px, py))
+    return canvas_rgba
+
+
+def make_square_photo_scene_spec(
+    photo_path,
+    centering,
+    eyebrow,
+    headline,
+    subline,
+    footer_meta=None,
+    mosca_kind="auto",
+    kb_dir=1,
+    min_side=1000,
+    card_x0=64,
+    card_x1=1016,
+    card_y1=1016,
+):
+    """Prepara una escena cuadrada 1080x1080 de foto con Ken Burns + franja frosted + mosca."""
+    oversized = prepare_oversized_photo(photo_path, SQ, SQ, centering=centering, margin_scale=1.074, min_side=min_side)
+    preview_rgb = transform_photo_ken_burns(oversized, SQ, SQ, scale=1.0).convert("RGB")
+    lum_mean, lum_std = compute_roi_luminance(preview_rgb, (770, 36, 1036, 136))
+    if mosca_kind == "auto":
+        if lum_mean >= 0.72 and lum_std <= 0.22:
+            resolved_bug = ("logo_green", False)
+            use_top_scrim = False
+        else:
+            resolved_bug = ("logo_white", True)
+            use_top_scrim = True
+    elif mosca_kind == "logo_white":
+        resolved_bug = ("logo_white", True)
+        use_top_scrim = True
+    elif mosca_kind == "logo_green":
+        resolved_bug = ("logo_green", False)
+        use_top_scrim = False
+    elif mosca_kind == "cleany":
+        resolved_bug = ("cleany", True)
+        use_top_scrim = True
+    else:
+        resolved_bug = ("none", False)
+        use_top_scrim = False
+
+    return {
+        "type": "photo",
+        "oversized": oversized,
+        "eyebrow": eyebrow,
+        "headline": headline,
+        "subline": subline,
+        "footer_meta": footer_meta,
+        "kb_dir": kb_dir,
+        "use_top_scrim": use_top_scrim,
+        "mosca": resolved_bug,
+        "lum": (round(lum_mean, 3), round(lum_std, 3)),
+        "card_x0": card_x0,
+        "card_x1": card_x1,
+        "card_y1": card_y1,
+    }
+
+
+def make_square_editorial_scene_spec(bg_rgba):
+    """Escena editorial cuadrada 1080x1080 (header/footer propios, sin mosca)."""
+    assert bg_rgba.size == (SQ, SQ), f"Se esperaba {SQ}x{SQ}, recibido {bg_rgba.size}"
+    return {
+        "type": "editorial",
+        "bg": bg_rgba.convert("RGBA"),
+        "content": None,
+        "mosca": ("none", False),
+    }
+
+
+def _render_square_scene_frame(spec, scene_idx, local_f):
+    if spec["type"] == "photo":
+        t = clamp(local_f / float(SCENE_FRAMES - 1), 0.0, 1.0)
+        kb = 1.000 + 0.032 * t if spec["kb_dir"] >= 0 else 1.032 - 0.032 * t
+        photo = transform_photo_ken_burns(spec["oversized"], SQ, SQ, scale=kb)
+        anim_f = None if scene_idx == 0 else local_f
+        frame = render_frosted_card_over_photo(
+            photo,
+            spec["eyebrow"],
+            spec["headline"],
+            spec["subline"],
+            footer_meta=spec["footer_meta"],
+            anim_local_f=anim_f,
+            x0=spec.get("card_x0", 64),
+            x1=spec.get("card_x1", 1016),
+            y1=spec.get("card_y1", 1016),
+            pad_l=36,
+            pad_r=36,
+            pad_t=28,
+            pad_b=28,
+            use_top_scrim=spec["use_top_scrim"],
+            bot_scrim_start=600,
+            is_tall=False,
+        )
+        return frame
+    bg = spec["bg"]
+    if scene_idx == 0 or local_f >= 12:
+        return bg.copy()
+    p = ease_out_cubic(local_f / 11.0)
+    dy = int(round(12 * (1.0 - p)))
+    out = Image.new("RGBA", (SQ, SQ), (255, 255, 255, 255))
+    out.alpha_composite(scale_alpha(bg, 0.30 + 0.70 * p), (0, dy))
+    d = ImageDraw.Draw(out)
+    d.rectangle([0, 0, SQ, 18], fill=(3, 88, 45, 255))
+    d.rectangle([0, SQ - 12, SQ, SQ], fill=(3, 88, 45, 255))
+    return out
+
+
+def encode_square_scenes_to_mp4(scenes, audio_wav, out_mp4, qa_prefix, extract_qa_times=(0.0, 3.2, 6.5, 9.5)):
+    """Renderiza 360 frames cuadrados 1080x1080 (12.0 s @ 30 fps) para GMB."""
+    assert len(scenes) == TOTAL_SCENES, f"Se requieren {TOTAL_SCENES} escenas"
+    assert os.path.exists(audio_wav), f"Falta audio oficial: {audio_wav}"
+    os.makedirs(os.path.dirname(out_mp4), exist_ok=True)
+    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+
+    scene_modes = [s["mosca"] for s in scenes]
+    cmd = [
+        ffmpeg_exe, "-y",
+        "-f", "rawvideo",
+        "-pix_fmt", "rgb24",
+        "-s", f"{SQ}x{SQ}",
+        "-r", str(FPS),
+        "-i", "pipe:0",
+        "-i", audio_wav,
+        "-vf", "scale=1080:1080:out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1",
+        "-af", "atrim=0:12,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.18,afade=t=out:st=10.6:d=1.4",
+        "-t", "12.00",
+        "-c:v", "libx264",
+        "-preset", "medium",
+        "-crf", "18",
+        "-maxrate", "6M",
+        "-bufsize", "12M",
+        "-pix_fmt", "yuv420p",
+        "-color_range", "tv",
+        "-colorspace", "bt709",
+        "-color_primaries", "bt709",
+        "-color_trc", "bt709",
+        "-r", str(FPS),
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+        "-movflags", "+faststart",
+        out_mp4,
+    ]
+
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
+    assert proc.stdin is not None
+    try:
+        for gf in range(TOTAL_FRAMES):
+            s_idx = min(TOTAL_SCENES - 1, gf // SCENE_FRAMES)
+            local_f = gf - s_idx * SCENE_FRAMES
+
+            frame = None
+            for cut in (90, 180, 270):
+                if cut - 3 <= gf <= cut + 2:
+                    prev_s = cut // SCENE_FRAMES - 1
+                    next_s = prev_s + 1
+                    p = smoothstep((gf - (cut - 3) + 0.5) / 6.0)
+                    f_prev = _render_square_scene_frame(scenes[prev_s], prev_s, gf - prev_s * SCENE_FRAMES)
+                    f_next = _render_square_scene_frame(scenes[next_s], next_s, max(0, gf - next_s * SCENE_FRAMES))
+                    frame = Image.blend(f_prev, f_next, p)
+                    break
+            if frame is None:
+                frame = _render_square_scene_frame(scenes[s_idx], s_idx, local_f)
+
+            for kind, with_sh, alpha, sc in _mosca_state_for_frame(gf, scene_modes):
+                draw_square_top_right_mosca(frame, kind, with_shadow=with_sh, alpha=alpha, scale=sc)
+
+            proc.stdin.write(frame.convert("RGB").tobytes())
+        proc.stdin.close()
+        stderr = proc.stderr.read().decode("utf-8", errors="replace")
+        ret = proc.wait()
+        if ret != 0:
+            raise RuntimeError(f"ffmpeg square failed ({qa_prefix}):\n{stderr[-2500:]}")
+    except Exception:
+        try:
+            proc.kill()
+        except Exception:
+            pass
+        raise
+
+    chk = subprocess.run([ffmpeg_exe, "-i", out_mp4], capture_output=True, text=True)
+    info = chk.stderr
+    fsize = os.path.getsize(out_mp4)
+    print(f"=== FFMPEG SQUARE VERIFY [{qa_prefix}] ({fsize / (1024*1024):.2f} MB) ===")
+    for line in info.splitlines():
+        if any(k in line for k in ("Duration:", "Video:", "Audio:")):
+            print(" ", line.strip())
+    for i, s in enumerate(scenes):
+        if s["type"] == "photo":
+            print(f"  escena {i+1}: lum={s['lum']} -> mosca={s['mosca'][0]} (top_scrim={s['use_top_scrim']})")
+
+    assert "yuv420p" in info, f"[{qa_prefix}] FAIL: falta yuv420p"
+    assert "yuvj420p" not in info, f"[{qa_prefix}] FAIL: yuvj420p prohibido"
+    assert "1080x1080" in info, f"[{qa_prefix}] FAIL: no es 1080x1080"
+    assert "30 fps" in info, f"[{qa_prefix}] FAIL: no es 30 fps"
+    assert "Duration: 00:00:12.00" in info, f"[{qa_prefix}] FAIL: duración != 12.00s"
+    assert fsize < 70 * 1024 * 1024, f"[{qa_prefix}] FAIL: excede 70 MB"
+
+    os.makedirs(QA_DIR, exist_ok=True)
+    out_frames = []
+    for ts in extract_qa_times:
+        tag = f"t{ts:.1f}".replace(".", "_")
+        out_f = os.path.join(QA_DIR, f"qa_sq_{qa_prefix}_{tag}.png")
+        ext = subprocess.run(
+            [ffmpeg_exe, "-y", "-ss", f"{ts:.2f}", "-i", out_mp4, "-frames:v", "1", out_f],
+            capture_output=True, text=True,
+        )
+        if ext.returncode != 0 or not os.path.exists(out_f):
+            raise RuntimeError(f"No se pudo extraer frame QA square {qa_prefix} {ts}")
+        out_frames.append(out_f)
+        print(f"  QA frame {out_f} ({os.path.getsize(out_f)} bytes)")
+    return out_frames

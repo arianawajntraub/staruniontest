@@ -199,7 +199,7 @@
     }
     .gmb-row {
       display: grid;
-      grid-template-columns: 200px 1fr;
+      grid-template-columns: 240px 1fr;
       gap: 18px;
       align-items: start;
       margin-top: 16px;
@@ -207,7 +207,10 @@
       border-top: 1px solid var(--su-border);
     }
     @media (max-width: 700px) { .gmb-row { grid-template-columns: 1fr; } }
-    .gmb-row img { width: 100%; border-radius: 10px; border: 1px solid var(--su-border); display: block; }
+    .gmb-row img, .gmb-row video { width: 100%; border-radius: 10px; border: 1px solid var(--su-border); display: block; background: #111827; aspect-ratio: 1 / 1; object-fit: cover; }
+    .gmb-meta { font-size: 12px; color: #374151; margin-top: 8px; line-height: 1.45; }
+    .gmb-meta strong { color: var(--su-dark); }
+    .gmb-meta code { font-size: 11px; background: #f3f4f6; padding: 1px 5px; border-radius: 4px; }
   </style>
 </head>
 <body>
@@ -216,17 +219,17 @@
       <div class="topbar-left">
         <img src="../bases-redes-2027/media/logo-horizontal-1200x300.png" alt="Star Union S.R.L.">
         <div>
-          <div class="eyebrow">Previa antes de subir a Aprobalo Cloud · Estándar visual s3</div>
+          <div class="eyebrow">Previa antes de subir a Aprobalo Cloud · Estándar visual s3 + GMB alternado</div>
           <h1>Semana 2 · Enero 2027 (04/01 al 08/01/2027)</h1>
         </div>
       </div>
-      <div class="badge">Solo previa · Pendiente de tu OK para subir</div>
+      <div class="badge">GMB: Video → Placa → Video · CTAs B2B obligatorios</div>
     </header>
 
     <div class="agenda">
       <div class="ag-card ready">
-        <strong>Lun 04/01 · Ya en Aprobalo</strong>
-        Limpieza de fachadas y trabajos en altura (voz al cierre).<br>
+        <strong>Lun 04/01 · En Aprobalo (copies actualizados)</strong>
+        Limpieza de fachadas y altura · GMB: <strong>Video 1:1</strong> · Voz al cierre.<br>
         <a href="https://aprobala-app.943ari.workers.dev/ver/666bdd66-1f1e-4569-81ee-921fe5f7a023" target="_blank">Abrir en Aprobalo →</a>
       </div>
       <div class="ag-card muted">
@@ -235,25 +238,52 @@
       </div>
       <div class="ag-card">
         <strong>Mié 06/01 · Nueva (Previa)</strong>
-        Centro de capacitación propio · Fotos reales N1 de Drive · Voz al inicio.
+        Centro de capacitación propio · GMB: <strong>Placa 1:1</strong> · Voz al inicio.
       </div>
       <div class="ag-card">
         <strong>Vie 08/01 · Nueva (Previa)</strong>
-        Colegios, universidades y clubes · Adaptación al calendario escolar · Voz al cierre.
+        Colegios, universidades y clubes · GMB: <strong>Video 1:1</strong> · Voz al cierre.
       </div>
     </div>
+
+    <!-- PIEZA 0: LUN 04/01 (GMB VIDEO 1:1 + COPIES CON CTA ACTUALIZADOS) -->
+    <section class="piece" id="lun04">
+      <div class="piece-head">
+        <h2>Lunes 04/01/2027 · Limpieza de fachadas y altura (GMB Video 1:1)</h2>
+        <span class="pill">Ya en Aprobalo (666bdd66) · Copies con CTA actualizados</span>
+      </div>
+      <div class="meta-bar">
+        <div><strong>Aprobalo Cloud:</strong> <a href="https://aprobala-app.943ari.workers.dev/ver/666bdd66-1f1e-4569-81ee-921fe5f7a023" target="_blank">Abrir pieza 666bdd66 →</a></div>
+        <div><strong>GMB Formato:</strong> Video cuadrado <code>1:1</code> (<code>1080×1080</code> · <code>12 s</code> · <code>yuv420p</code>)</div>
+        <div><strong>Botón GMB:</strong> Más información → <code>/limpieza-en-altura/</code></div>
+        <div><strong>Audio:</strong> Oficial <code>13/12</code> · Voz al cierre</div>
+      </div>
+      <div class="gmb-row" style="margin-top:0;padding-top:0;border-top:0;">
+        <div>
+          <video controls playsinline preload="metadata" poster="01_lun04_altura/gmb_1x1.jpg?v=20270104cta">
+            <source src="01_lun04_altura/gmb_1x1.mp4?v=20270104cta" type="video/mp4">
+          </video>
+          <a class="btn-dl" href="01_lun04_altura/gmb_1x1.mp4?v=20270104cta" download>Descargar GMB Video 1:1 (12 s)</a>
+          <div class="gmb-meta"><strong>Botón GMB:</strong> Más información<br><code>https://www.starunion.com.ar/limpieza-en-altura/</code></div>
+        </div>
+        <div>
+          <div class="tabs" data-target="copy-alt"></div>
+          <div class="copy-box" id="copy-alt"></div>
+        </div>
+      </div>
+    </section>
 
     <!-- PIEZA 1: MIE 06/01 -->
     <section class="piece" id="mie06">
       <div class="piece-head">
         <h2>Miércoles 06/01/2027 · Centro de capacitación propio</h2>
-        <span class="pill">Audio 13/12 · Voz al inicio · Fotos Tier A Drive N1</span>
+        <span class="pill">Audio 13/12 · Voz al inicio · GMB: Placa 1:1</span>
       </div>
       <div class="meta-bar">
         <div><strong>tema_id:</strong> <code>eb11dc0a-b623-48fd-8f83-993e74e21281</code><br><span>Rubro 2 · Centro de Capacitación Propio</span></div>
         <div><strong>pide:</strong> <code>["corte","carteles","portada","copies"]</code></div>
         <div><strong>Fotos usadas:</strong> <code>D02</code> (<code>3024×4032</code>) + <code>D01</code> (<code>3024×4032</code>)</div>
-        <div><strong>Reglas:</strong> Sin Guaminí en capacitación · <code>3.000 m²</code> solo en lámina de base central</div>
+        <div><strong>Botón GMB:</strong> Más información → <code>/cotizar/</code></div>
       </div>
 
       <div class="media-layout">
@@ -271,7 +301,11 @@
             <div class="slide-box"><img src="02_mie06_capacitacion/feed_3.jpg?v=20270106s3" alt="Mié 06 Lámina 4"><div class="slide-cap">Feed 4:5 · Cierre ISO</div></div>
           </div>
           <div class="gmb-row">
-            <img src="02_mie06_capacitacion/gmb_1x1.jpg?v=20270106s3" alt="Mié 06 GMB 1:1">
+            <div>
+              <img src="02_mie06_capacitacion/gmb_1x1.jpg?v=20270106cta" alt="Mié 06 GMB Placa 1:1">
+              <a class="btn-dl" href="02_mie06_capacitacion/gmb_1x1.jpg?v=20270106cta" download>Descargar GMB Placa 1:1</a>
+              <div class="gmb-meta"><strong>GMB: Placa 1:1</strong><br>Botón: Más información<br><code>https://www.starunion.com.ar/cotizar/</code></div>
+            </div>
             <div>
               <div class="tabs" data-target="copy-cap"></div>
               <div class="copy-box" id="copy-cap"></div>
@@ -285,13 +319,13 @@
     <section class="piece" id="vie08">
       <div class="piece-head">
         <h2>Viernes 08/01/2027 · Colegios, universidades y clubes deportivos</h2>
-        <span class="pill">Audio 13/12 · Voz al cierre · Calendario escolar 2027</span>
+        <span class="pill">Audio 13/12 · Voz al cierre · GMB: Video cuadrado 1:1</span>
       </div>
       <div class="meta-bar">
         <div><strong>tema_id sugerido:</strong> <code>c8d10683-427e-4338-a80b-ca6c0af0d222</code><br><span>Rubro 4 (o crear rubro <em>Educación y clubes</em>)</span></div>
         <div><strong>pide:</strong> <code>["corte","carteles","portada","copies"]</code></div>
         <div><strong>Fotos usadas:</strong> <code>perfit-educacion-aula.jpg</code> + <code>perfit-clubes-parquet.jpg</code></div>
-        <div><strong>Reglas:</strong> Sin <code>3.000 m²</code> · "piletas" y "pasillos" · Diferenciador receso aprobado</div>
+        <div><strong>Botón GMB:</strong> Más información → <code>/universidades-y-clubes/</code></div>
       </div>
 
       <div class="media-layout">
@@ -309,7 +343,13 @@
             <div class="slide-box"><img src="03_vie08_educacion_clubes/feed_3.jpg?v=20270108s3" alt="Vie 08 Lámina 4"><div class="slide-cap">Feed 4:5 · Cierre ISO</div></div>
           </div>
           <div class="gmb-row">
-            <img src="03_vie08_educacion_clubes/gmb_1x1.jpg?v=20270108s3" alt="Vie 08 GMB 1:1">
+            <div>
+              <video controls playsinline preload="metadata" poster="03_vie08_educacion_clubes/gmb_1x1.jpg?v=20270108cta">
+                <source src="03_vie08_educacion_clubes/gmb_1x1.mp4?v=20270108cta" type="video/mp4">
+              </video>
+              <a class="btn-dl" href="03_vie08_educacion_clubes/gmb_1x1.mp4?v=20270108cta" download>Descargar GMB Video 1:1 (12 s)</a>
+              <div class="gmb-meta"><strong>GMB: Video cuadrado 1:1</strong><br>Botón: Más información<br><code>https://www.starunion.com.ar/universidades-y-clubes/</code></div>
+            </div>
             <div>
               <div class="tabs" data-target="copy-edu"></div>
               <div class="copy-box" id="copy-edu"></div>
@@ -322,21 +362,29 @@
 
   <script>
     const COPIES = {
+      'copy-alt': {
+        'Google Business': `Limpieza de fachadas vidriadas y trabajos en altura con cuadrilla propia en nómina directa.\n\nPlanificación por franjas de menor circulación, supervisión constante en sitio y cobertura en todo el país para edificios corporativos, plantas industriales y grandes superficies. Gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nCotizá tu servicio hoy para tu edificio o planta en https://www.starunion.com.ar/limpieza-en-altura/`,
+        'Instagram': `Las fachadas vidriadas y frentes corporativos requieren cuadrilla propia, equipamiento profesional y coordinación en obra.\n\nEn Star Union Servicios ejecutamos trabajos en altura con personal en relación de dependencia directa, planificación en franjas de menor circulación y supervisión constante en sitio.\n\nIntegramos la limpieza interior diaria y los trabajos en altura en un solo proveedor para edificios corporativos, plantas industriales y grandes superficies en todo el país.\n\nGestión ya certificada, en la mejora continua, con auditoría de TÜV Rheinland.\n\nCotizá tu servicio hoy desde el enlace de la biografía o pedí referencias para tu sector por mensaje directo.\n\n#StarUnionServicios #LimpiezaEnAltura #FachadasVidriadas #EdificiosCorporativos #FacilitiesManagement #CalidadCertificada`,
+        'LinkedIn': `En edificios corporativos, plantas industriales y centros comerciales, la limpieza de fachadas vidriadas exige planificación operativa y cuadrilla propia.\n\nEn Star Union Servicios integramos el servicio interior diario y los trabajos en altura bajo un mismo contrato:\n- Cuadrilla propia en relación de dependencia directa (+500 personas en nómina en todo el país).\n- Planificación por franjas de menor circulación para sostener el ritmo diario de tu edificio.\n- Supervisión constante en sitio y equipamiento profesional.\n- Gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nCotizá tu servicio hoy y pedí referencias para tu sector en https://www.starunion.com.ar/limpieza-en-altura/\n\n#StarUnionServicios #LimpiezaEnAltura #FachadasCorporativas #FacilitiesManagement #OperacionesB2B #CalidadCertificada`,
+        'Facebook': `Limpieza de fachadas vidriadas y trabajos en altura con cuadrilla propia de Star Union Servicios.\n\nPlanificamos cada intervención en franjas de menor circulación, con supervisión constante en sitio, personal en nómina directa y gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nCotizá tu servicio hoy para tu edificio o planta en https://www.starunion.com.ar/limpieza-en-altura/\n\n#StarUnionServicios #LimpiezaEnAltura #CalidadCertificada`,
+        'TikTok': `Fachadas vidriadas y trabajos en altura con cuadrilla propia en nómina directa. Planificación por franjas, supervisión en sitio y gestión ya certificada, en la mejora continua. Cotizá tu servicio hoy desde el enlace del perfil.\n\n#StarUnionServicios #LimpiezaEnAltura #FachadasVidriadas #CalidadCertificada`,
+        'YouTube Shorts': `Título: Limpieza de fachadas y trabajos en altura · Star Union Servicios\n\nDescripción: Cuadrilla propia en nómina directa, planificación por franjas de menor circulación y supervisión en sitio. Gestión ya certificada, en la mejora continua. Cotizá tu servicio hoy en https://www.starunion.com.ar/limpieza-en-altura/ #StarUnionServicios #LimpiezaEnAltura #CalidadCertificada\n\nTags: star union, limpieza en altura, fachadas vidriadas, edificios corporativos, calidad certificada`
+      },
       'copy-cap': {
-        'Instagram': `La calidad de cada turno empieza antes de ingresar a tu empresa.\n\nCada persona que forma parte de nuestro equipo entrena en el centro de capacitación de nuestra base operativa, con práctica real sobre 6 superficies y operación segura de maquinaria profesional.\n\nSostenemos cada servicio con +500 personas en relación de dependencia directa, supervisión constante y gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nConocé nuestra metodología desde el enlace de la biografía o en nuestras Stories.\n\n#StarUnionServicios #CapacitacionOperativa #LimpiezaProfesional #FacilitiesManagement #CalidadCertificada #EmpresasArgentina`,
-        'LinkedIn': `Un estándar operativo sostenido en el tiempo exige formación previa y criterio técnico compartido.\n\nEn Star Union Servicios preparamos a cada integrante en el centro de capacitación de nuestra base operativa antes de asignarlo a un servicio:\n- Práctica real sobre 6 superficies y rutinas específicas por tipo de instalación.\n- Capacitación en operación segura de maquinaria profesional y uso adecuado de productos.\n- Base operativa propia de 3.000 m² con centro de capacitación, depósito y taller electromecánico.\n- Gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nConocé cómo respaldamos cada servicio: https://www.starunion.com.ar\n\n#StarUnionServicios #CapacitacionOperativa #FacilitiesManagement #LimpiezaProfesional #OperacionesB2B #CalidadCertificada`,
-        'Facebook': `La calidad de cada turno empieza antes de ingresar al servicio.\n\nEn Star Union Servicios formamos a cada equipo en el centro de capacitación de nuestra base operativa, con práctica real sobre 6 superficies y operación segura de maquinaria profesional.\n\nGestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nConocé más en https://www.starunion.com.ar\n\n#StarUnionServicios #CapacitacionOperativa #CalidadCertificada`,
-        'Google Business': `Equipos formados antes del primer turno. Cada integrante entrena en el centro de capacitación de nuestra base operativa con práctica real sobre 6 superficies y operación segura de maquinaria profesional.\n\n+500 personas en relación de dependencia directa y gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nMás información en https://www.starunion.com.ar`,
-        'TikTok': `Equipos formados antes de ingresar al servicio. Práctica real sobre 6 superficies y uso seguro de maquinaria profesional en el centro de capacitación de nuestra base operativa. Gestión ya certificada, en la mejora continua. Conocé más desde el enlace del perfil.\n\n#StarUnionServicios #CapacitacionOperativa #LimpiezaProfesional #CalidadCertificada`,
-        'YouTube Shorts': `Título: Equipos formados antes del primer turno · Star Union Servicios\n\nDescripción: Centro de capacitación propio con práctica real sobre 6 superficies y operación segura de maquinaria profesional. Gestión ya certificada, en la mejora continua. https://www.starunion.com.ar #StarUnionServicios #CapacitacionOperativa #CalidadCertificada\n\nTags: star union, capacitacion operativa, limpieza profesional, maquinaria industrial, calidad certificada`
+        'Instagram': `La calidad de cada turno empieza antes de ingresar a tu empresa.\n\nCada persona que forma parte de nuestro equipo entrena en el centro de capacitación de nuestra base operativa, con práctica real sobre 6 superficies y operación segura de maquinaria profesional.\n\nSostenemos cada servicio con +500 personas en relación de dependencia directa, supervisión constante y gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nCotizá tu abono de limpieza profesional hoy desde el enlace de la biografía o pedí referencias para tu sector por mensaje directo.\n\n#StarUnionServicios #CapacitacionOperativa #LimpiezaProfesional #FacilitiesManagement #CalidadCertificada #EmpresasArgentina`,
+        'LinkedIn': `Un estándar operativo sostenido en el tiempo exige formación previa y criterio técnico compartido.\n\nEn Star Union Servicios preparamos a cada integrante en el centro de capacitación de nuestra base operativa antes de asignarlo a un servicio:\n- Práctica real sobre 6 superficies y rutinas específicas por tipo de instalación.\n- Capacitación en operación segura de maquinaria profesional y uso adecuado de productos.\n- Base operativa propia de 3.000 m² con centro de capacitación, depósito y taller electromecánico.\n- Gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nCotizá tu abono de limpieza profesional hoy o pedí referencias para tu sector en https://www.starunion.com.ar/cotizar/\n\n#StarUnionServicios #CapacitacionOperativa #FacilitiesManagement #LimpiezaProfesional #OperacionesB2B #CalidadCertificada`,
+        'Facebook': `La calidad de cada turno empieza antes de ingresar al servicio.\n\nEn Star Union Servicios formamos a cada equipo en el centro de capacitación de nuestra base operativa, con práctica real sobre 6 superficies y operación segura de maquinaria profesional.\n\nGestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nCotizá tu abono de limpieza profesional hoy en https://www.starunion.com.ar/cotizar/\n\n#StarUnionServicios #CapacitacionOperativa #CalidadCertificada`,
+        'Google Business': `Equipos formados antes del primer turno. Cada integrante entrena en el centro de capacitación de nuestra base operativa con práctica real sobre 6 superficies y operación segura de maquinaria profesional.\n\n+500 personas en relación de dependencia directa y gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nCotizá tu abono de limpieza profesional hoy o pedí referencias para tu sector en https://www.starunion.com.ar/cotizar/`,
+        'TikTok': `Equipos formados antes de ingresar al servicio. Práctica real sobre 6 superficies y uso seguro de maquinaria profesional en el centro de capacitación de nuestra base operativa. Gestión ya certificada, en la mejora continua. Cotizá tu abono de limpieza profesional hoy desde el enlace del perfil.\n\n#StarUnionServicios #CapacitacionOperativa #LimpiezaProfesional #CalidadCertificada`,
+        'YouTube Shorts': `Título: Equipos formados antes del primer turno · Star Union Servicios\n\nDescripción: Centro de capacitación propio con práctica real sobre 6 superficies y operación segura de maquinaria profesional. Gestión ya certificada, en la mejora continua. Cotizá tu abono de limpieza profesional hoy en https://www.starunion.com.ar/cotizar/ #StarUnionServicios #CapacitacionOperativa #CalidadCertificada\n\nTags: star union, capacitacion operativa, limpieza profesional, maquinaria industrial, calidad certificada`
       },
       'copy-edu': {
-        'Instagram': `En colegios, universidades y clubes deportivos, la limpieza acompaña el calendario real de la institución.\n\nNos adaptamos al calendario escolar: pausamos o reducimos el abono durante las vacaciones de verano e invierno según la actividad de cada sede, sin perder al equipo formado para tu espacio.\n\nAtendemos aulas, pasillos, sanitarios, vestuarios, canchas de parquet, piletas y predios de alto tránsito con control digital de presentismo (GPS y validación facial) y reemplazo con personal propio ante ausencias.\n\nGestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nConsultá y solicitá cotización desde el enlace de la biografía o en nuestras Stories.\n\n#StarUnionServicios #LimpiezaInstitucional #Colegios #Universidades #ClubesDeportivos #CalidadCertificada`,
-        'LinkedIn': `Planificar la higiene de instituciones educativas y clubes deportivos requiere flexibilidad contractual y equipos estables todo el año.\n\nEn Star Union Servicios acompañamos colegios, universidades y clubes en todo el país:\n- Adaptación al calendario escolar: pausamos o reducimos el abono en vacaciones de verano e invierno según la operación de cada sede.\n- Cuidado técnico de aulas, pasillos, sanitarios, vestuarios, canchas de parquet, piletas y espacios verdes.\n- Fichaje digital geolocalizado (GPS) con validación facial y reemplazo con personal propio ante ausencias.\n- Gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nConocé el esquema para tu institución: https://www.starunion.com.ar\n\n#StarUnionServicios #LimpiezaInstitucional #Educacion #ClubesDeportivos #FacilitiesManagement #CalidadCertificada`,
-        'Facebook': `En colegios, universidades y clubes deportivos nos adaptamos al calendario escolar: pausamos o reducimos el abono durante las vacaciones de verano e invierno según la actividad de cada sede.\n\nAtendemos aulas, pasillos, sanitarios, vestuarios, canchas de parquet y piletas con personal en nómina directa y control digital de presentismo.\n\nConocé más en https://www.starunion.com.ar\n\n#StarUnionServicios #LimpiezaInstitucional #CalidadCertificada`,
-        'Google Business': `Limpieza profesional para colegios, universidades y clubes deportivos en todo el país.\n\nNos adaptamos al calendario escolar pausando o reduciendo el abono en vacaciones de verano e invierno. Mantenimiento diario de aulas, pasillos, vestuarios, pisos deportivos y piletas con personal en nómina directa.\n\nMás información en https://www.starunion.com.ar`,
-        'TikTok': `Colegios, universidades y clubes deportivos: pausamos o reducimos el abono en vacaciones de verano e invierno según tu actividad. Aulas, pasillos, vestuarios, pisos deportivos y piletas con equipos en nómina directa. Conocé más en el enlace del perfil.\n\n#StarUnionServicios #LimpiezaInstitucional #Colegios #ClubesDeportivos #CalidadCertificada`,
-        'YouTube Shorts': `Título: Limpieza para colegios, universidades y clubes · Star Union Servicios\n\nDescripción: Nos adaptamos al calendario escolar pausando o reduciendo el abono en vacaciones de verano e invierno. Aulas, pasillos, vestuarios, canchas de parquet y piletas. https://www.starunion.com.ar #StarUnionServicios #LimpiezaInstitucional #CalidadCertificada\n\nTags: star union, limpieza colegios, universidades, clubes deportivos, piletas, calidad certificada`
+        'Instagram': `En colegios, universidades y clubes deportivos, la limpieza acompaña el calendario real de la institución.\n\nNos adaptamos al calendario escolar: pausamos o reducimos el abono durante las vacaciones de verano e invierno según la actividad de cada sede, sin perder al equipo formado para tu espacio.\n\nAtendemos aulas, pasillos, sanitarios, vestuarios, canchas de parquet, piletas y predios de alto tránsito con control digital de presentismo (GPS y validación facial) y reemplazo con personal propio ante ausencias.\n\nGestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nCotizá tu abono de limpieza profesional hoy o pedí referencias para tu sector desde el enlace de la biografía.\n\n#StarUnionServicios #LimpiezaInstitucional #Colegios #Universidades #ClubesDeportivos #CalidadCertificada`,
+        'LinkedIn': `Planificar la higiene de instituciones educativas y clubes deportivos requiere flexibilidad contractual y equipos estables todo el año.\n\nEn Star Union Servicios acompañamos colegios, universidades y clubes en todo el país:\n- Adaptación al calendario escolar: pausamos o reducimos el abono en vacaciones de verano e invierno según la operación de cada sede.\n- Cuidado técnico de aulas, pasillos, sanitarios, vestuarios, canchas de parquet, piletas y espacios verdes.\n- Fichaje digital geolocalizado (GPS) con validación facial y reemplazo con personal propio ante ausencias.\n- Gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nCotizá tu abono de limpieza profesional hoy y pedí referencias para tu sector en https://www.starunion.com.ar/universidades-y-clubes/\n\n#StarUnionServicios #LimpiezaInstitucional #Educacion #ClubesDeportivos #FacilitiesManagement #CalidadCertificada`,
+        'Facebook': `En colegios, universidades y clubes deportivos nos adaptamos al calendario escolar: pausamos o reducimos el abono durante las vacaciones de verano e invierno según la actividad de cada sede.\n\nAtendemos aulas, pasillos, sanitarios, vestuarios, canchas de parquet y piletas con personal en nómina directa y control digital de presentismo.\n\nCotizá tu abono de limpieza profesional hoy en https://www.starunion.com.ar/universidades-y-clubes/\n\n#StarUnionServicios #LimpiezaInstitucional #CalidadCertificada`,
+        'Google Business': `Limpieza profesional para colegios, universidades y clubes deportivos en todo el país.\n\nNos adaptamos al calendario escolar pausando o reduciendo el abono en vacaciones de verano e invierno. Mantenimiento diario de aulas, pasillos, vestuarios, pisos deportivos y piletas con personal en nómina directa.\n\nCotizá tu abono de limpieza profesional hoy para tu colegio, universidad o club en https://www.starunion.com.ar/universidades-y-clubes/`,
+        'TikTok': `Colegios, universidades y clubes deportivos: pausamos o reducimos el abono en vacaciones de verano e invierno según tu actividad. Aulas, pasillos, vestuarios, pisos deportivos y piletas con equipos en nómina directa. Cotizá tu abono de limpieza profesional hoy desde el enlace del perfil.\n\n#StarUnionServicios #LimpiezaInstitucional #Colegios #ClubesDeportivos #CalidadCertificada`,
+        'YouTube Shorts': `Título: Limpieza para colegios, universidades y clubes · Star Union Servicios\n\nDescripción: Nos adaptamos al calendario escolar pausando o reduciendo el abono en vacaciones de verano e invierno. Aulas, pasillos, vestuarios, canchas de parquet y piletas. Cotizá tu abono de limpieza profesional hoy en https://www.starunion.com.ar/universidades-y-clubes/ #StarUnionServicios #LimpiezaInstitucional #CalidadCertificada\n\nTags: star union, limpieza colegios, universidades, clubes deportivos, piletas, calidad certificada`
       }
     };
 

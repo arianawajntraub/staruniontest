@@ -11,6 +11,7 @@
 ## Pieza · Miércoles 2027-01-06 · Centro de capacitación propio
 - **tema_id sugerido:** `eb11dc0a-b623-48fd-8f83-993e74e21281` (`Rubro 2 · Centro de Capacitación Propio: Equipos Formados en Base Operativa`)
 - **Audio Reel/Short:** `starunion_audio_oficial_12s_voz_inicio.wav` (voz al inicio)
+- **Formato GMB:** `Placa fija 1:1 (gmb_1x1.jpg)` · **Botón GMB sugerido:** `Más información` → `https://www.starunion.com.ar/cotizar/`
 - **Carpeta local:** `redes-sociales/semana-02-20270104/02_mie06_capacitacion/`
 
 ### Instagram (Feed `4:5` / Reel `9:16` · cero URLs ni teléfonos)
@@ -20,7 +21,7 @@ Cada persona que forma parte de nuestro equipo entrena en el centro de capacitac
 
 Sostenemos cada servicio con +500 personas en relación de dependencia directa, supervisión constante y gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.
 
-Conocé nuestra metodología desde el enlace de la biografía o en nuestras Stories.
+Cotizá tu abono de limpieza profesional hoy desde el enlace de la biografía o pedí referencias para tu sector por mensaje directo.
 
 #StarUnionServicios #CapacitacionOperativa #LimpiezaProfesional #FacilitiesManagement #CalidadCertificada #EmpresasArgentina
 
@@ -33,7 +34,7 @@ En Star Union Servicios preparamos a cada integrante en el centro de capacitaci�
 - Base operativa propia de 3.000 m² con centro de capacitación, depósito y taller electromecánico.
 - Gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.
 
-Conocé cómo respaldamos cada servicio: https://www.starunion.com.ar
+Cotizá tu abono de limpieza profesional hoy o pedí referencias para tu sector en https://www.starunion.com.ar/cotizar/
 
 #StarUnionServicios #CapacitacionOperativa #FacilitiesManagement #LimpiezaProfesional #OperacionesB2B #CalidadCertificada
 
@@ -44,7 +45,7 @@ En Star Union Servicios formamos a cada equipo en el centro de capacitación de 
 
 Gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.
 
-Conocé más en https://www.starunion.com.ar
+Cotizá tu abono de limpieza profesional hoy en https://www.starunion.com.ar/cotizar/
 
 #StarUnionServicios #CapacitacionOperativa #CalidadCertificada
 
@@ -53,16 +54,16 @@ Equipos formados antes del primer turno. Cada integrante entrena en el centro de
 
 +500 personas en relación de dependencia directa y gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.
 
-Más información en https://www.starunion.com.ar
+Cotizá tu abono de limpieza profesional hoy o pedí referencias para tu sector en https://www.starunion.com.ar/cotizar/
 
 ### TikTok (cero URLs ni teléfonos)
-Equipos formados antes de ingresar al servicio. Práctica real sobre 6 superficies y uso seguro de maquinaria profesional en el centro de capacitación de nuestra base operativa. Gestión ya certificada, en la mejora continua. Conocé más desde el enlace del perfil.
+Equipos formados antes de ingresar al servicio. Práctica real sobre 6 superficies y uso seguro de maquinaria profesional en el centro de capacitación de nuestra base operativa. Gestión ya certificada, en la mejora continua. Cotizá tu abono de limpieza profesional hoy desde el enlace del perfil.
 
 #StarUnionServicios #CapacitacionOperativa #LimpiezaProfesional #CalidadCertificada
 
 ### YouTube Shorts
 - **Título:** Equipos formados antes del primer turno · Star Union Servicios
-- **Descripción:** Centro de capacitación propio con práctica real sobre 6 superficies y operación segura de maquinaria profesional. Gestión ya certificada, en la mejora continua. https://www.starunion.com.ar #StarUnionServicios #CapacitacionOperativa #CalidadCertificada
+- **Descripción:** Centro de capacitación propio con práctica real sobre 6 superficies y operación segura de maquinaria profesional. Gestión ya certificada, en la mejora continua. Cotizá tu abono de limpieza profesional hoy en https://www.starunion.com.ar/cotizar/ #StarUnionServicios #CapacitacionOperativa #CalidadCertificada
 - **Tags:** `star union, capacitacion operativa, limpieza profesional, maquinaria industrial, calidad certificada`
 
 ---
@@ -70,6 +71,7 @@ Equipos formados antes de ingresar al servicio. Práctica real sobre 6 superfici
 ## Pieza · Viernes 2027-01-08 · Colegios, universidades y clubes deportivos
 - **tema_id sugerido:** `c8d10683-427e-4338-a80b-ca6c0af0d222` (`Rubro 4 · Respuesta Inmediata y Presentismo en Tiempo Real`) o nuevo rubro `Educación y clubes`
 - **Audio Reel/Short:** `starunion_audio_oficial_12s_voz_cierre.wav` (voz al cierre)
+- **Formato GMB:** `Video cuadrado 1:1 (gmb_1x1.mp4 · 12 s)` · **Botón GMB sugerido:** `Más información` → `https://www.starunion.com.ar/universidades-y-clubes/`
 - **Carpeta local:** `redes-sociales/semana-02-20270104/03_vie08_educacion_clubes/`
 
 ### Instagram (Feed `4:5` / Reel `9:16` · cero URLs ni teléfonos)
@@ -81,7 +83,7 @@ Atendemos aulas, pasillos, sanitarios, vestuarios, canchas de parquet, piletas y
 
 Gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.
 
-Consultá y solicitá cotización desde el enlace de la biografía o en nuestras Stories.
+Cotizá tu abono de limpieza profesional hoy o pedí referencias para tu sector desde el enlace de la biografía.
 
 #StarUnionServicios #LimpiezaInstitucional #Colegios #Universidades #ClubesDeportivos #CalidadCertificada
 
@@ -94,7 +96,7 @@ En Star Union Servicios acompañamos colegios, universidades y clubes en todo el
 - Fichaje digital geolocalizado (GPS) con validación facial y reemplazo con personal propio ante ausencias.
 - Gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.
 
-Conocé el esquema para tu institución: https://www.starunion.com.ar
+Cotizá tu abono de limpieza profesional hoy y pedí referencias para tu sector en https://www.starunion.com.ar/universidades-y-clubes/
 
 #StarUnionServicios #LimpiezaInstitucional #Educacion #ClubesDeportivos #FacilitiesManagement #CalidadCertificada
 
@@ -103,7 +105,7 @@ En colegios, universidades y clubes deportivos nos adaptamos al calendario escol
 
 Atendemos aulas, pasillos, sanitarios, vestuarios, canchas de parquet y piletas con personal en nómina directa y control digital de presentismo.
 
-Conocé más en https://www.starunion.com.ar
+Cotizá tu abono de limpieza profesional hoy en https://www.starunion.com.ar/universidades-y-clubes/
 
 #StarUnionServicios #LimpiezaInstitucional #CalidadCertificada
 
@@ -112,14 +114,14 @@ Limpieza profesional para colegios, universidades y clubes deportivos en todo el
 
 Nos adaptamos al calendario escolar pausando o reduciendo el abono en vacaciones de verano e invierno. Mantenimiento diario de aulas, pasillos, vestuarios, pisos deportivos y piletas con personal en nómina directa.
 
-Más información en https://www.starunion.com.ar
+Cotizá tu abono de limpieza profesional hoy para tu colegio, universidad o club en https://www.starunion.com.ar/universidades-y-clubes/
 
 ### TikTok (cero URLs ni teléfonos)
-Colegios, universidades y clubes deportivos: pausamos o reducimos el abono en vacaciones de verano e invierno según tu actividad. Aulas, pasillos, vestuarios, pisos deportivos y piletas con equipos en nómina directa. Conocé más en el enlace del perfil.
+Colegios, universidades y clubes deportivos: pausamos o reducimos el abono en vacaciones de verano e invierno según tu actividad. Aulas, pasillos, vestuarios, pisos deportivos y piletas con equipos en nómina directa. Cotizá tu abono de limpieza profesional hoy desde el enlace del perfil.
 
 #StarUnionServicios #LimpiezaInstitucional #Colegios #ClubesDeportivos #CalidadCertificada
 
 ### YouTube Shorts
 - **Título:** Limpieza para colegios, universidades y clubes · Star Union Servicios
-- **Descripción:** Nos adaptamos al calendario escolar pausando o reduciendo el abono en vacaciones de verano e invierno. Aulas, pasillos, vestuarios, canchas de parquet y piletas. https://www.starunion.com.ar #StarUnionServicios #LimpiezaInstitucional #CalidadCertificada
+- **Descripción:** Nos adaptamos al calendario escolar pausando o reduciendo el abono en vacaciones de verano e invierno. Aulas, pasillos, vestuarios, canchas de parquet y piletas. Cotizá tu abono de limpieza profesional hoy en https://www.starunion.com.ar/universidades-y-clubes/ #StarUnionServicios #LimpiezaInstitucional #CalidadCertificada
 - **Tags:** `star union, limpieza colegios, universidades, clubes deportivos, piletas, calidad certificada`
