@@ -99,6 +99,7 @@
    - `3.000 m²` **solo** cuando se habla de la base operativa central en CABA (omitir en cobertura nacional/multi-sede, interior y saludos).
    - Taller propio: **prohibido** `"en cada cliente y en nuestra base"` y `"arenado"`; usar mantenimiento preventivo calendarizado + taller propio + stock de reposición.
    - Biblioteca combinatoria en `redes-sociales/bases-redes-2027/matriz_rotacion_b2b.json` (`11` pilares, `74` variaciones, `26` fotos HD `Tier A/B` + `4` clips `N1` en Drive).
+   - **Aprobación oficial `28/12/2026`:** el estándar visual `s3` (validado con `666bdd66`, `2027-01-04`) rige todo enero 2027 en adelante. Aprobalo Cloud (`mcp.js` / `api.js`) ya acepta `tema_id`, `pide`, `efemeride` y `soloEseDia`, no exige IDs de Canva para motor `s3`, y devuelve `https://aprobala-app.943ari.workers.dev/ver/<id>`. Cargar siempre `tema_id`, `pide` y (en fechas únicas) `efemeride: true` + `soloEseDia: true`.
 
 ## 10. ESTÁNDAR DE COMUNICACIÓN INTERNA (RRHH / EMILIANA ABAL) Y SISTEMA VISUAL FIESTAS 2026–2027 (PACK 2)
 - **Detalle completo en:** `MEMORIA_VIVA_ACUERDOS_STAR_UNION.md` (Sección 16 y 17).
