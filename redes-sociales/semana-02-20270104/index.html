@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Star Union · Previa Semana 2 (04/01 al 08/01/2027) — Estándar s3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --su-green: #03582d;
+      --su-green-dark: #024121;
+      --su-green-soft: #eef6f1;
+      --su-gray: #5f6762;
+      --su-text: #18231c;
+      --su-bg: #f6f8f7;
+      --su-border: #dce5df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--su-bg);
+      color: var(--su-text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 26px 18px 80px;
+    }
+    .topbar {
+      background: #fff;
+      border: 1px solid var(--su-border);
+      border-top: 6px solid var(--su-green);
+      border-radius: 16px;
+      padding: 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .topbar img { height: 44px; width: auto; }
+    .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--su-gray); }
+    h1 { margin: 2px 0 0; font-size: 22px; font-weight: 800; color: var(--su-green-dark); }
+    .badge {
+      background: #fffbeb;
+      border: 1px solid #f5d66b;
+      color: #6b4e03;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .agenda {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .ag-card {
+      background: #fff;
+      border: 1px solid var(--su-border);
+      border-left: 4px solid var(--su-green);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13px;
+    }
+    .ag-card.muted { border-left-color: #cbd5e1; color: var(--su-gray); }
+    .ag-card.ready { border-left-color: #03582d; background: #fbfdfb; }
+    .ag-card strong { display: block; color: var(--su-green-dark); font-size: 13.5px; margin-bottom: 3px; }
+    .ag-card a { color: var(--su-green); font-weight: 700; text-decoration: none; }
+    .ag-card a:hover { text-decoration: underline; }
+    .piece {
+      background: #fff;
+      border: 1px solid var(--su-border);
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin-bottom: 26px;
+    }
+    .piece-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--su-border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .piece-head h2 { margin: 0; font-size: 19px; font-weight: 800; color: var(--su-green-dark); }
+    .pill {
+      background: var(--su-green-soft);
+      color: var(--su-green-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+    .meta-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      background: #f8faf8;
+      border: 1px solid var(--su-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      margin-bottom: 20px;
+    }
+    .meta-bar code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.2px;
+      background: #e8efea;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #133522;
+      word-break: break-all;
+    }
+    .media-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 22px;
+      align-items: start;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 860px) { .media-layout { grid-template-columns: 1fr; } }
+    video {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--su-border);
+      background: #082417;
+      display: block;
+    }
+    .btn-dl {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 7px 12px;
+      background: var(--su-green-dark);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 8px;
+    }
+    .slides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .slide-box {
+      border: 1px solid var(--su-border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .slide-box img { width: 100%; height: auto; display: block; }
+    .slide-cap {
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--su-gray);
+      border-top: 1px solid var(--su-border);
+      background: #fbfdfb;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .tab-btn {
+      border: 1px solid var(--su-border);
+      background: #fbfdfb;
+      color: var(--su-text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--su-green-dark); border-color: var(--su-green-dark); color: #fff; }
+    .copy-box {
+      white-space: pre-wrap;
+      background: #fbfdfb;
+      border: 1px solid var(--su-border);
+      border-left: 4px solid var(--su-green);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #1f2937;
+    }
+    .gmb-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 18px;
+      align-items: start;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--su-border);
+    }
+    @media (max-width: 700px) { .gmb-row { grid-template-columns: 1fr; } }
+    .gmb-row img { width: 100%; border-radius: 10px; border: 1px solid var(--su-border); display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <img src="../bases-redes-2027/media/logo-horizontal-1200x300.png" alt="Star Union S.R.L.">
+        <div>
+          <div class="eyebrow">Previa antes de subir a Aprobalo Cloud · Estándar visual s3</div>
+          <h1>Semana 2 · Enero 2027 (04/01 al 08/01/2027)</h1>
+        </div>
+      </div>
+      <div class="badge">Solo previa · Pendiente de tu OK para subir</div>
+    </header>
+
+    <div class="agenda">
+      <div class="ag-card ready">
+        <strong>Lun 04/01 · Ya en Aprobalo</strong>
+        Limpieza de fachadas y trabajos en altura (voz al cierre).<br>
+        <a href="https://aprobala-app.943ari.workers.dev/ver/666bdd66-1f1e-4569-81ee-921fe5f7a023" target="_blank">Abrir en Aprobalo →</a>
+      </div>
+      <div class="ag-card muted">
+        <strong>Mar 05/01 · Libre</strong>
+        Día libre en Instagram según calendario operativo.
+      </div>
+      <div class="ag-card">
+        <strong>Mié 06/01 · Nueva (Previa)</strong>
+        Centro de capacitación propio · Fotos reales N1 de Drive · Voz al inicio.
+      </div>
+      <div class="ag-card">
+        <strong>Vie 08/01 · Nueva (Previa)</strong>
+        Colegios, universidades y clubes · Adaptación al calendario escolar · Voz al cierre.
+      </div>
+    </div>
+
+    <!-- PIEZA 1: MIE 06/01 -->
+    <section class="piece" id="mie06">
+      <div class="piece-head">
+        <h2>Miércoles 06/01/2027 · Centro de capacitación propio</h2>
+        <span class="pill">Audio 13/12 · Voz al inicio · Fotos Tier A Drive N1</span>
+      </div>
+      <div class="meta-bar">
+        <div><strong>tema_id:</strong> <code>eb11dc0a-b623-48fd-8f83-993e74e21281</code><br><span>Rubro 2 · Centro de Capacitación Propio</span></div>
+        <div><strong>pide:</strong> <code>["corte","carteles","portada","copies"]</code></div>
+        <div><strong>Fotos usadas:</strong> <code>D02</code> (<code>3024×4032</code>) + <code>D01</code> (<code>3024×4032</code>)</div>
+        <div><strong>Reglas:</strong> Sin Guaminí en capacitación · <code>3.000 m²</code> solo en lámina de base central</div>
+      </div>
+
+      <div class="media-layout">
+        <div>
+          <video controls playsinline preload="metadata" poster="02_mie06_capacitacion/story_0.jpg?v=20270106s3">
+            <source src="02_mie06_capacitacion/reel_12s.mp4?v=20270106s3" type="video/mp4">
+          </video>
+          <a class="btn-dl" href="02_mie06_capacitacion/reel_12s.mp4?v=20270106s3" download>Descargar Reel MP4 (12 s)</a>
+        </div>
+        <div>
+          <div class="slides-grid">
+            <div class="slide-box"><img src="02_mie06_capacitacion/feed_0.jpg?v=20270106s3" alt="Mié 06 Lámina 1"><div class="slide-cap">Feed 4:5 · Portada</div></div>
+            <div class="slide-box"><img src="02_mie06_capacitacion/feed_1.jpg?v=20270106s3" alt="Mié 06 Lámina 2"><div class="slide-cap">Feed 4:5 · Método</div></div>
+            <div class="slide-box"><img src="02_mie06_capacitacion/feed_2.jpg?v=20270106s3" alt="Mié 06 Lámina 3"><div class="slide-cap">Feed 4:5 · Base 3.000 m²</div></div>
+            <div class="slide-box"><img src="02_mie06_capacitacion/feed_3.jpg?v=20270106s3" alt="Mié 06 Lámina 4"><div class="slide-cap">Feed 4:5 · Cierre ISO</div></div>
+          </div>
+          <div class="gmb-row">
+            <img src="02_mie06_capacitacion/gmb_1x1.jpg?v=20270106s3" alt="Mié 06 GMB 1:1">
+            <div>
+              <div class="tabs" data-target="copy-cap"></div>
+              <div class="copy-box" id="copy-cap"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIEZA 2: VIE 08/01 -->
+    <section class="piece" id="vie08">
+      <div class="piece-head">
+        <h2>Viernes 08/01/2027 · Colegios, universidades y clubes deportivos</h2>
+        <span class="pill">Audio 13/12 · Voz al cierre · Calendario escolar 2027</span>
+      </div>
+      <div class="meta-bar">
+        <div><strong>tema_id sugerido:</strong> <code>c8d10683-427e-4338-a80b-ca6c0af0d222</code><br><span>Rubro 4 (o crear rubro <em>Educación y clubes</em>)</span></div>
+        <div><strong>pide:</strong> <code>["corte","carteles","portada","copies"]</code></div>
+        <div><strong>Fotos usadas:</strong> <code>perfit-educacion-aula.jpg</code> + <code>perfit-clubes-parquet.jpg</code></div>
+        <div><strong>Reglas:</strong> Sin <code>3.000 m²</code> · "piletas" y "pasillos" · Diferenciador receso aprobado</div>
+      </div>
+
+      <div class="media-layout">
+        <div>
+          <video controls playsinline preload="metadata" poster="03_vie08_educacion_clubes/story_0.jpg?v=20270108s3">
+            <source src="03_vie08_educacion_clubes/reel_12s.mp4?v=20270108s3" type="video/mp4">
+          </video>
+          <a class="btn-dl" href="03_vie08_educacion_clubes/reel_12s.mp4?v=20270108s3" download>Descargar Reel MP4 (12 s)</a>
+        </div>
+        <div>
+          <div class="slides-grid">
+            <div class="slide-box"><img src="03_vie08_educacion_clubes/feed_0.jpg?v=20270108s3" alt="Vie 08 Lámina 1"><div class="slide-cap">Feed 4:5 · Portada</div></div>
+            <div class="slide-box"><img src="03_vie08_educacion_clubes/feed_1.jpg?v=20270108s3" alt="Vie 08 Lámina 2"><div class="slide-cap">Feed 4:5 · Recesos</div></div>
+            <div class="slide-box"><img src="03_vie08_educacion_clubes/feed_2.jpg?v=20270108s3" alt="Vie 08 Lámina 3"><div class="slide-cap">Feed 4:5 · Clubes</div></div>
+            <div class="slide-box"><img src="03_vie08_educacion_clubes/feed_3.jpg?v=20270108s3" alt="Vie 08 Lámina 4"><div class="slide-cap">Feed 4:5 · Cierre ISO</div></div>
+          </div>
+          <div class="gmb-row">
+            <img src="03_vie08_educacion_clubes/gmb_1x1.jpg?v=20270108s3" alt="Vie 08 GMB 1:1">
+            <div>
+              <div class="tabs" data-target="copy-edu"></div>
+              <div class="copy-box" id="copy-edu"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const COPIES = {
+      'copy-cap': {
+        'Instagram': `La calidad de cada turno empieza antes de ingresar a tu empresa.\n\nCada persona que forma parte de nuestro equipo entrena en el centro de capacitación de nuestra base operativa, con práctica real sobre 6 superficies y operación segura de maquinaria profesional.\n\nSostenemos cada servicio con +500 personas en relación de dependencia directa, supervisión constante y gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nConocé nuestra metodología desde el enlace de la biografía o en nuestras Stories.\n\n#StarUnionServicios #CapacitacionOperativa #LimpiezaProfesional #FacilitiesManagement #CalidadCertificada #EmpresasArgentina`,
+        'LinkedIn': `Un estándar operativo sostenido en el tiempo exige formación previa y criterio técnico compartido.\n\nEn Star Union Servicios preparamos a cada integrante en el centro de capacitación de nuestra base operativa antes de asignarlo a un servicio:\n- Práctica real sobre 6 superficies y rutinas específicas por tipo de instalación.\n- Capacitación en operación segura de maquinaria profesional y uso adecuado de productos.\n- Base operativa propia de 3.000 m² con centro de capacitación, depósito y taller electromecánico.\n- Gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nConocé cómo respaldamos cada servicio: https://www.starunion.com.ar\n\n#StarUnionServicios #CapacitacionOperativa #FacilitiesManagement #LimpiezaProfesional #OperacionesB2B #CalidadCertificada`,
+        'Facebook': `La calidad de cada turno empieza antes de ingresar al servicio.\n\nEn Star Union Servicios formamos a cada equipo en el centro de capacitación de nuestra base operativa, con práctica real sobre 6 superficies y operación segura de maquinaria profesional.\n\nGestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nConocé más en https://www.starunion.com.ar\n\n#StarUnionServicios #CapacitacionOperativa #CalidadCertificada`,
+        'Google Business': `Equipos formados antes del primer turno. Cada integrante entrena en el centro de capacitación de nuestra base operativa con práctica real sobre 6 superficies y operación segura de maquinaria profesional.\n\n+500 personas en relación de dependencia directa y gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nMás información en https://www.starunion.com.ar`,
+        'TikTok': `Equipos formados antes de ingresar al servicio. Práctica real sobre 6 superficies y uso seguro de maquinaria profesional en el centro de capacitación de nuestra base operativa. Gestión ya certificada, en la mejora continua. Conocé más desde el enlace del perfil.\n\n#StarUnionServicios #CapacitacionOperativa #LimpiezaProfesional #CalidadCertificada`,
+        'YouTube Shorts': `Título: Equipos formados antes del primer turno · Star Union Servicios\n\nDescripción: Centro de capacitación propio con práctica real sobre 6 superficies y operación segura de maquinaria profesional. Gestión ya certificada, en la mejora continua. https://www.starunion.com.ar #StarUnionServicios #CapacitacionOperativa #CalidadCertificada\n\nTags: star union, capacitacion operativa, limpieza profesional, maquinaria industrial, calidad certificada`
+      },
+      'copy-edu': {
+        'Instagram': `En colegios, universidades y clubes deportivos, la limpieza acompaña el calendario real de la institución.\n\nNos adaptamos al calendario escolar: pausamos o reducimos el abono durante las vacaciones de verano e invierno según la actividad de cada sede, sin perder al equipo formado para tu espacio.\n\nAtendemos aulas, pasillos, sanitarios, vestuarios, canchas de parquet, piletas y predios de alto tránsito con control digital de presentismo (GPS y validación facial) y reemplazo con personal propio ante ausencias.\n\nGestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nConsultá y solicitá cotización desde el enlace de la biografía o en nuestras Stories.\n\n#StarUnionServicios #LimpiezaInstitucional #Colegios #Universidades #ClubesDeportivos #CalidadCertificada`,
+        'LinkedIn': `Planificar la higiene de instituciones educativas y clubes deportivos requiere flexibilidad contractual y equipos estables todo el año.\n\nEn Star Union Servicios acompañamos colegios, universidades y clubes en todo el país:\n- Adaptación al calendario escolar: pausamos o reducimos el abono en vacaciones de verano e invierno según la operación de cada sede.\n- Cuidado técnico de aulas, pasillos, sanitarios, vestuarios, canchas de parquet, piletas y espacios verdes.\n- Fichaje digital geolocalizado (GPS) con validación facial y reemplazo con personal propio ante ausencias.\n- Gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nConocé el esquema para tu institución: https://www.starunion.com.ar\n\n#StarUnionServicios #LimpiezaInstitucional #Educacion #ClubesDeportivos #FacilitiesManagement #CalidadCertificada`,
+        'Facebook': `En colegios, universidades y clubes deportivos nos adaptamos al calendario escolar: pausamos o reducimos el abono durante las vacaciones de verano e invierno según la actividad de cada sede.\n\nAtendemos aulas, pasillos, sanitarios, vestuarios, canchas de parquet y piletas con personal en nómina directa y control digital de presentismo.\n\nConocé más en https://www.starunion.com.ar\n\n#StarUnionServicios #LimpiezaInstitucional #CalidadCertificada`,
+        'Google Business': `Limpieza profesional para colegios, universidades y clubes deportivos en todo el país.\n\nNos adaptamos al calendario escolar pausando o reduciendo el abono en vacaciones de verano e invierno. Mantenimiento diario de aulas, pasillos, vestuarios, pisos deportivos y piletas con personal en nómina directa.\n\nMás información en https://www.starunion.com.ar`,
+        'TikTok': `Colegios, universidades y clubes deportivos: pausamos o reducimos el abono en vacaciones de verano e invierno según tu actividad. Aulas, pasillos, vestuarios, pisos deportivos y piletas con equipos en nómina directa. Conocé más en el enlace del perfil.\n\n#StarUnionServicios #LimpiezaInstitucional #Colegios #ClubesDeportivos #CalidadCertificada`,
+        'YouTube Shorts': `Título: Limpieza para colegios, universidades y clubes · Star Union Servicios\n\nDescripción: Nos adaptamos al calendario escolar pausando o reduciendo el abono en vacaciones de verano e invierno. Aulas, pasillos, vestuarios, canchas de parquet y piletas. https://www.starunion.com.ar #StarUnionServicios #LimpiezaInstitucional #CalidadCertificada\n\nTags: star union, limpieza colegios, universidades, clubes deportivos, piletas, calidad certificada`
+      }
+    };
+
+    document.querySelectorAll('.tabs').forEach(row => {
+      const targetId = row.dataset.target;
+      const box = document.getElementById(targetId);
+      const data = COPIES[targetId];
+      const keys = Object.keys(data);
+      row.innerHTML = keys.map((k, i) => `<button class="tab-btn${i===0?' active':''}" data-k="${k}">${k}</button>`).join('');
+      box.textContent = data[keys[0]];
+      row.addEventListener('click', e => {
+        const b = e.target.closest('.tab-btn');
+        if (!b) return;
+        row.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        box.textContent = data[b.dataset.k];
+      });
+    });
+  </script>
+</body>
+</html>
