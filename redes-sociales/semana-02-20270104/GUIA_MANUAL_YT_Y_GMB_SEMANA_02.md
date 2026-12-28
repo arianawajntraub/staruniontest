@@ -1,9 +1,8 @@
 # Guía a mano · YouTube Shorts y Google Business (Semana 2 · 04/01 al 08/01/2027)
 
-> Las 3 piezas están cargadas en Aprobalo Cloud en estado **Por aprobar** (`en_duenio`, sin publicar).
+> Las 3 piezas están cargadas en Aprobalo Cloud en estado **Por aprobar** (`en_duenio`, sin publicar), ya con las URLs específicas de cada vertical en Facebook, LinkedIn, GMB y YouTube (Instagram y TikTok sin URLs).
 > Instagram, Facebook y LinkedIn salen automático al aprobar.
 > YouTube Shorts y Google Business Profile se suben a mano usando los archivos y textos listos acá abajo.
-> **Nota sobre URLs:** Aprobalo Cloud todavía recorta subrutas a `https://www.starunion.com.ar` (regla vieja de staging). Acá tenés las URLs específicas de cada vertical para pegarlas directo en Shorts y en el botón nativo de Google Business.
 
 ## Resumen rápido
 
