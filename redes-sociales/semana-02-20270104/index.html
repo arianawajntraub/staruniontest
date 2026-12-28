@@ -211,6 +211,57 @@
     .gmb-meta { font-size: 12px; color: #374151; margin-top: 8px; line-height: 1.45; }
     .gmb-meta strong { color: var(--su-dark); }
     .gmb-meta code { font-size: 11px; background: #f3f4f6; padding: 1px 5px; border-radius: 4px; }
+    .guide-panel {
+      background: #fff;
+      border: 2px solid var(--su-green);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(2,65,33,0.06);
+    }
+    .guide-panel h2 { margin: 0 0 6px; font-size: 19px; color: var(--su-green-dark); }
+    .guide-sub { font-size: 13px; color: #374151; margin: 0 0 16px; }
+    .guide-sub a { color: var(--su-green); font-weight: 700; text-decoration: none; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .guide-card {
+      background: #fbfdfb;
+      border: 1px solid var(--su-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 12.5px;
+    }
+    .guide-card h3 { margin: 0 0 10px; font-size: 14px; color: var(--su-green-dark); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .guide-card .tag { font-size: 11px; font-weight: 700; background: #e6f2ea; color: var(--su-green-dark); padding: 2px 8px; border-radius: 999px; }
+    .guide-field { margin-bottom: 10px; }
+    .guide-field-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .guide-field-head strong { font-size: 11.5px; color: var(--su-dark); text-transform: uppercase; letter-spacing: 0.03em; }
+    .btn-copy {
+      border: 1px solid var(--su-green);
+      background: #fff;
+      color: var(--su-green-dark);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-copy:hover { background: var(--su-green); color: #fff; }
+    .btn-copy.copied { background: var(--su-green-dark); border-color: var(--su-green-dark); color: #fff; }
+    .guide-val {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 12px;
+      color: #1f2937;
+      line-height: 1.4;
+    }
+    .guide-paths { font-size: 11px; color: #4b5563; background: #f3f4f6; border-radius: 7px; padding: 7px 9px; margin-bottom: 10px; word-break: break-all; line-height: 1.45; }
+    .guide-paths a { color: var(--su-green-dark); font-weight: 700; text-decoration: none; }
+    .guide-sep { border-top: 1px dashed var(--su-border); margin: 10px 0; }
   </style>
 </head>
 <body>
@@ -219,16 +270,16 @@
       <div class="topbar-left">
         <img src="../bases-redes-2027/media/logo-horizontal-1200x300.png" alt="Star Union S.R.L.">
         <div>
-          <div class="eyebrow">Previa antes de subir a Aprobalo Cloud · Estándar visual s3 + GMB alternado</div>
+          <div class="eyebrow">Estándar visual s3 · GMB alternado · CTAs B2B obligatorios</div>
           <h1>Semana 2 · Enero 2027 (04/01 al 08/01/2027)</h1>
         </div>
       </div>
-      <div class="badge">GMB: Video → Placa → Video · CTAs B2B obligatorios</div>
+      <div class="badge">3 piezas cargadas en Aprobalo (Por aprobar · Sin publicar)</div>
     </header>
 
     <div class="agenda">
       <div class="ag-card ready">
-        <strong>Lun 04/01 · En Aprobalo (copies actualizados)</strong>
+        <strong>Lun 04/01 · En Aprobalo</strong>
         Limpieza de fachadas y altura · GMB: <strong>Video 1:1</strong> · Voz al cierre.<br>
         <a href="https://aprobala-app.943ari.workers.dev/ver/666bdd66-1f1e-4569-81ee-921fe5f7a023" target="_blank">Abrir en Aprobalo →</a>
       </div>
@@ -236,15 +287,24 @@
         <strong>Mar 05/01 · Libre</strong>
         Día libre en Instagram según calendario operativo.
       </div>
-      <div class="ag-card">
-        <strong>Mié 06/01 · Nueva (Previa)</strong>
-        Centro de capacitación propio · GMB: <strong>Placa 1:1</strong> · Voz al inicio.
+      <div class="ag-card ready">
+        <strong>Mié 06/01 · En Aprobalo</strong>
+        Centro de capacitación propio · GMB: <strong>Placa 1:1</strong> · Voz al inicio.<br>
+        <a href="https://aprobala-app.943ari.workers.dev/ver/0627975c-a452-4786-80aa-9f20f13aaaf4" target="_blank">Abrir en Aprobalo →</a>
       </div>
-      <div class="ag-card">
-        <strong>Vie 08/01 · Nueva (Previa)</strong>
-        Colegios, universidades y clubes · GMB: <strong>Video 1:1</strong> · Voz al cierre.
+      <div class="ag-card ready">
+        <strong>Vie 08/01 · En Aprobalo</strong>
+        Colegios, universidades y clubes · GMB: <strong>Video 1:1</strong> · Voz al cierre.<br>
+        <a href="https://aprobala-app.943ari.workers.dev/ver/b43a4016-8053-467b-a93c-062d779c52c7" target="_blank">Abrir en Aprobalo →</a>
       </div>
     </div>
+
+    <!-- GUÍA A MANO YT SHORTS + GOOGLE BUSINESS CON BOTONES COPIAR -->
+    <section class="guide-panel" id="guia-manual">
+      <h2>Guía a mano · YouTube Shorts y Google Business (1 clic para copiar)</h2>
+      <p class="guide-sub">IG, FB y LinkedIn salen automático al aprobar en Aprobalo. Para YouTube Shorts y Google Business subí a mano con las rutas exactas en tu Mac / Drive o descargando directo desde acá. Archivo Markdown: <a href="GUIA_MANUAL_YT_Y_GMB_SEMANA_02.md" target="_blank">GUIA_MANUAL_YT_Y_GMB_SEMANA_02.md</a>.</p>
+      <div class="guide-grid" id="guide-grid"></div>
+    </section>
 
     <!-- PIEZA 0: LUN 04/01 (GMB VIDEO 1:1 + COPIES CON CTA ACTUALIZADOS) -->
     <section class="piece" id="lun04">
@@ -280,9 +340,9 @@
         <span class="pill">Audio 13/12 · Voz al inicio · GMB: Placa 1:1</span>
       </div>
       <div class="meta-bar">
+        <div><strong>Aprobalo Cloud:</strong> <a href="https://aprobala-app.943ari.workers.dev/ver/0627975c-a452-4786-80aa-9f20f13aaaf4" target="_blank">Abrir pieza 0627975c →</a></div>
         <div><strong>tema_id:</strong> <code>eb11dc0a-b623-48fd-8f83-993e74e21281</code><br><span>Rubro 2 · Centro de Capacitación Propio</span></div>
         <div><strong>pide:</strong> <code>["corte","carteles","portada","copies"]</code></div>
-        <div><strong>Fotos usadas:</strong> <code>D02</code> (<code>3024×4032</code>) + <code>D01</code> (<code>3024×4032</code>)</div>
         <div><strong>Botón GMB:</strong> Más información → <code>/cotizar/</code></div>
       </div>
 
@@ -322,9 +382,9 @@
         <span class="pill">Audio 13/12 · Voz al cierre · GMB: Video cuadrado 1:1</span>
       </div>
       <div class="meta-bar">
-        <div><strong>tema_id sugerido:</strong> <code>c8d10683-427e-4338-a80b-ca6c0af0d222</code><br><span>Rubro 4 (o crear rubro <em>Educación y clubes</em>)</span></div>
+        <div><strong>Aprobalo Cloud:</strong> <a href="https://aprobala-app.943ari.workers.dev/ver/b43a4016-8053-467b-a93c-062d779c52c7" target="_blank">Abrir pieza b43a4016 →</a></div>
+        <div><strong>tema_id:</strong> <code>c8d10683-427e-4338-a80b-ca6c0af0d222</code><br><span>Rubro 4 · Respuesta Inmediata y Presentismo</span></div>
         <div><strong>pide:</strong> <code>["corte","carteles","portada","copies"]</code></div>
-        <div><strong>Fotos usadas:</strong> <code>perfit-educacion-aula.jpg</code> + <code>perfit-clubes-parquet.jpg</code></div>
         <div><strong>Botón GMB:</strong> Más información → <code>/universidades-y-clubes/</code></div>
       </div>
 
@@ -403,6 +463,111 @@
         box.textContent = data[b.dataset.k];
       });
     });
+
+    const MANUAL_GUIDE = [
+      {
+        fecha: 'Lun 04/01 · Altura',
+        gmbTipo: 'GMB: Video 1:1',
+        ytFile: '01_lun04_altura/reel_12s.mp4',
+        ytMac: '/Users/arianawajntraub/Documents/antigravity/star-union/redes-sociales/semana-02-20270104/01_lun04_altura/reel_12s.mp4',
+        ytDrive: 'su para AG/REDES_SOCIALES_SEMANA_02_20270104/01_lun04_altura/reel_12s.mp4',
+        ytTitulo: 'Limpieza de fachadas y trabajos en altura · Star Union Servicios',
+        ytDesc: 'Cuadrilla propia en nómina directa, planificación por franjas de menor circulación y supervisión en sitio. Gestión ya certificada, en la mejora continua. Cotizá tu servicio hoy en https://www.starunion.com.ar/limpieza-en-altura/ #StarUnionServicios #LimpiezaEnAltura #CalidadCertificada',
+        ytTags: 'star union, limpieza en altura, fachadas vidriadas, edificios corporativos, calidad certificada',
+        gmbFile: '01_lun04_altura/gmb_1x1.mp4',
+        gmbMac: '/Users/arianawajntraub/Documents/antigravity/star-union/redes-sociales/semana-02-20270104/01_lun04_altura/gmb_1x1.mp4',
+        gmbDrive: 'su para AG/REDES_SOCIALES_SEMANA_02_20270104/01_lun04_altura/gmb_1x1.mp4',
+        gmbCopy: 'Limpieza de fachadas vidriadas y trabajos en altura con cuadrilla propia en nómina directa.\n\nPlanificación por franjas de menor circulación, supervisión constante en sitio y cobertura en todo el país para edificios corporativos, plantas industriales y grandes superficies. Gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nCotizá tu servicio hoy para tu edificio o planta en https://www.starunion.com.ar/limpieza-en-altura/',
+        gmbUrl: 'https://www.starunion.com.ar/limpieza-en-altura/'
+      },
+      {
+        fecha: 'Mié 06/01 · Capacitación',
+        gmbTipo: 'GMB: Placa 1:1',
+        ytFile: '02_mie06_capacitacion/reel_12s.mp4',
+        ytMac: '/Users/arianawajntraub/Documents/antigravity/star-union/redes-sociales/semana-02-20270104/02_mie06_capacitacion/reel_12s.mp4',
+        ytDrive: 'su para AG/REDES_SOCIALES_SEMANA_02_20270104/02_mie06_capacitacion/reel_12s.mp4',
+        ytTitulo: 'Equipos formados antes del primer turno · Star Union Servicios',
+        ytDesc: 'Centro de capacitación propio con práctica real sobre 6 superficies y operación segura de maquinaria profesional. Gestión ya certificada, en la mejora continua. Cotizá tu abono de limpieza profesional hoy en https://www.starunion.com.ar/cotizar/ #StarUnionServicios #CapacitacionOperativa #CalidadCertificada',
+        ytTags: 'star union, capacitacion operativa, limpieza profesional, maquinaria industrial, calidad certificada',
+        gmbFile: '02_mie06_capacitacion/gmb_1x1.jpg',
+        gmbMac: '/Users/arianawajntraub/Documents/antigravity/star-union/redes-sociales/semana-02-20270104/02_mie06_capacitacion/gmb_1x1.jpg',
+        gmbDrive: 'su para AG/REDES_SOCIALES_SEMANA_02_20270104/02_mie06_capacitacion/gmb_1x1.jpg',
+        gmbCopy: 'Equipos formados antes del primer turno. Cada integrante entrena en el centro de capacitación de nuestra base operativa con práctica real sobre 6 superficies y operación segura de maquinaria profesional.\n\n+500 personas en relación de dependencia directa y gestión ya certificada, en la mejora continua, auditada por TÜV Rheinland.\n\nCotizá tu abono de limpieza profesional hoy o pedí referencias para tu sector en https://www.starunion.com.ar/cotizar/',
+        gmbUrl: 'https://www.starunion.com.ar/cotizar/'
+      },
+      {
+        fecha: 'Vie 08/01 · Educación y clubes',
+        gmbTipo: 'GMB: Video 1:1',
+        ytFile: '03_vie08_educacion_clubes/reel_12s.mp4',
+        ytMac: '/Users/arianawajntraub/Documents/antigravity/star-union/redes-sociales/semana-02-20270104/03_vie08_educacion_clubes/reel_12s.mp4',
+        ytDrive: 'su para AG/REDES_SOCIALES_SEMANA_02_20270104/03_vie08_educacion_clubes/reel_12s.mp4',
+        ytTitulo: 'Limpieza para colegios, universidades y clubes · Star Union Servicios',
+        ytDesc: 'Nos adaptamos al calendario escolar pausando o reduciendo el abono en vacaciones de verano e invierno. Aulas, pasillos, vestuarios, canchas de parquet y piletas. Cotizá tu abono de limpieza profesional hoy en https://www.starunion.com.ar/universidades-y-clubes/ #StarUnionServicios #LimpiezaInstitucional #CalidadCertificada',
+        ytTags: 'star union, limpieza colegios, universidades, clubes deportivos, piletas, calidad certificada',
+        gmbFile: '03_vie08_educacion_clubes/gmb_1x1.mp4',
+        gmbMac: '/Users/arianawajntraub/Documents/antigravity/star-union/redes-sociales/semana-02-20270104/03_vie08_educacion_clubes/gmb_1x1.mp4',
+        gmbDrive: 'su para AG/REDES_SOCIALES_SEMANA_02_20270104/03_vie08_educacion_clubes/gmb_1x1.mp4',
+        gmbCopy: 'Limpieza profesional para colegios, universidades y clubes deportivos en todo el país.\n\nNos adaptamos al calendario escolar pausando o reduciendo el abono en vacaciones de verano e invierno. Mantenimiento diario de aulas, pasillos, vestuarios, pisos deportivos y piletas con personal en nómina directa.\n\nCotizá tu abono de limpieza profesional hoy para tu colegio, universidad o club en https://www.starunion.com.ar/universidades-y-clubes/',
+        gmbUrl: 'https://www.starunion.com.ar/universidades-y-clubes/'
+      }
+    ];
+
+    function escHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function fieldHtml(label, value) {
+      return `<div class="guide-field">
+        <div class="guide-field-head"><strong>${label}</strong><button type="button" class="btn-copy" data-copy="${escHtml(value).replace(/"/g, '&quot;')}">Copiar</button></div>
+        <div class="guide-val">${escHtml(value)}</div>
+      </div>`;
+    }
+
+    const gGrid = document.getElementById('guide-grid');
+    if (gGrid) {
+      gGrid.innerHTML = MANUAL_GUIDE.map(item => `
+        <article class="guide-card">
+          <h3><span>${escHtml(item.fecha)}</span><span class="tag">${escHtml(item.gmbTipo)}</span></h3>
+          <div class="guide-paths">
+            <strong>YouTube Shorts (9:16):</strong> <a href="${item.ytFile}" download>Descargar MP4</a><br>
+            Mac: ${escHtml(item.ytMac)}<br>
+            Drive: ${escHtml(item.ytDrive)}
+          </div>
+          ${fieldHtml('YT · Título', item.ytTitulo)}
+          ${fieldHtml('YT · Descripción', item.ytDesc)}
+          ${fieldHtml('YT · Tags', item.ytTags)}
+          <div class="guide-sep"></div>
+          <div class="guide-paths">
+            <strong>${escHtml(item.gmbTipo)}:</strong> <a href="${item.gmbFile}" download>Descargar archivo</a><br>
+            Mac: ${escHtml(item.gmbMac)}<br>
+            Drive: ${escHtml(item.gmbDrive)}
+          </div>
+          ${fieldHtml('GMB · Copy', item.gmbCopy)}
+          ${fieldHtml('GMB · URL botón "Más información"', item.gmbUrl)}
+        </article>
+      `).join('');
+
+      gGrid.addEventListener('click', async e => {
+        const btn = e.target.closest('.btn-copy');
+        if (!btn) return;
+        const txt = btn.getAttribute('data-copy') || '';
+        try {
+          await navigator.clipboard.writeText(txt);
+          const orig = btn.textContent;
+          btn.textContent = 'Copiado ✓';
+          btn.classList.add('copied');
+          setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1400);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          btn.textContent = 'Copiado ✓';
+          setTimeout(() => { btn.textContent = 'Copiar'; }, 1400);
+        }
+      });
+    }
   </script>
 </body>
 </html>
