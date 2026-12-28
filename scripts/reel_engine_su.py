@@ -511,6 +511,9 @@ def make_photo_scene_spec(
     mosca_kind="auto",
     kb_dir=1,
     min_side=1000,
+    card_x0=64,
+    card_x1=924,
+    card_y1=1520,
 ):
     """Prepara una escena de foto con Ken Burns subpíxel + franja frosted + mosca adaptativa."""
     oversized = prepare_oversized_photo(photo_path, W, H, centering=centering, margin_scale=1.074, min_side=min_side)
@@ -548,6 +551,9 @@ def make_photo_scene_spec(
         "use_top_scrim": use_top_scrim,
         "mosca": resolved_bug,
         "lum": (round(lum_mean, 3), round(lum_std, 3)),
+        "card_x0": card_x0,
+        "card_x1": card_x1,
+        "card_y1": card_y1,
     }
 
 
@@ -575,6 +581,9 @@ def _render_scene_frame(spec, scene_idx, local_f):
             spec["subline"],
             footer_meta=spec["footer_meta"],
             anim_local_f=anim_f,
+            x0=spec.get("card_x0", 64),
+            x1=spec.get("card_x1", 924),
+            y1=spec.get("card_y1", 1520),
             use_top_scrim=spec["use_top_scrim"],
             is_tall=True,
         )
