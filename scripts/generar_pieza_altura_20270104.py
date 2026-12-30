@@ -97,37 +97,35 @@ def comp_portada_altura(w, h, safe_t, safe_b):
 
 
 def comp_dato_foto_altura(w, h, safe_t, safe_b):
-    eyebrow = "UN SOLO PROVEEDOR INTEGRAL"
+    eyebrow = "UN SOLO PROVEEDOR"
     kpi = "+500"
-    subhead = "Personas en nómina directa en todo el país"
-    lead = "Integramos la limpieza interior diaria y los trabajos en altura de torres, plantas y centros comerciales."
-    assert_clean_slide_text([eyebrow, kpi, subhead, lead], "altura_dato_foto")
+    subhead = "Personas en equipo propio"
+    assert_clean_slide_text([eyebrow, kpi, subhead], "altura_dato_foto")
     assert_hd_photo(PHOTO_ALTURA_T2, min_side=950)
 
     is_tall = h > 1500
     canvas = Image.new("RGBA", (w, h), WHITE)
     d = draw_chrome(canvas, left_bar=True)
-    x0 = 92 if is_tall else 84
-    x1 = 940 if is_tall else 996
+    x0 = 92 if is_tall else 82
+    x1 = 940 if is_tall else 998
     cw = x1 - x0
 
-    cur_y = safe_t + (32 if is_tall else 28)
-    d.text((x0, cur_y), eyebrow, font=fnt(FONT_EX, 22), fill=GRAY)
-    cur_y = draw_left_text(d, x0, cur_y + 42, kpi, fnt(FONT_EX, 90 if is_tall else 84), GREEN_DARK, max_w=cw, line_gap=4)
-    cur_y = draw_left_text(d, x0, cur_y + 8, subhead, fnt(FONT_BOLD, 34 if is_tall else 32), GREEN, max_w=cw, line_gap=8)
-    d.rounded_rectangle([x0, cur_y + 16, x0 + 128, cur_y + 22], radius=3, fill=GOLD)
-    cur_y = draw_left_text(d, x0, cur_y + 46, lead, fnt(FONT_REG, 28 if is_tall else 27), TEXT_DARK, max_w=cw, line_gap=11)
+    cur_y = safe_t + (28 if is_tall else 24)
+    d.text((x0, cur_y), eyebrow, font=fnt(FONT_EX, 30 if is_tall else 27), fill=GRAY)
+    cur_y = draw_left_text(d, x0, cur_y + (50 if is_tall else 44), kpi, fnt(FONT_EX, 108 if is_tall else 96), GREEN_DARK, max_w=cw, line_gap=4)
+    cur_y = draw_left_text(d, x0, cur_y + 10, subhead, fnt(FONT_BOLD, 42 if is_tall else 38), GREEN, max_w=cw, line_gap=8)
+    d.rounded_rectangle([x0, cur_y + 20, x0 + 136, cur_y + 26], radius=3, fill=GOLD)
 
     foot_line_y = safe_b - (88 if is_tall else 84)
-    ph_y0 = cur_y + 30
+    ph_y0 = cur_y + 52
     ph_y1 = foot_line_y - 30
     bw, bh = int(x1 - x0), int(ph_y1 - ph_y0)
     ph = Image.open(PHOTO_ALTURA_T2).convert("RGB")
     ph = ImageOps.fit(ph, (bw, bh), method=Image.Resampling.LANCZOS, centering=(0.48, 0.35)).convert("RGBA")
     mask = Image.new("L", (bw, bh), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, bw, bh], radius=20, fill=255)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, bw, bh], radius=22, fill=255)
     canvas.paste(ph, (int(x0), int(ph_y0)), mask)
-    d.rounded_rectangle([x0, ph_y0, x1, ph_y1], radius=20, outline=DIVIDER, width=2)
+    d.rounded_rectangle([x0, ph_y0, x1, ph_y1], radius=22, outline=DIVIDER, width=2)
 
     draw_footer_web(canvas, x0, x1, foot_line_y)
     return canvas
@@ -145,26 +143,26 @@ def build_altura_gmb_video():
         make_square_editorial_scene_spec(
             comp_square_editorial_cards(
                 "TRABAJOS EN ALTURA",
-                "Coordinación planificada\nen cada edificio",
-                "Limpieza de fachadas vidriadas sin frenar la actividad diaria.",
+                "Coordinación segura\nen cada edificio",
+                "",
                 [
-                    ("Cuadrilla propia habilitada", "Personal en nómina directa con equipamiento profesional."),
-                    ("Planificación por franjas", "Horarios de menor circulación y supervisión constante en sitio."),
+                    ("Cuadrilla propia habilitada", "Personal en relación directa con equipo profesional."),
+                    ("Planificación por franjas", "Horarios de baja circulación y supervisión en sitio."),
                 ],
             )
         ),
         make_square_photo_scene_spec(
             PHOTO_ALTURA_T2, (0.48, 0.35),
-            "UN SOLO PROVEEDOR INTEGRAL",
-            "+500 personas\nen nómina directa",
-            "Limpieza interior diaria y altura en todo el país",
+            "UN SOLO PROVEEDOR",
+            "+500 personas\nen equipo propio",
+            "Limpieza interior y altura en todo el país",
             mosca_kind="auto", kb_dir=-1, min_side=950,
         ),
         make_square_editorial_scene_spec(
             comp_square_cierre_iso(
-                "RESPALDO AUDITABLE",
-                "Gestión de la Calidad\ncertificada ISO 9001:2015",
-                "Sistema auditado por TÜV Rheinland para edificios, plantas y grandes superficies.",
+                "CALIDAD CERTIFICADA",
+                "Gestión auditada\nISO 9001:2015",
+                "TÜV Rheinland · Edificios, plantas y sedes.",
                 "Cotizá tu servicio hoy",
             )
         ),
@@ -190,21 +188,21 @@ def main():
         comp_portada_altura,
         lambda w, h, st, sb: comp_editorial_cards(
             w, h, st, sb,
-            "TRABAJOS EN ALTURA · OPERACIÓN SEGURA",
-            "Coordinación planificada\nen cada edificio",
-            "Ejecutamos limpieza de fachadas vidriadas y frentes corporativos sin interrumpir la actividad diaria.",
+            "TRABAJOS EN ALTURA",
+            "Coordinación segura\nen cada edificio",
+            "",
             [
-                ("Cuadrilla propia habilitada", "Personal en nómina directa capacitado para trabajos en altura con equipamiento profesional."),
-                ("Planificación por franjas", "Organizamos horarios de menor circulación con supervisión constante en sitio."),
+                ("Cuadrilla propia habilitada", "Personal en relación directa con equipo profesional."),
+                ("Planificación por franjas", "Horarios de baja circulación y supervisión en sitio."),
             ],
-            hero_kpi=False, show_header=True,
+            hero_kpi=False, show_header=False,
         ),
         comp_dato_foto_altura,
         lambda w, h, st, sb: comp_cierre_iso(
             w, h, st, sb,
-            "RESPALDO AUDITABLE",
-            "Gestión de la Calidad\ncertificada ISO 9001:2015",
-            "Sistema auditado por TÜV Rheinland para edificios corporativos, plantas y grandes superficies.",
+            "CALIDAD CERTIFICADA",
+            "Gestión auditada\nISO 9001:2015",
+            "TÜV Rheinland · Edificios, plantas y sedes.",
             "Cotizá tu servicio hoy",
         ),
     ]
@@ -227,7 +225,7 @@ def main():
     gmb = comp_gmb_photo(
         "TRABAJOS EN ALTURA",
         "Fachadas y vidrios\ncon cuadrilla propia",
-        "Cuadrilla propia en nómina directa, planificación por franjas y cobertura en todo el país.",
+        "Cuadrilla propia, planificación por franjas y cobertura nacional.",
         "Cotizá tu servicio hoy",
         PHOTO_ALTURA_PORTADA, (0.45, 0.35),
     )

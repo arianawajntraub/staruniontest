@@ -61,8 +61,8 @@ from generar_semana1_20261228 import (  # noqa: E402
 
 
 def comp_square_editorial_cards(eyebrow, headline, subline, cards):
-    """Lámina editorial cuadrada 1080x1080 para video GMB (estándar s3)."""
-    texts = [eyebrow, headline, subline] + [t for c in cards for t in c]
+    """Lámina editorial cuadrada 1080x1080 para video GMB (estándar s3 legible)."""
+    texts = [eyebrow, headline] + ([subline] if subline else []) + [t for c in cards for t in c]
     assert_clean_slide_text(texts, "sq_editorial_cards")
     w = h = 1080
     canvas = Image.new("RGBA", (w, h), WHITE)
@@ -71,42 +71,47 @@ def comp_square_editorial_cards(eyebrow, headline, subline, cards):
     d.rectangle([0, h - 12, w, h], fill=GREEN)
     d.rectangle([0, 0, 14, h], fill=GREEN)
 
-    x0, x1 = 76, w - 76
+    x0, x1 = 80, w - 80
     cx, cw = (x0 + x1) / 2, x1 - x0
 
-    draw_header_row(canvas, x0, x1, 78, logo_w=245, qr_w=235)
-    d.line([x0, 132, x1, 132], fill=DIVIDER, width=2)
+    paste_fit(canvas, LOGO_PATH, 215, 70, x0 + 107, 76)
+    d.line([x0, 124, x1, 124], fill=DIVIDER, width=2)
 
-    cur_y = 172
-    d.text((x0, cur_y), eyebrow, font=fnt(FONT_EX, 21), fill=GREEN)
-    cur_y = draw_left_text(d, x0, cur_y + 38, headline, fnt(FONT_EX, 52), GREEN_DARK, max_w=cw, line_gap=8)
-    d.rounded_rectangle([x0, cur_y + 18, x0 + 104, cur_y + 23], radius=2, fill=GOLD)
-    cur_y = draw_left_text(d, x0, cur_y + 44, subline, fnt(FONT_REG, 27), TEXT_DARK, max_w=cw, line_gap=10)
-    cur_y += 38
+    cur_y = 158
+    d.text((x0, cur_y), eyebrow, font=fnt(FONT_EX, 28), fill=GREEN)
+    cur_y = draw_left_text(d, x0, cur_y + 44, headline, fnt(FONT_EX, 60), GREEN_DARK, max_w=cw, line_gap=10)
+    d.rounded_rectangle([x0, cur_y + 20, x0 + 124, cur_y + 26], radius=3, fill=GOLD)
+    if subline:
+        cur_y = draw_left_text(d, x0, cur_y + 46, subline, fnt(FONT_REG, 30), TEXT_DARK, max_w=cw, line_gap=10)
+        cur_y += 34
+    else:
+        cur_y += 52
 
-    card_h = 156
+    foot_y = 974
     gap = 24
-    foot_y = 976
-    avail = foot_y - 28 - cur_y
-    if len(cards) * card_h + (len(cards) - 1) * gap > avail:
-        card_h = max(124, int((avail - (len(cards) - 1) * gap) / len(cards)))
+    n_cards = max(1, len(cards))
+    avail = foot_y - 32 - cur_y
+    card_h = min(220, max(180, int((avail - (n_cards - 1) * gap) / n_cards)))
+    total_cards_h = n_cards * card_h + (n_cards - 1) * gap
+    if avail - total_cards_h > 28:
+        cur_y += int((avail - total_cards_h) * 0.35)
 
     for title, desc in cards:
         draw_editorial_card(
             d, x0, cur_y, x1, cur_y + card_h,
             title, desc,
-            fnt(FONT_EX, 29),
-            fnt(FONT_REG, 24),
+            fnt(FONT_EX, 38),
+            fnt(FONT_REG, 30),
         )
         cur_y += card_h + gap
 
     d.line([x0, foot_y, x1, foot_y], fill=DIVIDER, width=2)
-    draw_centered_text(d, cx, foot_y + 20, "Somos Star Union. Sabemos de limpieza.", fnt(FONT_EX, 23), GREEN_DARK)
+    draw_centered_text(d, cx, foot_y + 20, "Somos Star Union. Sabemos de limpieza.", fnt(FONT_EX, 26), GREEN_DARK)
     return canvas
 
 
 def comp_square_cierre_iso(eyebrow, headline, subline, cta_text):
-    """Lámina de cierre ISO + CTA comercial concreto 1080x1080 para video GMB (estándar s3)."""
+    """Lámina de cierre ISO + CTA comercial concreto 1080x1080 para video GMB (estándar s3 legible)."""
     assert_clean_slide_text([eyebrow, headline, subline, cta_text], "sq_cierre_iso")
     w = h = 1080
     canvas = Image.new("RGBA", (w, h), WHITE)
@@ -114,40 +119,41 @@ def comp_square_cierre_iso(eyebrow, headline, subline, cta_text):
     d.rectangle([0, 0, w, 18], fill=GREEN)
     d.rectangle([0, h - 12, w, h], fill=GREEN)
 
-    x0, x1 = 76, w - 76
+    x0, x1 = 80, w - 80
     cx, cw = (x0 + x1) / 2, x1 - x0
 
-    cur_y = 66
-    d.text((x0, cur_y), eyebrow, font=fnt(FONT_EX, 21), fill=GRAY)
-    cur_y = draw_left_text(d, x0, cur_y + 38, headline, fnt(FONT_EX, 52), GREEN_DARK, max_w=cw, line_gap=8)
-    d.rounded_rectangle([x0, cur_y + 18, x0 + 104, cur_y + 23], radius=2, fill=GOLD)
-    cur_y = draw_left_text(d, x0, cur_y + 44, subline, fnt(FONT_REG, 26), TEXT_DARK, max_w=cw, line_gap=10)
+    cur_y = 70
+    d.text((x0, cur_y), eyebrow, font=fnt(FONT_EX, 28), fill=GRAY)
+    cur_y = draw_left_text(d, x0, cur_y + 44, headline, fnt(FONT_EX, 58), GREEN_DARK, max_w=cw, line_gap=10)
+    d.rounded_rectangle([x0, cur_y + 20, x0 + 124, cur_y + 26], radius=3, fill=GOLD)
+    cur_y = draw_left_text(d, x0, cur_y + 46, subline, fnt(FONT_REG, 32), TEXT_DARK, max_w=cw, line_gap=10)
 
-    qb_h = 198
+    qb_h = 200
     qb_y0 = cur_y + 34
     qb_y1 = qb_y0 + qb_h
-    d.rounded_rectangle([x0, qb_y0, x1, qb_y1], radius=20, fill=PANEL_SOFT, outline=DIVIDER, width=2)
-    paste_fit(canvas, ISO_QR_PATH, 460, 154, cx, (qb_y0 + qb_y1) / 2)
+    d.rounded_rectangle([x0, qb_y0, x1, qb_y1], radius=22, fill=PANEL_SOFT, outline=DIVIDER, width=2)
+    paste_fit(canvas, ISO_QR_PATH, 480, 160, cx, (qb_y0 + qb_y1) / 2)
 
-    cta_h = 160
-    cta_y0 = qb_y1 + 32
+    cta_h = 170
+    cta_y0 = qb_y1 + 30
     cta_y1 = cta_y0 + cta_h
-    d.rounded_rectangle([x0, cta_y0, x1, cta_y1], radius=22, fill=GREEN_DARK)
-    f_cta = fnt(FONT_EX, 30)
-    f_web = fnt(FONT_BOLD, 24)
-    hc = measure_h(d, cta_text, f_cta, cw - 68, 6) + 12 + measure_h(d, "www.starunion.com.ar", f_web, cw - 68, 4)
+    d.rounded_rectangle([x0, cta_y0, x1, cta_y1], radius=24, fill=GREEN_DARK)
+    f_cta = fnt(FONT_EX, 38)
+    f_web = fnt(FONT_BOLD, 28)
+    hc = measure_h(d, cta_text, f_cta, cw - 56, 6) + 14 + measure_h(d, "www.starunion.com.ar", f_web, cw - 56, 4)
     cy = cta_y0 + (cta_h - hc) / 2
-    cy = draw_centered_text(d, cx, cy, cta_text, f_cta, WHITE, max_w=cw - 68, line_gap=6)
-    draw_centered_text(d, cx, cy + 12, "www.starunion.com.ar", f_web, GOLD, max_w=cw - 68, line_gap=4)
+    cy = draw_centered_text(d, cx, cy, cta_text, f_cta, WHITE, max_w=cw - 56, line_gap=6)
+    draw_centered_text(d, cx, cy + 12, "www.starunion.com.ar", f_web, GOLD, max_w=cw - 56, line_gap=4)
 
-    foot_y = 976
-    draw_centered_text(d, cx, cta_y1 + 26, "Somos Star Union. Sabemos de limpieza.", fnt(FONT_EX, 23), GREEN_DARK)
+    foot_y = 958
+    tag_y = cta_y1 + int(((foot_y - cta_y1) - 28) / 2)
+    draw_centered_text(d, cx, max(cta_y1 + 20, tag_y), "Somos Star Union. Sabemos de limpieza.", fnt(FONT_EX, 25), GREEN_DARK)
     d.line([x0, foot_y, x1, foot_y], fill=DIVIDER, width=2)
-    paste_fit(canvas, LOGO_PATH, 185, 62, x0 + 92, foot_y + 42)
-    f_lbl = fnt(FONT_BOLD, 21)
+    paste_fit(canvas, LOGO_PATH, 185, 58, x0 + 92, foot_y + 38)
+    f_lbl = fnt(FONT_BOLD, 23)
     lbl = "www.starunion.com.ar"
     bb = d.textbbox((0, 0), lbl, font=f_lbl)
-    d.text((x1 - (bb[2] - bb[0]), foot_y + 30 - bb[1]), lbl, font=f_lbl, fill=GRAY)
+    d.text((x1 - (bb[2] - bb[0]), foot_y + 26 - bb[1]), lbl, font=f_lbl, fill=GRAY)
     return canvas
 
 DRIVE_N1 = (
@@ -254,41 +260,41 @@ def main():
             w, h, PHOTO_D02, (0.50, 0.42),
             "CENTRO DE CAPACITACIÓN PROPIO",
             "Equipos formados antes\nde ingresar al servicio",
-            "Práctica real sobre 6 superficies · ISO 9001:2015",
+            "Práctica sobre 6 superficies · ISO 9001:2015",
             force_logo_45="green",
             force_mosca_916="logo_green",
         ),
         lambda w, h, st, sb: comp_editorial_cards(
             w, h, st, sb,
-            "FORMACIÓN EN BASE OPERATIVA",
+            "FORMACIÓN EN BASE PROPIA",
             "El método se entrena\nantes del primer turno",
-            "Cada integrante se forma en el centro de capacitación de nuestra base operativa antes de salir a campo.",
+            "",
             [
-                ("Práctica sobre 6 superficies reales", "Entrenamiento técnico en pisos, vidrios y áreas de alto tránsito."),
-                ("Operación segura de maquinaria", "Uso correcto de equipos profesionales para cuidar cada superficie y sostener el rendimiento."),
+                ("6 superficies reales", "Práctica técnica en pisos, vidrios y alto tránsito."),
+                ("Manejo seguro de equipos", "Uso correcto de maquinaria para cuidar cada superficie."),
             ],
-            hero_kpi=False, show_header=True,
+            hero_kpi=False, show_header=False,
         ),
         lambda w, h, st, sb: comp_dato_foto(
             w, h, st, sb,
-            "BASE OPERATIVA PROPIA · CABA",
+            "BASE OPERATIVA · CABA",
             "3.000 m²",
-            "Centro de capacitación, depósito y taller propio",
-            "Entrenamos equipos y preparamos maquinaria desde nuestra base operativa para sostener cada contrato.",
+            "Capacitación, depósito y taller propio",
+            "",
             PHOTO_D01, (0.50, 0.58),
         ),
         lambda w, h, st, sb: comp_cierre_iso(
             w, h, st, sb,
-            "RESPALDO AUDITABLE",
-            "Gestión de la Calidad\ncertificada ISO 9001:2015",
-            "Sistema auditado por TÜV Rheinland para plantas, oficinas, colegios, clínicas y grandes superficies.",
+            "CALIDAD CERTIFICADA",
+            "Gestión auditada\nISO 9001:2015",
+            "TÜV Rheinland · Cobertura en todo el país.",
             "Cotizá tu abono hoy",
         ),
     ]
     cap_gmb = lambda: comp_gmb_photo(
         "CAPACITACIÓN PROPIA",
         "Equipos formados\nantes del primer turno",
-        "Práctica sobre 6 superficies reales en el centro de capacitación de nuestra base operativa y +500 personas en nómina directa.",
+        "Práctica sobre 6 superficies reales y +500 personas en equipo propio.",
         "Cotizá tu abono hoy",
         PHOTO_D01, (0.50, 0.58),
     )
@@ -296,7 +302,7 @@ def main():
         PHOTO_D02, (0.50, 0.42),
         "CENTRO DE CAPACITACIÓN PROPIO",
         "Equipos formados antes\nde ingresar al servicio",
-        "Práctica real sobre 6 superficies · ISO 9001:2015",
+        "Práctica sobre 6 superficies · ISO 9001:2015",
         mosca_kind="logo_green", kb_dir=1, min_side=1000,
         card_x0=90, card_x1=924, card_y1=1500,
     )
@@ -313,35 +319,35 @@ def main():
         ),
         lambda w, h, st, sb: comp_editorial_cards(
             w, h, st, sb,
-            "INSTITUCIONES EDUCATIVAS · CICLO 2027",
+            "EDUCACIÓN · CICLO 2027",
             "El contrato sigue el ritmo\nde tu institución",
-            "Acompañamos aulas, pasillos, sanitarios y áreas administrativas con personal en nómina directa.",
+            "",
             [
-                ("Flexibilidad en recesos escolares", "Pausamos o reducimos el abono en vacaciones de verano e invierno según tu actividad."),
-                ("Control digital de presentismo", "Fichaje geolocalizado con validación facial y reemplazo con personal propio ante ausencias."),
+                ("Recesos escolares", "Pausamos o reducimos el abono en verano e invierno."),
+                ("Control de presentismo", "Fichaje GPS con validación facial y reemplazo propio."),
             ],
-            hero_kpi=False, show_header=True,
+            hero_kpi=False, show_header=False,
         ),
         lambda w, h, st, sb: comp_dato_foto(
             w, h, st, sb,
-            "CLUBES DEPORTIVOS Y CAMPUS",
+            "CLUBES Y CAMPUS",
             "365 días",
-            "Cuidado técnico de pisos deportivos y piletas",
-            "Mantenemos vestuarios, gimnasios, canchas de parquet, piletas y predios de alto tránsito en todo el país.",
+            "Pisos deportivos, vestuarios y piletas",
+            "",
             PHOTO_CLUB, (0.50, 0.38),
         ),
         lambda w, h, st, sb: comp_cierre_iso(
             w, h, st, sb,
-            "RESPALDO AUDITABLE",
-            "Gestión de la Calidad\ncertificada ISO 9001:2015",
-            "Sistema auditado por TÜV Rheinland para colegios, universidades y clubes deportivos en todo el país.",
-            "Cotizá tu abono de limpieza profesional hoy",
+            "CALIDAD CERTIFICADA",
+            "Gestión auditada\nISO 9001:2015",
+            "TÜV Rheinland · Colegios, universidades y clubes.",
+            "Cotizá tu abono hoy",
         ),
     ]
     edu_gmb = lambda: comp_gmb_photo(
         "EDUCACIÓN Y CLUBES",
         "Nos adaptamos al\ncalendario escolar",
-        "Pausamos o reducimos el abono en vacaciones de verano e invierno. Aulas, vestuarios, pisos deportivos y piletas.",
+        "Pausamos o reducimos el abono en verano e invierno. Aulas, vestuarios y piletas.",
         "Cotizá tu abono hoy",
         PHOTO_CLUB, (0.50, 0.38),
     )
@@ -363,28 +369,28 @@ def main():
         ),
         make_square_editorial_scene_spec(
             comp_square_editorial_cards(
-                "INSTITUCIONES EDUCATIVAS · 2027",
+                "EDUCACIÓN · CICLO 2027",
                 "El contrato sigue el ritmo\nde tu institución",
-                "Aulas, pasillos, sanitarios y áreas comunes con nómina directa.",
+                "",
                 [
-                    ("Flexibilidad en recesos escolares", "Pausamos o reducimos el abono en vacaciones de verano e invierno."),
-                    ("Control digital de presentismo", "Fichaje GPS con validación facial y reemplazo con personal propio."),
+                    ("Recesos escolares", "Pausamos o reducimos el abono en verano e invierno."),
+                    ("Control de presentismo", "Fichaje GPS con validación facial y reemplazo propio."),
                 ],
             )
         ),
         make_square_photo_scene_spec(
             PHOTO_CLUB, (0.50, 0.38),
-            "CLUBES DEPORTIVOS Y CAMPUS",
+            "CLUBES Y CAMPUS",
             "365 días · Pisos\ndeportivos y piletas",
-            "Vestuarios, gimnasios, canchas de parquet y predios en todo el país",
+            "Vestuarios, canchas y predios en todo el país",
             mosca_kind="auto", kb_dir=-1,
         ),
         make_square_editorial_scene_spec(
             comp_square_cierre_iso(
-                "RESPALDO AUDITABLE",
-                "Gestión de la Calidad\ncertificada ISO 9001:2015",
-                "Sistema auditado por TÜV Rheinland para colegios, universidades y clubes.",
-                "Cotizá tu abono de limpieza profesional hoy",
+                "CALIDAD CERTIFICADA",
+                "Gestión auditada\nISO 9001:2015",
+                "TÜV Rheinland · Colegios, universidades y clubes.",
+                "Cotizá tu abono hoy",
             )
         ),
     ]
