@@ -6,9 +6,11 @@ para que todo lo común sea idéntico entre todos los brochures.
 
 Uso:
   python3 scripts/generar_brochures_su.py
+  python3 scripts/generar_brochures_su.py --only oficinas_1230
 """
 from __future__ import annotations
 
+import argparse
 import shutil
 import subprocess
 from pathlib import Path
@@ -26,6 +28,11 @@ ISO_URL = "https://www.starunion.com.ar/iso9001"
 MAPS_URL = "https://maps.app.goo.gl/EUh7uEF1q3T4dFTx9"
 WA_PHONE = "5491122759369"
 BASE_EMAIL = "contacto@starunion.com.ar"
+
+# Medición real de tinta visible del PNG logo-horizontal-1200x300.png (385x140):
+# x=19..369 -> margen izq 4.94%, der 3.90%, tinta útil 91.17%.
+# Caja tapa = 76 mm -> img = 83.36 mm, margin-left = -4.12 mm.
+# Caja dorso = 56 mm -> img = 61.42 mm, margin-left = -3.03 mm.
 
 # ==============================================================================
 # CONSTANTES COMPARTIDAS (100% IDÉNTICAS EN TODOS LOS BROCHURES)
@@ -188,75 +195,90 @@ SHARED_CSS = """  @page {
     pointer-events: none;
   }
 
-  /* ESQUINA SUPERIOR IZQUIERDA BLANCA DE MARCA */
+  /* CAJA EXACTA DE MARCA EN TAPA: W = 76 mm (tinta del logo == tagline == mail == web == caja ISO) */
   .cover-brand-corner {
     position: absolute;
     top: 11mm;
     left: 13mm;
-    width: 90mm;
+    width: 76mm;
     z-index: 5;
   }
+  .cover-logo-box {
+    width: 76mm;
+    overflow: visible;
+    margin-bottom: 2.3mm;
+  }
   .cover-logo {
-    width: 71mm;
+    width: 83.36mm;
     height: auto;
+    margin-left: -4.12mm;
     display: block;
-    margin-bottom: 2.2mm;
   }
   .cover-tagline {
+    width: 76mm;
     font-family: 'Open Sans', sans-serif;
-    font-size: 12.2pt;
+    font-size: 12.4pt;
     font-weight: 700;
     color: #676b67;
-    letter-spacing: 0.14em;
+    letter-spacing: 5.662px;
     text-transform: uppercase;
-    line-height: 1.1;
-    margin-left: 1mm;
-    margin-bottom: 2mm;
+    line-height: 1.12;
+    margin: 0 0 1.9mm 0;
+    white-space: nowrap;
+    overflow: hidden;
   }
   .cover-phone {
+    width: 76mm;
     font-family: 'Open Sans', sans-serif;
-    font-size: 11pt;
+    font-size: 13.4pt;
     font-weight: 700;
-    color: #133522;
-    letter-spacing: 0.01em;
-    line-height: 1.2;
-    margin-left: 1mm;
-    margin-bottom: 1.4mm;
+    color: #03582d;
+    letter-spacing: 1.606px;
+    line-height: 1.18;
+    margin: 0 0 1.3mm 0;
+    white-space: nowrap;
+    overflow: hidden;
   }
   .cover-phone a {
+    display: inline-block;
     color: #03582d;
   }
   .cover-web {
     display: block;
+    width: 76mm;
     font-family: 'Open Sans', sans-serif;
-    font-size: 10pt;
+    font-size: 12.4pt;
     font-weight: 600;
     color: #03582d;
-    letter-spacing: 0.16em;
-    margin-left: 1mm;
-    margin-bottom: 2.8mm;
+    letter-spacing: 5.521px;
+    line-height: 1.2;
+    margin: 0 0 2.9mm 0;
+    white-space: nowrap;
+    overflow: hidden;
   }
 
-  /* SELLO TÜV RHEINLAND DISCRETO Y EDITORIAL EN CARÁTULA */
+  /* SELLO TÜV RHEINLAND ALINEADO A LA MISMA CAJA EXACTA DE 76 mm */
   .cover-iso-discrete {
-    display: inline-block;
-    padding: 5.5px 10px;
+    display: block;
+    width: 76mm;
+    padding: 5.5px 7px 6px 8px;
     background: #f4f7f5;
     border-left: 3.5px solid #03582d;
     border-radius: 3px;
-    margin-left: 1mm;
+    margin: 0;
   }
   .cover-iso-text {
     font-family: 'Open Sans', sans-serif;
-    font-size: 8.8pt;
+    font-size: 7.4pt;
     line-height: 1.38;
     color: #374151;
     font-weight: 400;
+    white-space: nowrap;
   }
   .cover-iso-text strong {
     color: #03582d;
-    font-weight: 600;
-    font-size: 9.2pt;
+    font-weight: 700;
+    font-size: 8.6pt;
     display: block;
     margin-bottom: 1px;
   }
@@ -309,13 +331,12 @@ SHARED_CSS = """  @page {
     z-index: 5;
   }
 
-  /* TÍTULO DE TAPA EN OPEN SANS LIGHT (300) — BLOQUE EDITORIAL DERECHO PROLIJO */
+  /* BLOQUE INFERIOR DE TAPA — ALINEADO IZQUIERDA Y DERECHA EN LA MISMA COLUMNA EXACTA */
   .cover-title-block {
     position: absolute;
-    bottom: 14.5mm;
+    bottom: 13mm;
     right: 15mm;
-    left: auto;
-    width: 158mm;
+    width: 162mm;
     z-index: 7;
     text-align: right;
     color: #ffffff;
@@ -337,33 +358,41 @@ SHARED_CSS = """  @page {
     letter-spacing: -0.015em;
     color: #ffffff;
     display: block;
-    margin-bottom: 3.5mm;
+    margin-bottom: 3.4mm;
+  }
+  .cover-lower-box {
+    width: 100%;
+    text-align: left;
   }
   .cover-subtitle-gold {
+    width: 100%;
     font-family: 'Open Sans', sans-serif;
-    font-size: 13pt;
+    font-size: 13.0pt;
     font-weight: 600;
     color: #ffcc29;
-    letter-spacing: 0.008em;
-    line-height: 1.25;
+    letter-spacing: 0.005em;
+    line-height: 1.24;
     white-space: nowrap;
+    text-align: justify;
+    text-align-last: justify;
   }
   .cover-divider {
-    width: 34mm;
-    height: 1.5px;
-    background: rgba(255, 204, 41, 0.78);
-    margin: 3.2mm 0 3.2mm auto;
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 204, 41, 0.58);
+    margin: 2.8mm 0 3.0mm 0;
   }
   .cover-lead-white {
-    max-width: 136mm;
-    margin-left: auto;
+    width: 100%;
     font-family: 'Open Sans', sans-serif;
-    font-size: 9.1pt;
+    font-size: 10.3pt;
     font-weight: 400;
-    color: rgba(255, 255, 255, 0.95);
-    line-height: 1.48;
-    letter-spacing: 0.004em;
-    text-wrap: balance;
+    color: #ffffff;
+    line-height: 1.44;
+    letter-spacing: -0.006em;
+    word-spacing: -0.01em;
+    text-align: justify;
+    text-align-last: justify;
   }
 
   /* ==========================================================================
@@ -383,7 +412,7 @@ SHARED_CSS = """  @page {
   .back-header {
     position: relative;
     width: 210mm;
-    height: 57mm;
+    height: 55.5mm;
     flex-shrink: 0;
   }
   .back-header-svg-wrap {
@@ -398,36 +427,50 @@ SHARED_CSS = """  @page {
     height: 100%;
     display: block;
   }
+  /* CAJA EXACTA DE MARCA EN PÁGINA 2: W = 56 mm (toda en zona blanca sobre la curva) */
   .back-brand-left {
     position: relative;
     z-index: 4;
-    padding: 5.5mm 0 0 14mm;
-    width: 82mm;
+    padding: 3.0mm 0 0 14mm;
+    width: 70mm;
+  }
+  .back-logo-box {
+    width: 56mm;
+    overflow: visible;
+    margin-bottom: 0.9mm;
   }
   .back-brand-left .back-logo {
-    width: 56mm;
+    width: 61.42mm;
     height: auto;
+    margin-left: -3.03mm;
     display: block;
-    margin-bottom: 2mm;
   }
   .back-brand-left .back-phone {
+    width: 56mm;
     font-family: 'Open Sans', sans-serif;
-    font-size: 9.4pt;
+    font-size: 10.3pt;
     font-weight: 700;
-    color: #133522;
-    line-height: 1.2;
-    margin-bottom: 1.2mm;
+    color: #03582d;
+    letter-spacing: 0.852px;
+    line-height: 1.12;
+    margin: 0 0 0.65mm 0;
+    white-space: nowrap;
+    overflow: hidden;
   }
   .back-brand-left .back-phone a {
+    display: inline-block;
     color: #03582d;
   }
   .back-brand-left .back-web {
     display: block;
+    width: 56mm;
     font-family: 'Open Sans', sans-serif;
-    font-size: 8.6pt;
+    font-size: 9.8pt;
     font-weight: 600;
     color: #03582d;
-    letter-spacing: 0.18em;
+    letter-spacing: 3.556px;
+    white-space: nowrap;
+    overflow: hidden;
   }
 
   /* Medallones circulares de la cabecera de Página 2 */
@@ -445,33 +488,33 @@ SHARED_CSS = """  @page {
     display: block;
   }
   .back-med-main {
-    width: 49mm;
-    height: 49mm;
+    width: 48mm;
+    height: 48mm;
     top: 3mm;
     left: 84mm;
-    border: 3.3mm solid #1d8366;
+    border: 3.2mm solid #1d8366;
     z-index: 5;
   }
   .back-med-main img {
     object-position: 88% center;
   }
   .back-med-sec {
-    width: 42mm;
-    height: 42mm;
+    width: 41mm;
+    height: 41mm;
     top: 2.5mm;
     right: 12mm;
-    border: 3mm solid #8ab33e;
+    border: 2.9mm solid #8ab33e;
     z-index: 4;
   }
   .back-med-sec img {
     object-position: 84% center;
   }
   .back-med-third {
-    width: 33mm;
-    height: 33mm;
+    width: 32mm;
+    height: 32mm;
     top: 19.5mm;
     left: 129mm;
-    border: 2.6mm solid #0b6535;
+    border: 2.5mm solid #0b6535;
     z-index: 6;
   }
   .back-med-third img {
@@ -480,7 +523,7 @@ SHARED_CSS = """  @page {
 
   /* CUERPO EDITORIAL ABIERTO SOBRE BLANCO PURO */
   .editorial-section {
-    padding: 2.8mm 16mm 3.8mm 16mm;
+    padding: 2.4mm 16mm 3.4mm 16mm;
     background: #ffffff;
   }
   .editorial-main-title {
@@ -491,21 +534,21 @@ SHARED_CSS = """  @page {
     text-align: center;
     letter-spacing: 0.005em;
     line-height: 1.08;
-    margin-bottom: 3.2mm;
+    margin-bottom: 3.0mm;
     white-space: nowrap;
   }
   .editorial-p {
     font-family: 'Open Sans', sans-serif;
-    font-size: 10pt;
+    font-size: 10.1pt;
     font-weight: 400;
     line-height: 1.40;
     color: #1f2937;
-    margin-bottom: 2.25mm;
+    margin-bottom: 2.2mm;
     text-align: justify;
     text-align-last: left;
     hyphens: none;
-    letter-spacing: -0.008em;
-    word-spacing: -0.012em;
+    letter-spacing: -0.005em;
+    word-spacing: -0.01em;
   }
   .editorial-p:last-child {
     margin-bottom: 0;
@@ -534,29 +577,29 @@ SHARED_CSS = """  @page {
     border-bottom: 1px solid #d1d5db;
     padding: 4.5mm 16mm;
     display: grid;
-    grid-template-columns: 44mm 1fr;
-    gap: 6mm;
+    grid-template-columns: 41mm 1fr;
+    gap: 5.5mm;
     align-items: center;
   }
   .resp-medallion-wrap {
     position: relative;
-    width: 42mm;
-    height: 42mm;
+    width: 39mm;
+    height: 39mm;
   }
   .resp-medallion-crescent {
     position: absolute;
-    inset: -1.6mm -1.6mm -2.8mm -1.6mm;
+    inset: -1.5mm -1.5mm -2.6mm -1.5mm;
     border-radius: 50%;
     background: linear-gradient(160deg, #1d8366 0%, #8ab33e 100%);
     z-index: 1;
   }
   .resp-medallion {
     position: relative;
-    width: 42mm;
-    height: 42mm;
+    width: 39mm;
+    height: 39mm;
     border-radius: 50%;
     overflow: hidden;
-    border: 2.6mm solid #1d8366;
+    border: 2.4mm solid #1d8366;
     background: #ffffff;
     z-index: 2;
   }
@@ -572,40 +615,38 @@ SHARED_CSS = """  @page {
   }
   .resp-title {
     font-family: 'Open Sans', sans-serif;
-    font-size: 11.6pt;
+    font-size: 11.8pt;
     font-weight: 800;
     color: #03582d;
     letter-spacing: 0.015em;
-    margin-bottom: 1.6mm;
+    margin-bottom: 1.5mm;
     text-transform: uppercase;
   }
   .resp-text {
     font-family: 'Open Sans', sans-serif;
-    font-size: 9.18pt;
+    font-size: 9.7pt;
     font-weight: 400;
-    line-height: 1.44;
+    line-height: 1.40;
     color: #133522;
     text-align: justify;
     text-align-last: left;
     hyphens: none;
-    letter-spacing: -0.013em;
-    word-spacing: -0.016em;
+    letter-spacing: -0.012em;
+    word-spacing: -0.014em;
   }
   .resp-text strong {
     font-weight: 700;
     color: #03582d;
   }
 
-  /* SECCIÓN INFERIOR BLANCA: CALIDAD Y GARANTÍA DE SERVICIO + FIRMA / CONTACTO */
+  /* SECCIÓN INFERIOR BLANCA: CALIDAD + FIRMA ALINEADAS ARRIBA Y ABAJO */
   .quality-section {
-    padding: 4.8mm 16mm;
+    padding: 4.5mm 16mm 4.8mm 16mm;
     flex: 1;
-    align-content: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     background: #ffffff;
-    display: grid;
-    grid-template-columns: 1.09fr 1.11fr;
-    gap: 5.2mm;
-    align-items: center;
   }
   .quality-heading {
     font-family: 'Open Sans', sans-serif;
@@ -616,13 +657,24 @@ SHARED_CSS = """  @page {
     margin-bottom: 1.8mm;
     text-transform: uppercase;
   }
+  .quality-columns {
+    display: grid;
+    grid-template-columns: 1.07fr 1.13fr;
+    gap: 5.5mm;
+    align-items: stretch;
+  }
+  .quality-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
   .quality-p {
     font-family: 'Open Sans', sans-serif;
     font-size: 9.4pt;
     font-weight: 400;
-    line-height: 1.45;
+    line-height: 1.44;
     color: #1f2937;
-    margin-bottom: 2.3mm;
+    margin-bottom: 2.2mm;
     text-align: justify;
     text-align-last: left;
     hyphens: none;
@@ -637,49 +689,41 @@ SHARED_CSS = """  @page {
     font-weight: 700;
   }
 
-  /* BLOQUE EDITORIAL DE CERTIFICADO + CLEANY + CONTACTO */
+  /* COLUMNA DERECHA: ISO ARRIBA == "En STAR UNION" | CLEANY + CONTACTO ABAJO == ÚLTIMA LÍNEA */
   .folder-signature {
-    border-left: 2.5px solid #03582d;
-    padding-left: 4.4mm;
+    border-left: 2.2px solid #03582d;
+    padding-left: 4.8mm;
     display: flex;
     flex-direction: column;
-    gap: 2.5mm;
-  }
-  .sig-tuv-row {
-    display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 8px;
-  }
-  .sig-tuv-row img.cleany-mini {
-    height: 48px;
-    width: auto;
-    flex-shrink: 0;
+    gap: 0;
   }
   .sig-tuv-meta {
     font-family: 'Open Sans', sans-serif;
     font-size: 8.2pt;
-    line-height: 1.38;
+    line-height: 1.36;
     color: #4b5563;
     min-width: 0;
   }
   .sig-tuv-meta strong {
     color: #03582d;
     display: block;
-    font-size: 9pt;
+    font-size: 9.1pt;
     font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 0.6mm;
     letter-spacing: -0.005em;
     white-space: nowrap;
   }
   .sig-tuv-sub {
     display: block;
-    font-size: 8.2pt;
+    font-size: 8.3pt;
     color: #374151;
     white-space: nowrap;
   }
   .sig-tuv-scope {
     display: block;
-    font-size: 8.05pt;
+    font-size: 8.1pt;
     color: #4b5563;
     white-space: nowrap;
   }
@@ -694,31 +738,39 @@ SHARED_CSS = """  @page {
     height: 1px;
     background: #dde5e0;
     width: 100%;
+    margin: 2.2mm 0;
+  }
+  .sig-bottom-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 6px;
   }
   .sig-contact-lines {
     font-family: 'Open Sans', sans-serif;
-    font-size: 8.4pt;
-    line-height: 1.35;
+    font-size: 8.3pt;
+    line-height: 1.28;
     color: #1f2937;
     display: flex;
     flex-direction: column;
-    gap: 1.15mm;
+    gap: 0.95mm;
+    min-width: 0;
   }
   .sig-cta-head {
     color: #03582d;
-    font-size: 8.9pt;
+    font-size: 8.75pt;
     font-weight: 700;
     white-space: nowrap;
   }
   .sig-cta-sub {
     color: #374151;
-    font-size: 8.25pt;
+    font-size: 8.05pt;
     font-weight: 600;
     white-space: nowrap;
-    margin-bottom: 0.6mm;
+    margin-bottom: 0.35mm;
   }
   .sig-row {
-    font-size: 8.35pt;
+    font-size: 8.1pt;
     color: #374151;
     white-space: nowrap;
   }
@@ -728,7 +780,7 @@ SHARED_CSS = """  @page {
   }
   .sig-link {
     color: #03582d;
-    font-size: 8.35pt;
+    font-size: 8.15pt;
     font-weight: 700;
     text-decoration: underline;
     text-decoration-color: rgba(3, 88, 45, 0.45);
@@ -737,9 +789,17 @@ SHARED_CSS = """  @page {
   }
   .sig-link-plain {
     color: #03582d;
-    font-size: 8.35pt;
+    font-size: 8.2pt;
     font-weight: 600;
+    line-height: 1.05;
     white-space: nowrap;
+  }
+  img.cleany-mini {
+    height: 58px;
+    width: auto;
+    display: block;
+    margin-bottom: -2px;
+    flex-shrink: 0;
   }
 
   /* PIE DE PÁGINA VERDE INSTITUCIONAL (#03582D) */
@@ -797,7 +857,6 @@ SHARED_CSS = """  @page {
     box-shadow: none;
   }"""
 
-# Cinta verde clara #8ab33e 100% continua bordeando toda la curva blanca sin cortarse
 COVER_SVG_BG = """  <svg class="cover-svg-bg" viewBox="0 0 794 1123" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
     <rect width="794" height="1123" fill="#0b6535"/>
     <path d="M440,0 L794,0 L794,540 C660,510 530,420 460,260 C410,150 420,55 440,0 Z" fill="#084d27"/>
@@ -1000,7 +1059,7 @@ BROCHURES = [
         "campaign": "fabricas_1229",
         "badge": "BROCHURE 1229",
         "badge_label": "Brochure 1229",
-        "storage_key": "star_union_brochure_fabricas_1229_v2",
+        "storage_key": "star_union_brochure_fabricas_1229_v3",
         "title": "Limpieza de fábricas y plantas industriales | Star Union",
         "toolbar_desc": "Limpieza de fábricas y plantas industriales — Clic en textos o fotos para editar",
         "vertical_path": "/limpieza-industrial/",
@@ -1060,7 +1119,7 @@ BROCHURES = [
         "campaign": "oficinas_1230",
         "badge": "BROCHURE 1230",
         "badge_label": "Brochure 1230",
-        "storage_key": "star_union_brochure_oficinas_1230_v2",
+        "storage_key": "star_union_brochure_oficinas_1230_v3",
         "title": "Limpieza de oficinas corporativas | Star Union",
         "toolbar_desc": "Limpieza de oficinas corporativas — Clic en textos o fotos para editar",
         "vertical_path": "/oficinas-corporativas/",
@@ -1226,14 +1285,16 @@ def render_html(cfg: dict) -> str:
 {COVER_SVG_BG}
 
   <div class="cover-brand-corner">
-    <a href="{utm_url(vpath, c, "logo_tapa")}" target="_blank">
-      <img src="../img/pdf-opt/logo-horizontal-1200x300.png" alt="Star Union S.R.L." class="cover-logo img-editable">
-    </a>
+    <div class="cover-logo-box">
+      <a href="{utm_url(vpath, c, "logo_tapa")}" target="_blank">
+        <img src="../img/pdf-opt/logo-horizontal-1200x300.png" alt="Star Union S.R.L." class="cover-logo img-editable">
+      </a>
+    </div>
     <div class="cover-tagline" contenteditable="true">SABEMOS DE LIMPIEZA</div>
     <div class="cover-phone" contenteditable="true">
-      <a href="{mail_consulta}">{BASE_EMAIL}</a>
+      <a href="{mail_consulta}"><span>{BASE_EMAIL}</span></a>
     </div>
-    <a href="{utm_url(vpath, c, "web_tapa")}" target="_blank" class="cover-web" contenteditable="true">www.starunion.com.ar</a>
+    <a href="{utm_url(vpath, c, "web_tapa")}" target="_blank" class="cover-web" contenteditable="true"><span>www.starunion.com.ar</span></a>
 
     <div class="cover-iso-discrete">
       <div class="cover-iso-text" contenteditable="true">
@@ -1248,9 +1309,11 @@ def render_html(cfg: dict) -> str:
   <div class="cover-title-block">
     <span class="cover-title-line1" contenteditable="true">{cfg["cover_line1"]}</span>
     <span class="cover-title-line2" contenteditable="true">{cfg["cover_line2"]}</span>
-    <div class="cover-subtitle-gold" contenteditable="true">{cfg["cover_subtitle"]}</div>
-    <div class="cover-divider" aria-hidden="true"></div>
-    <div class="cover-lead-white" contenteditable="true">{COVER_LEAD_WHITE}</div>
+    <div class="cover-lower-box">
+      <div class="cover-subtitle-gold" contenteditable="true">{cfg["cover_subtitle"]}</div>
+      <div class="cover-divider" aria-hidden="true"></div>
+      <div class="cover-lead-white" contenteditable="true">{COVER_LEAD_WHITE}</div>
+    </div>
   </div>
 
 </section>
@@ -1266,13 +1329,15 @@ def render_html(cfg: dict) -> str:
     </div>
 
     <div class="back-brand-left">
-      <a href="{utm_url("/la-empresa/", c, "logo_dorso")}" target="_blank">
-        <img src="../img/pdf-opt/logo-horizontal-1200x300.png" alt="Star Union S.R.L." class="back-logo img-editable">
-      </a>
-      <div class="back-phone" contenteditable="true">
-        <a href="{mail_consulta}">{BASE_EMAIL}</a>
+      <div class="back-logo-box">
+        <a href="{utm_url("/la-empresa/", c, "logo_dorso")}" target="_blank">
+          <img src="../img/pdf-opt/logo-horizontal-1200x300.png" alt="Star Union S.R.L." class="back-logo img-editable">
+        </a>
       </div>
-      <a href="{utm_url(vpath, c, "web_dorso")}" target="_blank" class="back-web" contenteditable="true">www.starunion.com.ar</a>
+      <div class="back-phone" contenteditable="true">
+        <a href="{mail_consulta}"><span>{BASE_EMAIL}</span></a>
+      </div>
+      <a href="{utm_url(vpath, c, "web_dorso")}" target="_blank" class="back-web" contenteditable="true"><span>www.starunion.com.ar</span></a>
     </div>
 
     <a href="{utm_url("/la-empresa/", c, "medallon_guamini_fachada")}" target="_blank" class="back-medallion back-med-main" title="Base operativa propia de 3.000 m² en Guaminí 5667">
@@ -1312,28 +1377,30 @@ def render_html(cfg: dict) -> str:
   </div>
 
   <div class="quality-section">
-    <div>
-      <div class="quality-heading" contenteditable="true">Calidad y garantía de servicio</div>
-      <p class="quality-p" contenteditable="true">{q_p1}</p>
-      <p class="quality-p" contenteditable="true">{q_p2}</p>
-    </div>
+    <div class="quality-heading" contenteditable="true">Calidad y garantía de servicio</div>
+    <div class="quality-columns">
+      <div class="quality-copy">
+        <p class="quality-p" contenteditable="true">{q_p1}</p>
+        <p class="quality-p" contenteditable="true">{q_p2}</p>
+      </div>
 
-    <div class="folder-signature">
-      <div class="sig-tuv-row">
+      <div class="folder-signature">
         <div class="sig-tuv-meta" contenteditable="true">
           <strong>Certificación ISO 9001:2015</strong>
           <span class="sig-tuv-sub">TÜV&nbsp;Rheinland · <a href="{ISO_URL}" target="_blank" class="sig-iso-url">starunion.com.ar/iso9001</a></span>
           <span class="sig-tuv-scope">{cfg["iso_scope_short"]}</span>
         </div>
-        <img src="../img/pdf-opt/cleany-transparente.png" alt="Cleany Star Union" class="cleany-mini img-editable">
-      </div>
-      <div class="sig-divider" aria-hidden="true"></div>
-      <div class="sig-contact-lines" contenteditable="true">
-        <a class="sig-cta-head" href="{utm_url('/cobertura-y-operaciones-multi-sede/', c, 'cta_cobertura')}" target="_blank">{cfg["cta_head"]}</a>
-        <a class="sig-cta-sub" href="{utm_url('/cobertura-y-operaciones-multi-sede/', c, 'cta_cobertura')}" target="_blank">Cobertura en todo el país y contratos multi-sede</a>
-        <div class="sig-row"><span class="sig-label">Presupuestos:</span> <a class="sig-link" href="{cotizar_href}" target="_blank">www.starunion.com.ar/cotizar/</a></div>
-        <a class="sig-link" href="{wa_href}" target="_blank">Contacto comercial por WhatsApp ↗</a>
-        <a class="sig-link-plain" href="{mail_visita}">{BASE_EMAIL}</a>
+        <div class="sig-divider" aria-hidden="true"></div>
+        <div class="sig-bottom-row">
+          <div class="sig-contact-lines" contenteditable="true">
+            <a class="sig-cta-head" href="{utm_url('/cobertura-y-operaciones-multi-sede/', c, 'cta_cobertura')}" target="_blank">{cfg["cta_head"]}</a>
+            <a class="sig-cta-sub" href="{utm_url('/cobertura-y-operaciones-multi-sede/', c, 'cta_cobertura')}" target="_blank">Cobertura en todo el país y contratos multi-sede</a>
+            <div class="sig-row"><span class="sig-label">Presupuestos:</span> <a class="sig-link" href="{cotizar_href}" target="_blank">www.starunion.com.ar/cotizar/</a></div>
+            <a class="sig-link" href="{wa_href}" target="_blank">Contacto comercial por WhatsApp ↗</a>
+            <a class="sig-link-plain" href="{mail_visita}">{BASE_EMAIL}</a>
+          </div>
+          <img src="../img/pdf-opt/cleany-transparente.png" alt="Cleany Star Union" class="cleany-mini img-editable">
+        </div>
       </div>
     </div>
   </div>
@@ -1351,10 +1418,18 @@ def render_html(cfg: dict) -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only", help="Compilar únicamente la campaña indicada (ej. oficinas_1230)")
+    args = parser.parse_args()
+
     EDITABLES_DIR.mkdir(parents=True, exist_ok=True)
     PDF_DIR.mkdir(parents=True, exist_ok=True)
 
-    for cfg in BROCHURES:
+    targets = [b for b in BROCHURES if not args.only or b["campaign"] == args.only]
+    if not targets:
+        raise SystemExit(f"Campaña no encontrada: {args.only}")
+
+    for cfg in targets:
         html_path = EDITABLES_DIR / f"{cfg['slug_file']}.html"
         pdf_path = PDF_DIR / f"{cfg['slug_file']}.pdf"
         html_content = render_html(cfg)
