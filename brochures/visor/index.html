@@ -454,14 +454,56 @@
       .btn { font-size: 11px; padding: 5px 8px; }
       #btnCotizar { display: none; }
       body.mode-movil #btnDownloadPdf { display: none; }
+      body.mode-movil .topbar {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 12px;
+        gap: 8px;
+      }
+      body.mode-movil .brand-group {
+        width: auto;
+        flex: 0 0 auto;
+      }
+      body.mode-movil .brand-group img {
+        height: 25px;
+      }
+      body.mode-movil .brand-divider,
+      body.mode-movil .brochure-title,
+      body.mode-movil .brochure-sub,
+      body.mode-movil .rubro-switch,
+      body.mode-movil .mode-switch {
+        display: none !important;
+      }
+      body.mode-movil .controls-group {
+        width: auto;
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        gap: 6px;
+      }
+      body.mode-movil .mr-top-btn {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 6px 10px;
+        border-radius: 8px;
+        min-height: 34px;
+      }
       .stage-wrap { padding: 10px; }
       .bottombar { padding: 8px 10px; gap: 8px; justify-content: space-between; flex-wrap: nowrap; }
       .page-indicator { gap: 7px; font-size: 11px; white-space: nowrap; }
       .flip-cta { font-size: 11.5px; padding: 7px 12px; white-space: nowrap; }
       .hint-text { display: none; }
     }
+    .mr-top-btn {
+      display: none;
+    }
     @media (max-width: 420px) {
-      .mr-hero h1 { font-size: 28px; }
+      .mr-hero h1 { font-size: 27px; }
+      .mr-jump-nav button { font-size: 11px; padding: 8px 4px; }
+      .mr-kpi-val { font-size: 15.5px; }
     }
 
     /* MODO LECTURA ADAPTADA PARA CELULAR */
@@ -505,8 +547,8 @@
     .mobile-reader {
       display: none;
       width: 100%;
-      padding: 14px 12px 92px;
-      background: #f3f5f4;
+      padding: 12px 12px 28px;
+      background: #f1f4f2;
     }
     body.mode-movil .mobile-reader {
       display: block;
@@ -518,30 +560,34 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
     }
     .mr-card {
       background: #ffffff;
-      border: 1px solid #dbe4de;
-      border-radius: 18px;
+      border: 1px solid #d7e1da;
+      border-radius: 16px;
       overflow: hidden;
       min-width: 0;
       max-width: 100%;
-      box-shadow: 0 4px 18px rgba(2, 65, 33, 0.06);
+      box-shadow: 0 3px 14px rgba(2, 65, 33, 0.05);
+      scroll-margin-top: 62px;
     }
     .mr-top-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 11px 16px;
+      gap: 8px;
+      padding: 9px 14px;
       background: #ffffff;
       border-bottom: 1px solid #e6ece8;
     }
     .mr-cred-tag {
       font-size: 11.5px;
-      line-height: 1.25;
+      line-height: 1.2;
       color: #4b5563;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       min-width: 0;
     }
     .mr-cred-tag strong {
@@ -553,20 +599,19 @@
       font-weight: 700;
       color: #03582d;
       background: #eef6f1;
-      border: 1px solid #cbe0d3;
-      padding: 5px 9px;
+      border: 1px solid #c5dcd0;
+      padding: 4px 9px;
       border-radius: 999px;
       text-decoration: none;
-      text-align: center;
       line-height: 1.15;
       flex-shrink: 0;
       white-space: nowrap;
     }
     .mr-hero {
       position: relative;
-      background: linear-gradient(155deg, #0b6535 0%, #084d27 65%, #1d8366 100%);
+      background: linear-gradient(155deg, #03582d 0%, #024121 100%);
       color: #ffffff;
-      padding: 22px 18px 20px;
+      padding: 18px 16px 16px;
       overflow: hidden;
     }
     .mr-hero-wave {
@@ -575,157 +620,136 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      opacity: 0.28;
+      opacity: 0.16;
     }
     .mr-hero-inner {
       position: relative;
       z-index: 1;
     }
     .mr-eyebrow {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #d7ec6c;
+      color: rgba(255, 255, 255, 0.78);
       margin-bottom: 6px;
     }
     .mr-hero h1 {
-      margin: 0 0 8px;
-      font-size: 32px;
+      margin: 0 0 6px;
+      font-size: 29px;
       line-height: 1.08;
       font-weight: 800;
+      letter-spacing: -0.015em;
       color: #ffffff;
     }
     .mr-hero-sub {
-      margin: 0 0 14px;
-      font-size: 16px;
-      line-height: 1.4;
+      margin: 0 0 13px;
+      font-size: 14.5px;
+      line-height: 1.38;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .mr-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 9px 4px;
+      margin-bottom: 13px;
+    }
+    .mr-kpi-item {
+      text-align: center;
+      padding: 0 6px;
+      min-width: 0;
+    }
+    .mr-kpi-item + .mr-kpi-item {
+      border-left: 1px solid rgba(255, 255, 255, 0.20);
+    }
+    .mr-kpi-val {
+      display: block;
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .mr-kpi-lbl {
+      display: block;
+      font-size: 10.5px;
       font-weight: 600;
-      color: #e9f5ed;
-    }
-    .mr-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 16px;
-    }
-    .mr-chip {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #024121;
-      background: #ffffff;
-      padding: 5px 10px;
-      border-radius: 999px;
       line-height: 1.2;
+      color: rgba(255, 255, 255, 0.80);
+      margin-top: 2px;
+      white-space: nowrap;
     }
     .mr-hero-photo {
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: cover;
-      border-radius: 12px;
+      object-position: center 28%;
+      border-radius: 11px;
       display: block;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      background: #084d27;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: #024121;
     }
-    .mr-mini-row {
+    .mr-jump-nav {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
     }
-    .mr-mini-thumb {
+    .mr-jump-nav button {
       appearance: none;
-      width: 100%;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.36);
-      border-radius: 12px;
-      padding: 8px 9px;
+      border: 1px solid #cbd8cf;
+      background: #ffffff;
+      color: #03582d;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: #ffffff;
-      line-height: 1.2;
-      text-align: left;
+      padding: 9px 5px;
+      border-radius: 10px;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
-      transition: background 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+      white-space: nowrap;
+      line-height: 1.1;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(2, 65, 33, 0.04);
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
-    .mr-mini-thumb:hover {
-      background: rgba(255, 255, 255, 0.25);
-      border-color: rgba(255, 255, 255, 0.55);
-    }
-    .mr-mini-thumb:active {
-      transform: scale(0.98);
-    }
-    .mr-mini-thumb span.mr-mini-label {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .mr-mini-sub {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.84);
-      letter-spacing: 0.01em;
-    }
-    .mr-mini-plus {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .mr-mini-thumb img {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 1.5px solid #8ab33e;
+    .mr-jump-nav button:hover,
+    .mr-jump-nav button:active {
+      background: #eef6f1;
+      border-color: #03582d;
     }
     .mr-body {
-      padding: 20px 18px;
+      padding: 18px 16px;
       min-width: 0;
     }
     .mr-body p,
     .mr-body a,
     .mr-list li {
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
     }
     .mr-kicker {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: #1d8366;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .mr-body h2 {
-      margin: 0 0 12px;
-      font-size: 22px;
-      line-height: 1.2;
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.18;
       font-weight: 800;
-      color: #0b6535;
+      color: #03582d;
+      letter-spacing: -0.01em;
     }
     .mr-body p {
-      margin: 0 0 13px;
-      font-size: 15.5px;
-      line-height: 1.58;
-      color: #1f2937;
+      margin: 0 0 11px;
+      font-size: 14.2px;
+      line-height: 1.5;
+      color: #243029;
     }
     .mr-body p:last-child { margin-bottom: 0; }
     .mr-body a {
@@ -735,27 +759,157 @@
       text-decoration-color: rgba(3, 88, 45, 0.35);
       text-underline-offset: 2px;
     }
-    .mr-body a:hover {
-      text-decoration-color: #03582d;
+    .mr-spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 13px;
     }
-    .mr-photo-wide {
+    .mr-spec-card {
+      appearance: none;
       width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      background: #f7faf8;
+      border: 1px solid #d4e0d8;
       border-radius: 12px;
+      padding: 12px 11px 10px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .mr-spec-card:hover {
+      background: #eef6f1;
+      border-color: #03582d;
+    }
+    .mr-spec-card:active {
+      transform: scale(0.98);
+    }
+    .mr-spec-title {
       display: block;
-      margin-top: 14px;
-      border: 1px solid #dbe4de;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.22;
+      color: #03582d;
+      margin-bottom: 4px;
+    }
+    .mr-spec-desc {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.38;
+      color: #3f4c45;
+      margin-bottom: 9px;
+    }
+    .mr-spec-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1d8366;
+      line-height: 1;
+    }
+    .mr-stone {
+      background: #f3f6f4;
+      border-left: 4px solid #03582d;
+    }
+    .mr-list-head {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #03582d;
+      margin: 12px 0 8px;
+    }
+    .mr-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mr-list li {
+      position: relative;
+      padding-left: 19px;
+      font-size: 13.8px;
+      line-height: 1.38;
+      color: #1f2b24;
+    }
+    .mr-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #03582d;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .mr-inline-sheet-btn {
+      appearance: none;
+      margin-top: 13px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid #c9d8ce;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #03582d;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .mr-inline-sheet-btn:hover {
+      background: #eef6f1;
+      border-color: #03582d;
+    }
+    .mr-pillar-list {
+      margin: 10px 0 13px;
+      display: flex;
+      flex-direction: column;
+    }
+    .mr-pillar-item {
+      padding: 10px 0;
+      border-top: 1px solid #e4ebe6;
+    }
+    .mr-pillar-item:first-child {
+      border-top: none;
+      padding-top: 2px;
+    }
+    .mr-pillar-item:last-child {
+      padding-bottom: 2px;
+    }
+    .mr-pillar-item strong {
+      display: block;
+      font-size: 13.8px;
+      font-weight: 800;
+      color: #03582d;
+      margin-bottom: 3px;
+    }
+    .mr-pillar-item p {
+      margin: 0;
+      font-size: 13.6px;
+      line-height: 1.44;
+      color: #2f3b34;
     }
     .mr-photo-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 6px;
     }
     .mr-fig {
       margin: 0;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
     }
     .mr-fig img {
       width: 100%;
@@ -763,103 +917,77 @@
       object-fit: cover;
       border-radius: 10px;
       display: block;
-      border: 1px solid #dbe4de;
+      border: 1px solid #d7e1da;
     }
     .mr-fig figcaption {
-      font-size: 11.5px;
-      line-height: 1.32;
-      color: #4b5563;
+      font-size: 11.2px;
+      line-height: 1.3;
+      color: #46544c;
       margin-top: 6px;
       font-weight: 600;
     }
-    .mr-stone {
-      background: #eef2ef;
-      border-left: 5px solid #0b6535;
-    }
-    .mr-resp-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .mr-resp-head img {
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #8ab33e;
-      flex-shrink: 0;
-    }
-    .mr-resp-head h2 { margin: 0; font-size: 20px; }
-    .mr-list {
-      margin: 10px 0 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .mr-list li {
-      position: relative;
-      padding-left: 22px;
-      font-size: 15.5px;
-      line-height: 1.45;
-      color: #1e2a23;
-    }
-    .mr-list li::before {
-      content: '✓';
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: #0b6535;
-      font-weight: 800;
-    }
     .mr-iso-box {
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
-      gap: 12px;
-      background: #f5f8f6;
+      gap: 10px;
+      background: #f4f7f5;
       border: 1px solid #cfe0d5;
+      border-left: 4px solid #03582d;
       border-radius: 12px;
-      padding: 12px 14px;
-      margin: 14px 0 16px;
+      padding: 12px 12px 0 13px;
+      margin: 12px 0 14px;
       text-decoration: none !important;
+      overflow: hidden;
+    }
+    .mr-iso-copy {
+      padding-bottom: 12px;
+      min-width: 0;
     }
     .mr-iso-box strong {
       display: block;
-      font-size: 14.5px;
-      color: #0b6535;
+      font-size: 13.5px;
+      line-height: 1.22;
+      color: #03582d;
       margin-bottom: 2px;
     }
     .mr-iso-box span {
       display: block;
-      font-size: 13px;
+      font-size: 11.2px;
       color: #3d4d44;
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.28;
+    }
+    .mr-iso-url {
+      color: #03582d !important;
+      text-decoration: underline;
+      text-decoration-color: rgba(3, 88, 45, 0.45);
+      text-underline-offset: 2px;
+      margin-top: 3px;
     }
     .mr-iso-box img {
-      width: 58px;
+      width: 54px;
       height: auto;
       flex-shrink: 0;
       display: block;
+      align-self: flex-end;
+      margin-bottom: -1px;
     }
     .mr-cta-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
     .mr-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 50px;
-      padding: 12px 16px;
-      border-radius: 12px;
+      gap: 7px;
+      min-height: 48px;
+      padding: 11px 14px;
+      border-radius: 11px;
       font-family: inherit;
-      font-size: 15.5px;
+      font-size: 14.5px;
       font-weight: 800;
       text-decoration: none !important;
       cursor: pointer;
@@ -867,34 +995,140 @@
       text-align: center;
     }
     .mr-btn-primary {
-      background: #0b6535;
+      background: #03582d;
       color: #ffffff !important;
-      box-shadow: 0 3px 10px rgba(11, 101, 53, 0.22);
+      box-shadow: 0 3px 10px rgba(3, 88, 45, 0.20);
     }
     .mr-btn-outline {
       background: #eef6f1;
-      color: #0b6535 !important;
-      border-color: #0b6535;
+      color: #03582d !important;
+      border-color: #03582d;
     }
     .mr-btn-soft {
       background: #f5f7f6;
-      color: #1e2a23 !important;
-      border-color: #d6e0da;
-      font-size: 14.5px;
+      color: #03582d !important;
+      border-color: #cfdcd4;
+      font-size: 13.5px;
       font-weight: 700;
+      min-height: 44px;
     }
-    .mr-util-row {
+    .mr-btn-soft:hover {
+      background: #eef6f1;
+      border-color: #03582d;
+    }
+    .mr-util-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
       margin-top: 2px;
+    }
+    .mr-util-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .mr-util-line {
+      appearance: none;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: #f6f8f7;
+      border: 1px solid #d4dfd8;
+      color: #03582d !important;
+      font-family: inherit;
+      text-decoration: none !important;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .mr-util-line:hover {
+      background: #eef6f1;
+      border-color: #03582d;
+    }
+    .mr-util-line-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      color: #03582d;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .mr-util-line-val {
+      font-size: 11.2px;
+      font-weight: 600;
+      color: #46544c;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: right;
+    }
+    .mr-util-tile {
+      appearance: none;
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      text-align: left;
+      gap: 2px;
+      padding: 10px 11px;
+      border-radius: 11px;
+      background: #f6f8f7;
+      border: 1px solid #d4dfd8;
+      color: #03582d !important;
+      font-family: inherit;
+      text-decoration: none !important;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .mr-util-tile:hover {
+      background: #eef6f1;
+      border-color: #03582d;
+    }
+    .mr-util-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #03582d;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .mr-util-sub {
+      font-size: 10.8px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: #4f5e56;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
     .mr-foot {
       text-align: center;
-      font-size: 12.5px;
+      font-size: 11.8px;
       color: #526057;
-      padding: 4px 8px 0;
-      line-height: 1.45;
+      padding: 4px 8px 16px;
+      line-height: 1.48;
+    }
+    .mr-foot-a4-link {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 6px 8px 0;
+      margin-top: 2px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #526057;
+      text-decoration: underline;
+      text-decoration-color: rgba(82, 96, 87, 0.4);
+      text-underline-offset: 2px;
+      cursor: pointer;
+      display: inline-block;
     }
     .mr-sticky-bar {
       display: none;
@@ -905,22 +1139,51 @@
       z-index: 45;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border-top: 1px solid #cfd9d2;
-      padding: 10px 12px;
-      gap: 10px;
+      padding: 8px 12px;
+      gap: 8px;
       box-shadow: 0 -4px 16px rgba(2, 65, 33, 0.08);
+      transition: transform 0.22s ease, opacity 0.2s ease;
     }
     body.mode-movil .mr-sticky-bar {
       display: flex;
     }
+    .mr-sticky-bar.is-hidden {
+      transform: translateY(115%);
+      opacity: 0;
+      pointer-events: none;
+    }
     .mr-sticky-bar .mr-btn {
-      min-height: 46px;
-      padding: 10px 10px;
+      min-height: 44px;
+      padding: 9px 10px;
       font-size: 13.5px;
       white-space: nowrap;
     }
     .mr-sticky-bar .mr-btn-primary { flex: 1.65; }
     .mr-sticky-bar .mr-btn-outline { flex: 1; }
+    .mr-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 68px;
+      transform: translateX(-50%) translateY(16px);
+      background: #024121;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 80;
+      white-space: nowrap;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .mr-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
     /* FICHA DESLIZABLE DESDE ABAJO (BOTTOM SHEET) */
     body.sheet-open {
@@ -1047,10 +1310,16 @@
         <button type="button" id="btnRubroOficinas" data-rubro="oficinas">Oficinas</button>
       </div>
 
-      <div class="seg" role="tablist" aria-label="Modo de lectura">
+      <div class="seg mode-switch" role="tablist" aria-label="Modo de lectura">
         <button type="button" id="btnModeMovil" data-mode="movil">Lectura celular</button>
         <button type="button" id="btnModeA4" data-mode="a4">Folleto A4</button>
       </div>
+
+      <button type="button" class="btn mr-top-btn" id="btnTopShare" data-track-dest="compartir" data-track-bloque="topbar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Compartir
+      </button>
+      <a class="btn mr-top-btn" id="btnTopPdf" data-track-dest="pdf_a4" data-track-bloque="topbar" href="../pdf/brochure-oficinas-corporativas-1230.pdf" download>⬇ PDF</a>
 
       <div class="seg a4-only" role="tablist" aria-label="Cambiar página">
         <button type="button" id="btnFrente" class="active">Página 1</button>
@@ -1070,11 +1339,12 @@
     <div class="mr-progress-track" aria-hidden="true"><div class="mr-progress-fill" id="mrProgressFill"></div></div>
   </header>
 
-  <section class="mobile-reader" id="mobileReader" aria-label="Lectura adaptada para celular"></section>
+  <section class="mobile-reader" id="mobileReader" aria-label="Presentación comercial"></section>
   <div class="mr-sticky-bar" id="mobileStickyBar">
     <a class="mr-btn mr-btn-primary" id="mrStickyCotizar" data-track-dest="cotizar" data-track-bloque="barra_fija" href="https://www.starunion.com.ar/cotizar/" target="_blank" rel="noopener noreferrer">Solicitar presupuesto ↗</a>
     <a class="mr-btn mr-btn-outline" id="mrStickyPdf" data-track-dest="pdf_a4" data-track-bloque="barra_fija" href="../pdf/brochure-fabricas-e-industrias-1229.pdf" download>⬇ PDF A4</a>
   </div>
+  <div class="mr-toast" id="mrToast" role="status" aria-live="polite">Enlace copiado para compartir</div>
 
   <div class="mr-sheet-backdrop" id="mrSheetBackdrop" hidden>
     <div class="mr-sheet" role="dialog" aria-modal="true" aria-labelledby="mrSheetTitle">
@@ -1163,6 +1433,8 @@
     let isSolo = params.get('solo') === '1';
     let zoomIdx = 0;
     let sectionObserver = null;
+    let cierreObserver = null;
+    let toastTimer = null;
     const seenSectionsByRubro = new Set();
 
     const elTitle = document.getElementById('docTitle');
@@ -1170,8 +1442,12 @@
     const elTopbarLogo = document.getElementById('topbarLogoLink');
     const elProgressFill = document.getElementById('mrProgressFill');
     const elMobileReader = document.getElementById('mobileReader');
+    const elMobileStickyBar = document.getElementById('mobileStickyBar');
     const elMrStickyCotizar = document.getElementById('mrStickyCotizar');
     const elMrStickyPdf = document.getElementById('mrStickyPdf');
+    const elBtnTopShare = document.getElementById('btnTopShare');
+    const elBtnTopPdf = document.getElementById('btnTopPdf');
+    const elToast = document.getElementById('mrToast');
     const elSheetBackdrop = document.getElementById('mrSheetBackdrop');
     const elSheetKicker = document.getElementById('mrSheetKicker');
     const elSheetTitle = document.getElementById('mrSheetTitle');
@@ -1237,75 +1513,116 @@
 
     const MOBILE_DATA = {
       fabricas: {
-        eyebrow: 'Lectura adaptada para celular',
+        eyebrow: 'Servicio industrial · Plantas y logística',
         h1: 'Limpieza de Fábricas',
         sub: 'Servicio a medida para plantas industriales y centros logísticos.',
         heroImg: '../img/web/fabricas-industrias-1.webp',
         heroAlt: 'Operario uniformado de Star Union con barredora industrial en playa logística',
-        mini1: { key: 'maquinaria_propia', img: '../img/web/fabricas-industrias-3.webp', alt: 'Maquinaria industrial entre racks', txt: 'Maquinaria propia' },
-        mini2: { key: 'deposito_taller', img: '../img/web/perfit-base-maquinas.webp', alt: 'Parque propio de maquinaria Star Union', txt: 'Depósito y taller' },
+        scopeHeading: 'Limpieza integral de plantas y logística',
+        scopeLead: 'Desde 2001, <strong>STAR<span style="color:#ffcc29;">★</span>UNION</strong> acompaña a plantas industriales y centros logísticos en todo el país bajo Sistema de Gestión certificado ISO 9001:2015 por TÜV Rheinland. Durante el primer mes diseñamos un plan de trabajo a medida para definir alcance, frecuencias y esquema de supervisión junto a cada planta.',
+        cards: [
+          { key: 'areas', title: 'Áreas cubiertas', desc: 'Naves, depósitos, vestuarios, duchas, comedores y oficinas técnicas.' },
+          { key: 'altura', title: 'Vidrios en altura', desc: 'Cuadrilla propia habilitada para fachadas y trabajos en altura.' },
+          { key: 'maquinaria', title: 'Maquinaria propia', desc: 'Mantenimiento preventivo programado y equipos de reposición.' },
+          { key: 'multisede', title: 'Multi-sede', desc: 'Servicio 24 hs los 365 días en todo el país bajo un solo proveedor.' }
+        ],
         sheets: {
-          maquinaria_propia: {
-            kicker: 'Equipamiento industrial',
-            title: 'Maquinaria propia para plantas',
+          areas: {
+            kicker: 'Alcance en planta',
+            title: 'Naves, depósitos y áreas de soporte',
             img: '../img/web/fabricas-industrias-3.webp',
             alt: 'Operario Star Union con maquinaria industrial entre racks',
             paragraphs: [
-              'Operamos con parque propio de lavadoras de pisos, barredoras industriales, hidrolavadoras y equipos específicos para naves productivas, depósitos y playas logísticas.',
-              'Cada equipo cuenta con mantenimiento preventivo programado y equipos de reposición para asegurar la continuidad de cada turno.'
+              'Unificamos en un solo proveedor la limpieza integral de naves productivas, depósitos, vestuarios, duchas, comedores y oficinas técnicas.',
+              'Durante el primer mes diseñamos el plan de trabajo junto a cada planta para definir alcance, frecuencias y esquema de supervisión.'
             ],
             webUrl: 'https://www.starunion.com.ar/limpieza-industrial/',
             webLabel: 'Ver servicio industrial en la web ↗'
           },
-          deposito_taller: {
-            kicker: 'Infraestructura propia',
-            title: 'Depósito y taller electromecánico',
-            img: '../img/web/perfit-base-maquinas.webp',
-            alt: 'Depósito de insumos y parque de maquinaria Star Union',
+          altura: {
+            kicker: 'Cuadrilla habilitada',
+            title: 'Vidrios y trabajos en altura',
+            img: '../img/web/oficinas-corporativas-3.webp',
+            alt: 'Cuadrilla habilitada para limpieza de vidrios y altura',
             paragraphs: [
-              'Toda la logística se coordina con flota propia desde nuestra base operativa de 3.000 m² en Guaminí 5667 (CABA), donde funcionan el centro de capacitación, el depósito de insumos y maquinaria, y el taller electromecánico en actividad desde 2010.',
-              'El mantenimiento preventivo programado y el stock de reposición evitan demoras y paradas en el servicio.'
+              'Contamos con cuadrilla propia habilitada para limpieza de fachadas, estructuras vidriadas y trabajos en altura.',
+              'Operamos bajo procedimientos documentados, elementos de protección personal y Sistema de Gestión certificado ISO 9001:2015.'
+            ],
+            webUrl: 'https://www.starunion.com.ar/limpieza-en-altura/',
+            webLabel: 'Ver limpieza en altura en la web ↗'
+          },
+          maquinaria: {
+            kicker: 'Equipamiento propio',
+            title: 'Maquinaria industrial y reposición',
+            img: '../img/web/p2-guamini-parque-maquinas-hd.webp',
+            alt: 'Parque propio de maquinaria y taller electromecánico',
+            paragraphs: [
+              'Operamos con parque propio de maquinaria profesional respaldada por mantenimiento preventivo programado y equipos de reposición.',
+              'El taller electromecánico propio en nuestra base operativa funciona desde 2010 para evitar demoras y paradas de servicio.'
             ],
             webUrl: 'https://www.starunion.com.ar/la-empresa/',
             webLabel: 'Conocer la base operativa en la web ↗'
+          },
+          multisede: {
+            kicker: 'Cobertura nacional',
+            title: 'Contratos multi-sede todo el país',
+            img: '../img/web/fabricas-industrias-1.webp',
+            alt: 'Operación industrial Star Union en todo el país',
+            paragraphs: [
+              'Brindamos servicio las 24 horas, los 365 días del año, con contratos unificados para empresas con múltiples plantas y depósitos en todo el país.',
+              'Centralizamos la gestión, la supervisión y la documentación mensual en un único proveedor.'
+            ],
+            webUrl: 'https://www.starunion.com.ar/cobertura-y-operaciones-multi-sede/',
+            webLabel: 'Ver cobertura multi-sede en la web ↗'
+          },
+          licitaciones: {
+            kicker: 'Compras y licitaciones',
+            title: 'Documentación mensual para auditorías',
+            img: '',
+            alt: '',
+            paragraphs: [
+              'Cada mes ponemos a disposición del cliente la documentación laboral, previsional y de seguridad e higiene: altas tempranas ante ARCA, certificados de ART con cláusula de no repetición, F. 931 y comprobantes de pago, recibos de haberes, constancias de capacitación y entrega de EPP, hojas de seguridad y Programa de Seguridad.',
+              'El detalle completo para evaluación de proveedores y carga de pliegos está disponible en la sección de licitaciones.'
+            ],
+            webUrl: 'https://www.starunion.com.ar/licitaciones-y-pliegos/',
+            webLabel: 'Ver detalle de compras y licitaciones ↗'
           }
         },
-        scopeHeading: 'Limpieza integral de plantas y logística',
-        scopeP1: `Desde 2001, <a data-track-dest="web_home" data-track-bloque="alcance" href="${withUtm('https://www.starunion.com.ar/', 'fabricas', 'inline_home', 'movil')}" target="_blank" rel="noopener noreferrer"><strong>STAR<span style="color:#ffcc29;">★</span>UNION</strong></a> acompaña a plantas industriales y centros logísticos en todo el país, brindando limpieza integral y <a data-track-dest="web_cobertura" data-track-bloque="alcance" href="${withUtm('https://www.starunion.com.ar/cobertura-y-operaciones-multi-sede/', 'fabricas', 'inline_cobertura', 'movil')}" target="_blank" rel="noopener noreferrer">contratos unificados para empresas con múltiples sedes</a>.`,
-        scopeP2: `Bajo nuestro Sistema de Gestión de la Calidad certificado <a data-track-dest="iso_certipedia" data-track-bloque="alcance" href="https://www.starunion.com.ar/iso9001" target="_blank" rel="noopener noreferrer">ISO 9001:2015 por TÜV Rheinland</a>, con alcance en zonas productivas y no productivas de plantas industriales, brindamos servicio las 24 horas, los 365 días del año. Durante el primer mes diseñamos un plan de trabajo a medida para definir el alcance, las frecuencias y el esquema de supervisión junto a cada cliente.`,
-        scopeP3: `Unificamos en un solo proveedor la limpieza integral de naves productivas, depósitos, vestuarios, duchas, comedores y oficinas técnicas, junto con <a data-track-dest="web_altura" data-track-bloque="alcance" href="${withUtm('https://www.starunion.com.ar/limpieza-en-altura/', 'fabricas', 'inline_altura', 'movil')}" target="_blank" rel="noopener noreferrer">cuadrilla propia habilitada para limpieza de vidrios y trabajos en altura</a>. Operamos con <a data-track-dest="web_empresa" data-track-bloque="alcance" href="${withUtm('https://www.starunion.com.ar/la-empresa/', 'fabricas', 'inline_mantenimiento', 'movil')}" target="_blank" rel="noopener noreferrer">maquinaria profesional propia</a> respaldada por mantenimiento preventivo programado y equipos de reposición.`,
-        scopeImg: '../img/web/fabricas-industrias-3.webp',
-        scopeAlt: 'Operario Star Union con maquinaria industrial entre racks',
-        infraP1: `Aseguramos la continuidad de cada turno mediante control digital de presentismo con geolocalización y validación facial, gestionando reemplazos con personal propio ante cualquier ausencia.`,
-        infraP2: `Toda la logística se coordina con flota propia desde nuestra base operativa de 3.000 m² en CABA, donde funcionan el centro de capacitación, el depósito de insumos y maquinaria, y el taller electromecánico en actividad desde 2010.`,
+        infraP1: 'Aseguramos la continuidad de cada turno mediante control digital de presentismo con geolocalización y validación facial, gestionando reemplazos con personal propio ante cualquier ausencia.',
+        infraP2: 'Toda la logística se coordina con flota propia desde nuestra base en CABA, donde funcionan el centro de capacitación, el depósito de insumos y maquinaria, y el taller electromecánico en actividad desde 2010.',
         isoScope: 'Zonas productivas y no productivas',
-        qualityP1: `En Star Union trabajamos con foco en la calidad y la mejora continua para que cada planta mantenga sus áreas productivas, logísticas y administrativas en condiciones óptimas de orden, seguridad e higiene.`,
-        qualityP2: `Combinamos procedimientos auditados bajo norma ISO 9001:2015, equipamiento industrial propio, supervisión permanente y trato directo con la dirección para responder con solvencia ante auditorías y exigencias de cada espacio productivo.`,
+        qualityLead: 'En Star Union trabajamos con foco en la calidad y la mejora continua. Combinamos procedimientos auditados bajo norma ISO 9001:2015, equipamiento industrial propio, supervisión permanente y trato directo con la dirección para responder con solvencia ante auditorías y exigencias de cada espacio productivo.',
         waHref: 'https://wa.me/5491122759369?text=Hola%20Star%20Union%2C%20estoy%20viendo%20el%20brochure%20de%20limpieza%20de%20f%C3%A1bricas%20y%20plantas%20industriales%20y%20quiero%20coordinar%20una%20visita%20t%C3%A9cnica.',
         mailHref: 'mailto:contacto@starunion.com.ar?subject=Solicitud%20de%20visita%20t%C3%A9cnica%20%E2%80%94%20Limpieza%20de%20f%C3%A1bricas'
       },
       oficinas: {
-        eyebrow: 'Lectura adaptada para celular',
+        eyebrow: 'Servicio corporativo · Oficinas',
         h1: 'Limpieza de Oficinas',
         sub: 'Servicio a medida para oficinas corporativas y edificios administrativos.',
-        heroImg: '../img/web/oficinas-corporativas-1.webp',
-        heroAlt: 'Operario uniformado de Star Union en pasillo de oficinas vidriadas',
-        mini1: { key: 'puestos_salas', img: '../img/web/oficinas-corporativas-2.webp', alt: 'Acondicionamiento de escritorio de vidrio', txt: 'Puestos y salas' },
-        mini2: { key: 'vidrios_altura', img: '../img/web/oficinas-corporativas-3.webp', alt: 'Limpieza de tabique vidriado', txt: 'Vidrios en altura' },
+        heroImg: '../img/web/oficinas-corporativas-3.webp',
+        heroAlt: 'Limpieza profesional de tabiques vidriados en oficinas corporativas',
+        scopeHeading: 'Limpieza integral de oficinas corporativas',
+        scopeLead: 'Desde 2001, <strong>STAR<span style="color:#ffcc29;">★</span>UNION</strong> acompaña a oficinas corporativas, edificios administrativos y sedes empresariales en todo el país bajo Sistema de Gestión certificado ISO 9001:2015 por TÜV Rheinland. Durante el primer mes diseñamos un plan de trabajo a medida para definir alcance, frecuencias y esquema de supervisión junto a cada cliente.',
+        cards: [
+          { key: 'areas', title: 'Áreas cubiertas', desc: 'Puestos, salas, recepciones, pasillos, comedores, sanitarios, pisos y alfombras.' },
+          { key: 'altura', title: 'Vidrios en altura', desc: 'Cuadrilla propia habilitada para fachadas y tabiques.' },
+          { key: 'maquinaria', title: 'Maquinaria propia', desc: 'Mantenimiento preventivo programado y equipos de reposición.' },
+          { key: 'multisede', title: 'Multi-sede', desc: 'Servicio 24 hs los 365 días en todo el país bajo un solo proveedor.' }
+        ],
         sheets: {
-          puestos_salas: {
+          areas: {
             kicker: 'Operación en oficinas',
             title: 'Puestos de trabajo, salas y pasillos',
             img: '../img/web/oficinas-corporativas-2.webp',
             alt: 'Acondicionamiento de escritorio de vidrio y canasto oficial Star Union',
             paragraphs: [
-              'Organizamos el plan de trabajo junto a cada cliente durante el primer mes, cubriendo puestos de trabajo, salas de reuniones, recepciones, pasillos, comedores, sanitarios, pisos y alfombras.',
-              'Trabajamos con personal propio formado en nuestro centro de capacitación, equipamiento profesional y supervisión permanente.'
+              'Unificamos en un solo proveedor la limpieza integral de puestos de trabajo, salas de reuniones, recepciones, pasillos, comedores, sanitarios, pisos y alfombras.',
+              'Durante el primer mes diseñamos el plan de trabajo junto a cada cliente para definir alcance, frecuencias y esquema de supervisión.'
             ],
             webUrl: 'https://www.starunion.com.ar/oficinas-corporativas/',
             webLabel: 'Ver servicio de oficinas en la web ↗'
           },
-          vidrios_altura: {
+          altura: {
             kicker: 'Cuadrilla habilitada',
             title: 'Vidrios y trabajos en altura',
             img: '../img/web/oficinas-corporativas-3.webp',
@@ -1316,23 +1633,95 @@
             ],
             webUrl: 'https://www.starunion.com.ar/limpieza-en-altura/',
             webLabel: 'Ver limpieza en altura en la web ↗'
+          },
+          maquinaria: {
+            kicker: 'Equipamiento propio',
+            title: 'Maquinaria propia y reposición',
+            img: '../img/web/p2-guamini-parque-maquinas-hd.webp',
+            alt: 'Parque propio de maquinaria y taller electromecánico',
+            paragraphs: [
+              'Operamos con maquinaria profesional propia respaldada por mantenimiento preventivo programado y equipos de reposición.',
+              'El taller electromecánico propio en nuestra base operativa funciona desde 2010 para sostener la continuidad del servicio.'
+            ],
+            webUrl: 'https://www.starunion.com.ar/la-empresa/',
+            webLabel: 'Conocer la base operativa en la web ↗'
+          },
+          multisede: {
+            kicker: 'Cobertura nacional',
+            title: 'Contratos multi-sede todo el país',
+            img: '../img/web/oficinas-corporativas-1.webp',
+            alt: 'Operario uniformado de Star Union en pasillo de oficinas vidriadas',
+            paragraphs: [
+              'Brindamos servicio las 24 horas, los 365 días del año, con contratos unificados para empresas con múltiples sedes y edificios en todo el país.',
+              'Centralizamos la gestión, la supervisión y la documentación mensual en un único proveedor.'
+            ],
+            webUrl: 'https://www.starunion.com.ar/cobertura-y-operaciones-multi-sede/',
+            webLabel: 'Ver cobertura multi-sede en la web ↗'
+          },
+          licitaciones: {
+            kicker: 'Compras y licitaciones',
+            title: 'Documentación mensual para auditorías',
+            img: '',
+            alt: '',
+            paragraphs: [
+              'Cada mes ponemos a disposición del cliente la documentación laboral, previsional y de seguridad e higiene: altas tempranas ante ARCA, certificados de ART con cláusula de no repetición, F. 931 y comprobantes de pago, recibos de haberes, constancias de capacitación y entrega de EPP, hojas de seguridad y Programa de Seguridad.',
+              'El detalle completo para evaluación de proveedores y carga de pliegos está disponible en la sección de licitaciones.'
+            ],
+            webUrl: 'https://www.starunion.com.ar/licitaciones-y-pliegos/',
+            webLabel: 'Ver detalle de compras y licitaciones ↗'
           }
         },
-        scopeHeading: 'Limpieza integral de oficinas corporativas',
-        scopeP1: `Desde 2001, <a data-track-dest="web_home" data-track-bloque="alcance" href="${withUtm('https://www.starunion.com.ar/', 'oficinas', 'inline_home', 'movil')}" target="_blank" rel="noopener noreferrer"><strong>STAR<span style="color:#ffcc29;">★</span>UNION</strong></a> acompaña a oficinas corporativas, edificios administrativos y sedes empresariales en todo el país, brindando limpieza integral y <a data-track-dest="web_cobertura" data-track-bloque="alcance" href="${withUtm('https://www.starunion.com.ar/cobertura-y-operaciones-multi-sede/', 'oficinas', 'inline_cobertura', 'movil')}" target="_blank" rel="noopener noreferrer">contratos unificados para empresas con múltiples sedes</a>.`,
-        scopeP2: `Bajo nuestro Sistema de Gestión de la Calidad certificado <a data-track-dest="iso_certipedia" data-track-bloque="alcance" href="https://www.starunion.com.ar/iso9001" target="_blank" rel="noopener noreferrer">ISO 9001:2015 por TÜV Rheinland</a>, con alcance en organizaciones proveedoras de servicios, brindamos servicio las 24 horas, los 365 días del año. Durante el primer mes diseñamos un plan de trabajo a medida para definir el alcance, las frecuencias y el esquema de supervisión junto a cada cliente.`,
-        scopeP3: `Unificamos en un solo proveedor la limpieza integral de puestos de trabajo, salas de reuniones, recepciones, pasillos, comedores, sanitarios, pisos y alfombras, junto con <a data-track-dest="web_altura" data-track-bloque="alcance" href="${withUtm('https://www.starunion.com.ar/limpieza-en-altura/', 'oficinas', 'inline_altura', 'movil')}" target="_blank" rel="noopener noreferrer">cuadrilla propia habilitada para limpieza de vidrios y trabajos en altura</a>. Operamos con <a data-track-dest="web_empresa" data-track-bloque="alcance" href="${withUtm('https://www.starunion.com.ar/la-empresa/', 'oficinas', 'inline_mantenimiento', 'movil')}" target="_blank" rel="noopener noreferrer">maquinaria profesional propia</a> respaldada por mantenimiento preventivo programado y equipos de reposición.`,
-        scopeImg: '../img/web/oficinas-corporativas-2.webp',
-        scopeAlt: 'Acondicionamiento de escritorio de vidrio y canasto oficial Star Union',
-        infraP1: `Aseguramos la continuidad de cada turno mediante control digital de presentismo con geolocalización y validación facial, gestionando reemplazos con personal propio ante cualquier ausencia.`,
-        infraP2: `Toda la logística se coordina con flota propia desde nuestra base operativa de 3.000 m² en CABA, donde funcionan el centro de capacitación, el depósito de insumos y maquinaria, y el taller electromecánico en actividad desde 2010.`,
+        infraP1: 'Aseguramos la continuidad de cada turno mediante control digital de presentismo con geolocalización y validación facial, gestionando reemplazos con personal propio ante cualquier ausencia.',
+        infraP2: 'Toda la logística se coordina con flota propia desde nuestra base en CABA, donde funcionan el centro de capacitación, el depósito de insumos y maquinaria, y el taller electromecánico en actividad desde 2010.',
         isoScope: 'Organizaciones proveedoras de servicios',
-        qualityP1: `En Star Union trabajamos con foco en la calidad y la mejora continua para que cada edificio y oficina mantenga sus áreas de trabajo y espacios comunes en condiciones óptimas de orden, seguridad e higiene.`,
-        qualityP2: `Combinamos procedimientos auditados bajo norma ISO 9001:2015, equipamiento profesional propio, supervisión permanente y trato directo con la dirección para responder con solvencia ante las exigencias de cada sede corporativa.`,
+        qualityLead: 'En Star Union trabajamos con foco en la calidad y la mejora continua. Combinamos procedimientos auditados bajo norma ISO 9001:2015, equipamiento profesional propio, supervisión permanente y trato directo con la dirección para responder con solvencia ante las exigencias de cada sede corporativa.',
         waHref: 'https://wa.me/5491122759369?text=Hola%20Star%20Union%2C%20estoy%20viendo%20el%20brochure%20de%20limpieza%20de%20oficinas%20corporativas%20y%20quiero%20coordinar%20una%20visita%20t%C3%A9cnica.',
         mailHref: 'mailto:contacto@starunion.com.ar?subject=Solicitud%20de%20visita%20t%C3%A9cnica%20%E2%80%94%20Limpieza%20de%20oficinas'
       }
     };
+
+    function showToast(msg) {
+      if (!elToast) return;
+      elToast.textContent = msg;
+      elToast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => elToast.classList.remove('show'), 2200);
+    }
+
+    async function shareBrochure(bloque) {
+      const doc = DOCS[currentRubro] || DOCS.fabricas;
+      const shareUrl = `${window.location.origin}${window.location.pathname}?rubro=${currentRubro}&vista=movil&solo=1`;
+      const shareData = {
+        title: `Star Union · ${doc.title}`,
+        text: `Presentación comercial de Star Union (${doc.title})`,
+        url: shareUrl
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          track('brochure_share_click', { bloque: bloque || '', metodo: 'native' });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+        } else {
+          const inp = document.createElement('input');
+          inp.value = shareUrl;
+          document.body.appendChild(inp);
+          inp.select();
+          document.execCommand('copy');
+          document.body.removeChild(inp);
+        }
+        showToast('Enlace copiado para compartir');
+        track('brochure_share_click', { bloque: bloque || '', metodo: 'clipboard' });
+      } catch (err) {
+        showToast('Copiá el enlace desde el navegador');
+      }
+    }
 
     function openSheet(temaKey) {
       const m = MOBILE_DATA[currentRubro] || MOBILE_DATA.fabricas;
@@ -1342,8 +1731,15 @@
       activeSheetKey = temaKey;
       elSheetKicker.textContent = sheet.kicker;
       elSheetTitle.textContent = sheet.title;
-      elSheetImg.src = sheet.img;
-      elSheetImg.alt = sheet.alt;
+      if (sheet.img) {
+        elSheetImg.src = sheet.img;
+        elSheetImg.alt = sheet.alt || sheet.title;
+        elSheetImg.style.display = 'block';
+      } else {
+        elSheetImg.removeAttribute('src');
+        elSheetImg.alt = '';
+        elSheetImg.style.display = 'none';
+      }
       elSheetBody.innerHTML = sheet.paragraphs.map(p => `<p>${p}</p>`).join('');
       elSheetCotizar.href = withUtm(doc.cotizar, currentRubro, `ficha_${temaKey}_cotizar`, 'movil');
       elSheetWeb.href = withUtm(sheet.webUrl, currentRubro, `ficha_${temaKey}_web`, 'movil');
@@ -1365,6 +1761,11 @@
         sectionObserver.disconnect();
         sectionObserver = null;
       }
+      if (cierreObserver) {
+        cierreObserver.disconnect();
+        cierreObserver = null;
+      }
+      if (elMobileStickyBar) elMobileStickyBar.classList.remove('is-hidden');
       if (!isMobileMode || typeof IntersectionObserver !== 'function') return;
       sectionObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -1376,8 +1777,18 @@
           seenSectionsByRubro.add(key);
           track('brochure_movil_seccion_vista', { seccion: sec });
         });
-      }, { threshold: 0.45 });
+      }, { threshold: 0.35 });
       elMobileReader.querySelectorAll('[data-section]').forEach(el => sectionObserver.observe(el));
+
+      const cierreEl = document.getElementById('mrSecCierre');
+      if (cierreEl && elMobileStickyBar) {
+        cierreObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            elMobileStickyBar.classList.toggle('is-hidden', entry.isIntersecting);
+          });
+        }, { threshold: 0.12 });
+        cierreObserver.observe(cierreEl);
+      }
     }
 
     function renderMobileReader(rubro) {
@@ -1386,80 +1797,73 @@
       elMrStickyCotizar.href = withUtm(doc.cotizar, rubro, 'barra_fija_cotizar', 'movil');
       elMrStickyPdf.href = doc.pdf;
       elMrStickyPdf.setAttribute('download', doc.pdfName);
+      if (elBtnTopPdf) {
+        elBtnTopPdf.href = doc.pdf;
+        elBtnTopPdf.setAttribute('download', doc.pdfName);
+      }
+      const specCardsHtml = m.cards.map(c => `
+        <button type="button" class="mr-spec-card" data-sheet="${c.key}" aria-haspopup="dialog">
+          <div>
+            <span class="mr-spec-title">${c.title}</span>
+            <span class="mr-spec-desc">${c.desc}</span>
+          </div>
+          <span class="mr-spec-more">Ver detalle +</span>
+        </button>
+      `).join('');
+
       elMobileReader.innerHTML = `
         <div class="mr-wrap">
           <article class="mr-card">
             <div class="mr-top-strip">
-              <span class="mr-cred-tag"><strong>Star Union</strong> · Desde 2001 · Base propia en CABA</span>
+              <span class="mr-cred-tag"><strong>Star Union</strong> · Desde 2001</span>
               <a class="mr-iso-pill" data-track-dest="iso_certipedia" data-track-bloque="portada" href="https://www.starunion.com.ar/iso9001" target="_blank" rel="noopener noreferrer">ISO 9001:2015 · TÜV ↗</a>
             </div>
             <div class="mr-hero">
               <svg class="mr-hero-wave" viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M220,0 L400,0 L400,260 L140,260 C210,190 190,85 220,0 Z" fill="#8ab33e"/>
-                <path d="M295,0 L400,0 L400,260 L230,260 C265,175 280,80 295,0 Z" fill="#0b6535"/>
+                <path d="M250,0 L400,0 L400,260 L175,260 C235,190 215,85 250,0 Z" fill="#8ab33e"/>
               </svg>
               <div class="mr-hero-inner">
                 <div class="mr-eyebrow">${m.eyebrow}</div>
                 <h1>${m.h1}</h1>
                 <p class="mr-hero-sub">${m.sub}</p>
-                <div class="mr-chips">
-                  <span class="mr-chip">Más de 500 personas propias</span>
-                  <span class="mr-chip">Todo el país y multi-sede</span>
-                  <span class="mr-chip">24 hs · 365 días</span>
+                <div class="mr-kpi-strip" aria-label="Indicadores principales">
+                  <div class="mr-kpi-item">
+                    <span class="mr-kpi-val">+500</span>
+                    <span class="mr-kpi-lbl">Personal propio</span>
+                  </div>
+                  <div class="mr-kpi-item">
+                    <span class="mr-kpi-val">24 hs · 365</span>
+                    <span class="mr-kpi-lbl">Todo el país</span>
+                  </div>
+                  <div class="mr-kpi-item">
+                    <span class="mr-kpi-val">3.000 m²</span>
+                    <span class="mr-kpi-lbl">Base CABA</span>
+                  </div>
                 </div>
                 <img class="mr-hero-photo" src="${m.heroImg}" alt="${m.heroAlt}" decoding="async">
-                <div class="mr-mini-row">
-                  <button type="button" class="mr-mini-thumb" data-sheet="${m.mini1.key}" aria-haspopup="dialog">
-                    <img src="${m.mini1.img}" alt="${m.mini1.alt}" decoding="async">
-                    <span class="mr-mini-label"><span>${m.mini1.txt}</span><span class="mr-mini-sub">Ver detalle</span></span>
-                    <span class="mr-mini-plus" aria-hidden="true">+</span>
-                  </button>
-                  <button type="button" class="mr-mini-thumb" data-sheet="${m.mini2.key}" aria-haspopup="dialog">
-                    <img src="${m.mini2.img}" alt="${m.mini2.alt}" decoding="async">
-                    <span class="mr-mini-label"><span>${m.mini2.txt}</span><span class="mr-mini-sub">Ver detalle</span></span>
-                    <span class="mr-mini-plus" aria-hidden="true">+</span>
-                  </button>
-                </div>
               </div>
             </div>
           </article>
 
-          <article class="mr-card mr-body" data-section="alcance">
+          <nav class="mr-jump-nav" aria-label="Ir a sección">
+            <button type="button" data-jump="mrSecAlcance" data-jump-key="alcance">Alcance</button>
+            <button type="button" data-jump="mrSecRespaldo" data-jump-key="respaldo">Respaldo</button>
+            <button type="button" data-jump="mrSecInfra" data-jump-key="base">Base y control</button>
+            <button type="button" data-jump="mrSecCierre" data-jump-key="contacto">Contacto</button>
+          </nav>
+
+          <article class="mr-card mr-body" id="mrSecAlcance" data-section="alcance">
             <div class="mr-kicker">Alcance operativo</div>
             <h2>${m.scopeHeading}</h2>
-            <p>${m.scopeP1}</p>
-            <p>${m.scopeP2}</p>
-            <p>${m.scopeP3}</p>
-            <img class="mr-photo-wide" src="${m.scopeImg}" alt="${m.scopeAlt}" loading="lazy" decoding="async">
+            <p>${m.scopeLead}</p>
+            <div class="mr-spec-grid">${specCardsHtml}</div>
           </article>
 
-          <article class="mr-card mr-body" data-section="infraestructura">
-            <div class="mr-kicker">Continuidad e infraestructura</div>
-            <h2>Control de presentismo y base propia</h2>
-            <p>${m.infraP1}</p>
-            <p>${m.infraP2}</p>
-            <div class="mr-photo-pair">
-              <figure class="mr-fig">
-                <img src="../img/web/p2-guamini-fachada-flota-hd.webp" alt="Base operativa de 3.000 m² en CABA y flota propia" loading="lazy" decoding="async">
-                <figcaption>Base operativa de 3.000 m² en CABA y flota propia</figcaption>
-              </figure>
-              <figure class="mr-fig">
-                <img src="../img/web/p2-guamini-parque-maquinas-hd.webp" alt="Parque propio de maquinaria y taller electromecánico" loading="lazy" decoding="async">
-                <figcaption>Parque propio de maquinaria y taller electromecánico</figcaption>
-              </figure>
-            </div>
-          </article>
-
-          <article class="mr-card mr-body mr-stone" data-section="respaldo_laboral">
-            <div class="mr-resp-head">
-              <img src="../img/web/perfit-flota-utilitario.webp" alt="Flota de logística propia Star Union" loading="lazy" decoding="async">
-              <div>
-                <div class="mr-kicker" style="margin-bottom:2px;">Respaldo laboral</div>
-                <h2>Servicio responsable</h2>
-              </div>
-            </div>
+          <article class="mr-card mr-body mr-stone" id="mrSecRespaldo" data-section="respaldo_laboral">
+            <div class="mr-kicker">Respaldo laboral · Nómina directa</div>
+            <h2>Servicio responsable</h2>
             <p>Nuestro equipo está integrado por más de 500 personas en relación de dependencia directa, registradas y formadas en el centro de capacitación de nuestra base operativa. Star Union asume de forma directa los salarios, aportes, seguros y cargas sociales del personal.</p>
-            <p style="margin-bottom:4px;">Cada mes ponemos a disposición del cliente la documentación laboral, previsional y de seguridad e higiene (<a data-track-dest="web_licitaciones" data-track-bloque="respaldo_laboral" href="${withUtm('https://www.starunion.com.ar/licitaciones-y-pliegos/', rubro, 'inline_licitaciones', 'movil')}" target="_blank" rel="noopener noreferrer">ver detalle para compras y licitaciones ↗</a>):</p>
+            <div class="mr-list-head">Documentación disponible cada mes para el cliente:</div>
             <ul class="mr-list">
               <li>Altas tempranas ante ARCA.</li>
               <li>Certificados de ART con cláusula de no repetición.</li>
@@ -1469,44 +1873,98 @@
               <li>Fichas técnicas y hojas de seguridad de los productos utilizados.</li>
               <li>Programa de Seguridad.</li>
             </ul>
+            <button type="button" class="mr-inline-sheet-btn" data-sheet="licitaciones" aria-haspopup="dialog">
+              <span>Compras y licitaciones</span>
+              <span>Ver detalle +</span>
+            </button>
           </article>
 
-          <article class="mr-card mr-body" data-section="calidad_cierre">
+          <article class="mr-card mr-body" id="mrSecInfra" data-section="infraestructura">
+            <div class="mr-kicker">Continuidad e infraestructura</div>
+            <h2>Control de presentismo y base propia</h2>
+            <div class="mr-pillar-list">
+              <div class="mr-pillar-item">
+                <strong>Control digital de presentismo y reemplazos</strong>
+                <p>${m.infraP1}</p>
+              </div>
+              <div class="mr-pillar-item">
+                <strong>Base operativa propia de 3.000 m² en CABA</strong>
+                <p>${m.infraP2}</p>
+              </div>
+            </div>
+            <div class="mr-photo-pair">
+              <figure class="mr-fig">
+                <img src="../img/web/p2-guamini-fachada-flota-hd.webp" alt="Base operativa de 3.000 m² en CABA y flota propia" loading="lazy" decoding="async">
+                <figcaption>Base operativa 3.000 m² en CABA y flota propia</figcaption>
+              </figure>
+              <figure class="mr-fig">
+                <img src="../img/web/p2-guamini-parque-maquinas-hd.webp" alt="Parque propio de maquinaria y taller electromecánico" loading="lazy" decoding="async">
+                <figcaption>Parque propio de maquinaria y taller</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="mr-card mr-body" id="mrSecCierre" data-section="calidad_cierre">
             <div class="mr-kicker">Calidad y contacto comercial</div>
             <h2>Calidad y garantía de servicio</h2>
-            <p>${m.qualityP1}</p>
-            <p>${m.qualityP2}</p>
+            <p>${m.qualityLead}</p>
 
             <a class="mr-iso-box" data-track-dest="iso_certipedia" data-track-bloque="cierre" href="https://www.starunion.com.ar/iso9001" target="_blank" rel="noopener noreferrer">
-              <div>
+              <div class="mr-iso-copy">
                 <strong>Certificación ISO 9001:2015 · TÜV Rheinland</strong>
                 <span>${m.isoScope}</span>
-                <span style="color:#03582d;text-decoration:underline;margin-top:2px;">www.starunion.com.ar/iso9001</span>
+                <span class="mr-iso-url">www.starunion.com.ar/iso9001</span>
               </div>
               <img src="../img/web/cleany-transparente.webp" alt="Cleany Star Union" loading="lazy" decoding="async">
             </a>
 
             <div class="mr-cta-stack">
-              <a class="mr-btn mr-btn-primary" data-track-dest="cotizar" data-track-bloque="cierre" href="${withUtm(doc.cotizar, rubro, 'cierre_cotizar', 'movil')}" target="_blank" rel="noopener noreferrer">Solicitar presupuesto ↗</a>
+              <a class="mr-btn mr-btn-primary" data-track-dest="cotizar" data-track-bloque="cierre" href="${withUtm(doc.cotizar, rubro, 'cierre_cotizar', 'movil')}" target="_blank" rel="noopener noreferrer">Solicitar visita técnica y presupuesto ↗</a>
               <a class="mr-btn mr-btn-outline" data-track-dest="whatsapp" data-track-bloque="cierre" href="${m.waHref}" target="_blank" rel="noopener noreferrer">Contacto comercial por WhatsApp ↗</a>
-              <a class="mr-btn mr-btn-soft" data-track-dest="mail" data-track-bloque="cierre" href="${m.mailHref}">contacto@starunion.com.ar</a>
-              <a class="mr-btn mr-btn-soft" data-track-dest="maps" data-track-bloque="cierre" href="https://maps.app.goo.gl/EUh7uEF1q3T4dFTx9" target="_blank" rel="noopener noreferrer">Guaminí 5667 (C1439HAW), CABA · Ver en Maps ↗</a>
-              <div class="mr-util-row">
-                <a class="mr-btn mr-btn-soft" data-track-dest="pdf_a4" data-track-bloque="cierre" href="${doc.pdf}" download="${doc.pdfName}">⬇ Descargar PDF A4</a>
-                <button type="button" class="mr-btn mr-btn-soft" id="mrSwitchToA4" data-track-dest="ver_a4" data-track-bloque="cierre">Ver folleto A4 clásico</button>
+              <div class="mr-util-grid">
+                <a class="mr-util-tile" data-track-dest="pdf_a4" data-track-bloque="cierre" href="${doc.pdf}" download="${doc.pdfName}">
+                  <span class="mr-util-title">⬇ Descargar PDF</span>
+                  <span class="mr-util-sub">Hoja A4 p/ licitaciones</span>
+                </a>
+                <button type="button" class="mr-util-tile" id="mrShareCierre" data-track-dest="compartir" data-track-bloque="cierre">
+                  <span class="mr-util-title">↗ Reenviar</span>
+                  <span class="mr-util-sub">A Compras o Gerencia</span>
+                </button>
+              </div>
+              <div class="mr-util-stack">
+                <a class="mr-util-line" data-track-dest="mail" data-track-bloque="cierre" href="${m.mailHref}">
+                  <span class="mr-util-line-lbl">Mail comercial</span>
+                  <span class="mr-util-line-val">contacto@starunion.com.ar</span>
+                </a>
+                <a class="mr-util-line" data-track-dest="maps" data-track-bloque="cierre" href="https://maps.app.goo.gl/EUh7uEF1q3T4dFTx9" target="_blank" rel="noopener noreferrer">
+                  <span class="mr-util-line-lbl">Base CABA</span>
+                  <span class="mr-util-line-val">Guaminí 5667 · Maps ↗</span>
+                </a>
               </div>
             </div>
           </article>
 
           <div class="mr-foot">
-            <strong>Star Union</strong> · Cobertura en todo el país y contratos multi-sede · <a data-track-dest="web_home" data-track-bloque="footer" href="${withUtm('https://www.starunion.com.ar/', rubro, 'footer_home', 'movil')}" target="_blank" rel="noopener noreferrer" style="color:#03582d;font-weight:700;">www.starunion.com.ar</a>
+            <strong>Star Union</strong> · Cobertura en todo el país y contratos <span style="white-space:nowrap;">multi-sede</span> · <a data-track-dest="web_home" data-track-bloque="footer" href="${withUtm('https://www.starunion.com.ar/', rubro, 'footer_home', 'movil')}" target="_blank" rel="noopener noreferrer" style="color:#03582d;font-weight:700;">www.starunion.com.ar</a><br>
+            <button type="button" class="mr-foot-a4-link" id="mrSwitchToA4" data-track-dest="ver_a4" data-track-bloque="footer">Ver versión de hoja A4 clásica</button>
           </div>
         </div>
       `;
       const btnA4 = document.getElementById('mrSwitchToA4');
       if (btnA4) btnA4.addEventListener('click', () => setReadingMode('a4'));
-      elMobileReader.querySelectorAll('.mr-mini-thumb[data-sheet]').forEach(btn => {
+      const btnShareCierre = document.getElementById('mrShareCierre');
+      if (btnShareCierre) btnShareCierre.addEventListener('click', () => shareBrochure('cierre'));
+      elMobileReader.querySelectorAll('[data-sheet]').forEach(btn => {
         btn.addEventListener('click', () => openSheet(btn.getAttribute('data-sheet')));
+      });
+      elMobileReader.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-jump');
+          const key = btn.getAttribute('data-jump-key') || targetId;
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          track('brochure_movil_indice_click', { seccion: key });
+        });
       });
       observeMobileSections();
       updateReadingProgress();
@@ -1565,6 +2023,11 @@
           sectionObserver.disconnect();
           sectionObserver = null;
         }
+        if (cierreObserver) {
+          cierreObserver.disconnect();
+          cierreObserver = null;
+        }
+        if (elMobileStickyBar) elMobileStickyBar.classList.remove('is-hidden');
         loadRubro(currentRubro, true);
         applyViewState(true);
       }
@@ -1842,6 +2305,9 @@
     elBtnPdf.addEventListener('click', () => {
       track('brochure_visor_pdf_download', { modo: isMobileMode ? 'movil' : 'a4', bloque: 'topbar' });
     });
+    if (elBtnTopShare) {
+      elBtnTopShare.addEventListener('click', () => shareBrochure('topbar'));
+    }
     elBtnCotizar.addEventListener('click', () => {
       track('brochure_visor_cotizar_click', { modo: 'a4', bloque: 'topbar' });
     });
