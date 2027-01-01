@@ -217,27 +217,27 @@ SHARED_CSS = """  @page {
   .cover-tagline {
     width: 76mm;
     font-family: 'Open Sans', sans-serif;
-    font-size: 12.4pt;
+    font-size: 10.4pt;
     font-weight: 700;
     color: #676b67;
-    letter-spacing: 5.662px;
+    letter-spacing: 7.324px;
     text-transform: uppercase;
     line-height: 1.12;
-    margin: 0 0 1.9mm 0;
+    margin: 0 0 2.0mm 0;
     white-space: nowrap;
     overflow: hidden;
   }
   .cover-phone {
     width: 76mm;
     font-family: 'Open Sans', sans-serif;
-    font-size: 13.4pt;
-    font-weight: 700;
+    font-size: 9.9pt;
+    font-weight: 600;
     color: #03582d;
-    letter-spacing: 1.606px;
-    line-height: 1.18;
-    margin: 0 0 1.3mm 0;
+    letter-spacing: 0.15px;
+    line-height: 1.2;
+    margin: 0 0 1.2mm 0;
+    text-align: center;
     white-space: nowrap;
-    overflow: hidden;
   }
   .cover-phone a {
     display: inline-block;
@@ -247,18 +247,19 @@ SHARED_CSS = """  @page {
     display: block;
     width: 76mm;
     font-family: 'Open Sans', sans-serif;
-    font-size: 12.4pt;
+    font-size: 9.3pt;
     font-weight: 600;
     color: #03582d;
-    letter-spacing: 5.521px;
+    letter-spacing: 2.318px;
     line-height: 1.2;
     margin: 0 0 2.9mm 0;
+    text-align: center;
+    text-indent: 2.318px;
     white-space: nowrap;
-    overflow: hidden;
   }
 
-  /* SELLO TÜV RHEINLAND ALINEADO A LA MISMA CAJA EXACTA DE 76 mm */
-  .cover-iso-discrete {
+  /* SELLO TÜV RHEINLAND ALINEADO A LA MISMA CAJA EXACTA DE 76 mm (TODA LA CAJA ES CLICABLE) */
+  a.cover-iso-discrete {
     display: block;
     width: 76mm;
     padding: 5.5px 7px 6px 8px;
@@ -266,6 +267,7 @@ SHARED_CSS = """  @page {
     border-left: 3.5px solid #03582d;
     border-radius: 3px;
     margin: 0;
+    text-decoration: none;
   }
   .cover-iso-text {
     font-family: 'Open Sans', sans-serif;
@@ -282,7 +284,7 @@ SHARED_CSS = """  @page {
     display: block;
     margin-bottom: 1px;
   }
-  .cover-iso-text a.iso-link {
+  .cover-iso-text .iso-link {
     color: #03582d;
     font-weight: 600;
     text-decoration: underline;
@@ -448,14 +450,14 @@ SHARED_CSS = """  @page {
   .back-brand-left .back-phone {
     width: 56mm;
     font-family: 'Open Sans', sans-serif;
-    font-size: 10.3pt;
-    font-weight: 700;
+    font-size: 8.9pt;
+    font-weight: 600;
     color: #03582d;
-    letter-spacing: 0.852px;
-    line-height: 1.12;
-    margin: 0 0 0.65mm 0;
+    letter-spacing: 0.1px;
+    line-height: 1.22;
+    margin: 0 0 0.7mm 0;
+    text-align: center;
     white-space: nowrap;
-    overflow: hidden;
   }
   .back-brand-left .back-phone a {
     display: inline-block;
@@ -465,12 +467,14 @@ SHARED_CSS = """  @page {
     display: block;
     width: 56mm;
     font-family: 'Open Sans', sans-serif;
-    font-size: 9.8pt;
+    font-size: 8.4pt;
     font-weight: 600;
     color: #03582d;
-    letter-spacing: 3.556px;
+    letter-spacing: 2.005px;
+    line-height: 1.2;
+    text-align: center;
+    text-indent: 2.005px;
     white-space: nowrap;
-    overflow: hidden;
   }
 
   /* Medallones circulares de la cabecera de Página 2 */
@@ -705,6 +709,11 @@ SHARED_CSS = """  @page {
     color: #4b5563;
     min-width: 0;
   }
+  a.sig-tuv-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
   .sig-tuv-meta strong {
     color: #03582d;
     display: block;
@@ -773,6 +782,13 @@ SHARED_CSS = """  @page {
     font-size: 8.1pt;
     color: #374151;
     white-space: nowrap;
+  }
+  a.sig-row-link {
+    display: inline-block;
+    font-size: 8.1pt;
+    color: #374151;
+    white-space: nowrap;
+    text-decoration: none;
   }
   .sig-label {
     font-weight: 600;
@@ -873,9 +889,9 @@ BACK_HEADER_SVG = """      <svg class="back-header-svg" viewBox="0 0 794 235" pr
       </svg>"""
 
 COVER_LEAD_WHITE = (
-    "Más de 500 personas en relación de dependencia directa, maquinaria propia y servicio las 24 horas, "
-    "los 365 días del año. Cobertura en todo el país con soporte desde nuestra base operativa propia en CABA, "
-    "con centro de capacitación, depósito y taller electromecánico."
+    "Más de 500 personas en relación de dependencia directa, maquinaria propia y servicio las "
+    "24&nbsp;horas, los 365 días del año. Cobertura en todo el país con soporte desde nuestra "
+    "base operativa propia en CABA, con centro de capacitación, depósito y taller electromecánico."
 )
 
 
@@ -1296,12 +1312,12 @@ def render_html(cfg: dict) -> str:
     </div>
     <a href="{utm_url(vpath, c, "web_tapa")}" target="_blank" class="cover-web" contenteditable="true"><span>www.starunion.com.ar</span></a>
 
-    <div class="cover-iso-discrete">
+    <a href="{ISO_URL}" target="_blank" class="cover-iso-discrete" title="Validar certificado ISO 9001:2015 en TÜV Rheinland">
       <div class="cover-iso-text" contenteditable="true">
         <strong>Certificación ISO 9001:2015 · TÜV&nbsp;Rheinland</strong>
-        Star Union desde 2001 · <a href="{ISO_URL}" target="_blank" class="iso-link">www.starunion.com.ar/iso9001</a>
+        Star Union desde 2001 · <span class="iso-link">www.starunion.com.ar/iso9001</span>
       </div>
-    </div>
+    </a>
   </div>
 
 {medallions_block}
@@ -1385,17 +1401,19 @@ def render_html(cfg: dict) -> str:
       </div>
 
       <div class="folder-signature">
-        <div class="sig-tuv-meta" contenteditable="true">
-          <strong>Certificación ISO 9001:2015</strong>
-          <span class="sig-tuv-sub">TÜV&nbsp;Rheinland · <a href="{ISO_URL}" target="_blank" class="sig-iso-url">starunion.com.ar/iso9001</a></span>
-          <span class="sig-tuv-scope">{cfg["iso_scope_short"]}</span>
-        </div>
+        <a class="sig-tuv-link" href="{ISO_URL}" target="_blank" title="Validar certificado ISO 9001:2015 en TÜV Rheinland">
+          <div class="sig-tuv-meta" contenteditable="true">
+            <strong>Certificación ISO 9001:2015</strong>
+            <span class="sig-tuv-sub">TÜV&nbsp;Rheinland · <span class="sig-iso-url">starunion.com.ar/iso9001</span></span>
+            <span class="sig-tuv-scope">{cfg["iso_scope_short"]}</span>
+          </div>
+        </a>
         <div class="sig-divider" aria-hidden="true"></div>
         <div class="sig-bottom-row">
           <div class="sig-contact-lines" contenteditable="true">
             <a class="sig-cta-head" href="{utm_url('/cobertura-y-operaciones-multi-sede/', c, 'cta_cobertura')}" target="_blank">{cfg["cta_head"]}</a>
             <a class="sig-cta-sub" href="{utm_url('/cobertura-y-operaciones-multi-sede/', c, 'cta_cobertura')}" target="_blank">Cobertura en todo el país y contratos multi-sede</a>
-            <div class="sig-row"><span class="sig-label">Presupuestos:</span> <a class="sig-link" href="{cotizar_href}" target="_blank">www.starunion.com.ar/cotizar/</a></div>
+            <a class="sig-row-link" href="{cotizar_href}" target="_blank"><span class="sig-label">Presupuestos:</span> <span class="sig-link">www.starunion.com.ar/cotizar/</span></a>
             <a class="sig-link" href="{wa_href}" target="_blank">Contacto comercial por WhatsApp ↗</a>
             <a class="sig-link-plain" href="{mail_visita}">{BASE_EMAIL}</a>
           </div>
