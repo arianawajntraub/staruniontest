@@ -507,9 +507,15 @@
     }
 
     /* MODO LECTURA ADAPTADA PARA CELULAR */
+    html:has(body.mode-movil),
+    html.is-movil {
+      height: auto;
+      overflow-x: clip;
+      overflow-y: visible;
+    }
     body.mode-movil {
       background: #f3f5f4;
-      overflow-y: auto;
+      overflow-y: visible;
       overflow-x: clip;
       height: auto;
       min-height: 100vh;
@@ -570,7 +576,7 @@
       min-width: 0;
       max-width: 100%;
       box-shadow: 0 3px 14px rgba(2, 65, 33, 0.05);
-      scroll-margin-top: 62px;
+      scroll-margin-top: 100px;
     }
     .mr-top-strip {
       display: flex;
@@ -694,31 +700,45 @@
       background: #024121;
     }
     .mr-jump-nav {
+      position: sticky;
+      top: var(--mr-topbar-h, 51px);
+      z-index: 38;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      gap: 0;
+      margin: 0 -12px;
+      padding: 0 8px;
+      background: #ffffff;
+      border-top: 1px solid #d7e1da;
+      border-bottom: 1px solid #d7e1da;
+      box-shadow: 0 2px 8px rgba(2, 65, 33, 0.06);
     }
     .mr-jump-nav button {
       appearance: none;
-      border: 1px solid #cbd8cf;
-      background: #ffffff;
-      color: #03582d;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      background: transparent;
+      color: #526057;
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 700;
-      padding: 9px 5px;
-      border-radius: 10px;
+      height: 38px;
+      padding: 0 4px;
+      border-radius: 0;
       cursor: pointer;
       white-space: nowrap;
-      line-height: 1.1;
+      line-height: 1;
       text-align: center;
-      box-shadow: 0 2px 6px rgba(2, 65, 33, 0.04);
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
     .mr-jump-nav button:hover,
     .mr-jump-nav button:active {
-      background: #eef6f1;
-      border-color: #03582d;
+      color: #03582d;
+      background: rgba(3, 88, 45, 0.04);
+    }
+    .mr-jump-nav button.active {
+      color: #03582d;
+      border-bottom-color: #03582d;
     }
     .mr-body {
       padding: 18px 16px;
@@ -750,6 +770,10 @@
       font-size: 14.2px;
       line-height: 1.5;
       color: #243029;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+      -webkit-hyphens: auto;
     }
     .mr-body p:last-child { margin-bottom: 0; }
     .mr-body a {
@@ -898,6 +922,10 @@
       font-size: 13.6px;
       line-height: 1.44;
       color: #2f3b34;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+      -webkit-hyphens: auto;
     }
     .mr-photo-pair {
       display: grid;
@@ -935,35 +963,55 @@
       border: 1px solid #cfe0d5;
       border-left: 4px solid #03582d;
       border-radius: 12px;
-      padding: 12px 12px 0 13px;
+      padding: 13px 12px 0 14px;
       margin: 12px 0 14px;
       text-decoration: none !important;
       overflow: hidden;
     }
     .mr-iso-copy {
-      padding-bottom: 12px;
+      padding-bottom: 13px;
       min-width: 0;
+      flex: 1;
     }
-    .mr-iso-box strong {
+    .mr-iso-kicker {
       display: block;
-      font-size: 13.5px;
-      line-height: 1.22;
-      color: #03582d;
-      margin-bottom: 2px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #1d8366;
+      line-height: 1.15;
+      white-space: nowrap;
     }
-    .mr-iso-box span {
+    .mr-iso-title {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #03582d;
+      line-height: 1.1;
+      margin: 2px 0 4px;
+    }
+    .mr-iso-scope {
       display: block;
       font-size: 11.2px;
-      color: #3d4d44;
+      color: #46544c;
       font-weight: 600;
-      line-height: 1.28;
+      line-height: 1.25;
+      margin-bottom: 8px;
     }
-    .mr-iso-url {
-      color: #03582d !important;
-      text-decoration: underline;
-      text-decoration-color: rgba(3, 88, 45, 0.45);
-      text-underline-offset: 2px;
-      margin-top: 3px;
+    .mr-iso-pill-link {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #03582d;
+      background: #ffffff;
+      border: 1px solid #bfd5c7;
+      border-radius: 999px;
+      padding: 3px 9px;
+      line-height: 1.2;
+      white-space: nowrap;
     }
     .mr-iso-box img {
       width: 54px;
@@ -1279,6 +1327,10 @@
       line-height: 1.5;
       color: #1e2a23;
       overflow-wrap: anywhere;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+      -webkit-hyphens: auto;
     }
     .mr-sheet-body p:last-child {
       margin-bottom: 0;
@@ -1789,6 +1841,35 @@
       }
     }
 
+    function syncTopbarHeight() {
+      const tb = document.querySelector('.topbar');
+      if (tb) {
+        document.documentElement.style.setProperty('--mr-topbar-h', `${tb.offsetHeight}px`);
+      }
+    }
+
+    function updateActiveJumpTab() {
+      if (!isMobileMode) return;
+      const btns = Array.from(elMobileReader.querySelectorAll('.mr-jump-nav button[data-jump]'));
+      if (!btns.length) return;
+      const tb = document.querySelector('.topbar');
+      const offset = (tb ? tb.offsetHeight : 51) + 48;
+      let activeId = btns[0].getAttribute('data-jump');
+      const nearBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
+      if (nearBottom) {
+        activeId = btns[btns.length - 1].getAttribute('data-jump');
+      } else {
+        for (const btn of btns) {
+          const id = btn.getAttribute('data-jump');
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= offset + 36) {
+            activeId = id;
+          }
+        }
+      }
+      btns.forEach(b => b.classList.toggle('active', b.getAttribute('data-jump') === activeId));
+    }
+
     function renderMobileReader(rubro) {
       const m = MOBILE_DATA[rubro] || MOBILE_DATA.fabricas;
       const doc = DOCS[rubro] || DOCS.fabricas;
@@ -1844,7 +1925,7 @@
           </article>
 
           <nav class="mr-jump-nav" aria-label="Ir a sección">
-            <button type="button" data-jump="mrSecAlcance" data-jump-key="alcance">Alcance</button>
+            <button type="button" class="active" data-jump="mrSecAlcance" data-jump-key="alcance">Alcance</button>
             <button type="button" data-jump="mrSecRespaldo" data-jump-key="respaldo">Respaldo</button>
             <button type="button" data-jump="mrSecInfra" data-jump-key="base">Base y control</button>
             <button type="button" data-jump="mrSecCierre" data-jump-key="contacto">Contacto</button>
@@ -1909,9 +1990,10 @@
 
             <a class="mr-iso-box" data-track-dest="iso_certipedia" data-track-bloque="cierre" href="https://www.starunion.com.ar/iso9001" target="_blank" rel="noopener noreferrer">
               <div class="mr-iso-copy">
-                <strong>Certificación ISO 9001:2015 · TÜV Rheinland</strong>
-                <span>${m.isoScope}</span>
-                <span class="mr-iso-url">www.starunion.com.ar/iso9001</span>
+                <span class="mr-iso-kicker">TÜV Rheinland · Certificación</span>
+                <span class="mr-iso-title">ISO 9001:2015</span>
+                <span class="mr-iso-scope">${m.isoScope}</span>
+                <span class="mr-iso-pill-link">starunion.com.ar/iso9001 ↗</span>
               </div>
               <img src="../img/web/cleany-transparente.webp" alt="Cleany Star Union" loading="lazy" decoding="async">
             </a>
@@ -1958,12 +2040,15 @@
           const targetId = btn.getAttribute('data-jump');
           const key = btn.getAttribute('data-jump-key') || targetId;
           const targetEl = document.getElementById(targetId);
+          elMobileReader.querySelectorAll('.mr-jump-nav button').forEach(b => b.classList.toggle('active', b === btn));
           if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
           track('brochure_movil_indice_click', { seccion: key });
         });
       });
+      syncTopbarHeight();
       observeMobileSections();
       updateReadingProgress();
+      updateActiveJumpTab();
     }
 
     function track(name, extra) {
@@ -2003,6 +2088,7 @@
     function setReadingMode(mode) {
       closeSheet();
       isMobileMode = mode === 'movil';
+      document.documentElement.classList.toggle('is-movil', isMobileMode);
       document.body.classList.toggle('mode-movil', isMobileMode);
       elBtnModeMovil.classList.toggle('active', isMobileMode);
       elBtnModeA4.classList.toggle('active', !isMobileMode);
@@ -2393,14 +2479,20 @@
       }
     });
 
-    window.addEventListener('scroll', updateReadingProgress, { passive: true });
+    window.addEventListener('scroll', () => {
+      updateReadingProgress();
+      updateActiveJumpTab();
+    }, { passive: true });
     window.addEventListener('resize', () => {
       resizeStage();
+      syncTopbarHeight();
       updateReadingProgress();
+      updateActiveJumpTab();
     });
 
     // Init
     if (isSolo) document.body.classList.add('mode-solo');
+    document.documentElement.classList.toggle('is-movil', isMobileMode);
     document.body.classList.toggle('mode-movil', isMobileMode);
     elBtnModeMovil.classList.toggle('active', isMobileMode);
     elBtnModeA4.classList.toggle('active', !isMobileMode);
